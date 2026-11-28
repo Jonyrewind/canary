@@ -14,9 +14,8 @@
 #include <string_view>
 #include <utility>
 
-inline constexpr std::string_view HIGHSCORE_SAMPLE_EXCLUSION =
-	"`p`.`name` NOT IN ('Rook Sample', 'Sorcerer Sample', 'Druid Sample', "
-	"'Paladin Sample', 'Knight Sample', 'Monk Sample')";
+inline constexpr std::string_view HIGHSCORE_SAMPLE_EXCLUSION = "`p`.`name` NOT IN ('Rook Sample', 'Sorcerer Sample', 'Druid Sample', "
+															   "'Paladin Sample', 'Knight Sample', 'Monk Sample')";
 
 struct HighscoreCategory {
 	HighscoreCategory(std::string name, uint8_t id) :
