@@ -5506,6 +5506,9 @@ std::shared_ptr<Item> Game::wrapItem(const std::shared_ptr<Item> &item, const st
 	auto itemName = item->getName();
 	auto attributeStore = item->getAttribute<int64_t>(ItemAttribute_t::STORE);
 	std::shared_ptr<Item> newItem = transformItem(item, ITEM_DECORATION_KIT);
+	if (!newItem || newItem->getID() != ITEM_DECORATION_KIT) {
+		return nullptr;
+	}
 	if (attributeStore != 0) {
 		newItem->setAttribute(ItemAttribute_t::STORE, attributeStore);
 	}

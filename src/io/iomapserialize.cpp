@@ -363,7 +363,7 @@ bool IOMapSerialize::loadHouseInfo() {
 			bidEndDate = 0;
 		} else {
 			house->setOwner(owner, false);
-			house->setState(state);
+			house->setState(owner == 0 && state == CyclopediaHouseState::Rented ? CyclopediaHouseState::Available : state);
 		}
 		house->setBidder(bidder);
 		house->setBidderName(bidderName);

@@ -14,6 +14,12 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Validate player-entered money as finite, positive, integral, and within the accepted range before monetary bindings or mutations. Exercise rejected values and successful operations; preserve explicitly supported nonnumeric commands such as `all`.
 - Game Store offer IDs must match the advertised registered item, mount, or outfit, and quantity fields must match the purchase handler's `count` or `charges` contract. Validate the real catalog through delivery helpers against the relevant registrations; XML absence alone does not prove an asset-backed item invalid.
 
+## House Ownership and Item Transfer
+
+- When clearing house ownership, update the in-memory auction state and persisted state together. Validate eviction followed by a save and reload, and preserve active auctions on unowned houses.
+- Collect transfer candidates before wrapping or moving items from a tile or container. Validate mixed pickupable and wrappable items, including contents of wrappable containers, and preserve the recipient of owner-bound items.
+- Within one inbox transfer, reuse the same loaded player for each recipient GUID. Validate that multiple items routed to the same offline character persist together.
+
 ## Deferred Callback Lifetime Safety
 
 - Assume scheduled, deferred, timer, and worker callbacks can outlive their source object or state.

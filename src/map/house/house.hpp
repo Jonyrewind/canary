@@ -363,8 +363,7 @@ private:
 	bool isLoaded = false;
 
 	void handleContainer(ItemList &moveItemList, const std::shared_ptr<Item> &item) const;
-	void handleWrapableItem(ItemList &moveItemList, const std::shared_ptr<Item> &item, const std::shared_ptr<Player> &player, const std::shared_ptr<HouseTile> &houseTile) const;
-	void collectMovableItemsFromContainer(ItemList &moveItemList, const std::shared_ptr<Container> &container, const std::shared_ptr<Player> &player, const std::shared_ptr<HouseTile> &houseTile) const;
+	void collectMovableItems(ItemList &moveItemList, const std::shared_ptr<Item> &item) const;
 
 	mutable std::vector<std::string> failedItemTransfers;
 	mutable std::vector<std::string> movedItemsLog;

@@ -59,6 +59,8 @@ void House::clearHouseInfo(bool preventOwnerDeletion) {
 	if (!preventOwnerDeletion) {
 		owner = 0;
 		ownerAccountId = 0;
+		ownerName.clear();
+		m_state = CyclopediaHouseState::Available;
 	}
 	// Clean access lists
 	setAccessList(SUBOWNER_LIST, "");
@@ -96,12 +98,22 @@ void House::setOwner(uint32_t guid, bool updateDatabase /* = true*/, const std::
 		Database &db = Database::getInstance();
 
 		std::ostringstream query;
-		query << "UPDATE `houses` SET `owner` = " << guid << ", `new_owner` = -1, `paid` = 0, `bidder` = 0, `bidder_name` = '', `highest_bid` = 0, `internal_bid` = 0, `bid_end_date` = 0, `state` = " << (guid > 0 ? 2 : 0) << " WHERE `id` = " << id;
+		query << "UPDATE `houses` SET `owner` = " << guid << ", `new_owner` = -1, `paid` = 0, `warnings` = 0, `bidder` = 0, `bidder_name` = '', `highest_bid` = 0, `internal_bid` = 0, `bid_end_date` = 0, `transfer_status` = 0, `state` = " << (guid > 0 ? 2 : 0) << " WHERE `id` = " << id;
 		db.executeQuery(query.str());
 	}
 
 	if (isLoaded && owner == guid) {
 		return;
+	}
+
+	if (owner != guid) {
+		setBidder(0);
+		setBidderName("");
+		setHighestBid(0);
+		setInternalBid(0);
+		setBidHolderLimit(0);
+		setBidEndDate(0);
+		setTransferStatus(false);
 	}
 
 	isLoaded = true;
@@ -322,37 +334,51 @@ bool House::transferToDepot(const std::shared_ptr<Player> &player, const std::sh
 	ItemList moveItemList;
 	if (const TileItemVector* items = tile->getItemList()) {
 		for (const auto &item : *items) {
-			if (item->isWrapable()) {
-				handleWrapableItem(moveItemList, item, player, tile);
-			} else if (item->isPickupable()) {
-				moveItemList.push_back(item);
-			} else if (const auto &container = item->getContainer()) {
-				collectMovableItemsFromContainer(moveItemList, container, player, tile);
-			}
+			collectMovableItems(moveItemList, item);
 		}
 	}
 
-	std::unordered_set<std::shared_ptr<Player>> playersToSave = { player };
-	for (const auto &item : moveItemList) {
+	std::unordered_map<uint32_t, std::shared_ptr<Player>> recipients = { { player->getGUID(), player } };
+	for (auto item : moveItemList) {
 		std::shared_ptr<Player> targetPlayer = player;
 
 		if (item->hasOwner() && !item->isOwner(targetPlayer)) {
-			const auto &itemOwner = g_game().getPlayerByGUID(item->getOwnerId(), true);
-			if (itemOwner) {
-				targetPlayer = itemOwner;
-				playersToSave.insert(targetPlayer);
-			} else {
-				g_logger().warn("[{}] owner of item '{}' (GUID: {}) not found, skipping transfer", __FUNCTION__, item->getName(), item->getOwnerId());
+			const auto ownerGuid = item->getOwnerId();
+			const auto [recipient, inserted] = recipients.try_emplace(ownerGuid);
+			if (inserted) {
+				recipient->second = g_game().getPlayerByGUID(ownerGuid, true);
+			}
+			targetPlayer = recipient->second;
+			if (!targetPlayer) {
+				g_logger().warn("[{}] owner of item '{}' (GUID: {}) not found, skipping transfer", __FUNCTION__, item->getName(), ownerGuid);
 				continue;
 			}
 		}
 
-		const auto &itemParent = item->getParent();
-		if (!itemParent) {
-			g_logger().warn("[{}] item '{}' (id: {}) has no parent (already wrapped or removed), skipping move to avoid duplication", __FUNCTION__, item->getName(), item->getID());
+		if (!item->getParent()) {
+			g_logger().warn("[{}] item '{}' (id: {}) has no parent, skipping move to avoid duplication", __FUNCTION__, item->getName(), item->getID());
 			continue;
 		}
 
+		if (item->isWrapable()) {
+			const auto &container = item->getContainer();
+			if (item->isWrapContainer() && container && !container->empty()) {
+				failedItemTransfers.push_back(fmt::format("{} (id: {}) at {} still contains items", item->getName(), item->getID(), tile->getPosition().toString()));
+				continue;
+			}
+
+			const auto wrapped = g_game().wrapItem(item, tile->getHouse());
+			if (!wrapped || !wrapped->getParent()) {
+				failedItemTransfers.push_back(fmt::format("{} (id: {}) at {} could not be wrapped", item->getName(), item->getID(), tile->getPosition().toString()));
+				continue;
+			}
+			if (wrapped != item && item->hasOwner()) {
+				wrapped->setOwner(item->getOwnerId());
+			}
+			item = wrapped;
+		}
+
+		const auto itemParent = item->getParent();
 		ReturnValue result = g_game().internalMoveItem(itemParent, targetPlayer->getInbox(), INDEX_WHEREEVER, item, item->getItemCount(), nullptr, FLAG_NOLIMIT, targetPlayer);
 		if (result != RETURNVALUE_NOERROR) {
 			g_logger().error("[{}] Failed to transfer item '{}' (id: {}, pos: {}) to '{}', error: {}", __FUNCTION__, item->getName(), item->getID(), tile->getPosition(), targetPlayer->getName(), result);
@@ -389,8 +415,10 @@ bool House::transferToDepot(const std::shared_ptr<Player> &player, const std::sh
 			}
 		}
 	}
-	for (const auto &playerToSave : playersToSave) {
-		g_saveManager().savePlayer(playerToSave);
+	for (const auto &[guid, recipient] : recipients) {
+		if (recipient) {
+			g_saveManager().savePlayer(recipient);
+		}
 	}
 
 	totalItemsFound += itemsFound;
@@ -437,46 +465,23 @@ void House::setNewOwnership() {
 	hasNewOwnerOnStartup = true;
 }
 
-void House::handleWrapableItem(ItemList &moveItemList, const std::shared_ptr<Item> &item, const std::shared_ptr<Player> &player, const std::shared_ptr<HouseTile> &houseTile) const {
-	if (!item || !houseTile) {
+void House::collectMovableItems(ItemList &moveItemList, const std::shared_ptr<Item> &item) const {
+	if (!item) {
 		return;
 	}
 
-	if (item->isWrapContainer()) {
-		g_logger().debug("[{}] found wrapable container '{}'", __FUNCTION__, item->getName());
-		collectMovableItemsFromContainer(moveItemList, item->getContainer(), player, houseTile);
-	}
-
-	const auto &newItem = g_game().wrapItem(item, houseTile->getHouse());
-	if (newItem->isRemoved() && !newItem->getParent()) {
-		g_logger().warn("[{}] item removed during wrapping - check ground type - player name: {} item id: {} position: {}", __FUNCTION__, player->getName(), item->getID(), houseTile->getPosition().toString());
-		return;
-	}
-
-	moveItemList.push_back(newItem);
-}
-
-void House::collectMovableItemsFromContainer(ItemList &moveItemList, const std::shared_ptr<Container> &container, const std::shared_ptr<Player> &player, const std::shared_ptr<HouseTile> &houseTile) const {
-	if (!container) {
-		return;
-	}
-
-	for (const auto &item : container->getItemList()) {
-		if (!item) {
-			continue;
-		}
-
-		if (item->isWrapable()) {
-			handleWrapableItem(moveItemList, item, player, houseTile);
-		} else if (item->isPickupable()) {
-			moveItemList.push_back(item);
-		} else if (const auto &innerContainer = item->getContainer()) {
-			collectMovableItemsFromContainer(moveItemList, innerContainer, player, houseTile);
+	const bool wrapable = item->isWrapable();
+	const bool pickupable = item->isPickupable();
+	if ((wrapable && item->isWrapContainer()) || (!wrapable && !pickupable)) {
+		if (const auto &container = item->getContainer()) {
+			for (const auto &child : container->getItemList()) {
+				collectMovableItems(moveItemList, child);
+			}
 		}
 	}
 
-	if (container->isPickupable() && !container->isWrapable()) {
-		moveItemList.push_back(container);
+	if (wrapable || pickupable) {
+		moveItemList.push_back(item);
 	}
 }
 
