@@ -12,6 +12,7 @@
 
 #include "creatures/appearance/mounts/mounts.hpp"
 #include "creatures/monsters/monsters.hpp"
+#include "creatures/players/highscore_category.hpp"
 #include "enums/account_group_type.hpp"
 #include "game/game.hpp"
 #include "kv/kv.hpp"
@@ -210,8 +211,9 @@ bool PlayerTitle::checkHighscore(uint8_t skill) const {
 	switch (static_cast<HighscoreCategories_t>(skill)) {
 		case HighscoreCategories_t::CHARMS:
 			query = fmt::format(
-				"SELECT `pc`.`player_id`, `pc`.`charm_points`, `p`.`group_id` FROM `player_charms` pc JOIN `players` p ON `pc`.`player_id` = `p`.`id` WHERE `p`.`group_id` < {} ORDER BY `pc`.`charm_points` DESC LIMIT 1",
-				static_cast<int>(GROUP_TYPE_GAMEMASTER)
+				"SELECT `pc`.`player_id`, `pc`.`charm_points`, `p`.`group_id` FROM `player_charms` pc JOIN `players` p ON `pc`.`player_id` = `p`.`id` "
+				"WHERE `p`.`group_id` < {} AND {} ORDER BY `pc`.`charm_points` DESC LIMIT 1",
+				static_cast<int>(GROUP_TYPE_GAMEMASTER), HIGHSCORE_SAMPLE_EXCLUSION
 			);
 			fieldCheck = "player_id";
 			break;
@@ -224,10 +226,10 @@ bool PlayerTitle::checkHighscore(uint8_t skill) const {
 		default:
 			std::string skillName = g_game().getSkillNameById(skill);
 			query = fmt::format(
-				"SELECT `id` FROM `players` "
-				"WHERE `group_id` < {} AND `{}` > 10 "
+				"SELECT `id` FROM `players` `p` "
+				"WHERE `p`.`group_id` < {} AND {} AND `{}` > 10 "
 				"ORDER BY `{}` DESC LIMIT 1",
-				static_cast<int>(GROUP_TYPE_GAMEMASTER), skillName, skillName
+				static_cast<int>(GROUP_TYPE_GAMEMASTER), HIGHSCORE_SAMPLE_EXCLUSION, skillName, skillName
 			);
 			break;
 	}

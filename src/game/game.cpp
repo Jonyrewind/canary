@@ -9945,13 +9945,12 @@ std::string Game::generateHighscoreQuery(
 	std::string entriesStr = std::to_string(entriesPerPage);
 
 	const std::string vocationCondition = vocation != 0xFFFFFFFF ? generateVocationConditionHighscore(vocation) : "";
-	const std::string countVocationCondition = vocation != 0xFFFFFFFF ? generateVocationConditionHighscore(vocation, " AND ") : "";
+	const auto playerCondition = fmt::format("`p`.`group_id` < {} AND {}{}", static_cast<int>(GROUP_TYPE_GAMEMASTER), HIGHSCORE_SAMPLE_EXCLUSION, vocationCondition);
 
 	std::string query = fmt::format(
 		"SELECT `id`, `name`, `level`, `vocation`, `points`, `rank`, `rn` AS `entries`, "
-		"(SELECT COUNT(*) FROM `players` WHERE `group_id` < {}{}) AS `total`, ",
-		static_cast<int>(GROUP_TYPE_GAMEMASTER),
-		countVocationCondition
+		"(SELECT COUNT(*) FROM `players` `p` WHERE {}) AS `total`, ",
+		playerCondition
 	);
 
 	if (playerGUID != 0) {
@@ -9974,13 +9973,9 @@ std::string Game::generateHighscoreQuery(
 	query += fmt::format(
 		" FROM (SELECT `id`, `name`, `level`, `vocation`, `{}` FROM `players` `p`, "
 		"(SELECT @curRank := 0, @prevRank := NULL, @row := 0, @ourRow := 0) `r` "
-		"WHERE `group_id` < {} ORDER BY `{}` DESC) `t`",
-		categoryName, static_cast<int>(GROUP_TYPE_GAMEMASTER), categoryName
+		"WHERE {} ORDER BY `{}` DESC) `t`",
+		categoryName, playerCondition, categoryName
 	);
-
-	if (vocation != 0xFFFFFFFF) {
-		query += vocationCondition;
-	}
 
 	query += ") `T` WHERE ";
 
@@ -9996,7 +9991,7 @@ std::string Game::generateHighscoreQuery(
 	return query;
 }
 
-std::string Game::generateVocationConditionHighscore(uint32_t vocation, const std::string &conditionPrefix) {
+std::string Game::generateVocationConditionHighscore(uint32_t vocation) {
 	std::ostringstream queryPart;
 	bool firstVocation = true;
 
@@ -10005,7 +10000,7 @@ std::string Game::generateVocationConditionHighscore(uint32_t vocation, const st
 		const auto &voc = it.second;
 		if (voc->getFromVocation() == vocation) {
 			if (firstVocation) {
-				queryPart << conditionPrefix << "(`vocation` = " << voc->getId();
+				queryPart << " AND (`vocation` = " << voc->getId();
 				firstVocation = false;
 			} else {
 				queryPart << " OR `vocation` = " << voc->getId();
