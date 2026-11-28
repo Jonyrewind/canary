@@ -720,6 +720,9 @@ public:
 	const std::unique_ptr<AttachedEffects> &getAttachedEffects() const;
 
 	void setTransferPlayerHouseItems(uint32_t houseId, uint32_t playerId);
+	bool hasPendingHouseItemTransfer(uint32_t houseId) const {
+		return transferHouseItemsToPlayer.contains(houseId);
+	}
 	void transferHouseItemsToDepot();
 
 	const std::unordered_map<uint8_t, std::string> &getHighscoreCategoriesName() const;

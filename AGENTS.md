@@ -19,6 +19,8 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - When clearing house ownership, update the in-memory auction state and persisted state together. Validate eviction followed by a save and reload, and preserve active auctions on unowned houses.
 - Collect transfer candidates before wrapping or moving items from a tile or container. Validate mixed pickupable and wrappable items, including contents of wrappable containers, and preserve the recipient of owner-bound items.
 - Within one inbox transfer, reuse the same loaded player for each recipient GUID. Validate that multiple items routed to the same offline character persist together.
+- For automatic eviction, commit changed inboxes, remaining tile data, and the vacancy together. Keep the owner while any delivery is blocked. Enable normal map saves only after startup eviction succeeds. Validate full inboxes, partial delivery followed by retry, and rollback on a failed database write.
+- Use rollback-on-failure transactions for grouped house writes. A failed statement must end the transaction instead of reconnecting and retrying the statement in autocommit mode.
 
 ## Deferred Callback Lifetime Safety
 

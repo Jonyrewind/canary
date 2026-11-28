@@ -11,16 +11,21 @@
 
 #include "map/map.hpp"
 
+class DBInsert;
+
 class IOMapSerialize {
 public:
 	static void loadHouseItems(Map* map);
 	static bool saveHouseItems();
 	static bool loadHouseInfo();
 	static bool saveHouseInfo();
+	static bool updateHouseOwner(uint32_t houseId, uint32_t owner);
+	static bool saveHouseEviction(const House &house, const std::vector<std::shared_ptr<Player>> &recipients, bool emptied);
 
 private:
 	static bool SaveHouseInfoGuard();
 	static bool SaveHouseItemsGuard();
+	static bool addHouseItems(DBInsert &stmt, const House &house);
 	static void saveItem(PropWriteStream &stream, const std::shared_ptr<Item> &item);
 	static void saveTile(PropWriteStream &stream, const std::shared_ptr<Tile> &tile);
 

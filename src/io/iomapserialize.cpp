@@ -10,8 +10,10 @@
 #include "io/iomapserialize.hpp"
 
 #include "config/configmanager.hpp"
-#include "io/iologindata.hpp"
+#include "database/database.hpp"
 #include "game/game.hpp"
+#include "io/functions/iologindata_save_player.hpp"
+#include "io/iologindata.hpp"
 #include "items/bed.hpp"
 
 void IOMapSerialize::loadHouseItems(Map* map) {
@@ -80,7 +82,7 @@ void IOMapSerialize::loadHouseItems(Map* map) {
 }
 
 bool IOMapSerialize::saveHouseItems() {
-	bool success = DBTransaction::executeWithinTransaction([]() {
+	bool success = DBTransaction::executeWithinTransactionRollbackOnFailure([]() {
 		return SaveHouseItemsGuard();
 	});
 
@@ -93,7 +95,6 @@ bool IOMapSerialize::saveHouseItems() {
 
 bool IOMapSerialize::SaveHouseItemsGuard() {
 	Database &db = Database::getInstance();
-	std::ostringstream query;
 
 	// clear old tile data
 	if (!db.executeQuery("DELETE FROM `tile_store`")) {
@@ -101,30 +102,58 @@ bool IOMapSerialize::SaveHouseItemsGuard() {
 	}
 
 	DBInsert stmt("INSERT INTO `tile_store` (`house_id`, `data`) VALUES ");
-
-	PropWriteStream stream;
 	for (const auto &[key, house] : g_game().map.houses.getHouses()) {
-		// save house items
-		for (const auto &tile : house->getTiles()) {
-			saveTile(stream, tile);
-
-			size_t attributesSize;
-			const char* attributes = stream.getStream(attributesSize);
-			if (attributesSize > 0) {
-				query << house->getId() << ',' << db.escapeBlob(attributes, attributesSize);
-				if (!stmt.addRow(query)) {
-					return false;
-				}
-				stream.clear();
-			}
+		if (!addHouseItems(stmt, *house)) {
+			return false;
 		}
 	}
+	return stmt.execute();
+}
 
-	if (!stmt.execute()) {
-		return false;
+bool IOMapSerialize::addHouseItems(DBInsert &stmt, const House &house) {
+	const auto &db = g_database();
+	std::ostringstream query;
+	PropWriteStream stream;
+	for (const auto &tile : house.getTiles()) {
+		saveTile(stream, tile);
+		size_t attributesSize;
+		const char* attributes = stream.getStream(attributesSize);
+		if (attributesSize > 0) {
+			query << house.getId() << ',' << db.escapeBlob(attributes, attributesSize);
+			if (!stmt.addRow(query)) {
+				return false;
+			}
+			stream.clear();
+		}
 	}
-
 	return true;
+}
+
+bool IOMapSerialize::updateHouseOwner(uint32_t houseId, uint32_t owner) {
+	const auto state = owner == 0 ? CyclopediaHouseState::Available : CyclopediaHouseState::Rented;
+	return g_database().executeQuery(fmt::format(
+		"UPDATE `houses` SET `owner` = {}, `new_owner` = -1, `paid` = 0, `warnings` = 0, `bidder` = 0, `bidder_name` = '', `highest_bid` = 0, `internal_bid` = 0, `bid_end_date` = 0, `transfer_status` = 0, `state` = {} WHERE `id` = {}",
+		owner, static_cast<unsigned>(state), houseId
+	));
+}
+
+bool IOMapSerialize::saveHouseEviction(const House &house, const std::vector<std::shared_ptr<Player>> &recipients, bool emptied) {
+	return DBTransaction::executeWithinTransactionRollbackOnFailure([&] {
+		auto &db = g_database();
+		for (const auto &recipient : recipients) {
+			if (!IOLoginDataSave::savePlayerInbox(recipient)) {
+				return false;
+			}
+		}
+		if (!db.executeQuery(fmt::format("DELETE FROM `tile_store` WHERE `house_id` = {}", house.getId()))) {
+			return false;
+		}
+		DBInsert stmt("INSERT INTO `tile_store` (`house_id`, `data`) VALUES ");
+		if (!addHouseItems(stmt, house) || !stmt.execute()) {
+			return false;
+		}
+		return !emptied || (updateHouseOwner(house.getId(), 0) && db.executeQuery(fmt::format("DELETE FROM `house_lists` WHERE `house_id` = {}", house.getId())));
+	});
 }
 
 bool IOMapSerialize::loadContainer(PropStream &propStream, const std::shared_ptr<Container> &container) {
@@ -265,19 +294,16 @@ void IOMapSerialize::saveTile(PropWriteStream &stream, const std::shared_ptr<Til
 	}
 
 	std::list<std::shared_ptr<Item>> items;
-	uint16_t count = 0;
 	for (auto &item : *tileItems) {
 		if (item->getID() == ITEM_BATHTUB_FILLED_NOTMOVABLE) {
 			std::shared_ptr<Item> tub = Item::CreateItem(ITEM_BATHTUB_FILLED);
 			items.push_front(tub);
-			++count;
 			continue;
 		} else if (!item->isSavedToHouses()) {
 			continue;
 		}
 
 		items.push_front(item);
-		++count;
 	}
 
 	if (!items.empty()) {
@@ -286,7 +312,7 @@ void IOMapSerialize::saveTile(PropWriteStream &stream, const std::shared_ptr<Til
 		stream.write<uint16_t>(tilePosition.y);
 		stream.write<uint8_t>(tilePosition.z);
 
-		stream.write<uint32_t>(count);
+		stream.write<uint32_t>(static_cast<uint32_t>(items.size()));
 		for (const std::shared_ptr<Item> &item : items) {
 			saveItem(stream, item);
 		}
@@ -389,7 +415,7 @@ bool IOMapSerialize::loadHouseInfo() {
 }
 
 bool IOMapSerialize::saveHouseInfo() {
-	bool success = DBTransaction::executeWithinTransaction([]() {
+	bool success = DBTransaction::executeWithinTransactionRollbackOnFailure([]() {
 		return SaveHouseInfoGuard();
 	});
 

@@ -175,13 +175,15 @@ void Database::createDatabaseBackup(bool compress) const {
 	}
 }
 
-bool Database::beginTransaction() {
-	if (!executeQuery("BEGIN")) {
+bool Database::beginTransaction(bool rollbackOnFailure) {
+	metrics::lock_latency measureLock("database");
+	std::unique_lock lock { databaseLock };
+	measureLock.stop();
+	if (strictTransaction || !executeQuery("BEGIN")) {
 		return false;
 	}
-	metrics::lock_latency measureLock("database");
-	databaseLock.lock();
-	measureLock.stop();
+	strictTransaction = rollbackOnFailure;
+	(void)lock.release();
 
 	return true;
 }
@@ -192,14 +194,14 @@ bool Database::rollback() {
 		return false;
 	}
 
-	if (mysql_rollback(handle) != 0) {
+	const bool success = mysql_rollback(handle) == 0;
+	if (!success) {
 		g_logger().error("Message: {}", mysql_error(handle));
-		databaseLock.unlock();
-		return false;
 	}
 
+	strictTransaction = false;
 	databaseLock.unlock();
-	return true;
+	return success;
 }
 
 bool Database::commit() {
@@ -209,10 +211,15 @@ bool Database::commit() {
 	}
 	if (mysql_commit(handle) != 0) {
 		g_logger().error("Message: {}", mysql_error(handle));
+		if (strictTransaction) {
+			rollback();
+			return false;
+		}
 		databaseLock.unlock();
 		return false;
 	}
 
+	strictTransaction = false;
 	databaseLock.unlock();
 	return true;
 }
@@ -225,7 +232,8 @@ bool Database::retryQuery(std::string_view query, int retries) {
 	while (retries > 0 && mysql_query(handle, query.data()) != 0) {
 		g_logger().error("Query: {}", query.substr(0, 256));
 		g_logger().error("MySQL error [{}]: {}", mysql_errno(handle), mysql_error(handle));
-		if (!isRecoverableError(mysql_errno(handle))) {
+		// A reconnect after a failed statement would execute it outside the transaction.
+		if (strictTransaction || !isRecoverableError(mysql_errno(handle))) {
 			return false;
 		}
 		std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -274,7 +282,7 @@ retry:
 	if (mysql_query(handle, query.data()) != 0) {
 		g_logger().error("Query: {}", query);
 		g_logger().error("Message: {}", mysql_error(handle));
-		if (!isRecoverableError(mysql_errno(handle))) {
+		if (strictTransaction || !isRecoverableError(mysql_errno(handle))) {
 			return nullptr;
 		}
 		std::this_thread::sleep_for(std::chrono::seconds(1));

@@ -268,6 +268,9 @@ void Map::loadHouseInfo() {
 }
 
 bool Map::save() {
+	if (!g_game().map.housePersistenceReady) {
+		return false;
+	}
 	bool saved = false;
 	for (uint32_t tries = 0; tries < 6; tries++) {
 		if (IOMapSerialize::saveHouseInfo()) {

@@ -16,6 +16,10 @@
 #include "creatures/monsters/spawns/spawn_monster.hpp"
 #include "creatures/npcs/spawns/spawn_npc.hpp"
 
+#ifndef USE_PRECOMPILED_HEADERS
+	#include <atomic>
+#endif
+
 class Creature;
 class Player;
 class Game;
@@ -69,6 +73,9 @@ public:
 	 * \returns true if the map was saved successfully
 	 */
 	static bool save();
+	void enableHousePersistence() {
+		housePersistenceReady = true;
+	}
 
 	/**
 	 * Get a single tile.
@@ -174,6 +181,8 @@ public:
 	Houses housesCustomMaps[50];
 
 private:
+	std::atomic_bool housePersistenceReady { false };
+
 	/**
 	 * Set a single tile.
 	 */

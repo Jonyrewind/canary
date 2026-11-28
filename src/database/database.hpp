@@ -76,7 +76,7 @@ public:
 	}
 
 private:
-	bool beginTransaction();
+	bool beginTransaction(bool rollbackOnFailure);
 	bool rollback();
 	bool commit();
 
@@ -84,6 +84,7 @@ private:
 
 	MYSQL* handle = nullptr;
 	mutable std::recursive_mutex databaseLock;
+	bool strictTransaction = false;
 	uint64_t maxPacketSize = 1048576;
 
 	friend class DBTransaction;
@@ -261,7 +262,7 @@ public:
 	{
 		DBTransaction transaction;
 		try {
-			if (!transaction.begin()) {
+			if (!transaction.begin(true)) {
 				g_logger().error("[{}] Failed to begin transaction", __FUNCTION__);
 				return false;
 			}
@@ -280,7 +281,7 @@ public:
 	}
 
 private:
-	bool begin() {
+	bool begin(bool rollbackOnFailure = false) {
 		// Ensure that the transaction has not already been started
 		if (state != STATE_NO_START) {
 			return false;
@@ -288,8 +289,11 @@ private:
 
 		try {
 			// Start the transaction
+			if (!Database::getInstance().beginTransaction(rollbackOnFailure)) {
+				return false;
+			}
 			state = STATE_START;
-			return Database::getInstance().beginTransaction();
+			return true;
 		} catch (const std::exception &exception) {
 			// An error occurred while starting the transaction
 			state = STATE_NO_START;

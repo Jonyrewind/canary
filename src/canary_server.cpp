@@ -370,7 +370,10 @@ void CanaryServer::setupHousesRent() {
 		rentPeriod = RENTPERIOD_NEVER;
 	}
 
-	g_game().map.houses.payHouses(rentPeriod);
+	if (!g_game().map.houses.payHouses(rentPeriod)) {
+		throw FailedToInitializeCanary("House eviction could not be saved.");
+	}
+	g_game().map.enableHousePersistence();
 }
 
 void CanaryServer::logInfos() {

@@ -14,11 +14,16 @@
 #include "game/scheduling/save_manager.hpp"
 #include "io/ioguild.hpp"
 #include "io/iologindata.hpp"
+#include "io/iomapserialize.hpp"
 #include "items/bed.hpp"
 #include "items/containers/inbox/inbox.hpp"
 #include "lib/metrics/metrics.hpp"
 #include "utils/pugicast.hpp"
 #include "creatures/players/player.hpp"
+
+#ifndef USE_PRECOMPILED_HEADERS
+	#include <limits>
+#endif
 
 House::House(uint32_t houseId) :
 	id(houseId) { }
@@ -61,6 +66,7 @@ void House::clearHouseInfo(bool preventOwnerDeletion) {
 		ownerAccountId = 0;
 		ownerName.clear();
 		m_state = CyclopediaHouseState::Available;
+		m_doorListId.clear();
 	}
 	// Clean access lists
 	setAccessList(SUBOWNER_LIST, "");
@@ -94,12 +100,8 @@ bool House::tryTransferOwnership(const std::shared_ptr<Player> &player, bool ser
 }
 
 void House::setOwner(uint32_t guid, bool updateDatabase /* = true*/, const std::shared_ptr<Player> &player /* = nullptr*/) {
-	if (updateDatabase && owner != guid) {
-		Database &db = Database::getInstance();
-
-		std::ostringstream query;
-		query << "UPDATE `houses` SET `owner` = " << guid << ", `new_owner` = -1, `paid` = 0, `warnings` = 0, `bidder` = 0, `bidder_name` = '', `highest_bid` = 0, `internal_bid` = 0, `bid_end_date` = 0, `transfer_status` = 0, `state` = " << (guid > 0 ? 2 : 0) << " WHERE `id` = " << id;
-		db.executeQuery(query.str());
+	if (updateDatabase && owner != guid && !IOMapSerialize::updateHouseOwner(id, guid)) {
+		return;
 	}
 
 	if (isLoaded && owner == guid) {
@@ -107,13 +109,7 @@ void House::setOwner(uint32_t guid, bool updateDatabase /* = true*/, const std::
 	}
 
 	if (owner != guid) {
-		setBidder(0);
-		setBidderName("");
-		setHighestBid(0);
-		setInternalBid(0);
-		setBidHolderLimit(0);
-		setBidEndDate(0);
-		setTransferStatus(false);
+		resetAuction();
 	}
 
 	isLoaded = true;
@@ -163,6 +159,54 @@ void House::setOwner(uint32_t guid, bool updateDatabase /* = true*/, const std::
 	}
 
 	updateDoorDescription();
+}
+
+void House::resetAuction() {
+	setBidder(0);
+	setBidderName("");
+	setHighestBid(0);
+	setInternalBid(0);
+	setBidHolderLimit(0);
+	setBidEndDate(0);
+	setTransferStatus(false);
+}
+
+bool House::evict(const std::shared_ptr<Player> &player) {
+	TransferRecipients recipients { { player->getGUID(), { player } } };
+	bool emptied = true;
+	for (const auto &tile : houseTiles) {
+		if (!transferTileItems(player, tile, recipients)) {
+			return false;
+		}
+		if (!failedItemTransfers.empty()) {
+			emptied = false;
+		}
+	}
+
+	std::vector<std::shared_ptr<Player>> changedInboxes;
+	for (const auto &[guid, recipient] : recipients) {
+		if (recipient.inboxChanged) {
+			changedInboxes.push_back(recipient.player);
+		}
+	}
+	if (emptied) {
+		clearHouseInfo(false);
+		resetAuction();
+		paidUntil = 0;
+		rentWarnings = 0;
+		updateDoorDescription();
+	}
+	if (!IOMapSerialize::saveHouseEviction(*this, changedInboxes, emptied)) {
+		g_logger().error("Failed to save eviction of house {} for player '{}'", id, player->getName());
+		return false;
+	}
+	if (!emptied) {
+		g_logger().warn("Eviction of house {} for player '{}' deferred because items remain", id, player->getName());
+		return true;
+	}
+
+	g_logger().info("Evicted player '{}' from house {}", player->getName(), id);
+	return true;
 }
 
 void House::updateDoorDescription() const {
@@ -318,6 +362,20 @@ bool House::transferToDepot(const std::shared_ptr<Player> &player) const {
 }
 
 bool House::transferToDepot(const std::shared_ptr<Player> &player, const std::shared_ptr<HouseTile> &tile) const {
+	if (!player) {
+		return false;
+	}
+	TransferRecipients recipients { { player->getGUID(), { player } } };
+	const bool processed = transferTileItems(player, tile, recipients);
+	for (const auto &[guid, recipient] : recipients) {
+		if (recipient.inboxChanged) {
+			g_saveManager().savePlayer(recipient.player);
+		}
+	}
+	return processed;
+}
+
+bool House::transferTileItems(const std::shared_ptr<Player> &player, const std::shared_ptr<HouseTile> &tile, TransferRecipients &recipients) const {
 	if (townId == 0 || !player) {
 		return false;
 	}
@@ -338,26 +396,28 @@ bool House::transferToDepot(const std::shared_ptr<Player> &player, const std::sh
 		}
 	}
 
-	std::unordered_map<uint32_t, std::shared_ptr<Player>> recipients = { { player->getGUID(), player } };
 	for (auto item : moveItemList) {
-		std::shared_ptr<Player> targetPlayer = player;
+		const auto ownerGuid = item->hasOwner() && !item->isOwner(player) ? item->getOwnerId() : player->getGUID();
+		const auto [it, inserted] = recipients.try_emplace(ownerGuid);
+		auto &recipient = it->second;
+		if (inserted) {
+			recipient.player = g_game().getPlayerByGUID(ownerGuid, true);
+		}
+		const auto &targetPlayer = recipient.player;
+		if (!targetPlayer) {
+			failedItemTransfers.push_back(fmt::format("{} (id: {}) at {} belongs to unavailable player {}", item->getName(), item->getID(), tile->getPosition().toString(), ownerGuid));
+			continue;
+		}
 
-		if (item->hasOwner() && !item->isOwner(targetPlayer)) {
-			const auto ownerGuid = item->getOwnerId();
-			const auto [recipient, inserted] = recipients.try_emplace(ownerGuid);
-			if (inserted) {
-				recipient->second = g_game().getPlayerByGUID(ownerGuid, true);
-			}
-			targetPlayer = recipient->second;
-			if (!targetPlayer) {
-				g_logger().warn("[{}] owner of item '{}' (GUID: {}) not found, skipping transfer", __FUNCTION__, item->getName(), ownerGuid);
-				continue;
-			}
+		const auto &inbox = targetPlayer->getInbox();
+		if (inbox->size() >= std::numeric_limits<uint16_t>::max()) {
+			failedItemTransfers.push_back(fmt::format("{} (id: {}) at {} exceeds the inbox page limit for '{}'", item->getName(), item->getID(), tile->getPosition().toString(), targetPlayer->getName()));
+			continue;
 		}
 
 		if (!item->getParent()) {
-			g_logger().warn("[{}] item '{}' (id: {}) has no parent, skipping move to avoid duplication", __FUNCTION__, item->getName(), item->getID());
-			continue;
+			g_logger().error("[{}] item '{}' (id: {}) became detached while transferring house {}", __FUNCTION__, item->getName(), item->getID(), id);
+			return false;
 		}
 
 		if (item->isWrapable()) {
@@ -369,6 +429,10 @@ bool House::transferToDepot(const std::shared_ptr<Player> &player, const std::sh
 
 			const auto wrapped = g_game().wrapItem(item, tile->getHouse());
 			if (!wrapped || !wrapped->getParent()) {
+				if (!item->getParent()) {
+					g_logger().error("[{}] item '{}' (id: {}) became detached while wrapping in house {}", __FUNCTION__, item->getName(), item->getID(), id);
+					return false;
+				}
 				failedItemTransfers.push_back(fmt::format("{} (id: {}) at {} could not be wrapped", item->getName(), item->getID(), tile->getPosition().toString()));
 				continue;
 			}
@@ -379,11 +443,17 @@ bool House::transferToDepot(const std::shared_ptr<Player> &player, const std::sh
 		}
 
 		const auto itemParent = item->getParent();
-		ReturnValue result = g_game().internalMoveItem(itemParent, targetPlayer->getInbox(), INDEX_WHEREEVER, item, item->getItemCount(), nullptr, FLAG_NOLIMIT, targetPlayer);
+		recipient.inboxChanged = true;
+		std::shared_ptr<Item> deliveredItem;
+		const ReturnValue result = g_game().internalMoveItem(itemParent, inbox, INDEX_WHEREEVER, item, item->getItemCount(), &deliveredItem, FLAG_NOLIMIT | FLAG_IGNOREAUTOSTACK, targetPlayer);
 		if (result != RETURNVALUE_NOERROR) {
 			g_logger().error("[{}] Failed to transfer item '{}' (id: {}, pos: {}) to '{}', error: {}", __FUNCTION__, item->getName(), item->getID(), tile->getPosition(), targetPlayer->getName(), result);
 			failedItemTransfers.push_back(fmt::format("{} (id: {}) at {}", item->getName(), item->getID(), tile->getPosition().toString()));
 			continue;
+		}
+		if (!deliveredItem || deliveredItem->getParent() != inbox) {
+			g_logger().error("[{}] item '{}' (id: {}) did not reach the inbox while transferring house {}", __FUNCTION__, item->getName(), item->getID(), id);
+			return false;
 		}
 
 		++itemsMoved;
@@ -415,12 +485,6 @@ bool House::transferToDepot(const std::shared_ptr<Player> &player, const std::sh
 			}
 		}
 	}
-	for (const auto &[guid, recipient] : recipients) {
-		if (recipient) {
-			g_saveManager().savePlayer(recipient);
-		}
-	}
-
 	totalItemsFound += itemsFound;
 	totalItemsMoved += itemsMoved;
 	return true;
@@ -955,15 +1019,15 @@ bool Houses::loadHousesXML(const std::string &filename) {
 	return true;
 }
 
-void Houses::payHouses(RentPeriod_t rentPeriod) const {
+bool Houses::payHouses(RentPeriod_t rentPeriod) const {
 	if (rentPeriod == RENTPERIOD_NEVER) {
-		return;
+		return true;
 	}
 
 	const time_t currentTime = time(nullptr);
 	for (const auto &it : houseMap) {
 		const auto &house = it.second;
-		if (house->getOwner() == 0) {
+		if (house->getOwner() == 0 || g_game().hasPendingHouseItemTransfer(house->getId())) {
 			continue;
 		}
 
@@ -975,8 +1039,7 @@ void Houses::payHouses(RentPeriod_t rentPeriod) const {
 
 		const auto &player = g_game().getPlayerByGUID(ownerId, true);
 		if (!player) {
-			// Player doesn't exist, reset house owner
-			house->tryTransferOwnership(nullptr, true);
+			g_logger().warn("Skipping rent and eviction for house {} because player {} could not be loaded", house->getId(), ownerId);
 			continue;
 		}
 
@@ -989,9 +1052,10 @@ void Houses::payHouses(RentPeriod_t rentPeriod) const {
 			if (vipKeep && !activityKeep) {
 				g_logger().info("Player {} has not logged in for {} days, but is a VIP, so the house will not be reset.", player->getName(), daysToReset);
 			} else if (!vipKeep && !activityKeep) {
-				g_logger().info("Player {} has not logged in for {} days, so the house will be reset.", player->getName(), daysToReset);
-				house->setOwner(0, true, player);
-				g_saveManager().savePlayer(player);
+				g_logger().info("Player {} has not logged in for {} days. Attempting house eviction.", player->getName(), daysToReset);
+				if (!house->evict(player)) {
+					return false;
+				}
 				continue;
 			}
 		}
@@ -1059,12 +1123,16 @@ void Houses::payHouses(RentPeriod_t rentPeriod) const {
 				g_game().internalAddItem(playerInbox, letter, INDEX_WHEREEVER, FLAG_NOLIMIT);
 				house->setPayRentWarnings(house->getPayRentWarnings() + 1);
 			} else {
-				house->setOwner(0, true, player);
+				if (!house->evict(player)) {
+					return false;
+				}
+				continue;
 			}
 		}
 
 		g_saveManager().savePlayer(player);
 	}
+	return true;
 }
 
 uint32_t House::getRent() const {

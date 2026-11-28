@@ -315,7 +315,17 @@ public:
 	}
 
 private:
+	friend class Houses;
+	struct TransferRecipient {
+		std::shared_ptr<Player> player;
+		bool inboxChanged = false;
+	};
+	using TransferRecipients = std::unordered_map<uint32_t, TransferRecipient>;
+
+	bool evict(const std::shared_ptr<Player> &player);
+	void resetAuction();
 	bool transferToDepot() const;
+	bool transferTileItems(const std::shared_ptr<Player> &player, const std::shared_ptr<HouseTile> &tile, TransferRecipients &recipients) const;
 
 	AccessList guestList;
 	AccessList subOwnerList;
@@ -425,7 +435,7 @@ public:
 
 	bool loadHousesXML(const std::string &filename);
 
-	void payHouses(RentPeriod_t rentPeriod) const;
+	bool payHouses(RentPeriod_t rentPeriod) const;
 
 	const HouseMap &getHouses() const {
 		return houseMap;
