@@ -136,27 +136,33 @@ return function(api)
 		return raceIds
 	end
 
-	function catalog.getWeeklyItems()
+	local function isRegisteredWeeklyItem(itemTypeFactory, itemId)
+		if not itemId or itemId ~= math.floor(itemId) or itemId <= 0 or itemId > 0xFFFF then
+			return false
+		end
+		local resolved, itemType = pcall(itemTypeFactory, itemId)
+		return resolved and tonumber(safeCall(itemType, "getId")) == itemId and tostring(safeCall(itemType, "getName") or "") ~= "" and isWeeklyDeliveryItem(itemType)
+	end
+
+	function catalog.getWeeklyItems(requestedItemIds)
+		if requestedItemIds and next(requestedItemIds) == nil then
+			return {}
+		end
 		local configuredItems = api.config.weeklyItems or {}
 		local itemTypeFactory = rawget(_G, "ItemType")
-		if itemTypeFactory == nil then
+		if itemTypeFactory == nil and not requestedItemIds then
 			return configuredItems
 		end
 
 		local usableItems = {}
 		for _, configuredItem in ipairs(configuredItems) do
 			local itemId = api.toFiniteNumber(configuredItem.id)
-			local itemType
-			if itemId and itemId == math.floor(itemId) and itemId > 0 and itemId <= 0xFFFF then
-				local resolved, value = pcall(itemTypeFactory, itemId)
-				itemType = resolved and value or nil
-			end
-			local resolvedId = tonumber(safeCall(itemType, "getId")) or 0
-			local resolvedName = tostring(safeCall(itemType, "getName") or "")
-			if resolvedId == itemId and resolvedName ~= "" and isWeeklyDeliveryItem(itemType) then
-				table.insert(usableItems, configuredItem)
-			else
-				api.diagnostics.trace("catalog", "ignored invalid weekly delivery item id={}", tostring(configuredItem.id))
+			if not requestedItemIds or requestedItemIds[itemId] then
+				if itemTypeFactory == nil or isRegisteredWeeklyItem(itemTypeFactory, itemId) then
+					table.insert(usableItems, configuredItem)
+				else
+					api.diagnostics.trace("catalog", "ignored invalid weekly delivery item id={}", tostring(configuredItem.id))
+				end
 			end
 		end
 		return usableItems

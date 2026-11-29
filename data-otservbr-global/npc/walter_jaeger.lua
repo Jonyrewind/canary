@@ -415,7 +415,9 @@ local function creatureSayCallback(npc, creature, type, message)
 			if config ~= nil and config.outifts ~= nil and #config.outifts > 0 then
 				local offerTable = getOfferByIndex(npcHandler:getTopic(playerId) - config.topics.outfit, config.outifts, config.topics.outfit)
 				if offerTable ~= nil then
-					if MsgContains(message, "base") then
+					if not player:isPremium() then
+						npcHandler:say("You need a Premium Account to buy this outfit.", npc, creature)
+					elseif MsgContains(message, "base") then
 						local points = offerTable.base
 						if player:hasOutfit(offerTable.male) or player:hasOutfit(offerTable.female) then
 							npcHandler:say("You already have this outfit.", npc, creature)
@@ -466,7 +468,9 @@ local function creatureSayCallback(npc, creature, type, message)
 				local offerTable = getOfferByIndex(npcHandler:getTopic(playerId) - config.topics.mount, config.mounts, config.topics.mount)
 				if offerTable ~= nil then
 					local points = offerTable.value
-					if player:hasMount(offerTable.mountId) then
+					if not player:isPremium() then
+						npcHandler:say("You need a Premium Account to buy this mount.", npc, creature)
+					elseif player:hasMount(offerTable.mountId) then
 						npcHandler:say("You already have this mount.", npc, creature)
 					elseif player:removeTaskHuntingPoints(points) then
 						-- Add task hunting points history here.

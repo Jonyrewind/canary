@@ -382,6 +382,9 @@ return function(api)
 	end
 
 	local function appendWeeklyItems(state, amount)
+		if amount <= 0 then
+			return
+		end
 		local itemPool = {}
 		for _, item in ipairs(api.catalog.getWeeklyItems()) do
 			local itemId = api.toFiniteNumber(item.id)
@@ -988,13 +991,14 @@ return function(api)
 
 	local function deliverStoreRewards(player, offer)
 		local wrappedItemIds
-		if offer.kind == api.offerKind.decoration then
+		local pairedDecoration = offer.kind == api.offerKind.decoration
+		if offer.wrapped or pairedDecoration then
 			local primaryId = tonumber(offer.id)
 			if not primaryId or primaryId <= 0 then
 				return false
 			end
 			wrappedItemIds = { primaryId }
-			local secondaryId = tonumber(offer.secondId)
+			local secondaryId = pairedDecoration and tonumber(offer.secondId)
 			if secondaryId and secondaryId > 0 then
 				table.insert(wrappedItemIds, secondaryId)
 			end
@@ -1079,6 +1083,11 @@ return function(api)
 	function rules.getShopOfferState(player, state, offer)
 		local price = api.getShopOfferPrice(offer)
 		if price == nil then
+			return api.offerState.notAvailable
+		end
+		-- The engine hides premium cosmetics from hasMount/hasOutfit after
+		-- premium expires, even when the player already owns them.
+		if offer.premium and (type(player.isPremium) ~= "function" or not player:isPremium()) then
 			return api.offerState.notAvailable
 		end
 		if offer.kind == api.offerKind.mount then

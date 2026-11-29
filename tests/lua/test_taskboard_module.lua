@@ -1574,7 +1574,6 @@ test("default task board items use the current Canary ids", function()
 		assert_true(itemTag:find('name="' .. expectedName .. '"', 1, true) ~= nil, "unexpected item name for " .. itemId)
 	end
 
-	assert_equal(#expectedItems, #api.config.weeklyItems)
 	for index, expected in ipairs(expectedItems) do
 		local configured = api.config.weeklyItems[index]
 		assert_equal(expected.id, configured.id)
@@ -1582,7 +1581,27 @@ test("default task board items use the current Canary ids", function()
 		assertItemDefinition(expected.id, expected.name)
 	end
 	assertItemDefinition(api.config.talisman.itemId, "bounty talisman")
-	assertItemDefinition(api.config.shopOffers[1].id, api.config.shopOffers[1].name)
+
+	local configuredById = {}
+	for _, item in ipairs(api.config.weeklyItems) do
+		assert_true(item.id > 0 and item.id <= 0xFFFF and item.id % 1 == 0)
+		assert_true(item.min > 0 and item.max >= item.min and item.min % 1 == 0 and item.max % 1 == 0)
+		assert_equal(nil, configuredById[item.id], "duplicate delivery item " .. item.id)
+		configuredById[item.id] = item
+	end
+	for _, expected in ipairs({
+		{ id = 17829, min = 10, max = 20 }, -- Buckle
+		{ id = 43856, min = 10, max = 10 }, -- Bloated Maggot
+		{ id = 51473, min = 25, max = 50 }, -- Blood Amulet
+		{ id = 28569, min = 250, max = 500 }, -- Book Page
+		{ id = 11465, min = 304, max = 471 }, -- Elven Astral Observer
+		{ id = 33937, min = 25, max = 50 }, -- Head (Brachiodemon)
+		{ id = 33932, min = 25, max = 50 }, -- Head (Many Faces)
+	}) do
+		local item = assert(configuredById[expected.id], "missing delivery item " .. expected.id)
+		assert_equal(expected.min, item.min)
+		assert_equal(expected.max, item.max)
+	end
 
 	local state = api.state.load(player)
 	state.weekly.selectionPending = false
@@ -1604,6 +1623,7 @@ test("weekly catalog ignores missing items and equipped ammunition", function()
 	local originalItems = api.config.weeklyItems
 	local originalItemType = rawget(_G, "ItemType")
 	local originalWeaponAmmo = rawget(_G, "WEAPON_AMMO")
+	local inspectedIds = {}
 	api.config.weeklyItems = {
 		{ id = 3031, min = 1, max = 1 },
 		{ id = 3446, min = 1, max = 1 },
@@ -1615,6 +1635,7 @@ test("weekly catalog ignores missing items and equipped ammunition", function()
 		"ItemType",
 		setmetatable({}, {
 			__call = function(_, itemId)
+				table.insert(inspectedIds, itemId)
 				return {
 					getId = function()
 						return itemId ~= 65000 and itemId or 0
@@ -1634,6 +1655,14 @@ test("weekly catalog ignores missing items and equipped ammunition", function()
 		local items = api.catalog.getWeeklyItems()
 		assert_equal(1, #items)
 		assert_equal(3031, items[1].id)
+
+		inspectedIds = {}
+		items = api.catalog.getWeeklyItems({ [3031] = true, [3446] = true, [3035] = true })
+		assert_equal(1, #items)
+		assert_equal(3031, items[1].id)
+		assert_equal(2, #inspectedIds)
+		assert_equal(3031, inspectedIds[1])
+		assert_equal(3446, inspectedIds[2])
 	end)
 
 	api.config.weeklyItems = originalItems
@@ -1859,15 +1888,137 @@ test("weekly reset follows the configured server-save clock", function()
 	assert_true(succeeded, failure)
 end)
 
-test("default crystal coin offer serializes the current appearance id", function()
-	local sentBefore = #sentMessages
-	local state = api.state.load(player)
-	api.wire.sendShop(player, state)
-	local shopMessage = sentMessages[sentBefore + 1]
+test("default Hunting Task Shop previews and delivers registered rewards", function()
+	local function readFile(path)
+		local file = assert(io.open(path, "r"))
+		local content = file:read("*a")
+		file:close()
+		return content
+	end
+	local items = readFile("data/items/items.xml"):lower()
+	local mounts = readFile("data/XML/mounts.xml")
+	local outfits = readFile("data/XML/outfits.xml")
+	local prices = { 100000, 35000, 35000, 145000, 135000, 75000, 80000, 80000, 80000, 50000, 15000, 15000, 3000, 3000, 37500, 37500, 35000 }
+	local buyer = setmetatable({ taskPoints = 1500000, premium = true, outfits = {}, mounts = {} }, { __index = player })
+	local inbox = { items = {} }
+	function inbox:getItems()
+		return self.items
+	end
+	function inbox:getMaxCapacity()
+		return 20
+	end
+	function inbox:addItemEx(item)
+		table.insert(self.items, item)
+		return 0
+	end
+	function buyer:getStoreInbox()
+		return inbox
+	end
+	function buyer:isPremium()
+		return self.premium
+	end
+	function buyer:getSex()
+		return PLAYERSEX_FEMALE
+	end
+	function buyer:hasMount(id)
+		return self.premium and self.mounts[id] == true
+	end
+	function buyer:addMount(id)
+		self.mounts[id] = true
+		return true
+	end
+	function buyer:hasOutfit(id, addon)
+		return self.premium and self.outfits[id] ~= nil and self.outfits[id][addon] == true
+	end
+	function buyer:addOutfit(id, addon)
+		self.outfits[id] = self.outfits[id] or {}
+		self.outfits[id][addon] = true
+		return true
+	end
+	buyer.addOutfitAddon = buyer.addOutfit
 
-	assert_equal(api.offerKind.item, shopMessage.events[4].value)
-	assert_equal("u32", shopMessage.events[7].operation)
-	assert_equal(3043, shopMessage.events[7].value)
+	local originalCreateItem = Game.createItem
+	local originalDecorationKit = rawget(_G, "ITEM_DECORATION_KIT")
+	ITEM_DECORATION_KIT = 23398
+	Game.createItem = function(id, count)
+		assert_equal(ITEM_DECORATION_KIT, id)
+		assert_equal(1, count)
+		return {
+			setCustomAttribute = function(self, key, value)
+				self[key] = value
+			end,
+		}
+	end
+
+	local succeeded, failure = pcall(function()
+		local state = api.state.load(buyer)
+		local offers = api.config.shopOffers
+		assert_equal(#prices, #offers)
+		state.general.shopOutfits = {}
+		assert_equal(api.offerState.requiresBaseOutfit, api.rules.getShopOfferState(buyer, state, offers[2]))
+
+		local sentBefore = #sentMessages
+		api.wire.sendShop(buyer, state)
+		local events = sentMessages[sentBefore + 1].events
+		assert_equal(#offers + 1, events[3].value)
+		local field = 4
+		local function checkField(operation, value)
+			assert_equal(operation, events[field].operation)
+			assert_equal(value, events[field].value)
+			field = field + 1
+		end
+		local function assertWrappedReward(slot, id, name)
+			local definition = assert(items:match('<item id="' .. id .. '"[^>]*>.-</item>'))
+			assert_true(definition:find('name="' .. name:lower() .. '"', 1, true))
+			assert_true(definition:find('key="wrapableto" value="23398"', 1, true))
+			assert_equal(id, inbox.items[slot].unWrapId)
+		end
+		for index, offer in ipairs(offers) do
+			local outfit = offer.kind == api.offerKind.outfit and api.getOutfitOfferData(offer)
+			local balance = buyer.taskPoints
+			local itemsBefore = #inbox.items
+			assert_equal(true, api.rules.purchaseShopOffer(buyer, state, index - 1), offer.name)
+			assert_equal(balance - prices[index], buyer.taskPoints, offer.name)
+			checkField("byte", offer.kind)
+			checkField("string", offer.name)
+			checkField("string", offer.description or "")
+			checkField("u32", outfit and outfit.female or offer.id)
+			if outfit then
+				for sex, id in pairs({ [0] = outfit.female, [1] = outfit.male }) do
+					assert_true(outfits:find('type="' .. sex .. '" looktype="' .. id .. '" name="Falconer"', 1, true))
+					assert_equal(true, buyer:hasOutfit(id, outfit.addon))
+				end
+				checkField("byte", outfit.addon)
+			elseif offer.kind == api.offerKind.mount then
+				assert_true(mounts:find('id="' .. offer.mountId .. '" clientid="' .. offer.id .. '" name="' .. offer.name .. '"', 1, true))
+				assert_equal(true, buyer:hasMount(offer.mountId))
+			elseif offer.kind == api.offerKind.decoration then
+				assertWrappedReward(itemsBefore + 1, offer.id, "bone headboard")
+				assertWrappedReward(itemsBefore + 2, offer.secondId, "bone footboard")
+				checkField("u32", offer.secondId)
+			else
+				assertWrappedReward(itemsBefore + 1, offer.id, offer.name)
+			end
+			checkField("u32", prices[index])
+			checkField("byte", outfit and outfit.addon > 0 and api.offerState.requiresBaseOutfit or api.offerState.available)
+		end
+		checkField("byte", api.offerKind.wheelBonus)
+		assert_equal(14, #inbox.items)
+
+		local balance = buyer.taskPoints
+		for index = 1, 4 do
+			assert_equal(api.offerState.bought, api.rules.getShopOfferState(buyer, state, offers[index]))
+			buyer.premium = false
+			assert_equal(api.offerState.notAvailable, api.rules.getShopOfferState(buyer, state, offers[index]))
+			assert_equal(false, api.rules.purchaseShopOffer(buyer, state, index - 1))
+			buyer.premium = true
+		end
+		assert_equal(balance, buyer.taskPoints)
+	end)
+
+	Game.createItem = originalCreateItem
+	rawset(_G, "ITEM_DECORATION_KIT", originalDecorationKit)
+	assert_true(succeeded, failure)
 end)
 
 test("shop wire caps offers without moving the Wheel index", function()
@@ -2033,6 +2184,7 @@ test("outfit purchases survive sex changes without a second charge", function()
 end)
 
 test("shop item rewards are delivered to the store inbox", function()
+	local originalOffers = api.config.shopOffers
 	local originalGetStoreInbox = player.getStoreInbox
 	local originalCreateItem = Game.createItem
 	local originalSystemTime = rawget(_G, "systemTime")
@@ -2076,6 +2228,7 @@ test("shop item rewards are delivered to the store inbox", function()
 	rawset(_G, "FLAG_NOLIMIT", 1)
 	rawset(_G, "RETURNVALUE_NOERROR", 0)
 	player.taskPoints = 500
+	api.config.shopOffers = { { kind = api.offerKind.item, id = 3043, name = "crystal coin", price = 100 } }
 
 	local succeeded, failure = pcall(function()
 		local state = api.state.load(player)
@@ -2087,6 +2240,7 @@ test("shop item rewards are delivered to the store inbox", function()
 		assert_equal(1234, inbox.items[1].store)
 	end)
 
+	api.config.shopOffers = originalOffers
 	player.getStoreInbox = originalGetStoreInbox
 	Game.createItem = originalCreateItem
 	rawset(_G, "systemTime", originalSystemTime)

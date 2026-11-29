@@ -250,8 +250,12 @@ return function(api)
 		end
 		weekly.kills = normalizedKills
 
+		local requestedItemIds = {}
+		for _, item in ipairs(weekly.items) do
+			requestedItemIds[integer(item.itemId, 0, 0xFFFFFFFF)] = true
+		end
 		local validItemIds = {}
-		for _, item in ipairs(api.catalog.getWeeklyItems()) do
+		for _, item in ipairs(api.catalog.getWeeklyItems(requestedItemIds)) do
 			local itemId = integer(item.id, 0, 0xFFFFFFFF)
 			if itemId > 0 then
 				validItemIds[itemId] = true

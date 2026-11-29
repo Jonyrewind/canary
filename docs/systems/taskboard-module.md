@@ -38,7 +38,7 @@ The outbound 0x5B layout is split into three windows:
 
 - Bounty: task count and records, daily reroll counters, difficulty, four talisman upgrade lines, and five preference slots.
 - Weekly: any-creature progress, kill records, item records, difficulty and experience values, completion counters, selection state, next reset, third-slot state, and the current weekly task-hunting reward.
-- Shop: configured offers followed by the wheel-bonus offer. Item, mount, outfit, and decoration records use their official appearance shapes; the default catalog only enables a server-safe item offer and the wheel offer.
+- Shop: configured Hunting Task Point offers followed by the Wheel bonus offer. The catalog uses registered item and outfit appearance IDs and the mount's client appearance ID.
 
 Every variable record list is capped before both its count and records are written. The shop reserves one byte-sized entry for the trailing Wheel offer, so hidden overflow entries cannot move the client-visible purchase index.
 
@@ -64,11 +64,13 @@ Preference probabilities apply only to Bounty generation. Each configured unwant
 
 Bounty points are stored by this module. Shop prices consume the existing task-hunting point API exposed by the server. Weekly completion points are awarded to that same task-hunting balance when the weekly cycle rolls over. Purchased Wheel points remain module-owned in `task-board/wheel/multiplier`; the Wheel reads that bounded value as zero to 50 extra points when calculating and serializing its available points. The next price is always derived from the multiplier instead of trusting an independent persisted value. The module never counts the store inbox as weekly delivery inventory.
 
-Task Board item rewards are delivered to the Store Inbox after its free slots are checked. Decoration offers create one unwrap kit per configured decoration id, including paired decorations. If any insertion in a reward batch fails, already inserted items are removed before the task-point debit is refunded.
+Task Board item rewards are delivered to the Store Inbox after its free slots are checked. Wrapped rewards create one unwrap kit per decoration, and the Bone Bed delivers a kit for each half. If any insertion in a reward batch fails, already inserted items are removed before the task-point debit is refunded.
 
 Shop offer prices must be finite, non-negative integers that fit the unsigned 32-bit wire field. Invalid prices are serialized as zero for packet stability, remain unavailable, and are never passed to the task-point debit or refund paths.
 
 Configured outfit offers validate their looktypes and addon before becoming purchasable. A successful purchase grants both configured sex variants and persists base/addon ownership by looktype pair, so changing sex or temporarily failing an outfit eligibility check cannot expose the same offer for a second charge.
+
+Falconer and Antelope require Premium Account for purchase. The ownership checks for those rewards require premium and can otherwise hide cosmetics the player already owns.
 
 All four talisman levels are persisted and exposed in the official four-line bounty record. The `moreLoot` effect is applied by `Player:calculateLootFactor`; damage activation is applied before combat damage is resolved; life leech is added to the native combat leech amount and therefore settles from the engine's final real damage; the double-bestiary upgrade uses `Player:addBestiaryKill` when its active-task and chance checks pass. Its extra kill amount mirrors the active base, event, and concoction multipliers, and it stops once the Bestiary entry is unlocked. These effects require the bounty talisman in the ammo slot, are gated by the selected bounty race, and do not affect unrelated creatures.
 
