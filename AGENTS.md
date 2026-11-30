@@ -50,6 +50,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 
 - `src/pch.hpp` owns broad shared standard includes; do not duplicate an unguarded PCH include.
 - Headers must declare their public dependencies. When a source needs a PCH-provided include without PCH, guard it with `#ifndef USE_PRECOMPILED_HEADERS`; add broad includes to the PCH with the same local fallback.
+- Include the owning project header for each new dependency in the source file that uses it. Use the non-unity Linux Debug CI job to check include completeness.
 
 ## Lua Shared Userdata Gate
 

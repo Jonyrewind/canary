@@ -18,6 +18,7 @@
 #include "game/scheduling/dispatcher.hpp"
 #include "game/zones/zone.hpp"
 #include "lib/metrics/metrics.hpp"
+#include "lua/callbacks/events_callbacks.hpp"
 #include "lua/creature/creatureevent.hpp"
 #include "map/spectators.hpp"
 #include "creatures/players/player.hpp"

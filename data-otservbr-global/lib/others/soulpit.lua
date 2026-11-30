@@ -141,7 +141,6 @@ SoulPit = {
 	bossPosition = Position(32376, 31144, 8),
 	exit = Position(32373, 31158, 8),
 	zone = Zone("soulpit"),
-
 }
 
 SoulPit.zone:addArea(Position(32362, 31132, 8), Position(32390, 31153, 8))
