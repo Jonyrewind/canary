@@ -38,6 +38,21 @@ void KVStore::set(const std::string &key, const ValueWrapper &value) {
 	processEvictions();
 }
 
+bool KVStore::setPersistent(const std::string &key, const ValueWrapper &value) {
+	if (!save(key, value)) {
+		return false;
+	}
+	{
+		std::scoped_lock lock(mutex_);
+		std::erase_if(pendingEvictions_, [&key](const auto &entry) {
+			return entry.first == key;
+		});
+		setLocked(key, value);
+	}
+	processEvictions();
+	return true;
+}
+
 void KVStore::setLocked(const std::string &key, const ValueWrapper &value) {
 	auto it = store_.find(key);
 	if (it != store_.end()) {
@@ -127,6 +142,16 @@ std::shared_ptr<KV> KVStore::scoped(const std::string &scope) {
 }
 
 void KVStore::processEvictions() {
+	{
+		std::scoped_lock lock(mutex_);
+		if (pendingEvictions_.empty()) {
+			return;
+		}
+	}
+	savePendingEvictions();
+}
+
+void KVStore::savePendingEvictions() {
 	std::vector<std::pair<std::string, ValueWrapper>> evictions;
 	{
 		std::scoped_lock lock(mutex_);

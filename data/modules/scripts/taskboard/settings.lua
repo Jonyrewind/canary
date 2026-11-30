@@ -793,7 +793,7 @@ return function(api)
 		},
 		soulpit = {
 			authorizationSeconds = 10,
-			-- Configure race ids when the server exposes a SoulPit engine adapter.
+			-- Leave empty to use the datapack's eligible creatures.
 			raceIds = {},
 		},
 	}

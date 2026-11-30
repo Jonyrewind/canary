@@ -29,6 +29,7 @@ public:
 	virtual void set(const std::string &key, const std::initializer_list<ValueWrapper> &init_list) = 0;
 	virtual void set(const std::string &key, const std::initializer_list<std::pair<const std::string, ValueWrapper>> &init_list) = 0;
 	virtual void set(const std::string &key, const ValueWrapper &value) = 0;
+	virtual bool setPersistent(const std::string &key, const ValueWrapper &value) = 0;
 
 	virtual std::optional<ValueWrapper> get(const std::string &key, bool forceLoad = false) = 0;
 
@@ -83,6 +84,7 @@ public:
 	void set(const std::string &key, const std::initializer_list<ValueWrapper> &init_list) override;
 	void set(const std::string &key, const std::initializer_list<std::pair<const std::string, ValueWrapper>> &init_list) override;
 	void set(const std::string &key, const ValueWrapper &value) override;
+	bool setPersistent(const std::string &key, const ValueWrapper &value) override;
 
 	std::optional<ValueWrapper> get(const std::string &key, bool forceLoad = false) override;
 
@@ -96,6 +98,7 @@ public:
 			}
 			snapshot.insert(snapshot.end(), pendingEvictions_.begin(), pendingEvictions_.end());
 			store_.clear();
+			lruQueue_.clear();
 			pendingEvictions_.clear();
 		}
 		for (const auto &[k, v] : snapshot) {
@@ -118,6 +121,7 @@ protected:
 
 protected:
 	Logger &logger;
+	virtual void savePendingEvictions();
 
 	virtual std::optional<ValueWrapper> load(const std::string &key) = 0;
 	virtual bool save(const std::string &key, const ValueWrapper &value) = 0;
@@ -147,6 +151,9 @@ public:
 	}
 	void set(const std::string &key, const ValueWrapper &value) override {
 		rootKV_.set(buildKey(key), value);
+	}
+	bool setPersistent(const std::string &key, const ValueWrapper &value) override {
+		return rootKV_.setPersistent(buildKey(key), value);
 	}
 
 	std::optional<ValueWrapper> get(const std::string &key, bool forceLoad = false) override {

@@ -14,40 +14,34 @@ function callback.monsterOnDropLoot(monster, corpse)
 		return
 	end
 
-	local trySameMonsterSoulCore = math.random(100) <= SoulPit.SoulCoresConfiguration.chanceToGetSameMonsterSoulCore
 	local mType = monster:getType()
+	local config = SoulPit.SoulCoresConfiguration
 	local lootTable = {}
 
-	if math.random(100) < SoulPit.SoulCoresConfiguration.chanceToDropSoulCore then
-		local soulCoreId
-		if trySameMonsterSoulCore then
-			soulCoreId = getItemIdByName(string.format("%s soul core", monster:getName():lower()))
-		end
-
-		if not soulCoreId and not trySameMonsterSoulCore then
-			local race = mType:Bestiaryrace()
-			local monstersInCategory = Game.getMonstersByRace(race)
-
-			if monstersInCategory and #monstersInCategory > 0 then
-				local randomMonster = monstersInCategory[math.random(#monstersInCategory)]
-				soulCoreId = getItemIdByName(string.format("%s soul core", randomMonster:name():lower()))
-			end
-		end
-
+	if math.random(100) <= config.chanceToDropOwnSoulCore then
+		local soulCoreId = SoulPit.getCoreForMonster(mType)
 		if soulCoreId then
 			lootTable[soulCoreId] = { count = 1 }
-			logger.debug("[monsterOnDropLoot.MonsterOnDropLootSoulCore] {} dropped {} for {}.", monster:getName(), ItemType(soulCoreId):getName(), player:getName())
-		else
-			return {}
 		end
 	end
 
-	if math.random(100) < SoulPit.SoulCoresConfiguration.chanceToDropSoulPrism then
-		local soulPrismId = getItemIdByName("soul prism")
-		if soulPrismId then
-			lootTable[soulPrismId] = { count = 1 }
-			logger.debug("[monsterOnDropLoot.MonsterOnDropLootSoulCore] {} dropped {} for {}.", monster:getName(), ItemType(soulPrismId):getName(), player:getName())
+	if math.random(100) <= config.chanceToDropAnotherSoulCore then
+		local candidates = {}
+		for _, candidate in ipairs(Game.getMonstersByRace(mType:Bestiaryrace())) do
+			if candidate:raceId() ~= mType:raceId() and candidate:BestiaryOccurrence() > 0 then
+				local soulCoreId = SoulPit.getCoreForMonster(candidate)
+				if soulCoreId then
+					table.insert(candidates, soulCoreId)
+				end
+			end
 		end
+		if #candidates > 0 then
+			lootTable[candidates[math.random(#candidates)]] = { count = 1 }
+		end
+	end
+
+	if math.random(100) <= config.chanceToDropSoulPrism then
+		lootTable[SoulPit.soulPrismId] = { count = 1 }
 	end
 
 	corpse:addLoot(mType:generateLootRoll({}, lootTable, player))

@@ -29,6 +29,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Never capture raw `this`, references, iterators, or mutable-container pointers across that boundary. Use immutable values plus `std::weak_ptr` or re-resolvable identity validated with the original identity, generation, epoch, or session token.
 - Removal, replacement, reload, or reinterpretation must cancel pending work or advance a checked generation. Callback-owning types are non-movable unless moving cancels or safely rebinds every event.
 - Use bounded arithmetic for intervals; stale work must become a no-op before gameplay, Lua, combat, movement, persistence, or client output. Cover destroyed/replaced owners, reused IDs, shutdown, and ownership transfer where practical.
+- Award encounter completion from the verified objective of the active run. Keep reset and timeout paths reward-free. Validate a failed spawn, a repeated completion event, and a stale callback after arena reuse.
 
 ## Static Ownership Lifetime Safety
 

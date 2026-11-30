@@ -700,6 +700,7 @@ Game::Game() {
 		Title(91, OTHERS, "Planegazer", "Followed the trail of the Planestrider to the end.", true), // Derrotar o boss Planestrider
 		Title(92, OTHERS, "Time Traveller", "Anywhere in time or space.", true), // Derrotar o boss Lord Retro
 		Title(93, OTHERS, "Truly Boss", "Reach 15,000 boss points.", true),
+		Title(94, NOTHING, "Master of Souls", "Unlock the Animus Mastery of every Bestiary creature with a Soul Core.", 0, false, "Mistress of Souls"),
 	};
 
 	m_highscoreCategoriesNames = {

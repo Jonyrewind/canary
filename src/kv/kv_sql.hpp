@@ -21,11 +21,14 @@ public:
 	explicit KVSQL(Database &db, Logger &logger);
 
 	bool saveAll() override;
+	bool setPersistent(const std::string &key, const ValueWrapper &value) override;
+	void flush() override;
 
 private:
 	std::vector<std::string> loadPrefix(const std::string &prefix = "") override;
 	std::optional<ValueWrapper> load(const std::string &key) override;
 	bool save(const std::string &key, const ValueWrapper &value) override;
+	void savePendingEvictions() override;
 	bool prepareSave(const std::string &key, const ValueWrapper &value, DBInsert &update) const;
 
 	DBInsert dbUpdate();

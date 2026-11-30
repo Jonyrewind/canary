@@ -2084,6 +2084,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `boolean`
 - Source: `src/lua/functions/core/libs/kv_functions.cpp`
 
+#### `KV:setPersistent(key: string, value: boolean|number|string|table)`
+
+- Returns: `boolean`
+- Source: `src/lua/functions/core/libs/kv_functions.cpp`
+
 ### Loot
 
 #### `Loot:addChildLoot(loot: Loot)`
@@ -5223,6 +5228,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 #### `Player:setStorageValue(key: number, value: number)`
 
 - Returns: `boolean|nil`
+- Source: `src/lua/functions/creatures/player/player_functions.cpp`
+
+#### `Player:setTitleUnlocked(id: number, unlocked: boolean)`
+
+- Returns: `boolean`
 - Source: `src/lua/functions/creatures/player/player_functions.cpp`
 
 #### `Player:setTown(town: Town)`

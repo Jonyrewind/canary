@@ -392,6 +392,7 @@ class PlayerFunctions {
 	static int luaPlayerAddBadge(lua_State* L);
 
 	static int luaPlayerAddTitle(lua_State* L);
+	static int luaPlayerSetTitleUnlocked(lua_State* L);
 	static int luaPlayerGetTitles(lua_State* L);
 	static int luaPlayerSetCurrentTitle(lua_State* L);
 

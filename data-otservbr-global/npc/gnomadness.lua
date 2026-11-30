@@ -68,6 +68,27 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	if MsgContains(message, "soulpit") then
+		local progress = player:kv():scoped("soulpit")
+		if progress:get("keepsake-claimed") then
+			npcHandler:say("You have already received your Soulpit keepsake.", npc, creature)
+		elseif (progress:get("wins") or 0) < SoulPit.keepsakeWins then
+			npcHandler:say("Come back after you have won " .. SoulPit.keepsakeWins .. " Soulpit fights.", npc, creature)
+		else
+			local inbox = player:getStoreInbox()
+			local kit = inbox and inbox:addItem(ITEM_DECORATION_KIT, 1)
+			if kit then
+				kit:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Unwrap it in your own house to create a <large obelisk>.")
+				kit:setCustomAttribute("unWrapId", SoulPit.keepsakeId)
+				progress:set("keepsake-claimed", true)
+				npcHandler:say("I have sent a large obelisk to your Store Inbox to commemorate your Soulpit victories.", npc, creature)
+			else
+				npcHandler:say("Make some room in your Store Inbox so I can deliver your keepsake.", npc, creature)
+			end
+		end
+		return true
+	end
+
 	local hazard = Hazard.getByName("hazard.gnomprona-gardens")
 	local current = hazard:getPlayerCurrentLevel(player)
 	local maximum = hazard:getPlayerMaxLevel(player)

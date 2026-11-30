@@ -124,10 +124,23 @@ return function(api)
 
 	function catalog.getSoulpitRaceIds()
 		local raceIds = {}
+		local adapter = rawget(_G, "SoulPit")
+		local isEligible = type(adapter) == "table" and adapter.isSoloEligible
+		local configured = api.config.soulpit.raceIds or {}
+		if #configured == 0 and type(isEligible) == "function" then
+			for _, entry in ipairs(ensureCatalog()) do
+				if isEligible(entry.monsterType) then
+					table.insert(raceIds, entry.raceId)
+				end
+			end
+			return raceIds
+		end
+
 		local added = {}
-		for _, raceId in ipairs(api.config.soulpit.raceIds or {}) do
+		for _, raceId in ipairs(configured) do
 			local normalizedRaceId = tonumber(raceId)
-			if normalizedRaceId and not added[normalizedRaceId] and catalog.isValidRace(normalizedRaceId) then
+			local entry = normalizedRaceId and catalog.get(normalizedRaceId)
+			if entry and not added[normalizedRaceId] and (type(isEligible) ~= "function" or isEligible(entry.monsterType)) then
 				added[normalizedRaceId] = true
 				table.insert(raceIds, normalizedRaceId)
 			end

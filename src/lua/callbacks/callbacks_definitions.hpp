@@ -69,5 +69,6 @@ enum class EventCallback_t : uint16_t {
 	zoneAfterCreatureEnter,
 	zoneAfterCreatureLeave,
 	mapOnLoad,
+	monsterOnSoulPitDeath,
 	last,
 };

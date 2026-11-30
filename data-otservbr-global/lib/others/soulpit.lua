@@ -1,7 +1,11 @@
+if SoulPit and SoulPit.reset then
+	SoulPit.reset()
+end
+
 SoulPit = {
 	SoulCoresConfiguration = {
-		chanceToGetSameMonsterSoulCore = 15, -- 15%
-		chanceToDropSoulCore = 5, -- 5%
+		chanceToDropOwnSoulCore = 15,
+		chanceToDropAnotherSoulCore = 5,
 		chanceToGetOminousSoulCore = 2, -- 2%
 		chanceToDropSoulPrism = 4, -- 4%
 		monsterVariationsSoulCore = {
@@ -12,23 +16,19 @@ SoulPit = {
 			["Nomad Blue"] = "nomad soul core (blue)",
 			["Nomad Female"] = "nomad soul core (female)",
 			["Purple Butterfly"] = "butterfly soul core (purple)",
+			["Pink Butterfly"] = "butterfly soul core (purple)",
 			["Butterfly"] = "butterfly soul core (blue)",
 			["Blue Butterfly"] = "butterfly soul core (blue)",
 			["Red Butterfly"] = "butterfly soul core (red)",
 		},
-		monstersDifficulties = {
-			["Harmless"] = 1,
-			["Trivial"] = 2,
-			["Easy"] = 3,
-			["Medium"] = 4,
-			["Hard"] = 5,
-			["Challenge"] = 6,
-		},
 	},
-	encounter = nil,
-	kickEvent = nil,
+	nextRunId = SoulPit and SoulPit.nextRunId or 0,
 	soulCores = Game.getSoulCoreItems(),
-	requiredLevel = 8,
+	ominousCoreId = 49163,
+	soulPrismId = 49164,
+	keepsakeWins = 758,
+	keepsakeId = 49174,
+	titleId = 94,
 	playerPositions = {
 		{
 			pos = Position(32375, 31158, 8),
@@ -95,6 +95,7 @@ SoulPit = {
 	},
 	bossAbilities = {
 		overpowerSoulPit = {
+			name = "Overpower",
 			criticalChance = 50, -- 50%
 			criticalDamage = 25, -- 25%
 			apply = function(monster)
@@ -103,17 +104,19 @@ SoulPit = {
 			end,
 		},
 		enrageSoulPit = {
+			name = "Enrage",
 			bounds = {
 				[{ 0.8, 0.6 }] = 0.9, -- 10% damage reduction
 				[{ 0.6, 0.4 }] = 0.75, -- 25% damage reduction
 				[{ 0.4, 0.2 }] = 0.6, -- 40% damage reduction
-				[{ 0.0, 0.2 }] = 0.4, -- 60% damage reduction
+				[{ 0.2, 0.0 }] = 0.4, -- 60% damage reduction
 			},
 			apply = function(monster)
 				monster:registerEvent("enrageSoulPit")
 			end,
 		},
 		opressorSoulPit = {
+			name = "Oppressor",
 			spells = {
 				{ name = "soulpit opressor", interval = 2000, chance = 25, minDamage = 0, maxDamage = 0 },
 				{ name = "soulpit powerless", interval = 2000, chance = 30, minDamage = 0, maxDamage = 0 },
@@ -130,9 +133,8 @@ SoulPit = {
 		},
 	},
 	timeToKick = 10 * 60 * 1000, -- 10 minutes
-	checkMonstersDelay = 4.5 * 1000, -- 4.5 seconds | The check delay should never be less than the timeToSpawnMonsters.
+	waveAdvanceDelay = 500,
 	timeToSpawnMonsters = 4 * 1000, -- 4 seconds
-	totalMonsters = 7,
 	obeliskActive = 47379,
 	obeliskInactive = 47367,
 	obeliskPosition = Position(32375, 31157, 8),
@@ -140,40 +142,158 @@ SoulPit = {
 	exit = Position(32373, 31158, 8),
 	zone = Zone("soulpit"),
 
-	getMonsterVariationNameBySoulCore = function(searchName)
-		for mTypeName, soulCoreName in pairs(SoulPit.SoulCoresConfiguration.monsterVariationsSoulCore) do
-			if soulCoreName == searchName then
-				return mTypeName
-			end
-		end
-
-		return nil
-	end,
-	getSoulCoreMonster = function(name)
-		return name:match("^(.-) soul core")
-	end,
-	onFuseSoulCores = function(player, item, target)
-		local itemCount = item:getCount(item:getId())
-		if item:getId() == target:getId() and itemCount <= 1 then
-			return false
-		end
-
-		local itemSoulCore = SoulPit.getSoulCoreMonster(item:getName())
-		local targetSoulCore = SoulPit.getSoulCoreMonster(target:getName())
-		if not itemSoulCore or not targetSoulCore then
-			return false
-		end
-
-		local randomSoulCore = SoulPit.soulCores[math.random(#SoulPit.soulCores)]
-		player:addItem(randomSoulCore:getId(), 1)
-		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("You have received a %s soul core.", randomSoulCore:getName()))
-
-		item:remove(1)
-		target:remove(1)
-		return true
-	end,
 }
 
 SoulPit.zone:addArea(Position(32362, 31132, 8), Position(32390, 31153, 8))
 SoulPit.zone:setRemoveDestination(SoulPit.exit)
+
+local coresByName = {}
+local coresById = {}
+for _, itemType in ipairs(SoulPit.soulCores) do
+	if itemType:getId() ~= SoulPit.soulPrismId then
+		local name = itemType:getName():lower()
+		coresByName[name] = itemType:getId()
+		coresById[itemType:getId()] = name
+	end
+end
+
+local variantsByName = {}
+for monsterName, coreName in pairs(SoulPit.SoulCoresConfiguration.monsterVariationsSoulCore) do
+	variantsByName[coreName] = monsterName
+end
+variantsByName["butterfly soul core (blue)"] = "Butterfly"
+variantsByName["butterfly soul core (purple)"] = "Purple Butterfly"
+
+function SoulPit.getMonsterForCore(coreId)
+	local coreName = coresById[coreId]
+	if coreName and coreId ~= SoulPit.ominousCoreId then
+		local monsterName = variantsByName[coreName] or coreName:match("^(.-) soul core$")
+		local monsterType = monsterName and MonsterType(monsterName)
+		if monsterType and monsterType:raceId() > 0 and monsterType:Bestiaryrace() > 0 and not monsterType:isRewardBoss() then
+			return monsterType
+		end
+	end
+end
+
+function SoulPit.getCoreForMonster(monsterType)
+	local name = monsterType:name()
+	local itemName = SoulPit.SoulCoresConfiguration.monsterVariationsSoulCore[name] or name:lower() .. " soul core"
+	local coreId = coresByName[itemName]
+	local resolvedType = coreId and SoulPit.getMonsterForCore(coreId)
+	if resolvedType and resolvedType:raceId() == monsterType:raceId() then
+		return coreId
+	end
+end
+
+function SoulPit.isSoloEligible(monsterType)
+	local occurrence = monsterType:BestiaryOccurrence()
+	local stars = monsterType:BestiaryStars()
+	return (occurrence == 0 or occurrence == 1) and stars >= 0 and stars <= 5 and SoulPit.getCoreForMonster(monsterType) ~= nil
+end
+
+function SoulPit.randomCore(stars)
+	local candidates = {}
+	if stars then
+		for _, monsterType in ipairs(Game.getMonstersByBestiaryStars(stars)) do
+			local coreId = SoulPit.getCoreForMonster(monsterType)
+			if coreId then
+				table.insert(candidates, coreId)
+			end
+		end
+	else
+		for _, name in ipairs(Game.getBestiaryList(nil, true)) do
+			local monsterType = MonsterType(name)
+			local coreId = monsterType and SoulPit.getCoreForMonster(monsterType)
+			if coreId then
+				table.insert(candidates, coreId)
+			end
+		end
+	end
+	if #candidates > 0 then
+		return candidates[math.random(#candidates)]
+	end
+end
+
+function SoulPit.exchangeCores(player, item, target, resultId, keepTarget)
+	if not resultId then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "No Soul Core is available for that Bestiary difficulty.")
+		return true
+	end
+	local result = player:addItem(resultId, 1, false)
+	if not result then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You do not have room for the new Soul Core.")
+		return true
+	end
+	item:remove(1)
+	if not keepTarget then
+		target:remove(1)
+	end
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("You received a %s.", ItemType(resultId):getName()))
+	return true
+end
+
+function SoulPit.onFuseSoulCores(player, item, target)
+	if not coresById[item:getId()] or not coresById[target:getId()] then
+		return false
+	end
+	if item == target and item:getCount() < 2 then
+		return false
+	end
+	return SoulPit.exchangeCores(player, item, target, SoulPit.randomCore())
+end
+
+function SoulPit.refreshTitle(player)
+	local found = false
+	for _, name in ipairs(Game.getBestiaryList(nil, true)) do
+		local monsterType = MonsterType(name)
+		if monsterType and SoulPit.getCoreForMonster(monsterType) then
+			found = true
+			if not player:hasAnimusMastery(name) then
+				player:setTitleUnlocked(SoulPit.titleId, false)
+				return
+			end
+		end
+	end
+	player:setTitleUnlocked(SoulPit.titleId, found)
+end
+
+function SoulPit.rewardVictory(player, monsterName)
+	local hadMastery = player:hasAnimusMastery(monsterName)
+	if not hadMastery then
+		player:addAnimusMastery(monsterName)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("You unlocked Animus Mastery for %s.", monsterName))
+		SoulPit.refreshTitle(player)
+	end
+
+	local progress = player:kv():scoped("soulpit")
+	local wins = (progress:get("wins") or 0) + 1
+	progress:set("wins", wins)
+	if wins == SoulPit.keepsakeWins then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Visit Gnomadness in Gnomprona for a keepsake commemorating your Soulpit victories.")
+	end
+
+	if hadMastery or player:hasAchievement(554) then
+		return
+	end
+	local missingClasses = {}
+	for _, name in ipairs(Game.getBestiaryList(nil, true)) do
+		local monsterType = MonsterType(name)
+		if monsterType and SoulPit.getCoreForMonster(monsterType) then
+			local class = monsterType:Bestiaryrace()
+			if player:hasAnimusMastery(name) then
+				missingClasses[class] = false
+			elseif missingClasses[class] == nil then
+				missingClasses[class] = true
+			end
+		end
+	end
+	for _, missing in pairs(missingClasses) do
+		if missing then
+			return
+		end
+	end
+	if next(missingClasses) ~= nil then
+		player:addAchievement(554)
+	end
+end

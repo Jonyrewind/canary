@@ -416,6 +416,15 @@ return function(api)
 		taskScope:set("marker", api.clampByte(task.marker))
 	end
 
+	function stateApi.commitSoulsealBalance(player, state, balance)
+		local general = player:kv():scoped(api.config.stateScope):scoped("general")
+		if not general:setPersistent("soulseals", balance) then
+			return false
+		end
+		state.general.soulseals = balance
+		return true
+	end
+
 	function stateApi.save(player, state)
 		if not player or type(player.kv) ~= "function" then
 			return false

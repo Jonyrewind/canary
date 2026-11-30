@@ -30,6 +30,7 @@ public:
 private:
 	static int luaKVScoped(lua_State* L);
 	static int luaKVSet(lua_State* L);
+	static int luaKVSetPersistent(lua_State* L);
 	static int luaKVGet(lua_State* L);
 	static int luaKVKeys(lua_State* L);
 	static int luaKVRemove(lua_State* L);

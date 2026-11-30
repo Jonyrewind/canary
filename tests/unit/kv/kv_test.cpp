@@ -57,6 +57,16 @@ TEST_F(KVTest, OverwriteExistingKey) {
 	EXPECT_EQ(43, kv.get("keyInt")->get<int>());
 }
 
+TEST_F(KVTest, FailedPersistentWritePreservesCachedValue) {
+	auto [kv] = fixture().get<KVStore>();
+	const auto scope = kv.scoped("task-board");
+	scope->set("soulseals", 42);
+
+	EXPECT_FALSE(scope->setPersistent("soulseals", 22));
+	ASSERT_TRUE(scope->get("soulseals").has_value());
+	EXPECT_EQ(42, scope->get("soulseals")->get<int>());
+}
+
 TEST_F(KVTest, MultipleKeyValuePairs) {
 	auto [kv] = fixture().get<KVStore>();
 	kv.set("key1", 1);

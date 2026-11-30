@@ -11,8 +11,22 @@
 #include "creatures/players/player.hpp"
 
 #include "config/configmanager.hpp"
+#include "creatures/monsters/monsters.hpp"
+#include "game/game.hpp"
 #include "io/fileloader.hpp"
 #include "utils/tools.hpp"
+
+namespace {
+	std::string bestiaryName(const std::string &name) {
+		if (const auto &monsterType = g_monsters().getMonsterType(name, true)) {
+			const auto &bestiary = g_game().getBestiaryList();
+			if (auto entry = bestiary.find(monsterType->info.raceid); entry != bestiary.end()) {
+				return asLowerCaseString(entry->second);
+			}
+		}
+		return asLowerCaseString(name);
+	}
+}
 
 AnimusMastery::AnimusMastery(Player &player) :
 	m_player(player) { }
@@ -25,30 +39,24 @@ void AnimusMastery::init() {
 }
 
 void AnimusMastery::add(const std::string &addMonsterType) {
-	if (!has(addMonsterType)) {
-		const std::string &lowerMonsterName = asLowerCaseString(addMonsterType);
-		animusMasteries.emplace_back(lowerMonsterName);
+	const auto name = bestiaryName(addMonsterType);
+	if (std::ranges::find(animusMasteries, name) == animusMasteries.end()) {
+		animusMasteries.emplace_back(name);
 	}
 }
 
 void AnimusMastery::remove(const std::string &removeMonsterType) {
-	const std::string &lowerMonsterName = asLowerCaseString(removeMonsterType);
-	std::erase_if(animusMasteries, [lowerMonsterName](const std::string &monsterType) {
-		return asLowerCaseString(monsterType) == lowerMonsterName;
-	});
+	std::erase(animusMasteries, bestiaryName(removeMonsterType));
 }
 
 bool AnimusMastery::has(const std::string &searchMonsterType) const {
-	const std::string &lowerMonsterName = asLowerCaseString(searchMonsterType);
-	auto it = std::ranges::find(animusMasteries, lowerMonsterName);
-
-	return it != animusMasteries.end();
+	return !animusMasteries.empty() && std::ranges::find(animusMasteries, bestiaryName(searchMonsterType)) != animusMasteries.end();
 }
 
 float AnimusMastery::getExperienceMultiplier() const {
-	uint16_t monsterAmountMultiplier = animusMasteries.size() / monstersAmountToMultiply;
-
-	return std::min(maxMonsterXpMultiplier, 1 + (monsterXpMultiplier + (monsterAmountMultiplier * monstersXpMultiplier)) / 100);
+	const auto masterySteps = animusMasteries.size() / monstersAmountToMultiply;
+	const auto bonusPercent = std::min(maxMonsterXpMultiplier, monsterXpMultiplier + (masterySteps * monstersXpMultiplier));
+	return 1 + bonusPercent / 100;
 }
 
 uint16_t AnimusMastery::getPoints() const {
@@ -68,7 +76,7 @@ void AnimusMastery::serialize(PropWriteStream &propWriteStream) const {
 bool AnimusMastery::unserialize(PropStream &propStream) {
 	std::string monsterName;
 	while (propStream.readString(monsterName)) {
-		animusMasteries.emplace_back(monsterName);
+		add(monsterName);
 	}
 	return true;
 }

@@ -731,7 +731,10 @@ void Creature::onDeath() {
 
 bool Creature::dropCorpse(const std::shared_ptr<Creature> &lastHitCreature, const std::shared_ptr<Creature> &mostDamageCreature, bool lastHitUnjustified, bool mostDamageUnjustified) {
 	metrics::method_latency measure(__METRICS_METHOD_NAME__);
-	if (!lootDrop && getMonster()) {
+	if (const auto &monster = getMonster(); !lootDrop && monster) {
+		if (monster->getSoulPit()) {
+			g_callbacks().executeCallback(EventCallback_t::monsterOnSoulPitDeath, monster);
+		}
 		if (getMaster()) {
 			// Scripting event onDeath
 			const CreatureEventList &deathEvents = getCreatureEvents(CREATURE_EVENT_DEATH);

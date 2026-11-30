@@ -481,6 +481,7 @@ void PlayerFunctions::init(lua_State* L) {
 
 	// Title Functions
 	Lua::registerMethod(L, "Player", "addTitle", PlayerFunctions::luaPlayerAddTitle);
+	Lua::registerMethod(L, "Player", "setTitleUnlocked", PlayerFunctions::luaPlayerSetTitleUnlocked);
 	Lua::registerMethod(L, "Player", "getTitles", PlayerFunctions::luaPlayerGetTitles);
 	Lua::registerMethod(L, "Player", "setCurrentTitle", PlayerFunctions::luaPlayerSetCurrentTitle);
 
@@ -5168,6 +5169,31 @@ int PlayerFunctions::luaPlayerAddTitle(lua_State* L) {
 
 	player->title().manage(true, Lua::getNumber<uint8_t>(L, 2, 0));
 	Lua::pushBoolean(L, true);
+	return 1;
+}
+
+/***
+ * @function Player:setTitleUnlocked
+ * @param id number
+ * @param unlocked boolean
+ * @return boolean
+ */
+int PlayerFunctions::luaPlayerSetTitleUnlocked(lua_State* L) {
+	const auto &player = Lua::getUserdataShared<Player>(L, 1, "Player");
+	const auto id = Lua::getNumber<uint8_t>(L, 2);
+	const auto &title = g_game().getTitleById(id);
+	if (!player || title.m_id == 0) {
+		Lua::pushBoolean(L, false);
+		return 1;
+	}
+
+	const auto unlocked = Lua::getBoolean(L, 3);
+	auto &titles = player->title();
+	titles.manage(unlocked, id);
+	if (!unlocked && titles.getCurrentTitle() == id && !titles.isTitleUnlocked(id)) {
+		titles.setCurrentTitle(0);
+	}
+	Lua::pushBoolean(L, titles.isTitleUnlocked(id) == unlocked);
 	return 1;
 }
 

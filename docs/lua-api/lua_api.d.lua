@@ -1633,6 +1633,11 @@ function KV.scoped(key) end
 ---@return boolean
 function KV.set(key, value) end
 
+---@param key string
+---@param value boolean|number|string|table
+---@return boolean
+function KV:setPersistent(key, value) end
+
 ---@class Loot
 Loot = {}
 
@@ -4123,6 +4128,11 @@ function Player:setStaminaXpBoost(value) end
 ---@param value number
 ---@return boolean|nil
 function Player:setStorageValue(key, value) end
+
+---@param id number
+---@param unlocked boolean
+---@return boolean
+function Player:setTitleUnlocked(id, unlocked) end
 
 ---@param town Town
 ---@return boolean|nil

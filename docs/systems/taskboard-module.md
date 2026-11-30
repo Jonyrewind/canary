@@ -76,7 +76,9 @@ All four talisman levels are persisted and exposed in the official four-line bou
 
 The bounty talisman is available from the regular jewellery NPC shops for 5,000 gold. It remains an ordinary tradable datapack item; only its equipped state and the module-owned upgrade levels control the Task Board bonuses.
 
-The Soulpit packet window is deliberately adapter-driven. A server that has a Soulpit engine can configure race ids in `settings.lua` and provide `SoulPit.startSoloFight(player, monsterName)`. Configured races are validated against the runtime monster catalog, deduplicated, and sorted before serialization. An adapter may also expose `SoulPit.canOpenWindow(player)` to enforce its own map, distance, or encounter-state rules both when opening and when selecting, plus `SoulPit.abortSoloFight(player)` to roll back a failed start or an encounter whose Soulseal debit cannot be persisted. A map or NPC script can then call `Taskboard.openSoulpitWindow(player)`. The window is limited to supported clients and grants one short-lived, single-use selection authorization bound to the player's current login session. Its six valid Bestiary difficulties cost 10–60 Soulseals; malformed difficulty metadata is rejected. Without an adapter or a non-empty catalog, no packet is sent and no Soulseals are deducted.
+In `data-otservbr-global`, using the idle Hrodmir obelisk on your own character from a staging tile opens the Soulpit window. The datapack supplies the eligible Common and Uncommon creatures with registered Soul Cores. The optional `raceIds` setting narrows that list. The Task Board deduplicates and sorts the selection by race ID, limits it to supported clients, and grants a short-lived, single-use authorization bound to the current login session.
+
+The adapter checks staging position and arena availability again when the client selects a creature. The six Bestiary difficulties cost 10–60 Soulseals. Admission uses the same arena as Soul Core fights and moves only the payer. The module commits just the Soulseal balance through the scoped KV store. If the debit fails, the module aborts the encounter and the previous balance stays available. A missing adapter or empty eligible list prevents admission and charging.
 
 ## State outline
 
@@ -97,6 +99,7 @@ From the repository root:
 
 ```text
 lua tests/lua/test_taskboard_module.lua
+lua tests/lua/test_soulpit.lua
 stylua --check data/modules/scripts/taskboard data/scripts/eventcallbacks/creature/on_combat_taskboard.lua data/scripts/eventcallbacks/player/on_kill_taskboard.lua data/scripts/eventcallbacks/player/on_login_complete_taskboard.lua data/scripts/talkactions/god/manage_task_board.lua tests/lua/test_taskboard_module.lua
 ```
 

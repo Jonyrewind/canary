@@ -153,10 +153,8 @@ return function(api)
 			return
 		end
 
-		state.general.soulseals = state.general.soulseals - cost
 		local ok, started = pcall(adapter.startSoloFight, player, entry.name)
 		if not ok or started ~= true then
-			state.general.soulseals = state.general.soulseals + cost
 			abortEncounter(adapter, player)
 			if not ok then
 				logError("[Taskboard.soulpit] Failed to start Soulpit encounter: {}", started)
@@ -165,15 +163,10 @@ return function(api)
 			return
 		end
 
-		local saveCallSucceeded, saved = pcall(api.state.save, player, state)
+		local saveCallSucceeded, saved = pcall(api.state.commitSoulsealBalance, player, state, state.general.soulseals - cost)
 		if not saveCallSucceeded or saved ~= true then
-			state.general.soulseals = state.general.soulseals + cost
-			local rollbackCallSucceeded, rollbackSaved = pcall(api.state.save, player, state)
 			abortEncounter(adapter, player)
-			logError("[Taskboard.soulpit] Failed to persist Soulpit debit: {}", saveCallSucceeded and "save returned false" or saved)
-			if not rollbackCallSucceeded or rollbackSaved ~= true then
-				logError("[Taskboard.soulpit] Failed to persist Soulpit debit rollback: {}", rollbackCallSucceeded and "save returned false" or rollbackSaved)
-			end
+			logError("[Taskboard.soulpit] Failed to persist Soulpit debit: {}", saveCallSucceeded and "commit returned false" or saved)
 			notify(player, "Soulpit is unavailable right now.")
 			return
 		end

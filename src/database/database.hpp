@@ -88,6 +88,7 @@ private:
 	uint64_t maxPacketSize = 1048576;
 
 	friend class DBTransaction;
+	friend class KVSQL;
 };
 
 constexpr auto g_database = Database::getInstance;

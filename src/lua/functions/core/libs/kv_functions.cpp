@@ -26,6 +26,7 @@ void KVFunctions::init(lua_State* L) {
 	Lua::registerSharedClass<KV>(L, "");
 	Lua::registerMethod(L, "KV", "scoped", KVFunctions::luaKVScoped);
 	Lua::registerMethod(L, "KV", "set", KVFunctions::luaKVSet);
+	Lua::registerMethod(L, "KV", "setPersistent", KVFunctions::luaKVSetPersistent);
 	Lua::registerMethod(L, "KV", "get", KVFunctions::luaKVGet);
 	Lua::registerMethod(L, "KV", "keys", KVFunctions::luaKVKeys);
 	Lua::registerMethod(L, "KV", "remove", KVFunctions::luaKVRemove);
@@ -67,6 +68,19 @@ int KVFunctions::luaKVSet(lua_State* L) {
 
 	g_kv().set(key, valueWrapper.value());
 	Lua::pushBoolean(L, true);
+	return 1;
+}
+
+/***
+ * @function KV:setPersistent
+ * @param key string
+ * @param value boolean|number|string|table
+ * @return boolean
+ */
+int KVFunctions::luaKVSetPersistent(lua_State* L) {
+	const auto &scope = Lua::getUserdataShared<KV>(L, 1, "KV");
+	const auto value = getValueWrapper(L);
+	Lua::pushBoolean(L, scope && value && scope->setPersistent(Lua::getString(L, 2), *value));
 	return 1;
 }
 

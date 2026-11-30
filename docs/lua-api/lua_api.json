@@ -3034,6 +3034,15 @@
         ],
         "return": "boolean",
         "source": "src/lua/functions/core/libs/kv_functions.cpp"
+      },
+      {
+        "name": "setPersistent",
+        "params": [
+          "key: string",
+          "value: boolean|number|string|table"
+        ],
+        "return": "boolean",
+        "source": "src/lua/functions/core/libs/kv_functions.cpp"
       }
     ],
     "Loot": [
@@ -7805,6 +7814,15 @@
           "value: number"
         ],
         "return": "boolean|nil",
+        "source": "src/lua/functions/creatures/player/player_functions.cpp"
+      },
+      {
+        "name": "setTitleUnlocked",
+        "params": [
+          "id: number",
+          "unlocked: boolean"
+        ],
+        "return": "boolean",
         "source": "src/lua/functions/creatures/player/player_functions.cpp"
       },
       {

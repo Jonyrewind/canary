@@ -34,6 +34,7 @@ local function makeScope(storage, prefix)
 		storage[prefix .. "/" .. tostring(key)] = value
 		return true
 	end
+	scope.setPersistent = scope.set
 	function scope:scoped(key)
 		return makeScope(storage, prefix .. "/" .. tostring(key))
 	end
@@ -833,6 +834,27 @@ test("Soulpit stays inactive while the task board module is disabled", function(
 	assert_true(succeeded, failure)
 end)
 
+test("Soulpit catalog uses eligible runtime races and narrows a configured list", function()
+	local old = rawget(_G, "SoulPit")
+	local originalRaceIds = api.config.soulpit.raceIds
+	rawset(_G, "SoulPit", {
+		isSoloEligible = function(monsterType)
+			return monsterType:raceId() == 100 or monsterType:raceId() == 102
+		end,
+	})
+	api.config.soulpit.raceIds = {}
+	local all = api.catalog.getSoulpitRaceIds()
+	api.config.soulpit.raceIds = { 102, 101 }
+	local selected = api.catalog.getSoulpitRaceIds()
+	api.config.soulpit.raceIds = originalRaceIds
+	rawset(_G, "SoulPit", old)
+	assert_equal(2, #all)
+	assert_equal(100, all[1])
+	assert_equal(102, all[2])
+	assert_equal(1, #selected)
+	assert_equal(102, selected[1])
+end)
+
 test("Soulpit catalog filters and deduplicates configured races", function()
 	local originalRaceIds = api.config.soulpit.raceIds
 	api.config.soulpit.raceIds = { 101, "100", 101, 999 }
@@ -903,7 +925,7 @@ test("Soulpit does not persist a debit when the encounter fails to start", funct
 	local originalRaceIds = api.config.soulpit.raceIds
 	local originalAdapter = rawget(_G, "SoulPit")
 	local originalEnsure = api.state.ensure
-	local originalSave = api.state.save
+	local originalSave = api.state.commitSoulsealBalance
 	local originalSendBalances = api.wire.sendBalances
 	local state = api.state.load(player)
 	state.general.soulseals = 100
@@ -916,7 +938,7 @@ test("Soulpit does not persist a debit when the encounter fails to start", funct
 	api.state.ensure = function()
 		return state
 	end
-	api.state.save = function()
+	api.state.commitSoulsealBalance = function()
 		saveCalls = saveCalls + 1
 		error("unexpected save")
 	end
@@ -949,17 +971,17 @@ test("Soulpit does not persist a debit when the encounter fails to start", funct
 
 	api.config.soulpit.raceIds = originalRaceIds
 	api.state.ensure = originalEnsure
-	api.state.save = originalSave
+	api.state.commitSoulsealBalance = originalSave
 	api.wire.sendBalances = originalSendBalances
 	rawset(_G, "SoulPit", originalAdapter)
 	assert_true(succeeded, failure)
 end)
 
-test("Soulpit aborts and restores Soulseals when debit persistence fails", function()
+test("Soulpit aborts and keeps the original balance when debit persistence fails", function()
 	local originalRaceIds = api.config.soulpit.raceIds
 	local originalAdapter = rawget(_G, "SoulPit")
 	local originalEnsure = api.state.ensure
-	local originalSave = api.state.save
+	local originalSave = api.state.commitSoulsealBalance
 	local originalSendBalances = api.wire.sendBalances
 	local state = api.state.load(player)
 	state.general.soulseals = 100
@@ -985,21 +1007,19 @@ test("Soulpit aborts and restores Soulseals when debit persistence fails", funct
 	local succeeded, failure = pcall(function()
 		for _, failureMode in ipairs({ "error", "false" }) do
 			local saveCalls = 0
-			api.state.save = function()
+			api.state.commitSoulsealBalance = function(_, _, balance)
 				saveCalls = saveCalls + 1
-				if saveCalls == 1 then
-					if failureMode == "error" then
-						error("storage unavailable")
-					end
-					return false
+				assert_equal(80, balance)
+				if failureMode == "error" then
+					error("storage unavailable")
 				end
-				return true
+				return false
 			end
 
 			assert_equal(true, api.soulpit.openWindow(player))
 			api.soulpit.handleSelection(player, makeReader({ 100 }, { 2 }))
 			assert_equal(100, state.general.soulseals)
-			assert_equal(2, saveCalls)
+			assert_equal(1, saveCalls)
 		end
 		assert_equal(2, abortCalls)
 		assert_equal(0, balanceCalls)
@@ -1007,7 +1027,7 @@ test("Soulpit aborts and restores Soulseals when debit persistence fails", funct
 
 	api.config.soulpit.raceIds = originalRaceIds
 	api.state.ensure = originalEnsure
-	api.state.save = originalSave
+	api.state.commitSoulsealBalance = originalSave
 	api.wire.sendBalances = originalSendBalances
 	rawset(_G, "SoulPit", originalAdapter)
 	assert_true(succeeded, failure)

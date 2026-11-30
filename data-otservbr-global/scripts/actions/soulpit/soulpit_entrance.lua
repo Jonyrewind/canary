@@ -35,6 +35,20 @@ for value in pairs(config.entrance.positions) do
 end
 soulpitEntrance:register()
 
+local preventEntrancePush = EventCallback("SoulPitEntrancePush")
+function preventEntrancePush.playerOnMoveCreature(player, creature, fromPosition, toPosition)
+	if creature:isPlayer() then
+		for _, position in ipairs(config.entrance.positions) do
+			if toPosition == position then
+				player:sendCancelMessage(RETURNVALUE_NOTPOSSIBLE)
+				return false
+			end
+		end
+	end
+	return true
+end
+preventEntrancePush:register()
+
 local soulpitExit = MoveEvent()
 
 function soulpitExit.onStepIn(creature, item, position, fromPosition)
