@@ -7,6 +7,8 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - For a reusable defect, inspect analogous paths by behavior and ownership, fix confirmed siblings atomically, and keep the audit proportional; do not turn a one-off into a speculative refactor.
 - Decide whether tooling makes recurrence impossible. If not, add a narrow rule to the nearest `AGENTS.md` that states the unsafe pattern, required alternative, and validation rather than incident history.
 - Prefer enforceable safeguards—types, helpers, static checks, architecture docs, or focused tests—especially for lifetime, arithmetic, identity, ownership, bounds, and cancellation escapes.
+- In Lua tile-item scans, treat a missing `Tile:getItems()` result as empty and pass item IDs to `ItemType`. Validate ground-only tiles and tiles with blocking items.
+- For a fixed map interaction authorized by its coordinates, verify the expected object on that server tile when clients can select layered decorations. Validate a decoration on the correct tile and the absence of the object.
 
 ## Combat, Currency, and Catalog Validation
 

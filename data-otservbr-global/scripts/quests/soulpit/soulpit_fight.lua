@@ -194,6 +194,7 @@ local function startFight(monsterType, players, core)
 	end
 	local spawns = planWave(1)
 	if not spawns then
+		logger.error("[SoulPit] Could not find enough spawn tiles for the first wave.")
 		return false
 	end
 
@@ -263,8 +264,12 @@ end
 
 local obeliskAction = Action()
 function obeliskAction.onUse(player, item, fromPosition, target)
-	if fromPosition ~= SoulPit.obeliskPosition or not target or not target:isPlayer() or target:getId() ~= player:getId() then
+	if fromPosition ~= SoulPit.obeliskPosition then
 		return false
+	end
+	if not target or not target:isPlayer() or target:getId() ~= player:getId() then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Use a Soul Core here, or use the obelisk on yourself.")
+		return true
 	end
 	if SoulPit.canOpenWindow(player) and Taskboard and Taskboard.openSoulpitWindow then
 		return Taskboard.openSoulpitWindow(player)
@@ -277,20 +282,28 @@ obeliskAction:register()
 
 local soulPitAction = Action()
 function soulPitAction.onUse(player, item, fromPosition, target, toPosition)
-	if not target or not target:isItem() then
-		return false
+	if toPosition ~= SoulPit.obeliskPosition then
+		-- Keep Soul Core fusion at its normal interaction distance.
+		if not target or not target:isItem() then
+			return false
+		end
+		if toPosition.x ~= 0xFFFF and player:getPosition():getDistance(toPosition) > 1 then
+			return false
+		end
+		return SoulPit.onFuseSoulCores(player, item, target)
 	end
-	if SoulPit.onFuseSoulCores(player, item, target) then
-		return true
-	end
-	if toPosition ~= SoulPit.obeliskPosition or (target:getId() ~= SoulPit.obeliskInactive and target:getId() ~= SoulPit.obeliskActive) then
+
+	-- The obelisk shares its tile with ground borders that clients may select.
+	local tile = Tile(toPosition)
+	if not tile or not (tile:getItemById(SoulPit.obeliskInactive) or tile:getItemById(SoulPit.obeliskActive)) then
 		return false
 	end
 	if not arenaAvailable() then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Someone is fighting in the Soulpit.")
 		return true
 	end
-	if not stagingSlot(player) then
+	local playerSlot = stagingSlot(player)
+	if not playerSlot then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Stand on a Soulpit staging tile to enter the arena.")
 		return true
 	end
@@ -301,23 +314,27 @@ function soulPitAction.onUse(player, item, fromPosition, target, toPosition)
 		return true
 	end
 
-	local players = {}
+	local players = { { player = player, slot = playerSlot } }
 	for _, slot in ipairs(SoulPit.playerPositions) do
-		local tile = Tile(slot.pos)
-		local creature = tile and tile:getBottomCreature()
-		local participant = creature and creature:getPlayer()
-		if participant then
-			table.insert(players, { player = participant, slot = slot })
+		if slot ~= playerSlot then
+			local tile = Tile(slot.pos)
+			for _, creature in ipairs(tile and tile:getCreatures() or {}) do
+				local participant = creature:getPlayer()
+				if participant then
+					table.insert(players, { player = participant, slot = slot })
+					break
+				end
+			end
 		end
 	end
-	for _, entry in ipairs(players) do
-		if entry.player:getId() == player:getId() then
-			return startFight(monsterType, players, item)
-		end
+	if not startFight(monsterType, players, item) then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The Soulpit encounter could not be started.")
 	end
-	return false
+	return true
 end
 
+-- The farthest staging tile is five squares from the obelisk.
+soulPitAction:allowFarUse(true)
 for _, itemType in pairs(SoulPit.soulCores) do
 	if itemType:getId() ~= SoulPit.soulPrismId then
 		soulPitAction:id(itemType:getId())

@@ -68,15 +68,12 @@ function Tile:isWalkable(pz, creature, floorchange, block, proj)
 		end
 	end
 	if proj then
-		local items = self:getItems()
-		if #items > 0 then
-			for i = 1, #items do
-				local itemType = ItemType(items[i])
-				local blockSolid = items[i]:hasProperty(CONST_PROP_BLOCKSOLID)
-				local blockProjectile = items[i]:hasProperty(CONST_PROP_BLOCKPROJECTILE)
-				if itemType:getType() ~= ITEM_TYPE_MAGICFIELD and not itemType:isMovable() and (blockSolid or blockProjectile) then
-					return false
-				end
+		for _, item in ipairs(self:getItems() or {}) do
+			local itemType = ItemType(item:getId())
+			local blockSolid = item:hasProperty(CONST_PROP_BLOCKSOLID)
+			local blockProjectile = item:hasProperty(CONST_PROP_BLOCKPROJECTILE)
+			if itemType:getType() ~= ITEM_TYPE_MAGICFIELD and not itemType:isMovable() and (blockSolid or blockProjectile) then
+				return false
 			end
 		end
 	end

@@ -9,13 +9,35 @@ local monsters = {}
 local occupants = {}
 local staged = {}
 
+Tile = {}
+dofile("data/libs/functions/tile.lua")
+local groundTile = setmetatable({
+	getGround = function()
+		return true
+	end,
+	hasProperty = function()
+		return false
+	end,
+	getItems = function()
+		return nil
+	end,
+}, { __index = Tile })
+
 local positionMeta = {
 	__eq = function(left, right)
 		return left.x == right.x and left.y == right.y and left.z == right.z
 	end,
 }
 function Position(x, y, z)
-	return setmetatable({ x = x, y = y, z = z, sendMagicEffect = function() end }, positionMeta)
+	return setmetatable({
+		x = x,
+		y = y,
+		z = z,
+		getDistance = function(self, other)
+			return math.max(math.abs(self.x - other.x), math.abs(self.y - other.y), math.abs(self.z - other.z))
+		end,
+		sendMagicEffect = function() end,
+	}, positionMeta)
 end
 
 local function getId(self)
@@ -51,7 +73,9 @@ local zone = {
 	end,
 	randomPosition = function()
 		spawnSlot = spawnSlot + 1
-		return Position(32363 + spawnSlot % 21, 31134 + math.floor(spawnSlot / 21) % 12, 8)
+		if groundTile:isWalkable(false, false, false, false, true) then
+			return Position(32363 + spawnSlot % 21, 31134 + math.floor(spawnSlot / 21) % 12, 8)
+		end
 	end,
 }
 function Zone()
@@ -64,8 +88,11 @@ function Tile(position)
 				return obelisk
 			end
 		end,
-		getBottomCreature = function()
-			return staged[position.y]
+		getCreatures = function()
+			local player = staged[position.y]
+			if player then
+				return { { getPlayer = function() end }, player }
+			end
 		end,
 	}
 end
@@ -74,6 +101,9 @@ function Action()
 	return {
 		id = function(self, id)
 			registered[id] = self
+		end,
+		allowFarUse = function(self, enabled)
+			self.farUse = enabled
 		end,
 		register = function() end,
 	}
@@ -206,7 +236,9 @@ local function makePlayer(id, slot)
 	function player:getHealth()
 		return 100
 	end
-	function player:sendTextMessage() end
+	function player:sendTextMessage(_, message)
+		self.lastMessage = message
+	end
 	function player:getPosition()
 		return self.position
 	end
@@ -251,15 +283,29 @@ local function makePlayer(id, slot)
 end
 
 local payer, teammate = makePlayer(1, 1), makePlayer(2, 2)
-for slot = 3, 5 do
+for slot = 3, 4 do
 	makePlayer(slot, slot)
 end
+local farthest = makePlayer(5, 5)
 local core = {
 	id = 47411,
 	getId = getId,
 	consumed = 0,
+	isItem = function()
+		return true
+	end,
+	isPlayer = function()
+		return false
+	end,
 	remove = function(self, amount)
 		self.consumed = self.consumed + amount
+		return true
+	end,
+}
+local obeliskBorder = {
+	id = 17469,
+	getId = getId,
+	isItem = function()
 		return true
 	end,
 }
@@ -273,13 +319,18 @@ Taskboard = {
 }
 assert(registered[47367].onUse(payer, obelisk, SoulPit.obeliskPosition, payer))
 assert(opens == 1)
-assert(registered[47411].onUse(payer, core, payer.position, obelisk, SoulPit.obeliskPosition))
+assert(registered[47367].onUse(payer, obelisk, SoulPit.obeliskPosition, core))
+assert(payer.lastMessage:find("use the obelisk on yourself", 1, true))
+assert(opens == 1)
+assert(registered[47411].farUse)
+assert(not registered[47411].onUse(farthest, core, farthest.position, core, payer.position))
+assert(registered[47411].onUse(farthest, core, farthest.position, obeliskBorder, SoulPit.obeliskPosition))
 assert(core.consumed == 1)
 for slot = 1, 5 do
 	assert(occupants[slot])
 end
 assert(not SoulPit.startSoloFight(payer, "Dragon"))
-assert(registered[47411].onUse(teammate, core, teammate.position, obelisk, SoulPit.obeliskPosition))
+assert(registered[47411].onUse(teammate, core, teammate.position, nil, SoulPit.obeliskPosition))
 assert(core.consumed == 1)
 
 local function kill(monster)
@@ -333,6 +384,19 @@ assert(SoulPit.startSoloFight(payer, "Dragon"))
 dofile("data-otservbr-global/scripts/quests/soulpit/soulpit_fight.lua")
 assert(not SoulPit.run and obelisk.id == 47367 and not next(occupants))
 
+local randomPosition = zone.randomPosition
+zone.randomPosition = function() end
+payer.position = SoulPit.playerPositions[1].pos
+obelisk.id = obeliskBorder.id
+assert(not registered[47411].onUse(payer, core, payer.position, obeliskBorder, SoulPit.obeliskPosition))
+assert(core.consumed == 1 and not SoulPit.run)
+obelisk.id = 47367
+assert(not registered[47411].onUse(payer, core, payer.position, obelisk, payer.position))
+assert(registered[47411].onUse(payer, core, payer.position, obelisk, SoulPit.obeliskPosition))
+assert(payer.lastMessage == "The Soulpit encounter could not be started.")
+assert(core.consumed == 1 and not SoulPit.run and obelisk.id == 47367)
+zone.randomPosition = randomPosition
+
 payer.mastered = nil
 registered.SoulPitPlayerLogin.playerOnLoginComplete(payer)
 assert(payer.title == false)
@@ -359,4 +423,33 @@ local primary, primaryType, secondary, secondaryType = healthChange(enragedBoss,
 assert(primary == 40 and primaryType == 2 and secondary == 20 and secondaryType == 3)
 primary, primaryType, secondary, secondaryType = healthChange(enragedBoss, payer, 30, COMBAT_HEALING, 50, 3)
 assert(primary == 30 and primaryType == COMBAT_HEALING and secondary == 20 and secondaryType == 3)
+
+CONST_PROP_BLOCKPROJECTILE = 2
+ITEM_TYPE_MAGICFIELD = 11
+local blockingItem = {
+	getId = function()
+		return 1234
+	end,
+	hasProperty = function(_, property)
+		return property == CONST_PROP_BLOCKPROJECTILE
+	end,
+}
+local itemCategory = ITEM_TYPE_MAGICFIELD
+function ItemType(id)
+	assert(id == blockingItem:getId(), "ItemType requires the item ID")
+	return {
+		getType = function()
+			return itemCategory
+		end,
+		isMovable = function()
+			return false
+		end,
+	}
+end
+groundTile.getItems = function()
+	return { blockingItem }
+end
+assert(groundTile:isWalkable(false, false, false, false, true))
+itemCategory = 0
+assert(not groundTile:isWalkable(false, false, false, false, true))
 print("Soulpit arena lifecycle checks passed")
