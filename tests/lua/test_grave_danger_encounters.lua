@@ -158,6 +158,7 @@ local nictrosAlcove = Position(33427, 31428, 13)
 local baelocAlcove = Position(33422, 31428, 13)
 local nextId = 100
 local scaledSoulHealth = 1
+local scaledSoulMaxHealth = 100001
 local monsterMethods = {
 	isMonster = function() return true end,
 	getStorageValue = function(self, key) return self.storage[key] end,
@@ -170,7 +171,14 @@ local monsterMethods = {
 	teleportTo = function(self, position) self.position = position end,
 	setType = function(self, name, restore)
 		self.name = name
-		if restore then self.health = name == "Azaram's Soul" and scaledSoulHealth or self:getMaxHealth() end
+		if restore then
+			if name == "Azaram's Soul" then
+				self.maxHealth = scaledSoulMaxHealth
+				self.health = scaledSoulHealth
+			else
+				self.health = self:getMaxHealth()
+			end
+		end
 	end,
 	setMoveLocked = function(self, locked) self.locked = locked end,
 	getDeath = function(self) return self.event end,
@@ -179,6 +187,8 @@ local monsterMethods = {
 	say = function() end,
 }
 function monsterMethods:registerEvent(event)
+	self.events = self.events or {}
+	self.events[event] = true
 	if registered[event] and registered[event].onDeath then
 		self.event = event
 	end
@@ -305,6 +315,44 @@ assert(not GraveDanger.startZelos())
 assert(not GraveDanger.room("king zelos"))
 assert(not next(created))
 blocked = nil
+
+do
+	assert(GraveDanger.startZelos())
+	local ritual = GraveDanger.room("king zelos")
+	local function redAdds(monsterName)
+		local adds = {}
+		for id, add in pairs(ritual.adds) do
+			if add.objective == "red" and add.name == monsterName then
+				table.insert(adds, assert(Monster(id)))
+			end
+		end
+		return adds
+	end
+
+	local blood, soldiers = redAdds("Vampiric Blood"), redAdds("Risen Soldier")
+	assert(#blood == 3 and #soldiers == 3)
+	local bloodDeath = kill(blood[1])
+	bloodDeath.onDeath(blood[1])
+	kill(soldiers[1])
+	advance(7999)
+	assert(#redAdds("Vampiric Blood") == 2 and #redAdds("Risen Soldier") == 2)
+
+	blocked = "Risen Soldier"
+	advance(1)
+	assert(#redAdds("Vampiric Blood") == 3 and #redAdds("Risen Soldier") == 2)
+	blocked = nil
+	advance(3000)
+	assert(#redAdds("Risen Soldier") == 3)
+
+	kill(redAdds("Vampiric Blood")[1])
+	kill(redAdds("Risen Soldier")[1])
+	kill(Monster(ritual.liches.red))
+	assert(ritual.cleared.red)
+	advance(8000)
+	assert(#redAdds("Vampiric Blood") == 0 and #redAdds("Risen Soldier") == 0)
+	GraveDanger.endRoom("king zelos")
+	assert(not next(created))
+end
 
 assert(GraveDanger.startZelos())
 local failedAttempt = GraveDanger.room("king zelos")
@@ -493,6 +541,8 @@ function Game.createMonsterType(name)
 end
 dofile(dataRoot .. "monster/quests/grave_danger/azarams_soul.lua")
 dofile(dataRoot .. "monster/quests/grave_danger/tainted_soul_splinter.lua")
+dofile(dataRoot .. "monster/quests/grave_danger/the_red_knight.lua")
+assert(monsterDefinitions["The Red Knight"].corpse == 31599)
 assert(monsterDefinitions["Azaram's Soul"].flags.targetDistance == 1)
 local soulElements = {}
 for _, element in ipairs(monsterDefinitions["Azaram's Soul"].elements) do
@@ -506,50 +556,142 @@ assert(monsterDefinitions["Azaram's Soul"].events[2] == "GraveDangerSoulPrepareD
 assert(monsterDefinitions["Tainted Soul Splinter"].flags.targetDistance == 1)
 assert(monsterDefinitions["Tainted Soul Splinter"].corpse == 0)
 
-assert(GraveDanger.startAzaram())
-local azaramRun = GraveDanger.room("lord azaram")
-local azaram = Monster(azaramRun.boss)
-azaram.health = 85000
-scaledSoulHealth = 0
-advance(30000)
-assert(azaramRun.phase == "soul" and azaram.name == "Azaram's Soul" and azaram.health == 1)
-primary, secondary = reflectedHit(azaram, -10, COMBAT_DEATHDAMAGE)
-assert(primary == 0 and secondary == 0 and azaram.health == 1)
-primary, secondary = reflectedHit(azaram, 50, COMBAT_HEALING)
-assert(primary == 0 and secondary == 50)
-local ordinaryHit = {
-	origin = ORIGIN_MELEE,
-	primary = { value = -1, type = COMBAT_FIREDAMAGE },
-	secondary = { value = -7, type = COMBAT_DEATHDAMAGE },
-}
-originlessCombat.creatureOnCombat(player, azaram, ordinaryHit)
-assert(ordinaryHit.primary.value == -1 and ordinaryHit.secondary.value == -7)
-local soulPrepareDeath = registered.GraveDangerSoulPrepareDeath
-assert(not soulPrepareDeath.onPrepareDeath(azaram, player, 1))
-primary, _, secondary = registered.soul_heal.onHealthChange(azaram, player, -100, COMBAT_FIREDAMAGE, -500, COMBAT_DEATHDAMAGE)
-assert(primary == 0 and secondary == 0)
-soulCleanse.onStepIn(azaram, { getCustomAttribute = function() return -1 end })
-assert(azaramRun.cleansed == 0)
-for consumed = 1, 3 do
-	local splinter = Monster(next(azaramRun.splinters))
-	local position = splinter:getPosition()
-	kill(splinter)
-	local cleansed = floorItems[key(position)]
-	assert(cleansed and cleansed:getId() == 31160)
-	soulCleanse.onStepIn(player, cleansed)
-	soulCleanse.onStepIn(Monster(next(azaramRun.splinters)), cleansed)
-	assert(floorItems[key(position)] == cleansed)
-	azaram:teleportTo(position)
-	soulCleanse.onStepIn(azaram, cleansed)
-	soulCleanse.onStepIn(azaram, cleansed)
-	assert(azaramRun.cleansed == consumed and not floorItems[key(position)])
+do
+	assert(GraveDanger.startAzaram())
+	local azaramRun = GraveDanger.room("lord azaram")
+	local azaram = Monster(azaramRun.boss)
+	assert(azaram.events.GraveDangerAzaramHealth and azaram.events.GraveDangerAzaramPrepareDeath)
+	local bodyHit = registered.GraveDangerAzaramHealth.onHealthChange
+	local prepareBodyDeath = registered.GraveDangerAzaramPrepareDeath.onPrepareDeath
+	local healSoul = registered.soul_heal.onHealthChange
+	local originlessAzaram = registered.GraveDangerAzaramOriginlessHealth.creatureOnCombat
+
+	local function hitBody(first, second)
+		local firstHit, _, secondHit = bodyHit(azaram, player, first, COMBAT_FIREDAMAGE, second, COMBAT_DEATHDAMAGE)
+		azaram:addHealth(firstHit + secondHit)
+		advance(1)
+	end
+
+	local function heal(amount)
+		local healing = healSoul(azaram, player, amount, COMBAT_HEALING, 0, COMBAT_FIREDAMAGE)
+		azaram:addHealth(healing)
+		advance(1)
+	end
+
+	local function dropCleansedSplinter()
+		local splinter = Monster(next(azaramRun.splinters))
+		local position = splinter:getPosition()
+		kill(splinter)
+		local cleansed = floorItems[key(position)]
+		assert(cleansed and cleansed:getId() == 31160)
+		return cleansed, position
+	end
+
+	advance(60000)
+	assert(azaramRun.phase == "body")
+	hitBody(-13000, -6999)
+	assert(azaramRun.phase == "body" and azaram.health == 80001)
+	scaledSoulHealth = 0
+	hitBody(0, -1)
+	assert(azaramRun.phase == "soul" and azaram.name == "Azaram's Soul" and azaram.health == 1)
+	primary, secondary = reflectedHit(azaram, -10, COMBAT_DEATHDAMAGE)
+	assert(primary == 0 and secondary == 0 and azaram.health == 1)
+	primary, secondary = reflectedHit(azaram, 50, COMBAT_HEALING)
+	assert(primary == 0 and secondary == 50)
+	local ordinaryHit = {
+		origin = ORIGIN_MELEE,
+		primary = { value = -1, type = COMBAT_FIREDAMAGE },
+		secondary = { value = -7, type = COMBAT_DEATHDAMAGE },
+	}
+	originlessCombat.creatureOnCombat(player, azaram, ordinaryHit)
+	assert(ordinaryHit.primary.value == -1 and ordinaryHit.secondary.value == -7)
+	local prepareSoulDeath = registered.GraveDangerSoulPrepareDeath.onPrepareDeath
+	assert(not prepareSoulDeath(azaram, player, 1))
+	primary, _, secondary = healSoul(azaram, player, -100, COMBAT_FIREDAMAGE, -500, COMBAT_DEATHDAMAGE)
+	assert(primary == 0 and secondary == 0)
+	soulCleanse.onStepIn(azaram, { getCustomAttribute = function() return -1 end })
+	assert(azaram.health == 1)
+
+	dropCleansedSplinter()
+	heal(19999)
+	assert(azaramRun.phase == "soul" and azaram.health == 20000)
+	heal(1)
+	assert(azaramRun.phase == "body" and azaram.health == 80000 and azaram:getMaxHealth() == 100000)
+	assert(not next(azaramRun.splinters) and not next(floorItems))
+
+	hitBody(-29999, 0)
+	assert(azaramRun.phase == "body" and azaram.health == 50001)
+	local reflection = {
+		origin = ORIGIN_NONE,
+		primary = { value = -1, type = COMBAT_NEUTRALDAMAGE },
+		secondary = { value = 0, type = COMBAT_FIREDAMAGE },
+	}
+	originlessAzaram(player, azaram, reflection)
+	azaram:addHealth(reflection.primary.value)
+	advance(1)
+	assert(azaramRun.phase == "soul" and azaram.health == 1)
+	heal(49999)
+	assert(azaramRun.phase == "soul" and azaram.health == 50000)
+	local originlessHeal = {
+		origin = ORIGIN_NONE,
+		primary = { value = 1, type = COMBAT_HEALING },
+		secondary = { value = 0, type = COMBAT_FIREDAMAGE },
+	}
+	originlessAzaram(player, azaram, originlessHeal)
+	azaram:addHealth(originlessHeal.primary.value)
+	advance(1)
+	assert(azaramRun.phase == "body" and azaram.health == 50000)
+
+	hitBody(-29999, 0)
+	assert(azaramRun.phase == "body" and azaram.health == 20001)
+	-- A lethal hit is cancelled and still starts the last required soul phase.
+	assert(not prepareBodyDeath(azaram, player, 20001))
+	assert(not prepareBodyDeath(azaram, player, 20001))
+	advance(1)
+	assert(azaramRun.phase == "soul" and azaram.health == 1)
+	registered.GraveDangerAzaramDeath.onDeath(azaram)
+	assert(player:getStorageValue(storage.Bosses.LordAzaram.Killed) < 1)
+	for consumed = 1, 3 do
+		local cleansed, position = dropCleansedSplinter()
+		soulCleanse.onStepIn(player, cleansed)
+		soulCleanse.onStepIn(Monster(next(azaramRun.splinters)), cleansed)
+		assert(floorItems[key(position)] == cleansed)
+		azaram:teleportTo(position)
+		soulCleanse.onStepIn(azaram, cleansed)
+		soulCleanse.onStepIn(azaram, cleansed)
+		assert(azaram.health == math.min(scaledSoulMaxHealth, 1 + consumed * math.ceil(scaledSoulMaxHealth / 3)))
+		assert(not floorItems[key(position)])
+		advance(1)
+		if consumed < 3 then
+			assert(azaramRun.phase == "soul")
+		end
+	end
+	assert(azaramRun.phase == "body" and azaram.health == 20000)
+	assert(reflectedHit(azaram) == -1)
+	assert(prepareSoulDeath(azaram, player, 20000) and prepareBodyDeath(azaram, player, 20000))
+	assert(not next(floorItems))
+	hitBody(-10000, 0)
+	advance(60000)
+	assert(azaramRun.phase == "body" and azaram.health == 10000)
+	kill(azaram, "GraveDangerAzaramDeath")
+	assert(player:getStorageValue(storage.Bosses.LordAzaram.Killed) == 1)
+
+	assert(GraveDanger.startAzaram())
+	local replaced = GraveDanger.room("lord azaram")
+	local oldAzaram = Monster(replaced.boss)
+	bodyHit(oldAzaram, player, -20000, COMBAT_FIREDAMAGE, 0, COMBAT_DEATHDAMAGE)
+	oldAzaram:setHealth(80000)
+	local stale = assert(queued[nextEvent])
+	assert(GraveDanger.startAzaram())
+	azaramRun = GraveDanger.room("lord azaram")
+	azaram = Monster(azaramRun.boss)
+	stale.callback(unpack(stale.args))
+	assert(azaramRun.phase == "body" and not next(azaramRun.splinters))
+	blocked = "Tainted Soul Splinter"
+	hitBody(-20000, 0)
+	blocked = nil
+	assert(not GraveDanger.room("lord azaram") and not next(created) and not next(floorItems))
 end
-assert(azaramRun.phase == "body" and azaram.health == 85000)
-assert(reflectedHit(azaram) == -1)
-assert(soulPrepareDeath.onPrepareDeath(azaram, player, 85000))
-assert(not next(floorItems))
-kill(azaram, "GraveDangerAzaramDeath")
-assert(player:getStorageValue(storage.Bosses.LordAzaram.Killed) == 1)
 
 COMBAT_AGONYDAMAGE = 8
 local scarlettRoom = GraveDanger.startRoom("scarlett etzel")

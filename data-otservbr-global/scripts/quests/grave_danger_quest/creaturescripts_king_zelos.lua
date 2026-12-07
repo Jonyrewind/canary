@@ -14,6 +14,14 @@ local liches = {
 local fetterPositions = { Position(33460, 31562, 13), Position(33466, 31562, 13) }
 local shardPositions = { Position(33462, 31528, 13), Position(33464, 31528, 13), Position(33462, 31530, 13), Position(33464, 31530, 13) }
 local soldierPositions = { Position(33440, 31544, 13), Position(33446, 31544, 13), Position(33443, 31549, 13) }
+local redKnightAdds = {
+	{ name = "Vampiric Blood", position = Position(33420, 31559, 13) },
+	{ name = "Vampiric Blood", position = Position(33426, 31565, 13) },
+	{ name = "Vampiric Blood", position = Position(33420, 31565, 13) },
+	{ name = "Risen Soldier", position = Position(33421, 31563, 13) },
+	{ name = "Risen Soldier", position = Position(33426, 31559, 13) },
+	{ name = "Risen Soldier", position = Position(33425, 31564, 13) },
+}
 
 local function spawnLich(run, key)
 	local lich = liches[key]
@@ -81,13 +89,15 @@ local function startRitual()
 			return false
 		end
 	end
-	if not shieldRewar(run)
-		or not spawnAdd(run, "Vampiric Blood", Position(33420, 31559, 13), "red")
-		or not spawnAdd(run, "Vampiric Blood", Position(33426, 31565, 13), "red")
-		or not spawnAdd(run, "Risen Soldier", Position(33421, 31563, 13), "red")
-		or not spawnAdd(run, "Risen Soldier", Position(33465, 31563, 13), "rewar") then
+	if not shieldRewar(run) or not spawnAdd(run, "Risen Soldier", Position(33465, 31563, 13), "rewar") then
 		run:finish()
 		return false
+	end
+	for _, add in ipairs(redKnightAdds) do
+		if not spawnAdd(run, add.name, add.position, "red") then
+			run:finish()
+			return false
+		end
 	end
 	return true
 end

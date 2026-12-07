@@ -1,7 +1,7 @@
 local mType = Game.createMonsterType("The Red Knight")
 local monster = {}
 
-monster.description = "a the red knight"
+monster.description = "the red knight"
 monster.experience = 0
 monster.outfit = {
 	lookType = 1223,
@@ -16,7 +16,7 @@ monster.outfit = {
 monster.health = 250000
 monster.maxHealth = 250000
 monster.race = "venom"
-monster.corpse = 36434
+monster.corpse = 31599
 monster.speed = 250
 monster.manaCost = 0
 

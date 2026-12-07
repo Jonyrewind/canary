@@ -481,6 +481,12 @@ TeleportUnique = {
 		destination = { x = 33462, y = 31548, z = 13 },
 		effect = CONST_ME_TELEPORT,
 	},
+	[39030] = {
+		itemId = 22761,
+		itemPos = { x = 33463, y = 31550, z = 13 },
+		destination = { x = 33462, y = 31555, z = 13 },
+		effect = CONST_ME_TELEPORT,
+	},
 	[39012] = {
 		itemId = 22761,
 		itemPos = { x = 33454, y = 31562, z = 13 },

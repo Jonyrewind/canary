@@ -1,6 +1,11 @@
 local name = "lord azaram"
 local center = Position(33424, 31472, 13)
 local splinterId = 31160
+local soulPhases = {
+	{ body = 80, soul = 20 },
+	{ body = 50, soul = 50 },
+	{ body = 20, soul = 100 },
+}
 local splinterSpawns = {
 	Position(33422, 31470, 13),
 	Position(33427, 31470, 13),
@@ -24,13 +29,8 @@ local function removeSplinters(run)
 	run.cleansedTiles = {}
 end
 
-local function beginSoulPhase(run)
-	local boss = run:monster(run.boss)
-	if not boss then
-		return
-	end
-	run.bodyHealth, run.bodyMaxHealth = boss:getHealth(), boss:getMaxHealth()
-	run.cleansed = 0
+local function beginSoulPhase(run, boss, bodyHealth, soulPercent)
+	run.bodyHealth, run.bodyMaxHealth = bodyHealth, boss:getMaxHealth()
 	run.phase = "soul"
 	run:setDamageImmune(boss, true)
 	boss:teleportTo(center)
@@ -46,21 +46,52 @@ local function beginSoulPhase(run)
 		run.splinters[splinter:getId()] = true
 		splinter:registerEvent("GraveDangerSplinterDeath")
 	end
-	run.zone:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Lure Azaram's Soul over three cleansed soul splinters to bring him back.")
+	run.zone:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("Heal Azaram's Soul to %d%% to bring him back. Cleansed soul splinters can help heal him.", soulPercent))
 end
 
-local function restoreAzaram(run)
-	local boss = run:monster(run.boss)
-	if not boss or run.phase ~= "soul" then
-		return
-	end
+local function restoreAzaram(run, boss)
+	run.soulPhase = run.soulPhase + 1
 	run.phase = "body"
-	run:setDamageImmune(boss, false)
 	removeSplinters(run)
 	boss:setType("Lord Azaram", true)
 	boss:setMaxHealth(run.bodyMaxHealth)
 	boss:setHealth(run.bodyHealth)
-	run:after(30000, beginSoulPhase)
+	run:setDamageImmune(boss, false)
+end
+
+local function azaramRun(creature)
+	local run = GraveDanger.room(name, creature)
+	if run and run.boss == creature:getId() then
+		return run
+	end
+end
+
+local function queueHealthCheck(run)
+	if run.healthCheckPending or not soulPhases[run.soulPhase] then
+		return
+	end
+	run.healthCheckPending = true
+	-- Read the applied health after combat, including any damage or healing modifiers.
+	run:after(1, function(active)
+		active.healthCheckPending = nil
+		local boss = active:monster(active.boss)
+		if not boss then
+			return
+		end
+		local phase = soulPhases[active.soulPhase]
+		if active.phase == "soul" then
+			local target = math.ceil(boss:getMaxHealth() * phase.soul / 100)
+			if boss:getHealth() >= target then
+				restoreAzaram(active, boss)
+			end
+		else
+			local target = math.max(1, math.floor(boss:getMaxHealth() * phase.body / 100))
+			if active.lethalHit or boss:getHealth() <= target then
+				active.lethalHit = nil
+				beginSoulPhase(active, boss, target, phase.soul)
+			end
+		end
+	end)
 end
 
 function GraveDanger.startAzaram()
@@ -74,10 +105,53 @@ function GraveDanger.startAzaram()
 	end
 	run.boss = boss:getId()
 	run.phase = "body"
+	run.soulPhase = 1
 	boss:registerEvent("BossLeverOnDeath")
-	run:after(30000, beginSoulPhase)
+	boss:registerEvent("GraveDangerAzaramHealth")
+	boss:registerEvent("GraveDangerAzaramPrepareDeath")
 	return true
 end
+
+local bodyHealth = CreatureEvent("GraveDangerAzaramHealth")
+function bodyHealth.onHealthChange(creature, attacker, primary, primaryType, secondary, secondaryType)
+	local run = azaramRun(creature)
+	if run and run.phase == "body" and GraveDanger.hitDamage(primary, primaryType, secondary, secondaryType) > 0 then
+		queueHealthCheck(run)
+	end
+	return primary, primaryType, secondary, secondaryType
+end
+bodyHealth:register()
+
+local bodyDeath = CreatureEvent("GraveDangerAzaramPrepareDeath")
+function bodyDeath.onPrepareDeath(creature)
+	local run = azaramRun(creature)
+	if not run or not soulPhases[run.soulPhase] then
+		return true
+	end
+	if run.phase == "body" then
+		run.lethalHit = true
+		queueHealthCheck(run)
+	end
+	return false
+end
+bodyDeath:register()
+
+local originlessHealth = EventCallback("GraveDangerAzaramOriginlessHealth")
+function originlessHealth.creatureOnCombat(caster, target, damage)
+	if damage.origin ~= ORIGIN_NONE or not target then
+		return
+	end
+	local run = azaramRun(target)
+	if not run then
+		return
+	end
+	if run.phase == "body" and GraveDanger.hitDamage(damage.primary.value, damage.primary.type, damage.secondary.value, damage.secondary.type) > 0 then
+		queueHealthCheck(run)
+	elseif run.phase == "soul" and damage.primary.type == COMBAT_HEALING and damage.primary.value > 0 then
+		queueHealthCheck(run)
+	end
+end
+originlessHealth:register()
 
 local splinterDeath = CreatureEvent("GraveDangerSplinterDeath")
 function splinterDeath.onDeath(creature)
@@ -99,36 +173,29 @@ end
 splinterDeath:register()
 
 function GraveDanger.cleanseAzaram(creature, item)
-	local run = GraveDanger.room(name, creature)
-	if not run or run.phase ~= "soul" or creature:getId() ~= run.boss or item:getCustomAttribute("grave-danger-run") ~= run.number then
+	local run = azaramRun(creature)
+	if not run or run.phase ~= "soul" or item:getCustomAttribute("grave-danger-run") ~= run.number then
 		return
 	end
 	if not item:remove() then
 		return
 	end
-	run.cleansed = run.cleansed + 1
 	creature:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
-	if run.cleansed == 3 then
-		restoreAzaram(run)
-	else
-		creature:addHealth(math.floor(creature:getMaxHealth() / 3))
-	end
+	creature:addHealth(math.ceil(creature:getMaxHealth() / 3))
+	queueHealthCheck(run)
 end
 
 local soulHealth = CreatureEvent("soul_heal")
 function soulHealth.onHealthChange(creature, attacker, primary, primaryType, secondary, secondaryType)
-	local run = GraveDanger.room(name, creature)
-	if not run then
+	local run = azaramRun(creature)
+	if not run or run.phase ~= "soul" then
 		return primary, primaryType, secondary, secondaryType
 	end
 	if primaryType ~= COMBAT_HEALING then
 		return 0, primaryType, 0, secondaryType
 	end
-	-- A fully healed soul still needs the splinters on later cycles.
-	run.healingCycles = run.healingCycles or 0
-	if run.healingCycles < 2 and attacker and attacker:isPlayer() and creature:getHealth() + primary >= creature:getMaxHealth() then
-		run.healingCycles = run.healingCycles + 1
-		run:after(1, restoreAzaram)
+	if primary > 0 then
+		queueHealthCheck(run)
 	end
 	return primary, primaryType, secondary, secondaryType
 end
@@ -136,8 +203,8 @@ soulHealth:register()
 
 local azaramDeath = CreatureEvent("GraveDangerAzaramDeath")
 function azaramDeath.onDeath(creature)
-	local run = GraveDanger.room(name, creature)
-	if run and run.boss == creature:getId() and run.phase == "body" then
+	local run = azaramRun(creature)
+	if run and run.phase == "body" and not soulPhases[run.soulPhase] then
 		GraveDanger.awardBoss(run, creature, "LordAzaram", "Ghostlands")
 		run:finish()
 	end
