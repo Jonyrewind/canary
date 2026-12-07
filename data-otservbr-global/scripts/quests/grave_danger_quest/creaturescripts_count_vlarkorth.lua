@@ -38,6 +38,7 @@ local function summonClones(run)
 		end
 	end
 	if run.pending > 0 then
+		run:setDamageImmune(boss, true)
 		boss:say("Face your own darkness!", TALKTYPE_MONSTER_SAY)
 	else
 		run:after(30000, summonClones)
@@ -126,6 +127,7 @@ function GraveDanger.useDarkRemains(player, item, target)
 	target:say("The magic shield of protection is weakened!", TALKTYPE_MONSTER_SAY)
 	target:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 	if run.pending == 0 then
+		run:setDamageImmune(target, false)
 		run:after(30000, summonClones)
 	end
 	return true

@@ -9,11 +9,14 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Prefer enforceable safeguards—types, helpers, static checks, architecture docs, or focused tests—especially for lifetime, arithmetic, identity, ownership, bounds, and cancellation escapes.
 - In Lua tile-item scans, treat a missing `Tile:getItems()` result as empty and pass item IDs to `ItemType`. Validate ground-only tiles and tiles with blocking items.
 - For a fixed map interaction authorized by its coordinates, verify the expected object on that server tile when clients can select layered decorations. Validate a decoration on the correct tile and the absence of the object.
+- Check the bundled map flags when migrating monster spawns. Preserve forced placement for monsters staged on protection-zone tiles and validate entry through the registered lever.
 
 ## Combat, Currency, and Catalog Validation
 
 - Combat transformations must read and write the matching damage component; never use a primary amount to calculate a secondary result or overwrite an already computed primary result. Validate unequal components, secondary-only effects, and both components together.
 - In Lua health-change callbacks, convert signed hit values to positive damage before comparing against a phase threshold. Return zero damage for invulnerable phases, and validate both damage components and healing through the registered event.
+- Scripted phase immunity must cover originless combat, which skips health-change events. Validate reflected neutral damage during and after the protected phase.
+- When a scripted monster death replaces the body with a tile mechanic, disable the default corpse with `corpse = 0` and keep normal death events enabled. Validate that only the replacement appears and the intended creature can step onto it.
 - Validate player-entered money as finite, positive, integral, and within the accepted range before monetary bindings or mutations. Exercise rejected values and successful operations; preserve explicitly supported nonnumeric commands such as `all`.
 - Game Store offer IDs must match the advertised registered item, mount, or outfit, and quantity fields must match the purchase handler's `count` or `charges` contract. Validate the real catalog through delivery helpers against the relevant registrations; XML absence alone does not prove an asset-backed item invalid.
 - Hunting Task Point shops must check premium eligibility before charging for premium cosmetics when ownership APIs hide them after premium expires. Validate previously owned rewards after premium lapse and a successful purchase with premium.

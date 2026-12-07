@@ -10,6 +10,10 @@ COMBAT_LIFEDRAIN = 4
 COMBAT_DROWNDAMAGE = 5
 COMBAT_DEATHDAMAGE = 6
 COMBAT_EARTHDAMAGE = 7
+COMBAT_NEUTRALDAMAGE = 9
+COMBAT_UNDEFINEDDAMAGE = 10
+ORIGIN_NONE = 0
+ORIGIN_MELEE = 1
 
 local storage = Storage.Quest.U12_20.GraveDanger
 local registered = {}
@@ -23,7 +27,7 @@ local scriptObject = {
 	words = function() end,
 	id = function() end,
 	aid = function() end,
-	position = function() end,
+	position = function(self, position) self.registeredPosition = position end,
 	needDirection = function() end,
 	needTarget = function() end,
 	needLearn = function() end,
@@ -34,6 +38,7 @@ function CreatureEvent(name)
 	registered[name] = event
 	return event
 end
+EventCallback = CreatureEvent
 function MoveEvent()
 	lastMovement = setmetatable({}, { __index = scriptObject })
 	return lastMovement
@@ -58,13 +63,23 @@ local posMeta = {
 	end,
 }
 function Position(x, y, z)
+	if type(x) == "table" then
+		x, y, z = x.x, x.y, x.z
+	end
 	return setmetatable({ x = x, y = y, z = z }, posMeta)
 end
 local tiles = {}
 local floorItems = {}
+local player
+local padGround = {
+	getActionId = function() return 0 end,
+	getUniqueId = function() return 0 end,
+}
 local function key(position) return position.x .. "/" .. position.y .. "/" .. position.z end
 function Tile(position)
 	return {
+		getBottomCreature = function() return player.location == position and player or nil end,
+		getGround = function() return padGround end,
 		isWalkable = function() return true end,
 		getItemById = function(_, id)
 			return floorItems[key(position)] and floorItems[key(position)].id == id and floorItems[key(position)] or tiles[key(position)] == id and { itemid = id } or nil
@@ -76,7 +91,7 @@ function Tile(position)
 	}
 end
 
-local player = { data = {}, location = Position(33443, 31541, 13) }
+player = { data = {}, location = Position(33443, 31541, 13) }
 function player:getId() return 1 end
 function player:getGuid() return 100 end
 function player:isPlayer() return true end
@@ -139,7 +154,10 @@ end
 
 local created = {}
 local blocked
+local nictrosAlcove = Position(33427, 31428, 13)
+local baelocAlcove = Position(33422, 31428, 13)
 local nextId = 100
+local scaledSoulHealth = 1
 local monsterMethods = {
 	isMonster = function() return true end,
 	getStorageValue = function(self, key) return self.storage[key] end,
@@ -152,7 +170,7 @@ local monsterMethods = {
 	teleportTo = function(self, position) self.position = position end,
 	setType = function(self, name, restore)
 		self.name = name
-		if restore then self.health = name == "Azaram's Soul" and 1 or self:getMaxHealth() end
+		if restore then self.health = name == "Azaram's Soul" and scaledSoulHealth or self:getMaxHealth() end
 	end,
 	setMoveLocked = function(self, locked) self.locked = locked end,
 	getDeath = function(self) return self.event end,
@@ -186,12 +204,21 @@ Game = {
 		function item:getId() return self.id end
 		function item:setCustomAttribute(attribute, value) self.data[attribute] = value end
 		function item:getCustomAttribute(attribute) return self.data[attribute] end
-		function item:remove() floorItems[key(position)] = nil return true end
+		function item:remove()
+			local positionKey = key(position)
+			if floorItems[positionKey] ~= self then
+				return false
+			end
+			floorItems[positionKey] = nil
+			return true
+		end
 		floorItems[key(position)] = item
 		return item
 	end,
-	createMonster = function(name, position)
-		if blocked == name then
+	createMonster = function(name, position, _, force)
+		-- The bundled map marks both staging tiles as protection zones.
+		local protectedTile = position == nictrosAlcove or position == baelocAlcove
+		if blocked == name or (protectedTile and not force) then
 			return nil
 		end
 		nextId = nextId + 1
@@ -219,11 +246,26 @@ end
 
 dofile(questRoot .. "creaturescripts_king_zelos.lua")
 local cleanse = lastMovement
+dofile(questRoot .. "creaturescripts_grave_danger_damage.lua")
+local originlessCombat = registered.GraveDangerOriginlessCombat
+
+local function reflectedHit(target, secondary, secondaryType)
+	local damage = {
+		origin = ORIGIN_NONE,
+		primary = { value = -1, type = COMBAT_NEUTRALDAMAGE },
+		secondary = { value = secondary or 0, type = secondaryType or COMBAT_FIREDAMAGE },
+	}
+	originlessCombat.creatureOnCombat(player, target, damage)
+	return damage.primary.value, damage.secondary.value
+end
+
 dofile(questRoot .. "spell_grave_danger_lesser_hex.lua")
 dofile(questRoot .. "actions_grave_sanctify.lua")
 local sanctify, visit = lastAction, lastMovement
 dofile(questRoot .. "creaturescripts_earl_osam.lua")
 dofile(questRoot .. "creaturescripts_lord_azaram.lua")
+dofile(questRoot .. "movements_soul_cleanse.lua")
+local soulCleanse = lastMovement
 dofile(questRoot .. "cobra_bastion/creaturescripts_scarlett.lua")
 dofile(questRoot .. "creaturescripts_sir_baeloc_health.lua")
 
@@ -293,9 +335,11 @@ for id, add in pairs(ritual.adds) do
 	if add.name == "Fetter" then table.insert(fetters, id) end
 end
 local rewar = Monster(ritual.liches.rewar)
+assert(reflectedHit(rewar) == 0)
 local primary, _, secondary = registered.rewar_the_bloody.onHealthChange(rewar, player, -50, COMBAT_FIREDAMAGE, -31, COMBAT_ICEDAMAGE)
 assert(primary == 0 and secondary == 0)
 for _, id in ipairs(fetters) do kill(Monster(id)) end
+assert(reflectedHit(rewar) == -1)
 primary, _, secondary = registered.rewar_the_bloody.onHealthChange(rewar, player, -50, COMBAT_FIREDAMAGE, -31, COMBAT_ICEDAMAGE)
 assert(primary == -50 and secondary == -31)
 kill(rewar)
@@ -340,28 +384,97 @@ kill(king, "GraveDangerZelosDeath")
 assert(player:getStorageValue(storage.Bosses.KingZelos.Killed) == 1)
 assert(not next(created) and not GraveDanger.room("king zelos"))
 
-assert(GraveDanger.startBrothers())
+local mockedBossLevers = BossLever
+local brothersZone = zones["sir nictros"]
+local darashiaPad = Position(33424, 31413, 13)
+local originalLocation = player.location
+local bossCooldown, leverMessage
+local sendTextMessage = player.sendTextMessage
+configKeys = { BOSS_DEFAULT_TIME_TO_DEFEAT = 1, BOSS_DEFAULT_TIME_TO_FIGHT_AGAIN = 2 }
+configManager = { getNumber = function(key) return key == configKeys.BOSS_DEFAULT_TIME_TO_DEFEAT and 1200 or 72000 end }
+ACCOUNT_TYPE_GAMEMASTER, GROUP_TYPE_GOD = 3, 6
+function toKey(name) return name:lower():gsub(" ", "-"):gsub("%s+", "") end
+function Zone(name)
+	assert(name == "boss.sir-nictros")
+	return brothersZone
+end
+function ZoneEvent()
+	return { register = function() end }
+end
+function MonsterType(name)
+	assert(name == "sir nictros")
+	return { name = function() return "Sir Nictros" end }
+end
+function brothersZone:addArea() end
+function brothersZone:blockFamiliars() end
+function brothersZone:setRemoveDestination() end
+function brothersZone:countPlayers() return self.occupied and 1 or 0 end
+function brothersZone:removeMonsters() assert(not next(created)) end
+function player:teleportTo(position) self.location = position end
+function player:getAccountType() return 1 end
+function player:getLevel() return 250 end
+function player:getGroup() return { getId = function() return 1 end } end
+function player:getBossCooldown() return bossCooldown or 0 end
+function player:setBossCooldown(name, time)
+	assert(name == "sir nictros")
+	bossCooldown = time
+end
+function player:sendTextMessage(_, message) leverMessage = message end
+dofile("data/libs/functions/lever.lua")
+dofile("data/libs/functions/boss_lever.lua")
+dofile(questRoot .. "actions_baeloc_nictros.lua")
+local brothersLeverAction = lastAction
+assert(brothersLeverAction.registeredPosition == Position(33423, 31413, 13))
+
+player.location = darashiaPad
+brothersZone.occupied = true
+brothersLeverAction.onUse(player)
+assert(leverMessage and leverMessage:find("Sir Nictros", 1, true))
+brothersZone.occupied = false
+blocked = "Sir Baeloc"
+local idBeforeFailedStart = nextId
+brothersLeverAction.onUse(player)
+assert(nextId == idBeforeFailedStart + 1)
+assert(not next(created) and not GraveDanger.room("sir nictros"))
+assert(player.location == darashiaPad and not bossCooldown)
+
+blocked = nil
+brothersLeverAction.onUse(player)
+assert(player.location == Position(33423, 31448, 13) and bossCooldown > os.time())
 local brothers = GraveDanger.room("sir nictros")
 local nictros, baeloc = Monster(brothers.nictros), Monster(brothers.baeloc)
+assert(nictros.position == nictrosAlcove and baeloc.position == baelocAlcove)
+assert(nictros.locked and baeloc.locked)
+assert(reflectedHit(nictros) == 0 and reflectedHit(baeloc) == 0)
 local brotherHealth = registered.GraveDangerBrothersHealth
 primary = brotherHealth.onHealthChange(baeloc, player, -1000, COMBAT_ICEDAMAGE, 0, COMBAT_FIREDAMAGE)
 assert(primary == 0)
 advance(6000)
+assert(nictros.position == Position(33426, 31437, 13) and not nictros.locked and baeloc.locked)
+assert(reflectedHit(nictros) == -1 and reflectedHit(baeloc) == 0)
 primary, _, secondary = brotherHealth.onHealthChange(nictros, player, -52000, COMBAT_FIREDAMAGE, -8000, COMBAT_ICEDAMAGE)
 assert(primary + secondary <= 0 and primary + secondary >= -40000 and brothers.phase == "baeloc")
+assert(reflectedHit(nictros) == 0 and reflectedHit(baeloc) == -1)
 primary = brotherHealth.onHealthChange(baeloc, player, -50000, COMBAT_FIREDAMAGE, 0, COMBAT_ICEDAMAGE)
 assert(primary == -40000 and brothers.phase == "both")
+assert(reflectedHit(nictros) == -1 and reflectedHit(baeloc) == -1)
 kill(baeloc)
 assert(player:getStorageValue(storage.Graves.Darashia) < 1)
 kill(nictros)
 assert(player:getStorageValue(storage.Graves.Darashia) == 1)
-assert(BossLever["sir nictros"].exitDelay == 60)
+local brothersLever = BossLever["sir nictros"]
+assert(queued[brothersLever.timeoutEvent].at == time + 60000)
+stopEvent(brothersLever.timeoutEvent)
+BossLever = mockedBossLevers
+player.location = originalLocation
+player.sendTextMessage = sendTextMessage
 
 assert(GraveDanger.startOsam())
 local osamRun = GraveDanger.room("earl osam")
 local osam = Monster(osamRun.boss)
 advance(30000)
 assert(osamRun.channeling and osam.locked)
+assert(reflectedHit(osam) == 0)
 primary, _, secondary = registered.earl_osam_transform.onHealthChange(osam, player, 0, COMBAT_FIREDAMAGE, -10, COMBAT_ICEDAMAGE)
 assert(primary == 0 and secondary == 0)
 local sphereIds = {}
@@ -371,24 +484,69 @@ for index = 2, 4 do kill(Monster(sphereIds[index]), "sphere_death") end
 osam.health = 1000
 advance(16000)
 assert(osam.health == 81000 and not osamRun.channeling and not osam.locked)
+assert(reflectedHit(osam) == -1)
 GraveDanger.endRoom("earl osam")
+
+local monsterDefinitions = {}
+function Game.createMonsterType(name)
+	return { register = function(_, definition) monsterDefinitions[name] = definition end }
+end
+dofile(dataRoot .. "monster/quests/grave_danger/azarams_soul.lua")
+dofile(dataRoot .. "monster/quests/grave_danger/tainted_soul_splinter.lua")
+assert(monsterDefinitions["Azaram's Soul"].flags.targetDistance == 1)
+local soulElements = {}
+for _, element in ipairs(monsterDefinitions["Azaram's Soul"].elements) do
+	if element.type then
+		soulElements[element.type] = element.percent
+	end
+end
+assert(soulElements[COMBAT_NEUTRALDAMAGE] == 100)
+assert(soulElements[COMBAT_UNDEFINEDDAMAGE] == 100)
+assert(monsterDefinitions["Azaram's Soul"].events[2] == "GraveDangerSoulPrepareDeath")
+assert(monsterDefinitions["Tainted Soul Splinter"].flags.targetDistance == 1)
+assert(monsterDefinitions["Tainted Soul Splinter"].corpse == 0)
 
 assert(GraveDanger.startAzaram())
 local azaramRun = GraveDanger.room("lord azaram")
 local azaram = Monster(azaramRun.boss)
 azaram.health = 85000
+scaledSoulHealth = 0
 advance(30000)
-assert(azaramRun.phase == "soul" and azaram.name == "Azaram's Soul")
+assert(azaramRun.phase == "soul" and azaram.name == "Azaram's Soul" and azaram.health == 1)
+primary, secondary = reflectedHit(azaram, -10, COMBAT_DEATHDAMAGE)
+assert(primary == 0 and secondary == 0 and azaram.health == 1)
+primary, secondary = reflectedHit(azaram, 50, COMBAT_HEALING)
+assert(primary == 0 and secondary == 50)
+local ordinaryHit = {
+	origin = ORIGIN_MELEE,
+	primary = { value = -1, type = COMBAT_FIREDAMAGE },
+	secondary = { value = -7, type = COMBAT_DEATHDAMAGE },
+}
+originlessCombat.creatureOnCombat(player, azaram, ordinaryHit)
+assert(ordinaryHit.primary.value == -1 and ordinaryHit.secondary.value == -7)
+local soulPrepareDeath = registered.GraveDangerSoulPrepareDeath
+assert(not soulPrepareDeath.onPrepareDeath(azaram, player, 1))
 primary, _, secondary = registered.soul_heal.onHealthChange(azaram, player, -100, COMBAT_FIREDAMAGE, -500, COMBAT_DEATHDAMAGE)
 assert(primary == 0 and secondary == 0)
-GraveDanger.cleanseAzaram(azaram, { getCustomAttribute = function() return -1 end })
+soulCleanse.onStepIn(azaram, { getCustomAttribute = function() return -1 end })
 assert(azaramRun.cleansed == 0)
-for _ = 1, 3 do
+for consumed = 1, 3 do
 	local splinter = Monster(next(azaramRun.splinters))
+	local position = splinter:getPosition()
 	kill(splinter)
-	GraveDanger.cleanseAzaram(azaram, floorItems[key(splinter:getPosition())])
+	local cleansed = floorItems[key(position)]
+	assert(cleansed and cleansed:getId() == 31160)
+	soulCleanse.onStepIn(player, cleansed)
+	soulCleanse.onStepIn(Monster(next(azaramRun.splinters)), cleansed)
+	assert(floorItems[key(position)] == cleansed)
+	azaram:teleportTo(position)
+	soulCleanse.onStepIn(azaram, cleansed)
+	soulCleanse.onStepIn(azaram, cleansed)
+	assert(azaramRun.cleansed == consumed and not floorItems[key(position)])
 end
 assert(azaramRun.phase == "body" and azaram.health == 85000)
+assert(reflectedHit(azaram) == -1)
+assert(soulPrepareDeath.onPrepareDeath(azaram, player, 85000))
 assert(not next(floorItems))
 kill(azaram, "GraveDangerAzaramDeath")
 assert(player:getStorageValue(storage.Bosses.LordAzaram.Killed) == 1)
@@ -418,6 +576,8 @@ end
 local mirrorDamageType
 primary, mirrorDamageType, secondary = scarlettHealth.onHealthChange(scarlett, player, -900, COMBAT_FIREDAMAGE, -20, COMBAT_ICEDAMAGE)
 assert(primary == -7500 and mirrorDamageType == COMBAT_AGONYDAMAGE and secondary == 0 and not scarlettRoom.vulnerable)
+assert(reflectedHit(scarlett) == 0)
 GraveDanger.endRoom("scarlett etzel")
+assert(reflectedHit(scarlett) == -1)
 
 print("Grave Danger encounter tests passed")

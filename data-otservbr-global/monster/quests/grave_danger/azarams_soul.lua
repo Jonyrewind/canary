@@ -23,6 +23,7 @@ monster.maxSummons = 0
 
 monster.events = {
 	"soul_heal",
+	"GraveDangerSoulPrepareDeath",
 }
 
 monster.changeTarget = {
@@ -41,7 +42,7 @@ monster.flags = {
 	canPushItems = true,
 	canPushCreatures = false,
 	staticAttackChance = 95,
-	targetDistance = 0,
+	targetDistance = 1,
 	runHealth = 0,
 	healthHidden = false,
 	isBlockable = false,
@@ -62,6 +63,8 @@ monster.defenses = {
 }
 
 monster.elements = {
+	{ type = COMBAT_NEUTRALDAMAGE, percent = 100 },
+	{ type = COMBAT_UNDEFINEDDAMAGE, percent = 100 },
 	{ type = COMBAT_PHYSICALDAMAGE, percent = 100 },
 	{ type = COMBAT_ENERGYDAMAGE, percent = 100 },
 	{ type = COMBAT_EARTHDAMAGE, percent = 100 },

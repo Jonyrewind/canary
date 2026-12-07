@@ -11,13 +11,15 @@ local function releaseBrother(run, id, x, y, z)
 	if brother then
 		brother:teleportTo(Position(x, y, z))
 		brother:setMoveLocked(false)
+		run:setDamageImmune(brother, false)
 	end
 end
 
 function GraveDanger.startBrothers()
 	local run = GraveDanger.startRoom(name)
-	local nictros = run:spawn("Sir Nictros", nictrosHome)
-	local baeloc = run:spawn("Sir Baeloc", baelocHome)
+	-- Both alcoves are protection zones, which block normal monster placement.
+	local nictros = run:spawn("Sir Nictros", nictrosHome, false, true)
+	local baeloc = run:spawn("Sir Baeloc", baelocHome, false, true)
 	if not nictros or not baeloc then
 		run:finish()
 		return false
@@ -28,6 +30,7 @@ function GraveDanger.startBrothers()
 	nictros:setMoveLocked(true)
 	baeloc:setMoveLocked(true)
 	for _, brother in ipairs({ nictros, baeloc }) do
+		run:setDamageImmune(brother, true)
 		brother:registerEvent("GraveDangerBrothersHealth")
 		brother:registerEvent("GraveDangerBrothersDeath")
 	end
@@ -68,6 +71,7 @@ function healthEvent.onHealthChange(creature, attacker, primary, primaryType, se
 		if nictros then
 			creature:teleportTo(nictrosHome)
 			creature:setMoveLocked(true)
+			run:setDamageImmune(creature, true)
 			releaseBrother(run, run.baeloc, baelocFight.x, baelocFight.y, baelocFight.z)
 		else
 			releaseBrother(run, run.nictros, nictrosFight.x, nictrosFight.y, nictrosFight.z)

@@ -43,6 +43,7 @@ local function shieldRewar(run)
 	end
 	rewar:teleportTo(liches.rewar.position)
 	rewar:setType("Rewar the Bloody Inv")
+	run:setDamageImmune(rewar, true)
 	run.fetters = 0
 	for _, position in ipairs(fetterPositions) do
 		position:sendMagicEffect(CONST_ME_MAGIC_BLUE)
@@ -115,6 +116,7 @@ local function clearObjective(run, key)
 	end
 	run.king = king:getId()
 	run.damageMultiplier = 1 - math.min(1, math.max(0, (os.time() - run.started) / ritualLimit))
+	run:setDamageImmune(king, run.damageMultiplier == 0)
 	king:registerEvent("BossLeverOnDeath")
 	for _, position in ipairs(soldierPositions) do
 		spawnAdd(run, "Risen Soldier", position, "king")
@@ -254,6 +256,7 @@ function addDeath.onDeath(creature)
 		if rewar and run.fetters == 0 then
 			rewar:teleportTo(liches.rewar.position)
 			rewar:setType("Rewar the Bloody")
+			run:setDamageImmune(rewar, false)
 			run:after(18000, repeatRewarShield)
 		end
 		return true

@@ -17,6 +17,7 @@ local function endChannel(run)
 	end
 	run.spheres = {}
 	run.channeling = false
+	run:setDamageImmune(boss, false)
 	boss:setType("Earl Osam")
 	boss:setMoveLocked(false)
 
@@ -72,6 +73,7 @@ nextChannel = function(run)
 	boss:setType("Channeling Earl Osam")
 	boss:setMoveLocked(true)
 	run.channeling = true
+	run:setDamageImmune(boss, true)
 	run.channel = run.channel + 1
 	for _, position in ipairs(sphereSpots) do
 		local sphere = run:spawn("Magical Sphere", position, false, true)

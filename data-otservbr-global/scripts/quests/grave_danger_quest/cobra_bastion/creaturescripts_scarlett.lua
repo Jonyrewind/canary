@@ -49,6 +49,7 @@ function health.onHealthChange(creature, attacker, primary, primaryType, seconda
 	end
 
 	run.vulnerable = false
+	run:setDamageImmune(creature, true)
 	creature:setMoveLocked(false)
 	shatterMirrors(position)
 	position:sendMagicEffect(CONST_ME_GROUNDSHAKER)

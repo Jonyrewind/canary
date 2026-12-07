@@ -32,8 +32,11 @@ local function beginSoulPhase(run)
 	run.bodyHealth, run.bodyMaxHealth = boss:getHealth(), boss:getMaxHealth()
 	run.cleansed = 0
 	run.phase = "soul"
+	run:setDamageImmune(boss, true)
 	boss:teleportTo(center)
 	boss:setType("Azaram's Soul", true)
+	boss:setHealth(math.max(1, boss:getHealth()))
+	boss:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
 	for _, position in ipairs(splinterSpawns) do
 		local splinter = run:spawn("Tainted Soul Splinter", position, true)
 		if not splinter then
@@ -43,6 +46,7 @@ local function beginSoulPhase(run)
 		run.splinters[splinter:getId()] = true
 		splinter:registerEvent("GraveDangerSplinterDeath")
 	end
+	run.zone:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Lure Azaram's Soul over three cleansed soul splinters to bring him back.")
 end
 
 local function restoreAzaram(run)
@@ -51,6 +55,7 @@ local function restoreAzaram(run)
 		return
 	end
 	run.phase = "body"
+	run:setDamageImmune(boss, false)
 	removeSplinters(run)
 	boss:setType("Lord Azaram", true)
 	boss:setMaxHealth(run.bodyMaxHealth)
@@ -98,7 +103,9 @@ function GraveDanger.cleanseAzaram(creature, item)
 	if not run or run.phase ~= "soul" or creature:getId() ~= run.boss or item:getCustomAttribute("grave-danger-run") ~= run.number then
 		return
 	end
-	item:remove()
+	if not item:remove() then
+		return
+	end
 	run.cleansed = run.cleansed + 1
 	creature:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
 	if run.cleansed == 3 then

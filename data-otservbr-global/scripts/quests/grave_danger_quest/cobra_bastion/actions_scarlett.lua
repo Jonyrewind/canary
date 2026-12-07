@@ -64,6 +64,7 @@ local config = {
 				return false
 			end
 			run.boss = scarlett:getId()
+			run:setDamageImmune(scarlett, true)
 			run.window = 0
 			scarlett:registerEvent("BossLeverOnDeath")
 			return true
@@ -96,6 +97,7 @@ local function closeWindow(run, window)
 	local scarlett = run:monster(run.boss)
 	if scarlett and run.window == window then
 		run.vulnerable = false
+		run:setDamageImmune(scarlett, true)
 		scarlett:setMoveLocked(false)
 	end
 end
@@ -146,6 +148,7 @@ function scarlettAction.onUse(player, item)
 
 	run.window = run.window + 1
 	run.vulnerable = true
+	run:setDamageImmune(scarlett, false)
 	scarlett:setMoveLocked(true)
 	scarlett:say("Galthen... is that you?", TALKTYPE_MONSTER_SAY)
 	position:sendMagicEffect(CONST_ME_THUNDER)

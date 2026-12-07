@@ -85,6 +85,7 @@ function GraveDanger.lesserHex(player)
 end
 
 local rooms = {}
+local damageImmune = {}
 local runNumber = 0
 local runStorage = "grave-danger-run"
 local Room = {}
@@ -149,8 +150,28 @@ function Room:spawn(name, position, extended, force)
 	return monster
 end
 
+function GraveDanger.isDamageImmune(creature)
+	if not creature:isMonster() then
+		return false
+	end
+	local run = damageImmune[creature:getId()]
+	return run ~= nil and rooms[run.name] == run and run:owns(creature)
+end
+
+function Room:setDamageImmune(creature, immune)
+	local id = creature:getId()
+	if immune then
+		damageImmune[id] = self
+	elseif damageImmune[id] == self then
+		damageImmune[id] = nil
+	end
+end
+
 function Room:forget(id)
 	self.creatures[id] = nil
+	if damageImmune[id] == self then
+		damageImmune[id] = nil
+	end
 	local values = monsterStorage and monsterStorage[id]
 	if values and values[runStorage] == self.number then
 		values[runStorage] = nil
