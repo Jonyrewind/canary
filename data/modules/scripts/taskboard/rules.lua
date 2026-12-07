@@ -643,35 +643,43 @@ return function(api)
 		return changed
 	end
 
+	local function tryDoubleBestiaryKill(player, raceId, upgradeLevel)
+		local chance = talismanDoubleBestiaryChance(upgradeLevel)
+		if chance <= 0 or not hasEquippedTalisman(player) or type(player.addBestiaryKill) ~= "function" then
+			return
+		end
+		local entry = api.catalog.get(raceId)
+		if not entry or not MonsterType(raceId) then
+			return
+		end
+		if type(player.isMonsterBestiaryUnlocked) == "function" and player:isMonsterBestiaryUnlocked(raceId) == true then
+			return
+		end
+		if math.random(1, 100) > chance then
+			return
+		end
+		player:addBestiaryKill(entry.name, bestiaryKillAmount(player))
+		if type(player.sendTextMessage) == "function" then
+			player:sendTextMessage(MESSAGE_LOOT, "Your Bounty Talisman's bestiary bonus activated! This kill counted twice.")
+		end
+	end
+
 	function rules.onMonsterKilled(player, raceId, monster)
-		if not api.isEnabled() or not player or tonumber(raceId) == nil or not api.isTaskboardEligible(player) then
+		raceId = api.toFiniteNumber(raceId)
+		if not api.isEnabled() or not player or not raceId or not api.isTaskboardEligible(player) then
 			return
 		end
 		clearPendingFinalLootBonus(player, monster)
 		local state = api.state.ensure(player, false)
 		local activeTask = state.bounty.tasks[1]
-		local bestiaryUnlocked = false
-		if type(player.isMonsterBestiaryUnlocked) == "function" then
-			local checked, unlocked = pcall(player.isMonsterBestiaryUnlocked, player, tonumber(raceId))
-			bestiaryUnlocked = checked and unlocked == true
-		end
-		if not bestiaryUnlocked and activeTask and activeTask.state == api.taskState.selected and activeTask.raceId == tonumber(raceId) and hasEquippedTalisman(player) and type(player.addBestiaryKill) == "function" then
-			local chance = talismanDoubleBestiaryChance(state.upgrades.doubleBestiary)
-			if chance > 0 and math.random(1, 100) <= chance then
-				local entry = api.catalog.get(raceId)
-				if entry then
-					player:addBestiaryKill(entry.name, bestiaryKillAmount(player))
-					if type(player.sendTextMessage) == "function" then
-						player:sendTextMessage(MESSAGE_LOOT, "Your Bounty Talisman's bestiary bonus activated! This kill counted twice.")
-					end
-				end
+		if activeTask and activeTask.state == api.taskState.selected and activeTask.raceId == raceId then
+			tryDoubleBestiaryKill(player, raceId, state.upgrades.doubleBestiary)
+			if activeTask.current < activeTask.required and activeTask.current + 1 >= activeTask.required then
+				preserveFinalLootBonus(player, monster, raceId, state)
 			end
 		end
-		if activeTask and activeTask.state == api.taskState.selected and activeTask.raceId == tonumber(raceId) and activeTask.current < activeTask.required and activeTask.current + 1 >= activeTask.required then
-			preserveFinalLootBonus(player, monster, raceId, state)
-		end
-		local bountyChanged, bountyIconsChanged = rules.updateBountyOnKill(player, state, tonumber(raceId))
-		local weeklyChanged, weeklyIconsChanged = rules.updateWeeklyOnKill(player, state, tonumber(raceId))
+		local bountyChanged, bountyIconsChanged = rules.updateBountyOnKill(player, state, raceId)
+		local weeklyChanged, weeklyIconsChanged = rules.updateWeeklyOnKill(player, state, raceId)
 		api.state.save(player, state)
 		if bountyIconsChanged or weeklyIconsChanged then
 			local iconsChanged = rules.syncCreatureIcons(player, state)

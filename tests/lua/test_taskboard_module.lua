@@ -148,6 +148,14 @@ Game = {
 	end,
 }
 
+function MonsterType(raceId)
+	for _, monsterType in pairs(Game.getMonsterTypes()) do
+		if monsterType:raceId() == raceId then
+			return monsterType
+		end
+	end
+end
+
 local storage = {}
 local player = {
 	client = { version = 1525 },
@@ -389,6 +397,69 @@ test("taskboard kill callback does not depend on a corpse", function()
 
 	api.rules.onMonsterKilled = originalOnMonsterKilled
 	api.onMonsterKilled = originalTaskboardOnMonsterKilled
+	assert_true(succeeded, failure)
+end)
+
+test("taskboard checks bestiary only for a registered talisman target", function()
+	local testStorage = {}
+	local bestiaryChecks = {}
+	local testPlayer = setmetatable({ bestiaryBonusKills = 0 }, { __index = player })
+	function testPlayer:kv()
+		return makeScope(testStorage, "root")
+	end
+	function testPlayer:isMonsterBestiaryUnlocked(raceId)
+		table.insert(bestiaryChecks, raceId)
+		return false
+	end
+	testPlayer.equippedAmmo = {
+		getId = function()
+			return api.config.talisman.itemId
+		end,
+	}
+
+	local state = api.state.ensure(testPlayer, false)
+	state.bounty.tasks = { { raceId = 100, required = 10, current = 0, state = api.taskState.selected } }
+	state.upgrades.doubleBestiary = 1
+	state.weekly.selectionPending = false
+	state.weekly.anyCreature = { required = 10, current = 0, completed = false }
+	state.weekly.kills = { { raceId = 100, required = 10, current = 0, completed = false } }
+	api.state.save(testPlayer, state)
+
+	local function kill(targetType)
+		registeredCallbacks.TaskboardPlayerOnKill.playerOnKill(testPlayer, {
+			getType = function()
+				return targetType
+			end,
+		})
+	end
+
+	local originalMonsterType = MonsterType
+	local originalRandom = math.random
+	local succeeded, failure = pcall(function()
+		kill(monster("Vampiric Blood", 0, 0))
+		MonsterType = function()
+			return nil
+		end
+		kill(Game.getMonsterTypes().alpha)
+		assert_equal(0, #bestiaryChecks)
+		assert_equal(0, testPlayer.bestiaryBonusKills)
+
+		MonsterType = originalMonsterType
+		math.random = function()
+			return 1
+		end
+		kill(Game.getMonsterTypes().alpha)
+		assert_equal(1, #bestiaryChecks)
+		assert_equal(100, bestiaryChecks[1])
+		assert_equal(1, testPlayer.bestiaryBonusKills)
+
+		local saved = api.state.load(testPlayer)
+		assert_equal(3, saved.weekly.anyCreature.current)
+		assert_equal(2, saved.weekly.kills[1].current)
+		assert_equal(2, saved.bounty.tasks[1].current)
+	end)
+	MonsterType = originalMonsterType
+	math.random = originalRandom
 	assert_true(succeeded, failure)
 end)
 
