@@ -9,6 +9,7 @@
 ---@field private requiredLevel number
 ---@field private disabled boolean
 ---@field private onUseExtra function
+---@field private onTimeout function?
 ---@field private _position Position
 ---@field private _uid number
 ---@field private _aid number
@@ -74,6 +75,7 @@ setmetatable(BossLever, {
 			minPlayers = config.minPlayers or 1,
 			playerPositions = config.playerPositions,
 			onUseExtra = config.onUseExtra or function() end,
+			onTimeout = config.onTimeout,
 			exitTeleporter = config.exitTeleporter,
 			exit = config.exit,
 			area = config.specPos,
@@ -254,16 +256,29 @@ function BossLever:onUse(player)
 			encounter:start()
 		end
 		self:setLastEncounterTime(os.time() + self.timeToFightAgain)
-		if self.timeoutEvent then
-			stopEvent(self.timeoutEvent)
-			self.timeoutEvent = nil
-		end
-		self.timeoutEvent = addEvent(function(zn)
-			zn:refresh()
-			zn:removePlayers()
-		end, self.timeToDefeat * 1000, zone)
+		self:scheduleExit(self.timeToDefeat, self.onTimeout)
 	end
 	return true
+end
+
+function BossLever:scheduleExit(delay, beforeExit)
+	if self.timeoutEvent then
+		stopEvent(self.timeoutEvent)
+	end
+	local eventId
+	eventId = addEvent(function()
+		if BossLever[self.name] ~= self or self.timeoutEvent ~= eventId then
+			return
+		end
+		self.timeoutEvent = nil
+		local zone = self:getZone()
+		zone:refresh()
+		if beforeExit then
+			beforeExit()
+		end
+		zone:removePlayers()
+	end, delay * 1000)
+	self.timeoutEvent = eventId
 end
 
 ---@param Zone

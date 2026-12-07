@@ -1,7 +1,7 @@
 local FireWall = MoveEvent()
 
 function FireWall.onStepIn(creature, item, position, fromPosition)
-	if creature:isMonster() then
+	if not creature:isPlayer() then
 		return true
 	end
 
@@ -17,10 +17,10 @@ function FireWall.onStepIn(creature, item, position, fromPosition)
 		if creature:getStorageValue(Storage.Quest.U12_20.GraveDanger.CustodianKilled) >= 1 then
 			creature:setStorageValue(Storage.Quest.U12_20.GraveDanger.FireWall, 1)
 			creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You pass the fire without taking any damage. It's now or never...")
+			creature:teleportTo(Position(position.x + 2, position.y, position.z))
 		else
 			creature:teleportTo(fromPosition)
 		end
-		creature:teleportTo(Position(position.x + 2, position.y, position.z))
 	elseif fromPosition.x == 33387 then
 		creature:teleportTo(Position(position.x - 2, position.y, position.z))
 	end

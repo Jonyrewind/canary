@@ -15,11 +15,11 @@ monster.outfit = {
 
 monster.events = {
 	"earl_osam_transform",
-	"grave_danger_death",
+	"GraveDangerOsamDeath",
 }
 
-monster.health = 75000
-monster.maxHealth = 75000
+monster.health = 300000
+monster.maxHealth = 300000
 monster.race = "venom"
 monster.corpse = 31599
 monster.speed = 125
@@ -128,9 +128,14 @@ monster.elements = {
 	{ type = COMBAT_LIFEDRAIN, percent = 0 },
 	{ type = COMBAT_MANADRAIN, percent = 0 },
 	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 50 },
+	{ type = COMBAT_ICEDAMAGE, percent = 100 },
 	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
 	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
+}
+
+monster.heals = {
+	{ type = COMBAT_DEATHDAMAGE, percent = 200 },
+	{ type = COMBAT_ICEDAMAGE, percent = 50 },
 }
 
 monster.immunities = {
@@ -141,3 +146,15 @@ monster.immunities = {
 }
 
 mType:register(monster)
+
+local channeling = Game.createMonsterType("Channeling Earl Osam")
+monster.events = { "earl_osam_transform" }
+monster.attacks = {}
+monster.summon = nil
+monster.bosstiary = nil
+monster.heals = nil
+monster.loot = nil
+monster.experience = 0
+monster.defenses = {}
+monster.flags.rewardBoss = false
+channeling:register(monster)

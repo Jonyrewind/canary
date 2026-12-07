@@ -14,9 +14,8 @@ monster.outfit = {
 }
 
 monster.events = {
-	"scarlettThink",
+	"GraveDangerScarlettDeath",
 	"scarlettHealth",
-	"grave_danger_death",
 }
 
 monster.bosstiary = {

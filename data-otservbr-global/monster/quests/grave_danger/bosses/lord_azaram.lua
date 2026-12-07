@@ -14,8 +14,7 @@ monster.outfit = {
 }
 
 monster.events = {
-	"azaram_health",
-	"azaram_summon",
+	"GraveDangerAzaramDeath",
 }
 
 monster.health = 300000
@@ -108,6 +107,7 @@ monster.loot = {
 }
 
 monster.attacks = {
+	{ name = "grave danger lesser hex", interval = 6000, chance = 35, range = 7, target = true },
 	{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -1000, effect = CONST_ME_DRAWBLOOD },
 	{ name = "lord azaram wave", interval = 3500, chance = 50, minDamage = -360, maxDamage = -900 },
 	{ name = "combat", interval = 2700, chance = 20, type = COMBAT_EARTHDAMAGE, minDamage = -500, maxDamage = -1200, length = 7, spread = 0, effect = CONST_ME_STONES, target = false },
@@ -130,6 +130,10 @@ monster.elements = {
 	{ type = COMBAT_ICEDAMAGE, percent = 0 },
 	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
 	{ type = COMBAT_DEATHDAMAGE, percent = 0 },
+}
+
+monster.heals = {
+	{ type = COMBAT_EARTHDAMAGE, percent = 260 },
 }
 
 monster.immunities = {

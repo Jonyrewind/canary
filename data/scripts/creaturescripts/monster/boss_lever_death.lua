@@ -25,10 +25,7 @@ function onBossDeath.onDeath(creature)
 
 	if bossLever.timeAfterKill > 0 then
 		zone:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The " .. name .. " has been defeated. You have " .. bossLever.timeAfterKill .. " seconds to leave the room.")
-		bossLever.timeoutEvent = addEvent(function(zn)
-			zn:refresh()
-			zn:removePlayers()
-		end, bossLever.timeAfterKill * 1000, zone)
+		bossLever:scheduleExit(bossLever.timeAfterKill)
 	end
 	onDeathForDamagingPlayers(creature, function(creature, player)
 		player:takeScreenshot(SCREENSHOT_TYPE_BOSSDEFEATED)

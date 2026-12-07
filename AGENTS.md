@@ -13,6 +13,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 ## Combat, Currency, and Catalog Validation
 
 - Combat transformations must read and write the matching damage component; never use a primary amount to calculate a secondary result or overwrite an already computed primary result. Validate unequal components, secondary-only effects, and both components together.
+- In Lua health-change callbacks, convert signed hit values to positive damage before comparing against a phase threshold. Return zero damage for invulnerable phases, and validate both damage components and healing through the registered event.
 - Validate player-entered money as finite, positive, integral, and within the accepted range before monetary bindings or mutations. Exercise rejected values and successful operations; preserve explicitly supported nonnumeric commands such as `all`.
 - Game Store offer IDs must match the advertised registered item, mount, or outfit, and quantity fields must match the purchase handler's `count` or `charges` contract. Validate the real catalog through delivery helpers against the relevant registrations; XML absence alone does not prove an asset-backed item invalid.
 - Hunting Task Point shops must check premium eligibility before charging for premium cosmetics when ownership APIs hide them after premium expires. Validate previously owned rewards after premium lapse and a successful purchase with premium.

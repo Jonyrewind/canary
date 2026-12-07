@@ -1,9 +1,14 @@
 local config = {
 	boss = {
 		name = "Earl Osam",
-		position = Position(33488, 31441, 13),
+		createFunction = function()
+			return GraveDanger.startOsam()
+		end,
 	},
 	requiredLevel = 250,
+	onTimeout = function()
+		GraveDanger.endRoom("earl osam")
+	end,
 	playerPositions = {
 		{ pos = Position(33516, 31444, 13), teleport = Position(33488, 31430, 13), effect = CONST_ME_TELEPORT },
 		{ pos = Position(33517, 31444, 13), teleport = Position(33488, 31430, 13), effect = CONST_ME_TELEPORT },
@@ -21,3 +26,4 @@ local config = {
 local lever = BossLever(config)
 lever:position(Position(33515, 31444, 13))
 lever:register()
+GraveDanger.watchRoom(lever)

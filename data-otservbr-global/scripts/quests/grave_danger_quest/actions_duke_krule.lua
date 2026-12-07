@@ -1,9 +1,14 @@
 local config = {
 	boss = {
 		name = "Duke Krule",
-		position = Position(33456, 31473, 13),
+		createFunction = function()
+			return GraveDanger.startKrule()
+		end,
 	},
 	requiredLevel = 250,
+	onTimeout = function()
+		GraveDanger.endRoom("duke krule")
+	end,
 	playerPositions = {
 		{ pos = Position(33455, 31493, 13), teleport = Position(33455, 31464, 13), effect = CONST_ME_TELEPORT },
 		{ pos = Position(33456, 31493, 13), teleport = Position(33455, 31464, 13), effect = CONST_ME_TELEPORT },
@@ -21,3 +26,7 @@ local config = {
 local lever = BossLever(config)
 lever:position(Position(33454, 31493, 13))
 lever:register()
+
+GraveDanger.watchRoom(lever, function(creature)
+	GraveDanger.leaveKrule(creature)
+end)

@@ -23,7 +23,6 @@ monster.manaCost = 0
 monster.maxSummons = 0
 
 monster.events = {
-	"blood_death",
 	"rewar_the_bloody",
 }
 

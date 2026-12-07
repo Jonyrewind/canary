@@ -14,11 +14,11 @@ monster.outfit = {
 }
 
 monster.events = {
-	"grave_danger_death",
+	"GraveDangerKruleDeath",
 }
 
-monster.health = 75000
-monster.maxHealth = 75000
+monster.health = 290000
+monster.maxHealth = 290000
 monster.race = "venom"
 monster.corpse = 31599
 monster.speed = 125
@@ -125,7 +125,11 @@ monster.elements = {
 	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
 	{ type = COMBAT_ICEDAMAGE, percent = 0 },
 	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 40 },
+	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
+}
+
+monster.heals = {
+	{ type = COMBAT_DEATHDAMAGE, percent = 60 },
 }
 
 monster.immunities = {

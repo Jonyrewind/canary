@@ -21,9 +21,6 @@ monster.speed = 250
 monster.manaCost = 0
 monster.maxSummons = 0
 
-monster.events = {
-	"nargol_death",
-}
 
 monster.changeTarget = {
 	interval = 4000,

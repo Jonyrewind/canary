@@ -1,9 +1,14 @@
 local config = {
 	boss = {
 		name = "Count Vlarkorth",
-		position = Position(33456, 31434, 13),
+		createFunction = function()
+			return GraveDanger.startVlarkorth()
+		end,
 	},
 	requiredLevel = 250,
+	onTimeout = function()
+		GraveDanger.endRoom("count vlarkorth")
+	end,
 	playerPositions = {
 		{ pos = Position(33455, 31413, 13), teleport = Position(33454, 31445, 13), effect = CONST_ME_TELEPORT },
 		{ pos = Position(33456, 31413, 13), teleport = Position(33454, 31445, 13), effect = CONST_ME_TELEPORT },
@@ -21,3 +26,4 @@ local config = {
 local lever = BossLever(config)
 lever:position(Position(33454, 31413, 13))
 lever:register()
+GraveDanger.watchRoom(lever)

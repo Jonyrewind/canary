@@ -15,11 +15,11 @@ monster.outfit = {
 
 monster.events = {
 	"count_vlarkorth_transform",
-	"grave_danger_death",
+	"GraveDangerVlarkorthDeath",
 }
 
-monster.health = 75000
-monster.maxHealth = 75000
+monster.health = 300000
+monster.maxHealth = 300000
 monster.race = "venom"
 monster.corpse = 31599
 monster.speed = 125
@@ -62,13 +62,6 @@ monster.flags = {
 monster.light = {
 	level = 0,
 	color = 0,
-}
-
-monster.summon = {
-	maxSummons = 4,
-	summons = {
-		{ name = "Soulless Minion", chance = 70, interval = 5500, count = 4 },
-	},
 }
 
 monster.voices = {

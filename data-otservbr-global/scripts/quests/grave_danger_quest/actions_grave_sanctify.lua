@@ -1,71 +1,60 @@
-local config = {
-	[1] = {
-		pos = Position(32644, 32394, 8),
-		stor = Storage.Quest.U12_20.GraveDanger.Graves.DarkCathedral,
-		msg = "This grave now been sanctified and is safe!",
-	},
-	[2] = {
-		pos = Position(32542, 31846, 6),
-		stor = Storage.Quest.U12_20.GraveDanger.Graves.FemorHills,
-		msg = "This grave is already defiled and the lich knight has left! There is nothing you can do here.",
-	},
-	[3] = {
-		pos = Position(33376, 32806, 8),
-		stor = Storage.Quest.U12_20.GraveDanger.Graves.Ankrahmun,
-		msg = "This grave now been sanctified and is safe!",
-	},
-	[4] = {
-		pos = Position(32959, 31534, 7),
-		stor = Storage.Quest.U12_20.GraveDanger.Graves.Vengoth,
-		msg = "This grave is already defiled and the lich knight has left! There is nothing you can do here.",
-	},
-	[5] = {
-		pos = Position(32776, 31817, 8),
-		stor = Storage.Quest.U12_20.GraveDanger.Graves.Orclands,
-		msg = "This grave is already defiled and the lich knight has left! There is nothing you can do here.",
-	},
-	[6] = {
-		pos = Position(32012, 31558, 7),
-		stor = Storage.Quest.U12_20.GraveDanger.Graves.IceIslands,
-		msg = "This grave is already defiled and the lich knight has left! There is nothing you can do here.",
-	},
-	[7] = {
-		pos = Position(33813, 31624, 9),
-		stor = Storage.Quest.U12_20.GraveDanger.Graves.Kilmaresh,
-		msg = "This grave now been sanctified and is safe!",
-	},
+local storage = Storage.Quest.U12_20.GraveDanger
+local graves = {
+	{ position = Position(32644, 32394, 8), itemId = 31112, storage = storage.Graves.DarkCathedral },
+	{ position = Position(32542, 31846, 6), itemId = 31104, storage = storage.Graves.FemorHills, defiled = true },
+	{ position = Position(33376, 32806, 8), itemId = 31112, storage = storage.Graves.Ankrahmun },
+	{ position = Position(32959, 31534, 7), itemId = 31100, storage = storage.Graves.Vengoth, defiled = true, entry = Position(32959, 31540, 7) },
+	{ position = Position(32776, 31817, 8), itemId = 31116, storage = storage.Graves.Orclands, defiled = true, entry = Position(32773, 31822, 8) },
+	{ position = Position(32012, 31558, 7), itemId = 31116, storage = storage.Graves.IceIslands, defiled = true, entry = Position(32012, 31564, 7) },
+	{ position = Position(33813, 31624, 9), itemId = 31104, storage = storage.Graves.Kilmaresh },
 }
+local defiledMessage = "This grave is already defiled and the lich knight has left! There is nothing you can do here."
 
-local function getGrave(pos)
-	for i = 1, #config do
-		if pos == config[i].pos then
-			return i
+local function visitGrave(player, grave)
+	local tile = Tile(grave.position)
+	if not tile or not tile:getItemById(grave.itemId) then
+		return false
+	end
+	return GraveDanger.completeGrave(player, grave.storage)
+end
+
+local sanctify = Action()
+function sanctify.onUse(player, item, fromPosition, target, toPosition)
+	for _, grave in ipairs(graves) do
+		if toPosition == grave.position then
+			if grave.storage == storage.Graves.Ankrahmun and player:getStorageValue(storage.GaffirKilled) < 1 and player:getStorageValue(grave.storage) < 1 then
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Defeat Gaffir to gain access to this grave.")
+				return true
+			end
+			if visitGrave(player, grave) then
+				grave.position:sendMagicEffect(CONST_ME_HOLYAREA)
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, grave.defiled and defiledMessage or "This grave has been sanctified.")
+			end
+			return true
 		end
 	end
-
-	return true
+	return false
 end
+sanctify:id(31612)
+sanctify:register()
 
-local grave_sanctify = Action()
-
-function grave_sanctify.onUse(player, item, fromPosition, itemEx, toPosition)
-	local thing = config[getGrave(itemEx:getPosition())]
-
-	if not thing then
+local visit = MoveEvent()
+function visit.onStepIn(creature, item, position)
+	local player = creature:getPlayer()
+	if not player then
 		return true
 	end
-
-	if player:getStorageValue(thing.stor) < 1 then
-		player:setStorageValue(thing.stor, 1)
-		itemEx:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, thing.msg)
-		player:setStorageValue(Storage.Quest.U12_20.GraveDanger.Graves.Progress, player:getStorageValue(Storage.Quest.U12_20.GraveDanger.Graves.Progress) + 1)
-	else
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, thing.msg)
+	for _, grave in ipairs(graves) do
+		if grave.entry == position and visitGrave(player, grave) then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, defiledMessage)
+			break
+		end
 	end
-
 	return true
 end
-
-grave_sanctify:id(31612)
-grave_sanctify:register()
+for _, grave in ipairs(graves) do
+	if grave.entry then
+		visit:position(grave.entry)
+	end
+end
+visit:register()

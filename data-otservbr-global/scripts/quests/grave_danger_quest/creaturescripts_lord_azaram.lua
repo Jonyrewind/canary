@@ -1,133 +1,139 @@
-local config = {
-	centerRoom = Position(33424, 31472, 13),
-	newPosition = Position(33424, 31478, 13),
-	exitPos = Position(32190, 31819, 8),
-	x = 10,
-	y = 10,
-	timer = Storage.Quest.U12_20.GraveDanger.Bosses.LordAzaram.Timer,
-	room = Storage.Quest.U12_20.GraveDanger.Bosses.LordAzaram.Room,
-	soulPos = Position(33426, 31471, 13),
-	bossPos = Position(33423, 31471, 13),
-	tainted = {
-		Position(33422, 31470, 13),
-		Position(33427, 31470, 13),
-		Position(33422, 31476, 13),
-		Position(33427, 31476, 13),
-	},
-	fromPos = Position(33414, 31463, 13),
-	toPos = Position(33433, 31481, 13),
+local name = "lord azaram"
+local center = Position(33424, 31472, 13)
+local splinterId = 31160
+local splinterSpawns = {
+	Position(33422, 31470, 13),
+	Position(33427, 31470, 13),
+	Position(33422, 31476, 13),
+	Position(33427, 31476, 13),
 }
 
-local function removeTainted()
-	local spectators = Game.getSpectators(config.centerRoom, false, false, config.x, config.x, config.y, config.y)
-	for _, creature in pairs(spectators) do
-		if creature:isMonster() and creature:getName():lower() == "tainted soul splinter" then
-			creature:remove()
+local function removeSplinters(run)
+	for id in pairs(run.splinters) do
+		run:remove(id)
+	end
+	for _, position in pairs(run.cleansedTiles) do
+		local tile = Tile(position)
+		for _, item in ipairs(tile and tile:getItems() or {}) do
+			if item:getId() == splinterId and item:getCustomAttribute("grave-danger-run") == run.number then
+				item:remove()
+			end
 		end
 	end
+	run.splinters = {}
+	run.cleansedTiles = {}
+end
+
+local function beginSoulPhase(run)
+	local boss = run:monster(run.boss)
+	if not boss then
+		return
+	end
+	run.bodyHealth, run.bodyMaxHealth = boss:getHealth(), boss:getMaxHealth()
+	run.cleansed = 0
+	run.phase = "soul"
+	boss:teleportTo(center)
+	boss:setType("Azaram's Soul", true)
+	for _, position in ipairs(splinterSpawns) do
+		local splinter = run:spawn("Tainted Soul Splinter", position, true)
+		if not splinter then
+			run:abort()
+			return
+		end
+		run.splinters[splinter:getId()] = true
+		splinter:registerEvent("GraveDangerSplinterDeath")
+	end
+end
+
+local function restoreAzaram(run)
+	local boss = run:monster(run.boss)
+	if not boss or run.phase ~= "soul" then
+		return
+	end
+	run.phase = "body"
+	removeSplinters(run)
+	boss:setType("Lord Azaram", true)
+	boss:setMaxHealth(run.bodyMaxHealth)
+	boss:setHealth(run.bodyHealth)
+	run:after(30000, beginSoulPhase)
+end
+
+function GraveDanger.startAzaram()
+	local run = GraveDanger.startRoom(name, removeSplinters)
+	run.splinters = {}
+	run.cleansedTiles = {}
+	local boss = run:spawn("Lord Azaram", Position(33424, 31473, 13))
+	if not boss then
+		run:finish()
+		return false
+	end
+	run.boss = boss:getId()
+	run.phase = "body"
+	boss:registerEvent("BossLeverOnDeath")
+	run:after(30000, beginSoulPhase)
 	return true
 end
 
-local azaram_health = CreatureEvent("azaram_health")
-
-function azaram_health.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
-	local players = Game.getSpectators(config.centerRoom, false, true, config.x, config.x, config.y, config.y)
-	for _, player in pairs(players) do
-		if player:isPlayer() then
-			if player:getStorageValue(config.timer) < os.time() then
-				player:setStorageValue(config.timer, os.time() + 20 * 3600)
-			end
-			if player:getStorageValue(config.room) < os.time() then
-				player:setStorageValue(config.room, os.time() + 30 * 60)
-			end
+local splinterDeath = CreatureEvent("GraveDangerSplinterDeath")
+function splinterDeath.onDeath(creature)
+	local run = GraveDanger.room(name, creature)
+	if run and run.splinters[creature:getId()] then
+		run.splinters[creature:getId()] = nil
+		run:forget(creature:getId())
+		local position = creature:getPosition()
+		local item = Game.createItem(splinterId, 1, position)
+		if not item then
+			run:abort()
+			return true
 		end
+		item:setCustomAttribute("grave-danger-run", run.number)
+		table.insert(run.cleansedTiles, position)
 	end
+	return true
+end
+splinterDeath:register()
 
-	if not creature then
-		return primaryDamage, primaryType, secondaryDamage, secondaryType
+function GraveDanger.cleanseAzaram(creature, item)
+	local run = GraveDanger.room(name, creature)
+	if not run or run.phase ~= "soul" or creature:getId() ~= run.boss or item:getCustomAttribute("grave-danger-run") ~= run.number then
+		return
 	end
-	local health = creature:getMaxHealth() * 0.10
-	local damageStorage = creature:getStorageValue(1)
-	if damageStorage == -1 then
-		creature:setStorageValue(1, 0)
+	item:remove()
+	run.cleansed = run.cleansed + 1
+	creature:getPosition():sendMagicEffect(CONST_ME_HOLYAREA)
+	if run.cleansed == 3 then
+		restoreAzaram(run)
+	else
+		creature:addHealth(math.floor(creature:getMaxHealth() / 3))
 	end
-
-	creature:setStorageValue(1, damageStorage + primaryDamage)
-	local stor = creature:getStorageValue(1)
-	if stor >= health then
-		local bossTile = Tile(config.bossPos)
-		if bossTile and bossTile:isWalkable() then
-			creature:teleportTo(config.bossPos)
-		end
-		creature:setStorageValue(1, 0)
-		local soul = Creature("Azaram's Soul")
-		if soul then
-			soul:teleportTo(config.centerRoom)
-			for _, pos in pairs(config.tainted) do
-				Game.createMonster("Tainted Soul Splinter", pos, true, true)
-			end
-		end
-	end
-	return primaryDamage, primaryType, -secondaryDamage, secondaryType
 end
 
-azaram_health:register()
-
-local azaram_summon = CreatureEvent("azaram_summon")
-
-function azaram_summon.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
-	if not creature then
-		return primaryDamage, primaryType, secondaryDamage, secondaryType
+local soulHealth = CreatureEvent("soul_heal")
+function soulHealth.onHealthChange(creature, attacker, primary, primaryType, secondary, secondaryType)
+	local run = GraveDanger.room(name, creature)
+	if not run then
+		return primary, primaryType, secondary, secondaryType
 	end
-	local chance = math.random(1, 100)
-	if chance < 90 then
-		return primaryDamage, primaryType, secondaryDamage, secondaryType
+	if primaryType ~= COMBAT_HEALING then
+		return 0, primaryType, 0, secondaryType
 	end
-
-	local position = Position(math.random(config.fromPos.x, config.toPos.x), math.random(config.fromPos.y, config.toPos.y), config.fromPos.z)
-	local tile = Tile(position)
-	if tile and tile:isWalkable() then
-		local topThing = tile:getTopCreature()
-		if topThing then
-			local newPosition = topThing:getClosestFreePosition(topThing:getPosition(), true)
-			if newPosition then
-				Game.createMonster("Condensed Sin", newPosition, false, true)
-			end
-		else
-			Game.createMonster("Condensed Sin", position, false, true)
-		end
+	-- A fully healed soul still needs the splinters on later cycles.
+	run.healingCycles = run.healingCycles or 0
+	if run.healingCycles < 2 and attacker and attacker:isPlayer() and creature:getHealth() + primary >= creature:getMaxHealth() then
+		run.healingCycles = run.healingCycles + 1
+		run:after(1, restoreAzaram)
 	end
-	return primaryDamage, primaryType, -secondaryDamage, secondaryType
+	return primary, primaryType, secondary, secondaryType
 end
+soulHealth:register()
 
-azaram_summon:register()
-
-local soul_heal = CreatureEvent("soul_heal")
-
-function soul_heal.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
-	if not attacker or not attacker:isPlayer() then
-		return primaryDamage, primaryType, secondaryDamage, secondaryType
+local azaramDeath = CreatureEvent("GraveDangerAzaramDeath")
+function azaramDeath.onDeath(creature)
+	local run = GraveDanger.room(name, creature)
+	if run and run.boss == creature:getId() and run.phase == "body" then
+		GraveDanger.awardBoss(run, creature, "LordAzaram", "Ghostlands")
+		run:finish()
 	end
-	if primaryType == COMBAT_HEALING then
-		local health = (creature:getHealth() / creature:getMaxHealth()) * 100
-		local healStorage = creature:getStorageValue(2)
-		if healStorage == -1 then
-			creature:setStorageValue(2, 0)
-		end
-
-		if health < 100 and health >= healStorage * 15 then
-			creature:setStorageValue(2, healStorage + 1)
-			if config.soulPos:isWalkable() then
-				creature:teleportTo(config.soulPos)
-			end
-			removeTainted()
-			local boss = Creature("Lord Azaram")
-			if boss and config.centerRoom:isWalkable() then
-				boss:teleportTo(config.centerRoom)
-			end
-		end
-	end
-	return primaryDamage, primaryType, -secondaryDamage, secondaryType
+	return true
 end
-
-soul_heal:register()
+azaramDeath:register()

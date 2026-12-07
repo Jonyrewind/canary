@@ -10,7 +10,7 @@ local portals = {
 		newPos = Position(33456, 31499, 13),
 	},
 	[14564] = {
-		boss = "Sir Baeloc",
+		boss = "Sir Nictros",
 		stor = Storage.Quest.U12_20.GraveDanger.Bosses.BaelocNictros.Timer,
 		newPos = Position(33428, 31406, 13),
 	},
@@ -41,7 +41,7 @@ end
 local grave_enter = MoveEvent()
 
 function grave_enter.onStepIn(creature, item, position, fromPosition)
-	if creature:isMonster() then
+	if not creature:isPlayer() then
 		return true
 	end
 
@@ -52,8 +52,9 @@ function grave_enter.onStepIn(creature, item, position, fromPosition)
 	end
 
 	local isAccountNormal = creature:getAccountType() < ACCOUNT_TYPE_GAMEMASTER
-	if creature:getStorageValue(thing.stor) > os.time() and isAccountNormal then
-		local eq = creature:getStorageValue(thing.stor) - os.time()
+	local deadline = math.max(creature:getStorageValue(thing.stor), creature:getBossCooldown(thing.boss) or 0)
+	if deadline > os.time() and isAccountNormal then
+		local eq = deadline - os.time()
 		creature:say("You need to wait " .. secondsToClock(eq) .. " before trying to challenge " .. thing.boss .. " again!", TALKTYPE_MONSTER_SAY, false, creature)
 		creature:teleportTo(fromPosition)
 		return true

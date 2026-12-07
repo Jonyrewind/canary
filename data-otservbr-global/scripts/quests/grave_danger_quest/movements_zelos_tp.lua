@@ -1,20 +1,25 @@
-local zelos_tp = MoveEvent()
+local zelosTeleport = MoveEvent()
 
-function zelos_tp.onStepIn(creature, item, position, fromPosition)
-	if not creature:isPlayer() then
-		return false
+function zelosTeleport.onStepIn(creature, item, position, fromPosition)
+	local player = creature:getPlayer()
+	if not player then
+		return true
 	end
 
-	local knights = Creature("Nargol The Impaler") or Creature("Magnor Mournbringer") or Creature("The Red Knight") or Creature("Rewar The Bloody") or Creature("Shard Of Magnor") or Creature("Regenerating Mass")
+	local tile = Tile(position)
+	if not tile or not tile:getItemById(22761) then
+		return true
+	end
 
-	if knights then
-		creature:teleportTo(fromPosition)
+	local run = GraveDanger.room("king zelos")
+	if run and run:monster(run.king) then
+		player:teleportTo(Position(33443, 31536, 13))
 	else
-		creature:teleportTo(Position(33443, 31536, 13))
+		player:teleportTo(fromPosition)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The four lich-knights are still protecting the ritual.")
 	end
-
 	return true
 end
 
-zelos_tp:aid(14579)
-zelos_tp:register()
+zelosTeleport:aid(14579)
+zelosTeleport:register()
