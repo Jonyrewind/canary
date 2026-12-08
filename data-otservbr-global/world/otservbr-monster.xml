@@ -129730,6 +129730,7 @@
 		<monster name="War Golem" x="0" y="-3" z="11" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32861" centery="31314" centerz="11" radius="3">
+		<monster name="War Golem" x="2" y="-1" z="11" spawntime="60" weight="25" />
 		<monster name="War Golem" x="-1" y="3" z="11" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32889" centery="31314" centerz="11" radius="3">
@@ -129737,6 +129738,9 @@
 	</monster>
 	<monster centerx="32709" centery="31316" centerz="11" radius="3">
 		<monster name="Dragon" x="1" y="0" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32883" centery="31318" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31993" centery="31321" centerz="11" radius="3">
 		<monster name="Stabilizing Reality Reaver" x="-2" y="3" z="11" spawntime="60" weight="25" />
@@ -129755,6 +129759,7 @@
 		<monster name="Breach Brood" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32854" centery="31321" centerz="11" radius="3">
+		<monster name="War Golem" x="1" y="2" z="11" spawntime="60" weight="25" />
 		<monster name="War Golem" x="-3" y="3" z="11" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32861" centery="31321" centerz="11" radius="3">
@@ -129770,11 +129775,20 @@
 	<monster centerx="32767" centery="31322" centerz="11" radius="3">
 		<monster name="Dragon" x="1" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32887" centery="31322" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32741" centery="31324" centerz="11" radius="3">
 		<monster name="Hydra" x="0" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32796" centery="31324" centerz="11" radius="3">
 		<monster name="Dragon" x="2" y="0" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32880" centery="31325" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32871" centery="31326" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31993" centery="31328" centerz="11" radius="3">
 		<monster name="Stabilizing Reality Reaver" x="-2" y="-2" z="11" spawntime="60" weight="25" />
@@ -129814,8 +129828,17 @@
 	<monster centerx="32854" centery="31328" centerz="11" radius="3">
 		<monster name="War Golem" x="1" y="2" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32892" centery="31329" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32604" centery="31331" centerz="11" radius="2">
 		<monster name="Carrion Worm" x="0" y="-1" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32859" centery="31331" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32863" centery="31333" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32910" centery="31334" centerz="11" radius="3">
 		<monster name="War Golem" x="1" y="-1" z="11" spawntime="90" weight="25" />
@@ -129872,15 +129895,37 @@
 		<monster name="War Golem" x="-3" y="-1" z="11" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32868" centery="31335" centerz="11" radius="3">
+		<monster name="War Golem" x="2" y="-1" z="11" spawntime="60" weight="25" />
 		<monster name="War Golem" x="0" y="2" z="11" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32875" centery="31335" centerz="11" radius="3">
 		<monster name="War Golem" x="1" y="1" z="11" spawntime="90" weight="25" />
 		<monster name="War Golem" x="2" y="3" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32889" centery="31335" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32859" centery="31337" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32903" centery="31338" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32913" centery="31338" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32608" centery="31339" centerz="11" radius="2">
 		<monster name="Carrion Worm" x="-2" y="-2" z="11" spawntime="90" weight="25" />
 		<monster name="Carrion Worm" x="-2" y="1" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32860" centery="31341" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32866" centery="31341" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32869" centery="31341" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31986" centery="31342" centerz="11" radius="3">
 		<monster name="Stabilizing Reality Reaver" x="3" y="1" z="11" spawntime="60" weight="25" />
@@ -129946,11 +129991,17 @@
 	<monster centerx="33458" centery="31342" centerz="11" radius="1">
 		<monster name="Deepling Spellsinger" x="1" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32900" centery="31343" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33454" centery="31345" centerz="11" radius="1">
 		<monster name="Fish" x="1" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32605" centery="31346" centerz="11" radius="2">
 		<monster name="Carrion Worm" x="-1" y="-1" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32911" centery="31347" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31972" centery="31349" centerz="11" radius="3">
 		<monster name="Stabilizing Dread Intruder" x="-2" y="3" z="11" spawntime="60" weight="25" />
@@ -130001,6 +130052,12 @@
 	</monster>
 	<monster centerx="32896" centery="31349" centerz="11" radius="3">
 		<monster name="War Golem" x="-1" y="-3" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32910" centery="31350" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32908" centery="31353" centerz="11" radius="1">
+		<monster name="War Golem" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32604" centery="31354" centerz="11" radius="2">
 		<monster name="Rotworm" x="1" y="-2" z="11" spawntime="90" weight="25" />
@@ -144859,6 +144916,15 @@
 		<monster name="Breach Brood" x="-3" y="0" z="12" spawntime="60" weight="25" />
 		<monster name="Sparkion" x="-2" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32852" centery="31322" centerz="12" radius="1">
+		<monster name="War Golem" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32847" centery="31323" centerz="12" radius="1">
+		<monster name="War Golem" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32857" centery="31323" centerz="12" radius="1">
+		<monster name="War Golem" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32126" centery="31328" centerz="12" radius="3">
 		<monster name="Dread Intruder" x="0" y="-1" z="12" spawntime="60" weight="25" />
 		<monster name="Breach Brood" x="2" y="-1" z="12" spawntime="60" weight="25" />
@@ -144885,6 +144951,7 @@
 		<monster name="War Golem" x="-1" y="-1" z="12" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32854" centery="31328" centerz="12" radius="3">
+		<monster name="War Golem" x="3" y="-2" z="12" spawntime="60" weight="25" />
 		<monster name="War Golem" x="-3" y="3" z="12" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32105" centery="31335" centerz="12" radius="3">
@@ -144921,6 +144988,12 @@
 	<monster centerx="32910" centery="31335" centerz="12" radius="3">
 		<monster name="War Golem" x="1" y="2" z="12" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32915" centery="31337" centerz="12" radius="1">
+		<monster name="War Golem" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32894" centery="31340" centerz="12" radius="1">
+		<monster name="War Golem" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32105" centery="31342" centerz="12" radius="3">
 		<monster name="Dread Intruder" x="3" y="-2" z="12" spawntime="60" weight="25" />
 		<monster name="Breach Brood" x="-3" y="-1" z="12" spawntime="60" weight="25" />
@@ -144946,6 +145019,12 @@
 		<monster name="Sparkion" x="-1" y="0" z="12" spawntime="60" weight="25" />
 		<monster name="Dread Intruder" x="0" y="1" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32909" centery="31344" centerz="12" radius="1">
+		<monster name="War Golem" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32917" centery="31344" centerz="12" radius="1">
+		<monster name="War Golem" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33466" centery="31344" centerz="12" radius="11">
 		<monster name="Deepling Scout" x="0" y="-10" z="12" spawntime="90" weight="25" />
 		<monster name="Deepling Scout" x="0" y="-7" z="12" spawntime="90" weight="25" />
@@ -144960,6 +145039,9 @@
 		<monster name="Fish" x="10" y="1" z="12" spawntime="90" weight="25" />
 		<monster name="Fish" x="-6" y="2" z="12" spawntime="90" weight="25" />
 		<monster name="Deepling Scout" x="6" y="3" z="12" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32895" centery="31345" centerz="12" radius="1">
+		<monster name="War Golem" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32098" centery="31349" centerz="12" radius="3">
 		<monster name="Dread Intruder" x="1" y="-3" z="12" spawntime="60" weight="25" />
@@ -144993,6 +145075,7 @@
 		<monster name="Breach Brood" x="2" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32910" centery="31349" centerz="12" radius="3">
+		<monster name="War Golem" x="3" y="-3" z="12" spawntime="60" weight="25" />
 		<monster name="War Golem" x="0" y="1" z="12" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32630" centery="31353" centerz="12" radius="1">
