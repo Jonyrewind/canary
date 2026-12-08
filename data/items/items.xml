@@ -76340,6 +76340,29 @@ Granted by TibiaGoals.com"/>
 		<attribute key="duration" value="10"/>
 		<attribute key="fluidSource" value="blood"/>
 	</item>
+	<item id="43747" article="a" name="dead weretiger">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43748" article="a" name="dead weretiger">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43747"/>
+		<attribute key="duration" value="30"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43749" article="a" name="dead weretiger">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43748"/>
+		<attribute key="duration" value="30"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43750" article="a" name="dead weretiger">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43749"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
 	<item id="43751" article="a" name="dead werecrocodile">
 		<attribute key="decayTo" value="0"/>
 		<attribute key="duration" value="60"/>
@@ -76386,6 +76409,29 @@ Granted by TibiaGoals.com"/>
 		<attribute key="duration" value="10"/>
 		<attribute key="fluidSource" value="blood"/>
 	</item>
+	<item id="43759" article="a" name="dead white weretiger">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43760" article="a" name="dead white weretiger">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43759"/>
+		<attribute key="duration" value="30"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43761" article="a" name="dead white weretiger">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43760"/>
+		<attribute key="duration" value="30"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43762" article="a" name="dead white weretiger">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43761"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
 	<item id="43764" article="a" name="dead feral werecrocodile">
 		<attribute key="decayTo" value="0"/>
 		<attribute key="duration" value="60"/>
@@ -76406,6 +76452,29 @@ Granted by TibiaGoals.com"/>
 	<item id="43767" article="a" name="dead feral werecrocodile">
 		<attribute key="containerSize" value="30"/>
 		<attribute key="decayTo" value="43766"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43768" article="a" name="dead white tiger">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43769" article="a" name="dead white tiger">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43768"/>
+		<attribute key="duration" value="30"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43770" article="a" name="dead white tiger">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43769"/>
+		<attribute key="duration" value="30"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43771" article="a" name="dead white tiger">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43770"/>
 		<attribute key="duration" value="10"/>
 		<attribute key="fluidSource" value="blood"/>
 	</item>
@@ -77535,6 +77604,29 @@ Granted by TibiaGoals.com"/>
 		<attribute key="type" value="door"/>
 		<attribute key="transformOnUse" value="43953"/>
 	</item>
+	<item id="43956" article="a" name="dead cunning werepanther">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43957" article="a" name="dead cunning werepanther">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43956"/>
+		<attribute key="duration" value="30"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43958" article="a" name="dead cunning werepanther">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43957"/>
+		<attribute key="duration" value="30"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="43959" article="a" name="dead cunning werepanther">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="43958"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
 	<item id="43962" article="a" name="putrefactive figurine">
 		<attribute key="primarytype" value="creature products"/>
 		<attribute key="loottype" value="creatureproduct"/>
@@ -77650,6 +77742,29 @@ Granted by TibiaGoals.com"/>
 	<item id="44039" article="a" name="dead ayana the crimson curse">
 		<attribute key="containerSize" value="30"/>
 		<attribute key="decayTo" value="44038"/>
+		<attribute key="duration" value="10"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="44040" article="a" name="dead tamru the black">
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="60"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="44041" article="a" name="dead tamru the black">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="44040"/>
+		<attribute key="duration" value="30"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="44042" article="a" name="dead tamru the black">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="44041"/>
+		<attribute key="duration" value="30"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
+	<item id="44043" article="a" name="dead tamru the black">
+		<attribute key="containerSize" value="30"/>
+		<attribute key="decayTo" value="44042"/>
 		<attribute key="duration" value="10"/>
 		<attribute key="fluidSource" value="blood"/>
 	</item>

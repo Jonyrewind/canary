@@ -23,7 +23,7 @@ monster.Bestiary = {
 	CharmsPoints = 50,
 	Stars = 4,
 	Occurrence = 0,
-	Locations = "Murky Caverns, Oskayaat",
+	Locations = "Oskayaat Undercity",
 }
 
 monster.health = 4300

@@ -9,6 +9,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Prefer enforceable safeguards—types, helpers, static checks, architecture docs, or focused tests—especially for lifetime, arithmetic, identity, ownership, bounds, and cancellation escapes.
 - In Lua tile-item scans, treat a missing `Tile:getItems()` result as empty and pass item IDs to `ItemType`. Validate ground-only tiles and tiles with blocking items.
 - For a fixed map interaction authorized by its coordinates, verify the expected object on that server tile when clients can select layered decorations. Validate a decoration on the correct tile and the absence of the object.
+- Give each action position and each movement event type and position one registration across the loaded scripts, including registrations through helpers such as `SimpleTeleport`. Scope encounter routes to their map positions and validate registration plus active and inactive portals.
 - Check the bundled map flags when migrating monster spawns. Preserve forced placement for monsters staged on protection-zone tiles and validate entry through the registered lever.
 
 ## Combat, Currency, and Catalog Validation
@@ -18,6 +19,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Scripted phase immunity must cover originless combat, which skips health-change events. Validate reflected neutral damage during and after the protected phase.
 - When a scripted monster death replaces the body with a tile mechanic, disable the default corpse with `corpse = 0` and keep normal death events enabled. Validate that only the replacement appears and the intended creature can step onto it.
 - When assigning a nonzero monster corpse ID, verify the corpse flag in the bundled appearances and the decay chain in the item definitions. Decorative items must never be used as corpses.
+- Use a verified item ID for monster loot when multiple registered items share the same name. Check new name-based loot against both item definitions and bundled appearances.
 - Resolve numeric bestiary race IDs with `MonsterType(raceId)` before passing them to a binding that requires a registered bestiary entry. Exercise kills without a bestiary entry alongside valid kills.
 - Validate player-entered money as finite, positive, integral, and within the accepted range before monetary bindings or mutations. Exercise rejected values and successful operations; preserve explicitly supported nonnumeric commands such as `all`.
 - Game Store offer IDs must match the advertised registered item, mount, or outfit, and quantity fields must match the purchase handler's `count` or `charges` contract. Validate the real catalog through delivery helpers against the relevant registrations; XML absence alone does not prove an asset-backed item invalid.

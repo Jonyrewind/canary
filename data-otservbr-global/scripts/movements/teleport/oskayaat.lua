@@ -1,17 +1,23 @@
-SimpleTeleport(Position(33028, 32953, 8), Position(33042, 32950, 9))
-SimpleTeleport(Position(33043, 32950, 9), Position(33028, 32952, 8))
-
-local wallTeleport = Action()
-function wallTeleport.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if player:getPosition().y < 32915 then
-		player:teleportTo(Position(33038, 32916, 9))
-	else
-		player:teleportTo(Position(33038, 32914, 9))
-	end
-	return true
+local function hasFogPortal(player, item, position)
+	local tile = Tile(position)
+	return tile and tile:getItemById(43960) ~= nil
 end
 
-wallTeleport:position(Position(33038, 32915, 9))
+SimpleTeleport(Position(33028, 32953, 8), Position(33042, 32950, 9), hasFogPortal)
+SimpleTeleport(Position(33043, 32950, 9), Position(33028, 32952, 8), hasFogPortal)
+
+local templeWall = Position(33038, 32915, 9)
+local wallTeleport = Action()
+function wallTeleport.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	local tile = Tile(templeWall)
+	if not tile or not tile:getItemById(43777) then
+		return false
+	end
+	local destination = player:getPosition().y < templeWall.y and Position(33038, 32916, 9) or Position(33038, 32914, 9)
+	return player:teleportTo(destination)
+end
+
+wallTeleport:position(templeWall)
 wallTeleport:register()
 
 local boatExit = Action()
