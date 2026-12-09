@@ -26,13 +26,3 @@ end
 
 crackStep:position(beaconCrack)
 crackStep:register()
-
-local leaveLair = MoveEvent()
-
-function leaveLair.onStepIn(creature, item, position, fromPosition)
-	local player = creature:getPlayer()
-	return not player or player:teleportTo(beaconLanding, true)
-end
-
-leaveLair:position(lairExit)
-leaveLair:register()

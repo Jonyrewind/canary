@@ -70,6 +70,7 @@ local function addTravelKeyword(keyword, text, cost, destination, action, condit
 end
 
 addTravelKeyword("passage", "A passage to Ankrahmun? Shall we cast off?", 0, Position(33182, 32883, 7))
+keywordHandler:addAliasKeyword({ "sail" })
 
 npcHandler:setMessage(MESSAGE_GREET, "Welcome back, Sir.")
 

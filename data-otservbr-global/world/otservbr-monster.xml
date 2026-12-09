@@ -59531,9 +59531,6 @@
 	<monster centerx="33722" centery="31762" centerz="8" radius="3">
 		<monster name="Wailing Widow" x="-3" y="-2" z="8" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="34003" centery="31762" centerz="8" radius="1">
-		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="32222" centery="31763" centerz="8" radius="2">
 		<monster name="Rabbit" x="0" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Rabbit" x="-1" y="1" z="8" spawntime="90" weight="25" />
@@ -59560,6 +59557,9 @@
 		<monster name="Destroyer" x="2" y="3" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33989" centery="31763" centerz="8" radius="1">
+		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34001" centery="31763" centerz="8" radius="1">
 		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34006" centery="31763" centerz="8" radius="1">
@@ -60086,9 +60086,6 @@
 		<monster name="Grim Reaper" x="-1" y="3" z="8" spawntime="90" weight="25" />
 		<monster name="Destroyer" x="2" y="3" z="8" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="34040" centery="31793" centerz="8" radius="1">
-		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="33517" centery="31794" centerz="8" radius="1">
 		<monster name="Hellhound" x="0" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
@@ -60109,6 +60106,9 @@
 		<monster name="Destroyer" x="2" y="3" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="34035" centery="31794" centerz="8" radius="1">
+		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34040" centery="31794" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32172" centery="31795" centerz="8" radius="3">
@@ -60187,7 +60187,7 @@
 	<monster centerx="33883" centery="31797" centerz="8" radius="3">
 		<monster name="Cursed Prospector" x="2" y="3" z="8" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34033" centery="31797" centerz="8" radius="1">
+	<monster centerx="34035" centery="31797" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33526" centery="31798" centerz="8" radius="1">
@@ -60310,9 +60310,6 @@
 	<monster centerx="33335" centery="31808" centerz="8" radius="1">
 		<monster name="Rotworm" x="1" y="1" z="8" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33996" centery="31808" centerz="8" radius="1">
-		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="33551" centery="31809" centerz="8" radius="3">
 		<monster name="Dark Torturer" x="-1" y="-1" z="8" spawntime="90" weight="25" />
 		<monster name="Demon" x="2" y="-1" z="8" spawntime="90" weight="25" />
@@ -60320,6 +60317,9 @@
 		<monster name="Juggernaut" x="2" y="1" z="8" spawntime="90" weight="25" />
 		<monster name="Grim Reaper" x="-1" y="3" z="8" spawntime="90" weight="25" />
 		<monster name="Destroyer" x="2" y="3" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33996" centery="31809" centerz="8" radius="1">
+		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33384" centery="31810" centerz="8" radius="1">
 		<monster name="Hellspawn" x="0" y="0" z="8" spawntime="90" weight="25" />
@@ -60358,14 +60358,14 @@
 	<monster centerx="32321" centery="31812" centerz="8" radius="2">
 		<monster name="Bug" x="-2" y="-1" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33975" centery="31812" centerz="8" radius="1">
+		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="34044" centery="31812" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33335" centery="31813" centerz="8" radius="1">
 		<monster name="Rotworm" x="1" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33974" centery="31813" centerz="8" radius="1">
-		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34036" centery="31813" centerz="8" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -60400,9 +60400,6 @@
 	<monster centerx="32595" centery="31814" centerz="8" radius="1">
 		<monster name="Rotworm" x="0" y="1" z="8" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="34032" centery="31814" centerz="8" radius="1">
-		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="34046" centery="31814" centerz="8" radius="1">
 		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
@@ -60420,6 +60417,9 @@
 	</monster>
 	<monster centerx="33507" centery="31816" centerz="8" radius="1">
 		<monster name="Hellspawn" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="34034" centery="31816" centerz="8" radius="1">
+		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33469" centery="31817" centerz="8" radius="1">
 		<monster name="Demon" x="0" y="0" z="8" spawntime="90" weight="25" />
@@ -60614,13 +60614,10 @@
 	<monster centerx="33330" centery="31823" centerz="8" radius="1">
 		<monster name="Rotworm" x="1" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33986" centery="31823" centerz="8" radius="1">
+	<monster centerx="33986" centery="31824" centerz="8" radius="1">
 		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33991" centery="31824" centerz="8" radius="1">
-		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="34033" centery="31824" centerz="8" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34067" centery="31824" centerz="8" radius="1">
@@ -60661,6 +60658,9 @@
 	</monster>
 	<monster centerx="33855" centery="31825" centerz="8" radius="3">
 		<monster name="Cursed Prospector" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34035" centery="31825" centerz="8" radius="1">
+		<monster name="Iks Pututu" x="0" y="1" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32190" centery="31826" centerz="8" radius="3">
 		<monster name="Ghoul" x="-1" y="0" z="8" spawntime="90" weight="25" />
@@ -60782,7 +60782,7 @@
 		<monster name="Grim Reaper" x="-2" y="1" z="8" spawntime="60" weight="25" />
 		<monster name="Destroyer" x="1" y="1" z="8" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33968" centery="31835" centerz="8" radius="1">
+	<monster centerx="33969" centery="31835" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32177" centery="31836" centerz="8" radius="3">
@@ -60868,12 +60868,6 @@
 	<monster centerx="33904" centery="31839" centerz="8" radius="3">
 		<monster name="Cursed Prospector" x="-3" y="-2" z="8" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34054" centery="31839" centerz="8" radius="1">
-		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="34058" centery="31839" centerz="8" radius="1">
-		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="33385" centery="31840" centerz="8" radius="1">
 		<monster name="Hellspawn" x="0" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
@@ -60887,7 +60881,13 @@
 		<monster name="Grim Reaper" x="-1" y="3" z="8" spawntime="90" weight="25" />
 		<monster name="Destroyer" x="2" y="3" z="8" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33968" centery="31840" centerz="8" radius="1">
+	<monster centerx="33969" centery="31840" centerz="8" radius="1">
+		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34054" centery="31840" centerz="8" radius="1">
+		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34058" centery="31840" centerz="8" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32045" centery="31841" centerz="8" radius="1">
@@ -60913,14 +60913,8 @@
 	<monster centerx="34052" centery="31841" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34065" centery="31841" centerz="8" radius="1">
+	<monster centerx="34066" centery="31841" centerz="8" radius="1">
 		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="34004" centery="31842" centerz="8" radius="1">
-		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="34012" centery="31842" centerz="8" radius="1">
-		<monster name="Cursed Ape" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34035" centery="31842" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -60936,6 +60930,9 @@
 	</monster>
 	<monster centerx="34009" centery="31843" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34015" centery="31843" centerz="8" radius="1">
+		<monster name="Cursed Ape" x="0" y="1" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34058" centery="31843" centerz="8" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -60962,7 +60959,10 @@
 	<monster centerx="33974" centery="31844" centerz="8" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34051" centery="31844" centerz="8" radius="1">
+	<monster centerx="34004" centery="31844" centerz="8" radius="1">
+		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34052" centery="31844" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33446" centery="31845" centerz="8" radius="3">
@@ -61084,7 +61084,7 @@
 		<monster name="Betrayed Wraith" x="1" y="0" z="8" spawntime="60" weight="25" />
 		<monster name="Lost Soul" x="-1" y="1" z="8" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34065" centery="31847" centerz="8" radius="1">
+	<monster centerx="34066" centery="31847" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32243" centery="31848" centerz="8" radius="1">
@@ -61172,9 +61172,6 @@
 		<monster name="Cursed Prospector" x="0" y="1" z="8" spawntime="60" weight="25" />
 		<monster name="Cursed Prospector" x="1" y="2" z="8" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33966" centery="31853" centerz="8" radius="1">
-		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="33997" centery="31853" centerz="8" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
@@ -61201,14 +61198,17 @@
 	<monster centerx="34038" centery="31854" centerz="8" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34059" centery="31854" centerz="8" radius="1">
-		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="33974" centery="31855" centerz="8" radius="1">
+		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33979" centery="31855" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33993" centery="31855" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34059" centery="31855" centerz="8" radius="1">
+		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33061" centery="31856" centerz="8" radius="2">
 		<monster name="Goblin" x="1" y="-1" z="8" spawntime="90" weight="25" />
@@ -61224,9 +61224,6 @@
 	</monster>
 	<monster centerx="33100" centery="31859" centerz="8" radius="2">
 		<monster name="Goblin Assassin" x="1" y="1" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="34005" centery="31859" centerz="8" radius="1">
-		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34023" centery="31859" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -61284,6 +61281,9 @@
 		<monster name="Lost Soul" x="-3" y="-1" z="8" spawntime="60" weight="25" />
 		<monster name="Dark Torturer" x="2" y="0" z="8" spawntime="60" weight="25" />
 		<monster name="Lost Soul" x="3" y="1" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34005" centery="31860" centerz="8" radius="1">
+		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32213" centery="31861" centerz="8" radius="1">
 		<monster name="Bat" x="0" y="1" z="8" spawntime="60" weight="25" />
@@ -61396,14 +61396,14 @@
 	<monster centerx="32222" centery="31868" centerz="8" radius="1">
 		<monster name="Skeleton Warrior" x="-1" y="-1" z="8" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34049" centery="31868" centerz="8" radius="1">
-		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="34063" centery="31868" centerz="8" radius="1">
 		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33081" centery="31869" centerz="8" radius="2">
 		<monster name="Goblin" x="1" y="-1" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="34049" centery="31869" centerz="8" radius="1">
+		<monster name="Iks Aucar" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32014" centery="31870" centerz="8" radius="1">
 		<monster name="Minotaur Bruiser" x="0" y="0" z="8" spawntime="90" weight="25" />
@@ -61529,7 +61529,7 @@
 	<monster centerx="32211" centery="31875" centerz="8" radius="1">
 		<monster name="Skeleton" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34043" centery="31875" centerz="8" radius="1">
+	<monster centerx="34044" centery="31875" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34065" centery="31875" centerz="8" radius="1">
@@ -61550,14 +61550,14 @@
 		<monster name="Toad" x="5" y="2" z="8" spawntime="60" weight="25" />
 		<monster name="Toad" x="3" y="4" z="8" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34049" centery="31877" centerz="8" radius="1">
-		<monster name="Cursed Ape" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="32832" centery="31878" centerz="8" radius="1">
 		<monster name="Slime" x="1" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="34038" centery="31878" centerz="8" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34049" centery="31878" centerz="8" radius="1">
+		<monster name="Cursed Ape" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34063" centery="31878" centerz="8" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -61572,7 +61572,7 @@
 	<monster centerx="32902" centery="31880" centerz="8" radius="2">
 		<monster name="Amazon" x="-1" y="-2" z="8" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="34031" centery="31880" centerz="8" radius="1">
+	<monster centerx="34032" centery="31880" centerz="8" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32007" centery="31881" centerz="8" radius="3">
@@ -86554,9 +86554,6 @@
 	<monster centerx="33999" centery="31779" centerz="9" radius="1">
 		<monster name="Iks Aucar" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34020" centery="31779" centerz="9" radius="1">
-		<monster name="Iks Chuka" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="32302" centery="31780" centerz="9" radius="3">
 		<monster name="Rotworm" x="0" y="-1" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -86571,6 +86568,9 @@
 	</monster>
 	<monster centerx="34008" centery="31780" centerz="9" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34020" centery="31780" centerz="9" radius="1">
+		<monster name="Iks Chuka" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32592" centery="31781" centerz="9" radius="1">
 		<monster name="Goblin" x="0" y="1" z="9" spawntime="90" weight="25" />
@@ -86592,10 +86592,10 @@
 	<monster centerx="34021" centery="31783" centerz="9" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34095" centery="31783" centerz="9" radius="1">
+	<monster centerx="34096" centery="31783" centerz="9" radius="1">
 		<monster name="Cursed Ape" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33993" centery="31784" centerz="9" radius="1">
+	<monster centerx="33994" centery="31784" centerz="9" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34049" centery="31784" centerz="9" radius="1">
@@ -86703,7 +86703,7 @@
 		<monster name="Cursed Prospector" x="0" y="-1" z="9" spawntime="60" weight="25" />
 		<monster name="Cursed Prospector" x="-1" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33993" centery="31790" centerz="9" radius="1">
+	<monster centerx="33994" centery="31790" centerz="9" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32182" centery="31791" centerz="9" radius="3">
@@ -86730,9 +86730,6 @@
 	<monster centerx="33901" centery="31793" centerz="9" radius="1">
 		<monster name="Cursed Prospector" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34009" centery="31794" centerz="9" radius="1">
-		<monster name="Iks Pututu" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="34018" centery="31794" centerz="9" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
@@ -86747,6 +86744,9 @@
 	</monster>
 	<monster centerx="33901" centery="31796" centerz="9" radius="1">
 		<monster name="Evil Prospector" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34009" centery="31796" centerz="9" radius="1">
+		<monster name="Iks Pututu" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32192" centery="31797" centerz="9" radius="3">
 		<monster name="Ghoul" x="1" y="-2" z="9" spawntime="90" weight="25" />
@@ -86853,7 +86853,7 @@
 		<monster name="Cursed Prospector" x="-2" y="2" z="9" spawntime="60" weight="25" />
 		<monster name="Evil Prospector" x="1" y="2" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34095" centery="31806" centerz="9" radius="1">
+	<monster centerx="34096" centery="31806" centerz="9" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32198" centery="31809" centerz="9" radius="3">
@@ -86861,9 +86861,6 @@
 		<monster name="Ghoul" x="2" y="2" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="34041" centery="31809" centerz="9" radius="1">
-		<monster name="Iks Aucar" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="34082" centery="31809" centerz="9" radius="1">
 		<monster name="Iks Aucar" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34013" centery="31810" centerz="9" radius="1">
@@ -86877,6 +86874,9 @@
 	</monster>
 	<monster centerx="34071" centery="31810" centerz="9" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34082" centery="31810" centerz="9" radius="1">
+		<monster name="Iks Aucar" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34088" centery="31810" centerz="9" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="9" spawntime="60" weight="25" />
@@ -87547,7 +87547,7 @@
 		<monster name="Cursed Prospector" x="-2" y="-1" z="9" spawntime="60" weight="25" />
 		<monster name="Evil Prospector" x="-3" y="3" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34018" centery="31846" centerz="9" radius="1">
+	<monster centerx="34019" centery="31846" centerz="9" radius="1">
 		<monster name="Iks Pututu" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33062" centery="31847" centerz="9" radius="2">
@@ -88065,7 +88065,7 @@
 	<monster centerx="34014" centery="31874" centerz="9" radius="1">
 		<monster name="Iks Aucar" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="34034" centery="31875" centerz="9" radius="1">
+	<monster centerx="34035" centery="31875" centerz="9" radius="1">
 		<monster name="Iks Aucar" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32039" centery="31876" centerz="9" radius="1">
