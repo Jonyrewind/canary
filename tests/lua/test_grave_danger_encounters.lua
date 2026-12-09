@@ -27,7 +27,9 @@ local scriptObject = {
 	words = function() end,
 	id = function() end,
 	aid = function() end,
-	position = function(self, position) self.registeredPosition = position end,
+	position = function(self, position)
+		self.registeredPosition = position
+	end,
 	needDirection = function() end,
 	needTarget = function() end,
 	needLearn = function() end,
@@ -72,15 +74,27 @@ local tiles = {}
 local floorItems = {}
 local player
 local padGround = {
-	getActionId = function() return 0 end,
-	getUniqueId = function() return 0 end,
+	getActionId = function()
+		return 0
+	end,
+	getUniqueId = function()
+		return 0
+	end,
 }
-local function key(position) return position.x .. "/" .. position.y .. "/" .. position.z end
+local function key(position)
+	return position.x .. "/" .. position.y .. "/" .. position.z
+end
 function Tile(position)
 	return {
-		getBottomCreature = function() return player.location == position and player or nil end,
-		getGround = function() return padGround end,
-		isWalkable = function() return true end,
+		getBottomCreature = function()
+			return player.location == position and player or nil
+		end,
+		getGround = function()
+			return padGround
+		end,
+		isWalkable = function()
+			return true
+		end,
 		getItemById = function(_, id)
 			return floorItems[key(position)] and floorItems[key(position)].id == id and floorItems[key(position)] or tiles[key(position)] == id and { itemid = id } or nil
 		end,
@@ -92,47 +106,82 @@ function Tile(position)
 end
 
 player = { data = {}, location = Position(33443, 31541, 13) }
-function player:getId() return 1 end
-function player:getGuid() return 100 end
-function player:isPlayer() return true end
-function player:removeCondition() self.condition = nil end
-function player:getCondition() return self.condition end
-function player:addCondition(condition) self.condition = condition return true end
+function player:getId()
+	return 1
+end
+function player:getGuid()
+	return 100
+end
+function player:isPlayer()
+	return true
+end
+function player:removeCondition()
+	self.condition = nil
+end
+function player:getCondition()
+	return self.condition
+end
+function player:addCondition(condition)
+	self.condition = condition
+	return true
+end
 function player:unregisterEvent() end
 function player:sendTextMessage() end
-function player:getPlayer() return self end
-function player:getPosition() return self.location end
-function player:getStorageValue(key) return self.data[key] or -1 end
-function player:setStorageValue(key, value) self.data[key] = value end
+function player:getPlayer()
+	return self
+end
+function player:getPosition()
+	return self.location
+end
+function player:getStorageValue(key)
+	return self.data[key] or -1
+end
+function player:setStorageValue(key, value)
+	self.data[key] = value
+end
 
 local zones = {}
 BossLever = {}
 for _, name in ipairs({ "king zelos", "sir nictros", "earl osam", "lord azaram", "scarlett etzel" }) do
 	local zone = {
-		getPlayers = function() return { player } end,
-		isInZone = function() return true end,
+		getPlayers = function()
+			return { player }
+		end,
+		isInZone = function()
+			return true
+		end,
 		sendTextMessage = function() end,
-		removePlayers = function(self) self.evacuated = true end,
+		removePlayers = function(self)
+			self.evacuated = true
+		end,
 	}
 	zones[name] = zone
 	BossLever[name] = {
 		name = name,
 		timeAfterKill = 60,
-		getZone = function() return zone end,
-		scheduleExit = function(self, delay) self.exitDelay = delay end,
+		getZone = function()
+			return zone
+		end,
+		scheduleExit = function(self, delay)
+			self.exitDelay = delay
+		end,
 	}
 end
 
 local time = 0
 local nextEvent = 0
 local queued = {}
-os.time = function() return math.floor(time / 1000) end
+os.time = function()
+	return math.floor(time / 1000)
+end
 function addEvent(callback, delay, ...)
 	nextEvent = nextEvent + 1
 	queued[nextEvent] = { at = time + delay, callback = callback, args = { ... } }
 	return nextEvent
 end
-function stopEvent(id) queued[id] = nil end
+function stopEvent(id)
+	queued[id] = nil
+end
 local function advance(ms)
 	local limit = time + ms
 	while true do
@@ -160,15 +209,33 @@ local nextId = 100
 local scaledSoulHealth = 1
 local scaledSoulMaxHealth = 100001
 local monsterMethods = {
-	isMonster = function() return true end,
-	getStorageValue = function(self, key) return self.storage[key] end,
-	setStorageValue = function(self, key, value) self.storage[key] = value end,
-	getId = function(self) return self.id end,
-	getHealth = function(self) return self.health end,
-	getMaxHealth = function(self) return self.maxHealth or 100000 end,
-	setMaxHealth = function(self, health) self.maxHealth = health end,
-	getPosition = function(self) return self.position end,
-	teleportTo = function(self, position) self.position = position end,
+	isMonster = function()
+		return true
+	end,
+	getStorageValue = function(self, key)
+		return self.storage[key]
+	end,
+	setStorageValue = function(self, key, value)
+		self.storage[key] = value
+	end,
+	getId = function(self)
+		return self.id
+	end,
+	getHealth = function(self)
+		return self.health
+	end,
+	getMaxHealth = function(self)
+		return self.maxHealth or 100000
+	end,
+	setMaxHealth = function(self, health)
+		self.maxHealth = health
+	end,
+	getPosition = function(self)
+		return self.position
+	end,
+	teleportTo = function(self, position)
+		self.position = position
+	end,
 	setType = function(self, name, restore)
 		self.name = name
 		if restore then
@@ -180,10 +247,18 @@ local monsterMethods = {
 			end
 		end
 	end,
-	setMoveLocked = function(self, locked) self.locked = locked end,
-	getDeath = function(self) return self.event end,
-	setHealth = function(self, health) self.health = health end,
-	remove = function(self) created[self.id] = nil end,
+	setMoveLocked = function(self, locked)
+		self.locked = locked
+	end,
+	getDeath = function(self)
+		return self.event
+	end,
+	setHealth = function(self, health)
+		self.health = health
+	end,
+	remove = function(self)
+		created[self.id] = nil
+	end,
 	say = function() end,
 }
 function monsterMethods:registerEvent(event)
@@ -207,13 +282,21 @@ function monsterMethods:addHealth(amount)
 		kill(self)
 	end
 end
-function Monster(id) return created[id] end
+function Monster(id)
+	return created[id]
+end
 Game = {
 	createItem = function(id, _, position)
 		local item = { id = id, data = {} }
-		function item:getId() return self.id end
-		function item:setCustomAttribute(attribute, value) self.data[attribute] = value end
-		function item:getCustomAttribute(attribute) return self.data[attribute] end
+		function item:getId()
+			return self.id
+		end
+		function item:setCustomAttribute(attribute, value)
+			self.data[attribute] = value
+		end
+		function item:getCustomAttribute(attribute)
+			return self.data[attribute]
+		end
 		function item:remove()
 			local positionKey = key(position)
 			if floorItems[positionKey] ~= self then
@@ -237,13 +320,17 @@ Game = {
 		return monster
 	end,
 }
-function onDeathForDamagingPlayers(creature, callback) callback(creature, player) end
+function onDeathForDamagingPlayers(creature, callback)
+	callback(creature, player)
+end
 function doTargetCombatHealth(_, target, _, amount)
 	if target:isMonster() then
 		target:addHealth(amount)
 	end
 end
-function player:isMonster() return false end
+function player:isMonster()
+	return false
+end
 
 CONDITION_GREATERHEX = 7
 CONDITION_LESSERHEX = 8
@@ -251,7 +338,11 @@ CONDITION_PARAM_STAT_MAXHITPOINTSPERCENT = 9
 CONDITION_PARAM_SUBID = 10
 CONDITION_PARAM_TICKS = 11
 function Condition()
-	return { setParameter = function(self, parameter, value) self[parameter] = value end }
+	return {
+		setParameter = function(self, parameter, value)
+			self[parameter] = value
+		end,
+	}
 end
 
 dofile(questRoot .. "creaturescripts_king_zelos.lua")
@@ -380,13 +471,17 @@ assert(ritual.liches.nargol and not ritual.cleared.nargol)
 
 local fetters = {}
 for id, add in pairs(ritual.adds) do
-	if add.name == "Fetter" then table.insert(fetters, id) end
+	if add.name == "Fetter" then
+		table.insert(fetters, id)
+	end
 end
 local rewar = Monster(ritual.liches.rewar)
 assert(reflectedHit(rewar) == 0)
 local primary, _, secondary = registered.rewar_the_bloody.onHealthChange(rewar, player, -50, COMBAT_FIREDAMAGE, -31, COMBAT_ICEDAMAGE)
 assert(primary == 0 and secondary == 0)
-for _, id in ipairs(fetters) do kill(Monster(id)) end
+for _, id in ipairs(fetters) do
+	kill(Monster(id))
+end
 assert(reflectedHit(rewar) == -1)
 primary, _, secondary = registered.rewar_the_bloody.onHealthChange(rewar, player, -50, COMBAT_FIREDAMAGE, -31, COMBAT_ICEDAMAGE)
 assert(primary == -50 and secondary == -31)
@@ -404,7 +499,9 @@ local firstShard = Monster(next(ritual.shards))
 local shardHealth = registered.GraveDangerMagnorDamage
 shardHealth.onHealthChange(firstShard, player, 0, COMBAT_ICEDAMAGE, -750, COMBAT_FIREDAMAGE)
 for id in pairs(ritual.shards) do
-	if id ~= firstShard.id then assert(Monster(id).health == 99250) end
+	if id ~= firstShard.id then
+		assert(Monster(id).health == 99250)
+	end
 end
 advance(360000)
 shardHealth.onHealthChange(firstShard, player, -65000, COMBAT_ICEDAMAGE, -35000, COMBAT_FIREDAMAGE)
@@ -424,7 +521,9 @@ cleanse.onStepIn(player, nil, vortex)
 assert(not player.condition)
 local unleashed = 0
 for id in pairs(ritual.creatures) do
-	if Monster(id).name == "Unleashed Hex" then unleashed = unleashed + 1 end
+	if Monster(id).name == "Unleashed Hex" then
+		unleashed = unleashed + 1
+	end
 end
 assert(unleashed == 1)
 assert(player:getStorageValue(storage.Bosses.KingZelos.Killed) < 1)
@@ -439,9 +538,15 @@ local originalLocation = player.location
 local bossCooldown, leverMessage
 local sendTextMessage = player.sendTextMessage
 configKeys = { BOSS_DEFAULT_TIME_TO_DEFEAT = 1, BOSS_DEFAULT_TIME_TO_FIGHT_AGAIN = 2 }
-configManager = { getNumber = function(key) return key == configKeys.BOSS_DEFAULT_TIME_TO_DEFEAT and 1200 or 72000 end }
+configManager = {
+	getNumber = function(key)
+		return key == configKeys.BOSS_DEFAULT_TIME_TO_DEFEAT and 1200 or 72000
+	end,
+}
 ACCOUNT_TYPE_GAMEMASTER, GROUP_TYPE_GOD = 3, 6
-function toKey(name) return name:lower():gsub(" ", "-"):gsub("%s+", "") end
+function toKey(name)
+	return name:lower():gsub(" ", "-"):gsub("%s+", "")
+end
 function Zone(name)
 	assert(name == "boss.sir-nictros")
 	return brothersZone
@@ -451,23 +556,47 @@ function ZoneEvent()
 end
 function MonsterType(name)
 	assert(name == "sir nictros")
-	return { name = function() return "Sir Nictros" end }
+	return {
+		name = function()
+			return "Sir Nictros"
+		end,
+	}
 end
 function brothersZone:addArea() end
 function brothersZone:blockFamiliars() end
 function brothersZone:setRemoveDestination() end
-function brothersZone:countPlayers() return self.occupied and 1 or 0 end
-function brothersZone:removeMonsters() assert(not next(created)) end
-function player:teleportTo(position) self.location = position end
-function player:getAccountType() return 1 end
-function player:getLevel() return 250 end
-function player:getGroup() return { getId = function() return 1 end } end
-function player:getBossCooldown() return bossCooldown or 0 end
+function brothersZone:countPlayers()
+	return self.occupied and 1 or 0
+end
+function brothersZone:removeMonsters()
+	assert(not next(created))
+end
+function player:teleportTo(position)
+	self.location = position
+end
+function player:getAccountType()
+	return 1
+end
+function player:getLevel()
+	return 250
+end
+function player:getGroup()
+	return {
+		getId = function()
+			return 1
+		end,
+	}
+end
+function player:getBossCooldown()
+	return bossCooldown or 0
+end
 function player:setBossCooldown(name, time)
 	assert(name == "sir nictros")
 	bossCooldown = time
 end
-function player:sendTextMessage(_, message) leverMessage = message end
+function player:sendTextMessage(_, message)
+	leverMessage = message
+end
 dofile("data/libs/functions/lever.lua")
 dofile("data/libs/functions/boss_lever.lua")
 dofile(questRoot .. "actions_baeloc_nictros.lua")
@@ -526,9 +655,13 @@ assert(reflectedHit(osam) == 0)
 primary, _, secondary = registered.earl_osam_transform.onHealthChange(osam, player, 0, COMBAT_FIREDAMAGE, -10, COMBAT_ICEDAMAGE)
 assert(primary == 0 and secondary == 0)
 local sphereIds = {}
-for id in pairs(osamRun.spheres) do table.insert(sphereIds, id) end
+for id in pairs(osamRun.spheres) do
+	table.insert(sphereIds, id)
+end
 assert(#sphereIds == 4)
-for index = 2, 4 do kill(Monster(sphereIds[index]), "sphere_death") end
+for index = 2, 4 do
+	kill(Monster(sphereIds[index]), "sphere_death")
+end
 osam.health = 1000
 advance(16000)
 assert(osam.health == 81000 and not osamRun.channeling and not osam.locked)
@@ -537,7 +670,11 @@ GraveDanger.endRoom("earl osam")
 
 local monsterDefinitions = {}
 function Game.createMonsterType(name)
-	return { register = function(_, definition) monsterDefinitions[name] = definition end }
+	return {
+		register = function(_, definition)
+			monsterDefinitions[name] = definition
+		end,
+	}
 end
 dofile(dataRoot .. "monster/quests/grave_danger/azarams_soul.lua")
 dofile(dataRoot .. "monster/quests/grave_danger/tainted_soul_splinter.lua")
@@ -609,7 +746,11 @@ do
 	assert(not prepareSoulDeath(azaram, player, 1))
 	primary, _, secondary = healSoul(azaram, player, -100, COMBAT_FIREDAMAGE, -500, COMBAT_DEATHDAMAGE)
 	assert(primary == 0 and secondary == 0)
-	soulCleanse.onStepIn(azaram, { getCustomAttribute = function() return -1 end })
+	soulCleanse.onStepIn(azaram, {
+		getCustomAttribute = function()
+			return -1
+		end,
+	})
 	assert(azaram.health == 1)
 
 	dropCleansedSplinter()
@@ -712,8 +853,12 @@ for _, mirror in ipairs({
 }) do
 	local position = Position(mirror[1], mirror[2], 6)
 	local item = Game.createItem(mirror[3], 1, position)
-	function item:transform(id) self.id = id end
-	function item:getPosition() return position end
+	function item:transform(id)
+		self.id = id
+	end
+	function item:getPosition()
+		return position
+	end
 end
 local mirrorDamageType
 primary, mirrorDamageType, secondary = scarlettHealth.onHealthChange(scarlett, player, -900, COMBAT_FIREDAMAGE, -20, COMBAT_ICEDAMAGE)

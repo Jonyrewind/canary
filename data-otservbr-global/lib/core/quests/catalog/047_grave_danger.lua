@@ -11,10 +11,7 @@ local quest = {
 			endValue = 2,
 			states = {
 				[1] = function(player)
-					return string.format(
-						"Prevent the raising of twelve lich knights. Sanctify the graves yet untouched and destroy any lich knights that might have been raised. Graves explored: %d/12",
-						GraveDanger.countGraves(player)
-					)
+					return string.format("Prevent the raising of twelve lich knights. Sanctify the graves yet untouched and destroy any lich knights that might have been raised. Graves explored: %d/12", GraveDanger.countGraves(player))
 				end,
 			},
 		},
