@@ -10,6 +10,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - In Lua tile-item scans, treat a missing `Tile:getItems()` result as empty and pass item IDs to `ItemType`. Validate ground-only tiles and tiles with blocking items.
 - For a fixed map interaction authorized by its coordinates, verify the expected object on that server tile when clients can select layered decorations. Validate a decoration on the correct tile and the absence of the object.
 - Give each action position and each movement event type and position one registration across the loaded scripts, including registrations through helpers such as `SimpleTeleport`. Scope encounter routes to their map positions and validate registration plus active and inactive portals.
+- For stateful floor tiles, register gameplay effects for both item forms even when the visual transformation only applies to one. Resend tile-dependent menus during client session setup. Validate both tile forms on entry and exit, and reconnect while still on the tile.
 - Check the bundled map flags when migrating monster spawns. Preserve forced placement for monsters staged on protection-zone tiles and validate entry through the registered lever.
 
 ## Combat, Currency, and Catalog Validation

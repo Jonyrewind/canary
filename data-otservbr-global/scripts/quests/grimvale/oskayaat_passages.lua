@@ -1,6 +1,5 @@
 local beaconCrack = Position(33014, 32983, 7)
-local foxmouseLair = Position(33014, 32977, 8)
-local lairExit = Position(33014, 32978, 8)
+local foxmouseLair = Position(33014, 32983, 8)
 local beaconLanding = Position(33013, 32983, 7)
 local crackId = 43902
 
@@ -32,7 +31,7 @@ local leaveLair = MoveEvent()
 
 function leaveLair.onStepIn(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
-	return not player or player:teleportTo(beaconLanding)
+	return not player or player:teleportTo(beaconLanding, true)
 end
 
 leaveLair:position(lairExit)

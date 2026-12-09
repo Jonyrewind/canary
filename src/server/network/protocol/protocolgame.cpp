@@ -8821,6 +8821,7 @@ void ProtocolGame::sendAddCreature(const std::shared_ptr<Creature> &creature, co
 	player->sendClientCheck();
 	player->sendGameNews();
 	player->sendIcons();
+	sendSpecialContainersAvailable();
 
 	// Send open containers after login.
 	if (isLogin) {

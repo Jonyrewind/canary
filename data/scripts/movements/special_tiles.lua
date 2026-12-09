@@ -20,6 +20,7 @@ local function checkAndSendDepotMessage(player)
 
 				player:sendTextMessage(MESSAGE_STATUS, string.format("%s %s", depotMessage, stashMessage))
 				player:setSpecialContainersAvailable(true, true, true)
+				return true
 			end
 		end
 	end
@@ -34,11 +35,10 @@ function tile.onStepIn(creature, item, position, fromPosition)
 		return true
 	end
 
-	if not increasing[item.itemid] then
-		return true
+	local pressedId = increasing[item.itemid]
+	if pressedId then
+		item:transform(pressedId)
 	end
-
-	item:transform(increasing[item.itemid])
 
 	if item.actionid >= 1000 then
 		if player:getLevel() < item.actionid - 1000 then
@@ -62,8 +62,8 @@ function tile.onStepIn(creature, item, position, fromPosition)
 	return true
 end
 
-for index, value in pairs(increasing) do
-	tile:id(index)
+for idleId, pressedId in pairs(increasing) do
+	tile:id(idleId, pressedId)
 end
 
 tile:type("stepin")
@@ -73,21 +73,21 @@ tile = MoveEvent()
 
 function tile.onStepOut(creature, item, position, fromPosition)
 	local player = creature:getPlayer()
-	if not player or player:isInGhostMode() then
+	if not player then
 		return true
 	end
 
-	if not decreasing[item.itemid] then
-		return true
+	local idleId = decreasing[item.itemid]
+	if idleId and not player:isInGhostMode() then
+		item:transform(idleId)
 	end
 
-	item:transform(decreasing[item.itemid])
 	player:setSpecialContainersAvailable(false, false, false)
 	return true
 end
 
-for index, value in pairs(decreasing) do
-	tile:id(index)
+for idleId, pressedId in pairs(increasing) do
+	tile:id(idleId, pressedId)
 end
 
 tile:type("stepout")

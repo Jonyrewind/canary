@@ -7507,6 +7507,9 @@
 		<monster name="Pirate Cutthroat" x="-3" y="0" z="4" spawntime="90" weight="25" />
 		<monster name="Pirate Cutthroat" x="2" y="3" z="4" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33012" centery="32923" centerz="4" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="4" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="31940" centery="32926" centerz="4" radius="3">
 		<monster name="Pirate Marauder" x="-3" y="-1" z="4" spawntime="90" weight="25" />
 		<monster name="Pirate Marauder" x="-3" y="2" z="4" spawntime="90" weight="25" />
@@ -7527,6 +7530,15 @@
 	<monster centerx="31936" centery="32944" centerz="4" radius="3">
 		<monster name="Pirate Cutthroat" x="2" y="-1" z="4" spawntime="90" weight="25" />
 		<monster name="Pirate Cutthroat" x="-3" y="0" z="4" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33016" centery="32952" centerz="4" radius="1">
+		<monster name="Weretiger" x="0" y="0" z="4" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33019" centery="32952" centerz="4" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="4" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33023" centery="32955" centerz="4" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="4" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="1788" centery="3558" centerz="5" radius="5">
 		<monster name="Amazon" x="-1" y="-2" z="5" spawntime="90" weight="25" />
@@ -12469,6 +12481,12 @@
 		<monster name="Pirate Cutthroat" x="0" y="-1" z="5" spawntime="90" weight="25" />
 		<monster name="Pirate Marauder" x="-2" y="1" z="5" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33011" centery="32930" centerz="5" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="5" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33006" centery="32931" centerz="5" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="5" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="31932" centery="32944" centerz="5" radius="2">
 		<monster name="Pirate Corsair" x="-2" y="1" z="5" spawntime="90" weight="25" />
 	</monster>
@@ -12482,6 +12500,9 @@
 	</monster>
 	<monster centerx="31943" centery="32951" centerz="5" radius="2">
 		<monster name="Pirate Cutthroat" x="-1" y="1" z="5" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33027" centery="32951" centerz="5" radius="1">
+		<monster name="Weretiger" x="0" y="0" z="5" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="14044" centery="13923" centerz="6" radius="1">
 		<monster name="Green Djinn" x="0" y="0" z="6" spawntime="90" weight="25" />
@@ -19590,6 +19611,12 @@
 	</monster>
 	<monster centerx="31936" centery="32943" centerz="6" radius="2">
 		<monster name="Pirate Marauder" x="-2" y="0" z="6" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33016" centery="32951" centerz="6" radius="1">
+		<monster name="Weretiger" x="0" y="0" z="6" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33022" centery="32951" centerz="6" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="6" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31938" centery="32953" centerz="6" radius="2">
 		<monster name="Pirate Buccaneer" x="-2" y="0" z="6" spawntime="90" weight="25" />
@@ -49824,6 +49851,9 @@
 		<monster name="Pirate Cutthroat" x="2" y="0" z="7" spawntime="90" weight="25" />
 		<monster name="Pirate Cutthroat" x="-1" y="1" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33030" centery="32910" centerz="7" radius="1">
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32720" centery="32911" centerz="7" radius="30">
 		<monster name="Tarantula" x="-14" y="-25" z="7" spawntime="90" weight="25" />
 		<monster name="Spit Nettle" x="5" y="-19" z="7" spawntime="90" weight="25" />
@@ -49844,15 +49874,36 @@
 	<monster centerx="32616" centery="32915" centerz="7" radius="1">
 		<monster name="Panda" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33037" centery="32915" centerz="7" radius="1">
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33048" centery="32915" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32487" centery="32916" centerz="7" radius="5">
 		<monster name="Green Frog" x="2" y="-3" z="7" spawntime="60" weight="25" />
 		<monster name="Crocodile" x="-3" y="-2" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32987" centery="32916" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33001" centery="32916" centerz="7" radius="1">
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32105" centery="32917" centerz="7" radius="3">
 		<monster name="Scorpion" x="-1" y="2" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33040" centery="32919" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33051" centery="32919" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32494" centery="32920" centerz="7" radius="1">
 		<monster name="Azure Frog" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33062" centery="32920" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32514" centery="32921" centerz="7" radius="5">
 		<monster name="Orchid Frog" x="-4" y="-4" z="7" spawntime="90" weight="25" />
@@ -49862,6 +49913,9 @@
 		<monster name="Crimson Frog" x="4" y="0" z="7" spawntime="60" weight="25" />
 		<monster name="Tortoise" x="-2" y="1" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33041" centery="32921" centerz="7" radius="1">
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32375" centery="32922" centerz="7" radius="4">
 		<monster name="Azure Frog" x="-4" y="-2" z="7" spawntime="90" weight="25" />
 		<monster name="Crab" x="2" y="-1" z="7" spawntime="90" weight="25" />
@@ -49869,12 +49923,34 @@
 	<monster centerx="32399" centery="32922" centerz="7" radius="1">
 		<monster name="Coral Frog" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33053" centery="32922" centerz="7" radius="1">
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33062" centery="32922" centerz="7" radius="1">
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32973" centery="32923" centerz="7" radius="3">
+		<monster name="Parrot" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Red Butterfly" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32983" centery="32923" centerz="7" radius="1">
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33085" centery="32923" centerz="7" radius="3">
+		<monster name="Crocodile" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Red Butterfly" x="2" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32105" centery="32924" centerz="7" radius="3">
 		<monster name="Scorpion" x="3" y="0" z="7" spawntime="90" weight="25" />
 		<monster name="Seagull" x="2" y="2" z="7" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32493" centery="32924" centerz="7" radius="1">
 		<monster name="Crimson Frog" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33035" centery="32924" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32501" centery="32925" centerz="7" radius="5">
 		<monster name="Crocodile" x="-2" y="-3" z="7" spawntime="90" weight="25" />
@@ -49890,6 +49966,21 @@
 	<monster centerx="32384" centery="32926" centerz="7" radius="1">
 		<monster name="Coral Frog" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32951" centery="32926" centerz="7" radius="3">
+		<monster name="Flamingo" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Cobra" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Crocodile" x="0" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="0" y="3" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32956" centery="32926" centerz="7" radius="1">
+		<monster name="Killer Caiman" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32995" centery="32926" centerz="7" radius="1">
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33019" centery="32926" centerz="7" radius="1">
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32408" centery="32927" centerz="7" radius="7">
 		<monster name="Tortoise" x="7" y="-6" z="7" spawntime="90" weight="25" />
 		<monster name="Toad" x="-5" y="-2" z="7" spawntime="90" weight="25" />
@@ -49897,11 +49988,29 @@
 		<monster name="Tortoise" x="6" y="2" z="7" spawntime="90" weight="25" />
 		<monster name="Azure Frog" x="3" y="3" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33067" centery="32927" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32345" centery="32928" centerz="7" radius="4">
 		<monster name="Tortoise" x="4" y="-2" z="7" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32399" centery="32928" centerz="7" radius="1">
 		<monster name="Orchid Frog" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32941" centery="32928" centerz="7" radius="1">
+		<monster name="Crocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32965" centery="32928" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32992" centery="32928" centerz="7" radius="1">
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32961" centery="32929" centerz="7" radius="1">
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33036" centery="32929" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32105" centery="32931" centerz="7" radius="3">
 		<monster name="Seagull" x="-1" y="-3" z="7" spawntime="90" weight="25" />
@@ -49920,6 +50029,9 @@
 	</monster>
 	<monster centerx="32196" centery="32931" centerz="7" radius="3">
 		<monster name="Crab" x="-1" y="2" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32943" centery="32931" centerz="7" radius="1">
+		<monster name="Killer Caiman" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32368" centery="32932" centerz="7" radius="4">
 		<monster name="Crab" x="2" y="-3" z="7" spawntime="90" weight="25" />
@@ -49943,10 +50055,49 @@
 		<monster name="Crimson Frog" x="4" y="4" z="7" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="2" y="5" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32966" centery="32933" centerz="7" radius="1">
+		<monster name="Crocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32974" centery="32933" centerz="7" radius="1">
+		<monster name="Crocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33048" centery="32933" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33096" centery="32933" centerz="7" radius="3">
+		<monster name="Scorpion" x="-2" y="-3" z="7" spawntime="90" weight="25" />
+		<monster name="Blue Butterfly" x="-3" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Cobra" x="3" y="-2" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32980" centery="32934" centerz="7" radius="3">
+		<monster name="Parrot" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Blue Butterfly" x="2" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32987" centery="32934" centerz="7" radius="1">
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33071" centery="32934" centerz="7" radius="1">
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32952" centery="32935" centerz="7" radius="1">
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32355" centery="32936" centerz="7" radius="4">
 		<monster name="Azure Frog" x="-2" y="-1" z="7" spawntime="90" weight="25" />
 		<monster name="Crimson Frog" x="4" y="0" z="7" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="3" y="4" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33067" centery="32936" centerz="7" radius="1">
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32948" centery="32937" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32960" centery="32937" centerz="7" radius="3">
+		<monster name="Flamingo" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Crocodile" x="0" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Blue Butterfly" x="2" y="0" z="7" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32105" centery="32938" centerz="7" radius="3">
 		<monster name="Scorpion" x="1" y="0" z="7" spawntime="90" weight="25" />
@@ -49963,6 +50114,18 @@
 	<monster centerx="32168" centery="32938" centerz="7" radius="3">
 		<monster name="Scorpion" x="0" y="-1" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32965" centery="32938" centerz="7" radius="1">
+		<monster name="Killer Caiman" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32970" centery="32938" centerz="7" radius="1">
+		<monster name="Killer Caiman" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32984" centery="32938" centerz="7" radius="1">
+		<monster name="Killer Caiman" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33039" centery="32938" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32342" centery="32939" centerz="7" radius="5">
 		<monster name="Toad" x="-5" y="-4" z="7" spawntime="90" weight="25" />
 		<monster name="Crocodile" x="2" y="-3" z="7" spawntime="90" weight="25" />
@@ -49972,6 +50135,9 @@
 		<monster name="Tortoise" x="2" y="3" z="7" spawntime="90" weight="25" />
 		<monster name="Toad" x="-3" y="4" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32977" centery="32939" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32398" centery="32940" centerz="7" radius="4">
 		<monster name="Toad" x="-1" y="-3" z="7" spawntime="90" weight="25" />
 		<monster name="Crab" x="1" y="-2" z="7" spawntime="90" weight="25" />
@@ -49979,8 +50145,20 @@
 		<monster name="Crimson Frog" x="2" y="3" z="7" spawntime="90" weight="25" />
 		<monster name="Toad" x="4" y="3" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33066" centery="32940" centerz="7" radius="1">
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32363" centery="32941" centerz="7" radius="1">
 		<monster name="Orchid Frog" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32971" centery="32941" centerz="7" radius="1">
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33079" centery="32941" centerz="7" radius="3">
+		<monster name="Blue Butterfly" x="3" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Scorpion" x="2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Tiger" x="1" y="2" z="7" spawntime="90" weight="25" />
+		<monster name="Flamingo" x="3" y="3" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32384" centery="32942" centerz="7" radius="3">
 		<monster name="Toad" x="3" y="-2" z="7" spawntime="90" weight="25" />
@@ -49995,9 +50173,21 @@
 		<monster name="Tortoise" x="-3" y="0" z="7" spawntime="90" weight="25" />
 		<monster name="Toad" x="2" y="0" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32949" centery="32943" centerz="7" radius="1">
+		<monster name="Killer Caiman" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32693" centery="32944" centerz="7" radius="5">
 		<monster name="Slime" x="0" y="4" z="7" spawntime="90" weight="25" />
 		<monster name="Terror Bird" x="2" y="5" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32952" centery="32944" centerz="7" radius="1">
+		<monster name="Crocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32956" centery="32944" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32958" centery="32944" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32105" centery="32945" centerz="7" radius="3">
 		<monster name="Scorpion" x="1" y="2" z="7" spawntime="90" weight="25" />
@@ -50016,6 +50206,15 @@
 		<monster name="Scorpion" x="2" y="-2" z="7" spawntime="90" weight="25" />
 		<monster name="Scorpion" x="0" y="1" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32967" centery="32945" centerz="7" radius="1">
+		<monster name="Crocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32976" centery="32945" centerz="7" radius="3">
+		<monster name="Killer Caiman" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Flamingo" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Crocodile" x="0" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Killer Caiman" x="0" y="3" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32416" centery="32946" centerz="7" radius="5">
 		<monster name="Toad" x="2" y="-4" z="7" spawntime="90" weight="25" />
 		<monster name="Crimson Frog" x="-2" y="-3" z="7" spawntime="90" weight="25" />
@@ -50031,10 +50230,27 @@
 	<monster centerx="32713" centery="32946" centerz="7" radius="5">
 		<monster name="Terror Bird" x="0" y="-1" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32947" centery="32946" centerz="7" radius="1">
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32358" centery="32948" centerz="7" radius="3">
 		<monster name="Toad" x="-3" y="-1" z="7" spawntime="90" weight="25" />
 		<monster name="Toad" x="2" y="1" z="7" spawntime="90" weight="25" />
 		<monster name="Seagull" x="1" y="2" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33045" centery="32948" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33060" centery="32948" centerz="7" radius="3">
+		<monster name="Crocodile" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Killer Caiman" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33072" centery="32948" centerz="7" radius="1">
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32959" centery="32949" centerz="7" radius="1">
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32335" centery="32950" centerz="7" radius="4">
 		<monster name="Green Frog" x="0" y="-3" z="7" spawntime="60" weight="25" />
@@ -50047,10 +50263,21 @@
 		<monster name="Azure Frog" x="1" y="-3" z="7" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="1" y="1" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32947" centery="32950" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33051" centery="32950" centerz="7" radius="1">
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32377" centery="32951" centerz="7" radius="3">
 		<monster name="Tortoise" x="2" y="-2" z="7" spawntime="90" weight="25" />
 		<monster name="Toad" x="-1" y="-1" z="7" spawntime="90" weight="25" />
 		<monster name="Green Frog" x="2" y="1" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32965" centery="32951" centerz="7" radius="3">
+		<monster name="Crocodile" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Parrot" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Killer Caiman" x="0" y="0" z="7" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32105" centery="32952" centerz="7" radius="3">
 		<monster name="Larva" x="1" y="-3" z="7" spawntime="90" weight="25" />
@@ -50087,6 +50314,34 @@
 	<monster centerx="32682" centery="32953" centerz="7" radius="1">
 		<monster name="Panda" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32979" centery="32953" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32985" centery="32953" centerz="7" radius="3">
+		<monster name="Tiger" x="0" y="-1" z="7" spawntime="90" weight="25" />
+		<monster name="Red Butterfly" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="White Tiger" x="0" y="1" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33067" centery="32953" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32944" centery="32955" centerz="7" radius="1">
+		<monster name="Crocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32954" centery="32955" centerz="7" radius="1">
+		<monster name="Killer Caiman" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33057" centery="32955" centerz="7" radius="3">
+		<monster name="Parrot" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Red Butterfly" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="White Tiger" x="0" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33081" centery="32955" centerz="7" radius="1">
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33094" centery="32955" centerz="7" radius="1">
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32526" centery="32956" centerz="7" radius="4">
 		<monster name="Toad" x="-3" y="-2" z="7" spawntime="90" weight="25" />
 		<monster name="Seagull" x="-1" y="-2" z="7" spawntime="90" weight="25" />
@@ -50094,6 +50349,12 @@
 		<monster name="Toad" x="0" y="2" z="7" spawntime="90" weight="25" />
 		<monster name="Orchid Frog" x="-3" y="3" z="7" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="3" y="3" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32963" centery="32956" centerz="7" radius="1">
+		<monster name="Killer Caiman" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33064" centery="32956" centerz="7" radius="1">
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32390" centery="32957" centerz="7" radius="2">
 		<monster name="Tortoise" x="2" y="-2" z="7" spawntime="90" weight="25" />
@@ -50107,6 +50368,15 @@
 		<monster name="Tortoise" x="4" y="0" z="7" spawntime="90" weight="25" />
 		<monster name="Toad" x="-3" y="2" z="7" spawntime="90" weight="25" />
 		<monster name="Toad" x="2" y="2" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32956" centery="32957" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32975" centery="32957" centerz="7" radius="1">
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33030" centery="32957" centerz="7" radius="1">
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32355" centery="32958" centerz="7" radius="3">
 		<monster name="Crimson Frog" x="-3" y="-1" z="7" spawntime="90" weight="25" />
@@ -50155,8 +50425,23 @@
 	<monster centerx="32683" centery="32959" centerz="7" radius="1">
 		<monster name="Terror Bird" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32959" centery="32959" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33040" centery="32959" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32397" centery="32961" centerz="7" radius="1">
 		<monster name="Green Frog" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33040" centery="32961" centerz="7" radius="1">
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33053" centery="32961" centerz="7" radius="1">
+		<monster name="Cobra" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33062" centery="32961" centerz="7" radius="1">
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32344" centery="32962" centerz="7" radius="4">
 		<monster name="Green Frog" x="2" y="-2" z="7" spawntime="90" weight="25" />
@@ -50175,6 +50460,17 @@
 		<monster name="Terror Bird" x="-3" y="0" z="7" spawntime="90" weight="25" />
 		<monster name="Terror Bird" x="2" y="2" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32995" centery="32962" centerz="7" radius="3">
+		<monster name="Scorpion" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Red Butterfly" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33045" centery="32962" centerz="7" radius="3">
+		<monster name="Cobra" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Flamingo" x="2" y="-2" z="7" spawntime="60" weight="25" />
+		<monster name="Parrot" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Tiger" x="0" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32415" centery="32963" centerz="7" radius="3">
 		<monster name="Tortoise" x="-2" y="-1" z="7" spawntime="90" weight="25" />
 	</monster>
@@ -50190,6 +50486,12 @@
 		<monster name="Tortoise" x="0" y="7" z="7" spawntime="90" weight="25" />
 		<monster name="Toad" x="4" y="7" z="7" spawntime="90" weight="25" />
 		<monster name="Crimson Frog" x="5" y="9" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32968" centery="32964" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33035" centery="32964" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32105" centery="32966" centerz="7" radius="3">
 		<monster name="Larva" x="2" y="-3" z="7" spawntime="90" weight="25" />
@@ -50253,11 +50555,30 @@
 	<monster centerx="32685" centery="32966" centerz="7" radius="1">
 		<monster name="Terror Bird" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33013" centery="32966" centerz="7" radius="3">
+		<monster name="Tiger" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Blue Butterfly" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="White Tiger" x="0" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33020" centery="32967" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33053" centery="32967" centerz="7" radius="3">
+		<monster name="Killer Caiman" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Flamingo" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Crocodile" x="0" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32506" centery="32969" centerz="7" radius="5">
 		<monster name="Tortoise" x="-1" y="-2" z="7" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-1" y="2" z="7" spawntime="90" weight="25" />
 		<monster name="Green Frog" x="3" y="2" z="7" spawntime="60" weight="25" />
 		<monster name="Green Frog" x="-4" y="3" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33041" centery="32969" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33046" centery="32969" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32364" centery="32970" centerz="7" radius="4">
 		<monster name="Crocodile" x="-2" y="-2" z="7" spawntime="90" weight="25" />
@@ -50272,13 +50593,27 @@
 		<monster name="Seagull" x="2" y="1" z="7" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="4" y="4" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33025" centery="32970" centerz="7" radius="1">
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32119" centery="32973" centerz="7" radius="3">
 		<monster name="Scorpion" x="3" y="-2" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33030" centery="32974" centerz="7" radius="3">
+		<monster name="Cobra" x="0" y="-2" z="7" spawntime="90" weight="25" />
+		<monster name="Flamingo" x="-2" y="0" z="7" spawntime="90" weight="25" />
+		<monster name="Scorpion" x="0" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33039" centery="32974" centerz="7" radius="1">
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32407" centery="32975" centerz="7" radius="5">
 		<monster name="Crocodile" x="0" y="-3" z="7" spawntime="90" weight="25" />
 		<monster name="Crocodile" x="-4" y="1" z="7" spawntime="90" weight="25" />
 		<monster name="Toad" x="4" y="1" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33036" centery="32975" centerz="7" radius="1">
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32396" centery="32976" centerz="7" radius="3">
 		<monster name="Crimson Frog" x="2" y="-2" z="7" spawntime="90" weight="25" />
@@ -50310,10 +50645,16 @@
 		<monster name="Crocodile" x="1" y="4" z="7" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-1" y="5" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33035" centery="32978" centerz="7" radius="1">
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32513" centery="32979" centerz="7" radius="5">
 		<monster name="Crocodile" x="-4" y="-4" z="7" spawntime="90" weight="25" />
 		<monster name="Coral Frog" x="-3" y="-3" z="7" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-3" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32981" centery="32979" centerz="7" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32161" centery="32980" centerz="7" radius="3">
 		<monster name="Seagull" x="-2" y="-1" z="7" spawntime="90" weight="25" />
@@ -50327,6 +50668,12 @@
 		<monster name="Coral Frog" x="-2" y="0" z="7" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="2" y="3" z="7" spawntime="90" weight="25" />
 		<monster name="Coral Frog" x="-1" y="4" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32984" centery="32982" centerz="7" radius="1">
+		<monster name="Flamingo" x="0" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32971" centery="32984" centerz="7" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32417" centery="32986" centerz="7" radius="4">
 		<monster name="Orchid Frog" x="-3" y="-2" z="7" spawntime="90" weight="25" />
@@ -76804,6 +77151,16 @@
 		<monster name="Dworc Fleshhunter" x="-1" y="2" z="8" spawntime="90" weight="25" />
 		<monster name="Centipede" x="0" y="4" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33009" centery="32911" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33043" centery="32911" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32354" centery="32912" centerz="8" radius="5">
 		<monster name="Tortoise" x="1" y="-4" z="8" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="3" y="-2" z="8" spawntime="90" weight="25" />
@@ -76859,6 +77216,11 @@
 		<monster name="Dworc Fleshhunter" x="3" y="2" z="8" spawntime="90" weight="25" />
 		<monster name="Dworc Fleshhunter" x="0" y="4" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33034" centery="32913" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32235" centery="32914" centerz="8" radius="1">
 		<monster name="Quara Predator Scout" x="0" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
@@ -76878,6 +77240,12 @@
 		<monster name="Centipede" x="3" y="-1" z="8" spawntime="90" weight="25" />
 		<monster name="Centipede" x="1" y="2" z="8" spawntime="90" weight="25" />
 		<monster name="Centipede" x="-4" y="3" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33051" centery="32916" centerz="8" radius="4">
+		<monster name="Weretiger" x="-2" y="-1" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="-1" z="8" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="4" y="4" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="31993" centery="32917" centerz="8" radius="3">
 		<monster name="Pirate Ghost" x="1" y="2" z="8" spawntime="90" weight="25" />
@@ -76929,6 +77297,21 @@
 	<monster centerx="32875" centery="32917" centerz="8" radius="3">
 		<monster name="Poison Spider" x="-2" y="-3" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33000" centery="32918" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33016" centery="32918" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33026" centery="32918" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32497" centery="32919" centerz="8" radius="3">
 		<monster name="Thornback Tortoise" x="-1" y="-1" z="8" spawntime="90" weight="25" />
 		<monster name="Toad" x="2" y="1" z="8" spawntime="90" weight="25" />
@@ -76940,6 +77323,10 @@
 		<monster name="Toad" x="3" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Toad" x="-3" y="1" z="8" spawntime="90" weight="25" />
 		<monster name="Toad" x="1" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33056" centery="32922" centerz="8" radius="4">
+		<monster name="Weretiger" x="-1" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-1" y="2" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32105" centery="32924" centerz="8" radius="3">
 		<monster name="Ghoul" x="1" y="2" z="8" spawntime="90" weight="25" />
@@ -76965,6 +77352,23 @@
 	<monster centerx="32840" centery="32924" centerz="8" radius="3">
 		<monster name="Tarantula" x="3" y="-3" z="8" spawntime="90" weight="25" />
 		<monster name="Poison Spider" x="-1" y="-2" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32960" centery="32925" centerz="8" radius="4">
+		<monster name="Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="3" y="3" z="8" spawntime="90" weight="25" />
+		<monster name="Werepanther" x="1" y="4" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33005" centery="32925" centerz="8" radius="4">
+		<monster name="White Weretiger" x="3" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="2" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32990" centery="32926" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="-1" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="-1" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="-1" y="2" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32367" centery="32928" centerz="8" radius="3">
 		<monster name="Tortoise" x="1" y="-1" z="8" spawntime="90" weight="25" />
@@ -77011,6 +77415,33 @@
 		<monster name="Dworc Fleshhunter" x="4" y="4" z="8" spawntime="90" weight="25" />
 		<monster name="Dworc Fleshhunter" x="-2" y="5" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32962" centery="32931" centerz="8" radius="4">
+		<monster name="Werecrocodile" x="1" y="-1" z="8" spawntime="90" weight="25" />
+		<monster name="Feral Werecrocodile" x="3" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33057" centery="32931" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32947" centery="32932" centerz="8" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33011" centery="32932" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33035" centery="32933" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32989" centery="32934" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="0" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32692" centery="32935" centerz="8" radius="7">
 		<monster name="Dworc Venomsniper" x="-1" y="-7" z="8" spawntime="90" weight="25" />
 		<monster name="Dworc Fleshhunter" x="0" y="-6" z="8" spawntime="90" weight="25" />
@@ -77038,6 +77469,11 @@
 		<monster name="Centipede" x="2" y="0" z="8" spawntime="90" weight="25" />
 		<monster name="Centipede" x="-3" y="1" z="8" spawntime="90" weight="25" />
 		<monster name="Centipede" x="-1" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33050" centery="32935" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32360" centery="32936" centerz="8" radius="2">
 		<monster name="Tortoise" x="1" y="0" z="8" spawntime="90" weight="25" />
@@ -77072,6 +77508,21 @@
 		<monster name="Toad" x="-1" y="-1" z="8" spawntime="90" weight="25" />
 		<monster name="Toad" x="3" y="1" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32957" centery="32938" centerz="8" radius="4">
+		<monster name="Werecrocodile" x="0" y="-1" z="8" spawntime="90" weight="25" />
+		<monster name="Feral Werecrocodile" x="2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="-2" y="1" z="8" spawntime="90" weight="25" />
+		<monster name="Werepanther" x="0" y="1" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32928" centery="32939" centerz="8" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32939" centery="32939" centerz="8" radius="4">
+		<monster name="Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Feral Werecrocodile" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="0" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32403" centery="32941" centerz="8" radius="2">
 		<monster name="Thornback Tortoise" x="1" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
@@ -77079,9 +77530,39 @@
 		<monster name="Tortoise" x="1" y="-1" z="8" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-2" y="2" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32990" centery="32943" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33000" centery="32943" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33017" centery="32943" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33027" centery="32943" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33049" centery="32943" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="0" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32343" centery="32944" centerz="8" radius="2">
 		<monster name="Tortoise" x="1" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="0" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32948" centery="32944" centerz="8" radius="4">
+		<monster name="Werecrocodile" x="1" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="-2" y="2" z="8" spawntime="90" weight="25" />
+		<monster name="Werepanther" x="0" y="2" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32147" centery="32945" centerz="8" radius="3">
 		<monster name="Ghoul" x="-1" y="3" z="8" spawntime="90" weight="25" />
@@ -77098,6 +77579,20 @@
 		<monster name="Tortoise" x="1" y="2" z="8" spawntime="90" weight="25" />
 		<monster name="Toad" x="-1" y="5" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32965" centery="32946" centerz="8" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32957" centery="32947" centerz="8" radius="4">
+		<monster name="Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Feral Werecrocodile" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="2" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33010" centery="32947" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="-1" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="-1" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-1" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32503" centery="32950" centerz="8" radius="5">
 		<monster name="Tortoise" x="-2" y="-3" z="8" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="3" y="-1" z="8" spawntime="90" weight="25" />
@@ -77105,10 +77600,20 @@
 		<monster name="Tortoise" x="3" y="2" z="8" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-2" y="5" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33045" centery="32950" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32345" centery="32951" centerz="8" radius="3">
 		<monster name="Tortoise" x="0" y="-3" z="8" spawntime="90" weight="25" />
 		<monster name="Toad" x="-1" y="0" z="8" spawntime="90" weight="25" />
 		<monster name="Toad" x="3" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32927" centery="32951" centerz="8" radius="4">
+		<monster name="Werecrocodile" x="-4" y="-4" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="-3" y="-4" z="8" spawntime="90" weight="25" />
+		<monster name="Werepanther" x="-4" y="-3" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32105" centery="32952" centerz="8" radius="3">
 		<monster name="Ghoul" x="-2" y="2" z="8" spawntime="90" weight="25" />
@@ -77131,9 +77636,34 @@
 		<monster name="Toad" x="-1" y="0" z="8" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="1" y="3" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32918" centery="32952" centerz="8" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33021" centery="32954" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33037" centery="32954" centerz="8" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32527" centery="32955" centerz="8" radius="3">
 		<monster name="Tortoise" x="-3" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="2" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32957" centery="32957" centerz="8" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32930" centery="32958" centerz="8" radius="4">
+		<monster name="Werecrocodile" x="1" y="2" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="-3" y="3" z="8" spawntime="90" weight="25" />
+		<monster name="Werepanther" x="-1" y="3" z="8" spawntime="90" weight="25" />
+		<monster name="Feral Werecrocodile" x="1" y="4" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32964" centery="32958" centerz="8" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32105" centery="32959" centerz="8" radius="3">
 		<monster name="Ghoul" x="1" y="0" z="8" spawntime="90" weight="25" />
@@ -77157,6 +77687,9 @@
 	<monster centerx="32405" centery="32959" centerz="8" radius="2">
 		<monster name="Toad" x="-2" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Toad" x="1" y="1" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32921" centery="32961" centerz="8" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32366" centery="32962" centerz="8" radius="5">
 		<monster name="Thornback Tortoise" x="4" y="-3" z="8" spawntime="90" weight="25" />
@@ -77198,6 +77731,15 @@
 	<monster centerx="32678" centery="32966" centerz="8" radius="1">
 		<monster name="Quara Pincher Scout" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32911" centery="32966" centerz="8" radius="4">
+		<monster name="Werecrocodile" x="-2" y="-4" z="8" spawntime="90" weight="25" />
+		<monster name="Werepanther" x="0" y="-4" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="-2" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Feral Werecrocodile" x="-4" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32934" centery="32966" centerz="8" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32508" centery="32967" centerz="8" radius="2">
 		<monster name="Thornback Tortoise" x="-1" y="-1" z="8" spawntime="90" weight="25" />
 		<monster name="Toad" x="1" y="0" z="8" spawntime="90" weight="25" />
@@ -77210,6 +77752,13 @@
 	</monster>
 	<monster centerx="32679" centery="32968" centerz="8" radius="1">
 		<monster name="Quara Pincher Scout" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32953" centery="32968" centerz="8" radius="4">
+		<monster name="Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="2" y="-1" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Feral Werecrocodile" x="0" y="2" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="-3" y="4" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32671" centery="32969" centerz="8" radius="1">
 		<monster name="Water Elemental" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -77230,6 +77779,20 @@
 	<monster centerx="32533" centery="32972" centerz="8" radius="3">
 		<monster name="Toad" x="-2" y="-1" z="8" spawntime="90" weight="25" />
 		<monster name="Toad" x="2" y="1" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32904" centery="32972" centerz="8" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32912" centery="32972" centerz="8" radius="4">
+		<monster name="Werecrocodile" x="-4" y="2" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="-4" y="3" z="8" spawntime="90" weight="25" />
+		<monster name="Werepanther" x="-4" y="4" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32964" centery="32972" centerz="8" radius="4">
+		<monster name="Werecrocodile" x="-2" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="0" y="-1" z="8" spawntime="90" weight="25" />
+		<monster name="Feral Werecrocodile" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werepanther" x="0" y="1" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32105" centery="32973" centerz="8" radius="3">
 		<monster name="Scarab" x="1" y="1" z="8" spawntime="90" weight="25" />
@@ -77264,6 +77827,9 @@
 	<monster centerx="32626" centery="32974" centerz="8" radius="1">
 		<monster name="Water Elemental" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32956" centery="32974" centerz="8" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32427" centery="32975" centerz="8" radius="3">
 		<monster name="Tortoise" x="0" y="-1" z="8" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="2" y="1" z="8" spawntime="90" weight="25" />
@@ -77275,8 +77841,21 @@
 	<monster centerx="32686" centery="32975" centerz="8" radius="1">
 		<monster name="Water Elemental" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32948" centery="32976" centerz="8" radius="4">
+		<monster name="Werecrocodile" x="2" y="-3" z="8" spawntime="90" weight="25" />
+		<monster name="Werepanther" x="4" y="-3" z="8" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32623" centery="32977" centerz="8" radius="1">
 		<monster name="Water Elemental" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32924" centery="32977" centerz="8" radius="4">
+		<monster name="Werecrocodile" x="-4" y="3" z="8" spawntime="90" weight="25" />
+		<monster name="Werepanther" x="-2" y="3" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="0" y="3" z="8" spawntime="90" weight="25" />
+		<monster name="Feral Werecrocodile" x="2" y="3" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33019" centery="32977" centerz="8" radius="1">
+		<monster name="Foxmouse" x="0" y="0" z="8" spawntime="300" weight="25" />
 	</monster>
 	<monster centerx="32412" centery="32978" centerz="8" radius="5">
 		<monster name="Toad" x="1" y="-4" z="8" spawntime="90" weight="25" />
@@ -77297,6 +77876,9 @@
 	</monster>
 	<monster centerx="32676" centery="32978" centerz="8" radius="1">
 		<monster name="Water Elemental" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32908" centery="32978" centerz="8" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32112" centery="32980" centerz="8" radius="3">
 		<monster name="Ghoul" x="2" y="-1" z="8" spawntime="90" weight="25" />
@@ -77337,6 +77919,12 @@
 		<monster name="Tortoise" x="3" y="0" z="8" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="0" y="3" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32935" centery="32982" centerz="8" radius="4">
+		<monster name="Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
+		<monster name="Feral Werecrocodile" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="0" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32512" centery="32983" centerz="8" radius="2">
 		<monster name="Tortoise" x="1" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
@@ -77345,6 +77933,11 @@
 	</monster>
 	<monster centerx="32605" centery="32983" centerz="8" radius="1">
 		<monster name="Quara Hydromancer Scout" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32961" centery="32983" centerz="8" radius="4">
+		<monster name="Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
+		<monster name="Werecrocodile" x="2" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32495" centery="32984" centerz="8" radius="4">
 		<monster name="Tortoise" x="-2" y="-3" z="8" spawntime="90" weight="25" />
@@ -77376,6 +77969,9 @@
 		<monster name="Toad" x="-2" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="2" y="-1" z="8" spawntime="90" weight="25" />
 		<monster name="Toad" x="1" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32951" centery="32990" centerz="8" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32154" centery="32994" centerz="8" radius="3">
 		<monster name="Ghoul" x="-2" y="1" z="8" spawntime="90" weight="25" />
@@ -103494,6 +104090,12 @@
 		<monster name="Quara Hydromancer" x="0" y="0" z="9" spawntime="90" weight="25" />
 		<monster name="Quara Mantassin" x="-1" y="1" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33014" centery="32921" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32652" centery="32922" centerz="9" radius="3">
 		<monster name="Dworc Fleshhunter" x="2" y="-2" z="9" spawntime="90" weight="25" />
 		<monster name="Dworc Fleshhunter" x="2" y="0" z="9" spawntime="90" weight="25" />
@@ -103509,6 +104111,13 @@
 		<monster name="Tortoise" x="-1" y="1" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-3" y="4" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="1" y="4" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33037" centery="32923" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="31965" centery="32924" centerz="9" radius="3">
 		<monster name="Crystal Spider" x="2" y="1" z="9" spawntime="90" weight="25" />
@@ -103541,6 +104150,12 @@
 	<monster centerx="32910" centery="32924" centerz="9" radius="3">
 		<monster name="Giant Spider" x="-2" y="3" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33000" centery="32924" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="-2" y="-1" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32261" centery="32925" centerz="9" radius="1">
 		<monster name="Quara Hydromancer" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -103568,6 +104183,12 @@
 		<monster name="Poison Spider" x="-3" y="3" z="9" spawntime="90" weight="25" />
 		<monster name="Centipede" x="-1" y="3" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33010" centery="32929" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32411" centery="32930" centerz="9" radius="5">
 		<monster name="Tortoise" x="-4" y="-3" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="3" y="-3" z="9" spawntime="90" weight="25" />
@@ -103582,6 +104203,13 @@
 	</monster>
 	<monster centerx="32905" centery="32930" centerz="9" radius="1">
 		<monster name="Tarantula" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33039" centery="32930" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="0" y="2" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="1" y="3" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="31972" centery="32931" centerz="9" radius="3">
 		<monster name="Crystalcrusher" x="0" y="2" z="9" spawntime="90" weight="25" />
@@ -103605,6 +104233,12 @@
 		<monster name="Tarantula" x="1" y="-3" z="9" spawntime="90" weight="25" />
 		<monster name="Tarantula" x="2" y="-1" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33017" centery="32931" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32482" centery="32932" centerz="9" radius="3">
 		<monster name="Tortoise" x="-2" y="-2" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="1" y="0" z="9" spawntime="90" weight="25" />
@@ -103615,12 +104249,32 @@
 		<monster name="Centipede" x="-2" y="1" z="9" spawntime="90" weight="25" />
 		<monster name="Dworc Fleshhunter" x="1" y="1" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32999" centery="32932" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="2" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32474" centery="32933" centerz="9" radius="3">
 		<monster name="Thornback Tortoise" x="0" y="1" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="-3" y="3" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33028" centery="32934" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="-2" y="2" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32873" centery="32935" centerz="9" radius="1">
 		<monster name="Tarantula" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33040" centery="32935" centerz="9" radius="4">
+		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="1" y="4" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32366" centery="32937" centerz="9" radius="8">
 		<monster name="Thornback Tortoise" x="1" y="-4" z="9" spawntime="90" weight="25" />
@@ -103713,6 +104367,18 @@
 		<monster name="Thornback Tortoise" x="1" y="1" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="-2" y="3" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32999" centery="32941" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="0" y="2" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33043" centery="32943" centerz="9" radius="4">
+		<monster name="Weretiger" x="-2" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-4" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="-3" y="3" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="-1" y="3" z="9" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32342" centery="32944" centerz="9" radius="7">
 		<monster name="Thornback Tortoise" x="-1" y="-7" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="-4" y="-2" z="9" spawntime="90" weight="25" />
@@ -103755,6 +104421,12 @@
 		<monster name="Crab" x="-2" y="0" z="9" spawntime="90" weight="25" />
 		<monster name="Crab" x="-2" y="1" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33015" centery="32946" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="-1" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="-3" y="1" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="-1" y="1" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="0" y="3" z="9" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32395" centery="32947" centerz="9" radius="6">
 		<monster name="Thornback Tortoise" x="-4" y="-6" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="2" y="-3" z="9" spawntime="90" weight="25" />
@@ -103763,6 +104435,12 @@
 		<monster name="Thornback Tortoise" x="-2" y="0" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-2" y="4" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="2" y="4" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33026" centery="32947" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="1" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="1" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="2" y="1" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="0" y="3" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32504" centery="32949" centerz="9" radius="3">
 		<monster name="Tortoise" x="-1" y="0" z="9" spawntime="90" weight="25" />
@@ -103776,6 +104454,13 @@
 		<monster name="Tortoise" x="-2" y="5" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="1" y="6" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33001" centery="32951" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32154" centery="32952" centerz="9" radius="3">
 		<monster name="Blood Crab" x="-1" y="2" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -103784,6 +104469,15 @@
 	</monster>
 	<monster centerx="32409" centery="32952" centerz="9" radius="2">
 		<monster name="Thornback Tortoise" x="1" y="1" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33041" centery="32955" centerz="9" radius="4">
+		<monster name="White Weretiger" x="-2" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="-2" y="2" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32941" centery="32956" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32395" centery="32957" centerz="9" radius="2">
 		<monster name="Tortoise" x="1" y="-1" z="9" spawntime="90" weight="25" />
@@ -103799,6 +104493,15 @@
 		<monster name="Thornback Tortoise" x="2" y="0" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="-1" y="3" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32931" centery="32958" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33005" centery="32958" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="0" y="2" z="9" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32091" centery="32959" centerz="9" radius="3">
 		<monster name="Ghoul" x="2" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -103809,6 +104512,28 @@
 		<monster name="Thornback Tortoise" x="-3" y="-2" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="2" y="-1" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33017" centery="32959" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="4" y="3" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33046" centery="32960" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="-2" y="2" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32915" centery="32961" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32936" centery="32961" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32940" centery="32961" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32374" centery="32962" centerz="9" radius="8">
 		<monster name="Thornback Tortoise" x="3" y="-5" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="-4" y="-4" z="9" spawntime="90" weight="25" />
@@ -103818,6 +104543,31 @@
 		<monster name="Tortoise" x="4" y="2" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-5" y="3" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="1" y="4" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32912" centery="32963" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32931" centery="32964" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33023" centery="32964" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="3" y="4" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32921" centery="32965" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32951" centery="32965" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32957" centery="32965" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32961" centery="32965" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32084" centery="32966" centerz="9" radius="3">
 		<monster name="Skeleton" x="1" y="-1" z="9" spawntime="90" weight="25" />
@@ -103838,6 +104588,13 @@
 		<monster name="Crab" x="-1" y="-1" z="9" spawntime="90" weight="25" />
 		<monster name="Crab" x="1" y="-1" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33042" centery="32967" centerz="9" radius="4">
+		<monster name="White Weretiger" x="2" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="-2" y="2" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="0" y="2" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="2" y="2" z="9" spawntime="90" weight="25" />
+	</monster>
 	<monster centerx="32488" centery="32969" centerz="9" radius="6">
 		<monster name="Tortoise" x="1" y="-5" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-3" y="-2" z="9" spawntime="90" weight="25" />
@@ -103846,6 +104603,36 @@
 		<monster name="Thornback Tortoise" x="3" y="1" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-2" y="3" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="1" y="5" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32907" centery="32969" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32929" centery="32969" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33002" centery="32969" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33013" centery="32969" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="-2" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33033" centery="32969" centerz="9" radius="4">
+		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
+		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33026" centery="32970" centerz="9" radius="4">
+		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
+		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32091" centery="32973" centerz="9" radius="3">
 		<monster name="Skeleton" x="2" y="1" z="9" spawntime="90" weight="25" />
@@ -103867,6 +104654,15 @@
 		<monster name="Tortoise" x="-5" y="1" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="5" y="3" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32908" centery="32973" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32929" centery="32973" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32956" centery="32973" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32434" centery="32974" centerz="9" radius="4">
 		<monster name="Thornback Tortoise" x="-1" y="-2" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="1" y="0" z="9" spawntime="90" weight="25" />
@@ -103882,6 +104678,21 @@
 		<monster name="Tortoise" x="0" y="0" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="2" y="4" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32912" centery="32975" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32925" centery="32975" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32953" centery="32975" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32960" centery="32975" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32930" centery="32976" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32510" centery="32977" centerz="9" radius="7">
 		<monster name="Thornback Tortoise" x="-5" y="-4" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-3" y="-3" z="9" spawntime="90" weight="25" />
@@ -103892,6 +104703,12 @@
 		<monster name="Thornback Tortoise" x="-3" y="3" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-1" y="5" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="4" y="5" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32906" centery="32977" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32915" centery="32977" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32396" centery="32978" centerz="9" radius="6">
 		<monster name="Tortoise" x="-2" y="-3" z="9" spawntime="90" weight="25" />
@@ -103911,10 +104728,28 @@
 		<monster name="Tortoise" x="4" y="4" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-6" y="6" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32921" centery="32978" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32949" centery="32978" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32383" centery="32979" centerz="9" radius="3">
 		<monster name="Tortoise" x="-3" y="-3" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="2" y="1" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="-2" y="3" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32918" centery="32979" centerz="9" radius="1">
+		<monster name="Cunning Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32936" centery="32979" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32963" centery="32979" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32966" centery="32979" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32098" centery="32980" centerz="9" radius="3">
 		<monster name="Skeleton" x="-1" y="3" z="9" spawntime="90" weight="25" />
@@ -103935,13 +104770,28 @@
 	<monster centerx="32641" centery="32980" centerz="9" radius="1">
 		<monster name="Massive Water Elemental" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32905" centery="32980" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32366" centery="32981" centerz="9" radius="3">
 		<monster name="Thornback Tortoise" x="-2" y="-2" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="-1" y="1" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="3" y="3" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32942" centery="32982" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32963" centery="32982" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32598" centery="32983" centerz="9" radius="1">
 		<monster name="Massive Water Elemental" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32904" centery="32983" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32964" centery="32984" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32375" centery="32985" centerz="9" radius="3">
 		<monster name="Tortoise" x="-2" y="-1" z="9" spawntime="90" weight="25" />
@@ -103958,6 +104808,9 @@
 	<monster centerx="32119" centery="32987" centerz="9" radius="3">
 		<monster name="Skeleton" x="-1" y="-2" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32945" centery="32989" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32492" centery="32990" centerz="9" radius="3">
 		<monster name="Tortoise" x="3" y="-1" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="0" y="2" z="9" spawntime="90" weight="25" />
@@ -103972,6 +104825,15 @@
 		<monster name="Thornback Tortoise" x="-2" y="-1" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="0" y="2" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32904" centery="32991" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32940" centery="32991" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32949" centery="32993" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32119" centery="32994" centerz="9" radius="3">
 		<monster name="Skeleton" x="-3" y="-3" z="9" spawntime="90" weight="25" />
 		<monster name="Ghoul" x="-2" y="-2" z="9" spawntime="90" weight="25" />
@@ -103981,14 +104843,80 @@
 	<monster centerx="32632" centery="32994" centerz="9" radius="1">
 		<monster name="Massive Water Elemental" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32907" centery="32994" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32937" centery="32994" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32951" centery="32996" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32618" centery="32997" centerz="9" radius="1">
 		<monster name="Massive Water Elemental" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32910" centery="32997" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32933" centery="32998" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32948" centery="32998" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="1" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32924" centery="32999" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32929" centery="32999" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32955" centery="32999" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32916" centery="33000" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32965" centery="33000" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32914" centery="33001" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32935" centery="33001" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32944" centery="33001" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32612" centery="33002" centerz="9" radius="1">
 		<monster name="Massive Water Elemental" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32956" centery="33002" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32961" centery="33002" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32906" centery="33003" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32939" centery="33003" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32909" centery="33004" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32912" centery="33004" centerz="9" radius="1">
+		<monster name="Feral Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32951" centery="33004" centerz="9" radius="1">
+		<monster name="Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32602" centery="33005" centerz="9" radius="1">
 		<monster name="Massive Water Elemental" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32955" centery="33005" centerz="9" radius="1">
+		<monster name="Werecrocodile" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32622" centery="33007" centerz="9" radius="1">
 		<monster name="Massive Water Elemental" x="0" y="0" z="9" spawntime="60" weight="25" />
@@ -194612,459 +195540,5 @@
 		<monster name="Flamethrower" x="-3" y="4" z="15" spawntime="90" weight="25" />
 		<monster name="Mahrdis" x="1" y="4" z="15" spawntime="90" weight="25" />
 		<monster name="Flamethrower" x="4" y="4" z="15" spawntime="90" weight="25" />
-	</monster>
-	<!-- Oskayaat surface -->
-	<monster centerx="32951" centery="32926" centerz="7" radius="3">
-		<monster name="Crocodile" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Flamingo" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Cobra" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32960" centery="32937" centerz="7" radius="3">
-		<monster name="Crocodile" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Flamingo" x="-2" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Blue Butterfly" x="2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32973" centery="32923" centerz="7" radius="3">
-		<monster name="Tiger" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Parrot" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Red Butterfly" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32980" centery="32934" centerz="7" radius="3">
-		<monster name="Cobra" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Parrot" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Blue Butterfly" x="2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32976" centery="32945" centerz="7" radius="3">
-		<monster name="Crocodile" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Killer Caiman" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Flamingo" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32965" centery="32951" centerz="7" radius="3">
-		<monster name="Killer Caiman" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Crocodile" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Parrot" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32985" centery="32953" centerz="7" radius="3">
-		<monster name="Tiger" x="0" y="-1" z="7" spawntime="90" weight="25" />
-		<monster name="White Tiger" x="0" y="1" z="7" spawntime="90" weight="25" />
-		<monster name="Red Butterfly" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32995" centery="32962" centerz="7" radius="3">
-		<monster name="Tiger" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Scorpion" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Red Butterfly" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33013" centery="32966" centerz="7" radius="3">
-		<monster name="White Tiger" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Tiger" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Blue Butterfly" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33030" centery="32974" centerz="7" radius="3">
-		<monster name="Scorpion" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Cobra" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Flamingo" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33045" centery="32962" centerz="7" radius="3">
-		<monster name="Tiger" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Cobra" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Parrot" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33057" centery="32955" centerz="7" radius="3">
-		<monster name="White Tiger" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Parrot" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Red Butterfly" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33060" centery="32948" centerz="7" radius="3">
-		<monster name="Cobra" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Crocodile" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Killer Caiman" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33079" centery="32941" centerz="7" radius="3">
-		<monster name="Scorpion" x="2" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Tiger" x="1" y="2" z="7" spawntime="90" weight="25" />
-		<monster name="Blue Butterfly" x="3" y="-2" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33085" centery="32923" centerz="7" radius="3">
-		<monster name="Flamingo" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Crocodile" x="-2" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Red Butterfly" x="2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33096" centery="32933" centerz="7" radius="3">
-		<monster name="Scorpion" x="-2" y="-3" z="7" spawntime="90" weight="25" />
-		<monster name="Cobra" x="3" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Blue Butterfly" x="-3" y="-2" z="7" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33053" centery="32967" centerz="7" radius="3">
-		<monster name="Crocodile" x="0" y="0" z="7" spawntime="90" weight="25" />
-		<monster name="Killer Caiman" x="0" y="-2" z="7" spawntime="90" weight="25" />
-		<monster name="Flamingo" x="-2" y="0" z="7" spawntime="90" weight="25" />
-	</monster>
-	<!-- Murky Caverns -->
-	<monster centerx="32960" centery="32925" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32962" centery="32931" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="1" y="-1" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="-1" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="Feral Werecrocodile" x="3" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="1" y="-3" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32957" centery="32938" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="0" y="-1" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="0" y="1" z="8" spawntime="90" weight="25" />
-		<monster name="Feral Werecrocodile" x="2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="-2" y="1" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32948" centery="32944" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="1" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="0" y="2" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="-2" y="2" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32957" centery="32947" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="Feral Werecrocodile" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32939" centery="32939" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="Feral Werecrocodile" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="0" y="2" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32927" centery="32951" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="-3" y="-4" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="-4" y="-3" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="-4" y="-4" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32930" centery="32958" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="1" y="2" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="-1" y="3" z="8" spawntime="90" weight="25" />
-		<monster name="Feral Werecrocodile" x="1" y="4" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="-3" y="3" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32911" centery="32966" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="-2" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="0" y="-4" z="8" spawntime="90" weight="25" />
-		<monster name="Feral Werecrocodile" x="-4" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="-2" y="-4" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32912" centery="32972" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="-4" y="2" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="-4" y="4" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="-4" y="3" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32924" centery="32977" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="0" y="3" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="-2" y="3" z="8" spawntime="90" weight="25" />
-		<monster name="Feral Werecrocodile" x="2" y="3" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="-4" y="3" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32935" centery="32982" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="Feral Werecrocodile" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="0" y="2" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32948" centery="32976" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="2" y="-3" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="4" y="-3" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="2" y="-4" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32953" centery="32968" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="Feral Werecrocodile" x="0" y="2" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="2" y="-1" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32964" centery="32972" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="0" y="-1" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="0" y="1" z="8" spawntime="90" weight="25" />
-		<monster name="Feral Werecrocodile" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="-2" y="-2" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32961" centery="32983" centerz="8" radius="4">
-		<monster name="Werecrocodile" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Werecrocodile" x="2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<!-- Oskayaat Undercity -->
-	<monster centerx="33000" centery="32918" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33009" centery="32911" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33016" centery="32918" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33026" centery="32918" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33034" centery="32913" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33043" centery="32911" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33051" centery="32916" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="-1" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="-2" y="-1" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33056" centery="32922" centerz="8" radius="4">
-		<monster name="Weretiger" x="-1" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-1" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-1" y="2" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33057" centery="32931" centerz="8" radius="4">
-		<monster name="Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="2" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33050" centery="32935" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33049" centery="32943" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="0" y="2" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33045" centery="32950" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33037" centery="32954" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33021" centery="32954" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33010" centery="32947" centerz="8" radius="4">
-		<monster name="Weretiger" x="-1" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-1" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-1" y="2" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33000" centery="32943" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32990" centery="32943" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32989" centery="32934" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="0" y="2" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32990" centery="32926" centerz="8" radius="4">
-		<monster name="Weretiger" x="-1" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-1" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="-1" y="2" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33005" centery="32925" centerz="8" radius="4">
-		<monster name="Weretiger" x="2" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="2" y="2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="3" y="-2" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33011" centery="32932" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33017" centery="32943" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33027" centery="32943" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33035" centery="32933" centerz="8" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="8" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="8" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="8" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33043" centery="32943" centerz="9" radius="4">
-		<monster name="Weretiger" x="-2" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-1" y="3" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-4" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="-3" y="3" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="-4" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33026" centery="32947" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="1" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="1" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="2" y="1" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="3" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33015" centery="32946" centerz="9" radius="4">
-		<monster name="Weretiger" x="-1" y="1" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="-1" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="0" y="3" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-3" y="1" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33001" centery="32951" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="-2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33005" centery="32958" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33017" centery="32959" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="-2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33023" centery="32964" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="-2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33026" centery="32970" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33033" centery="32969" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33042" centery="32967" centerz="9" radius="4">
-		<monster name="Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="2" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="-2" y="2" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="2" y="2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33046" centery="32960" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33041" centery="32955" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33013" centery="32969" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="-2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33002" centery="32969" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32999" centery="32941" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="32999" centery="32932" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="2" y="-2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33010" centery="32929" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33017" centery="32931" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33028" centery="32934" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33040" centery="32935" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33039" centery="32930" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33037" centery="32923" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="-2" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33014" centery="32921" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="-2" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="2" y="0" z="9" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33000" centery="32924" centerz="9" radius="4">
-		<monster name="Weretiger" x="0" y="0" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="0" y="-2" z="9" spawntime="90" weight="25" />
-		<monster name="White Weretiger" x="0" y="2" z="9" spawntime="90" weight="25" />
-		<monster name="Cunning Werepanther" x="-2" y="-1" z="9" spawntime="90" weight="25" />
-	</monster>
-	<!-- Foxmouse lair -->
-	<monster centerx="33015" centery="32975" centerz="8" radius="1">
-		<monster name="Foxmouse" x="0" y="0" z="8" spawntime="300" weight="25" />
 	</monster>
 </monsters>

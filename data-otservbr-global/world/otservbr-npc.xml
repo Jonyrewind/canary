@@ -69,6 +69,9 @@
 	<npc centerx="31981" centery="32826" centerz="2" radius="1">
 		<npc name="Klaus" x="0" y="0" z="2" spawntime="60" />
 	</npc>
+	<npc centerx="33023" centery="32913" centerz="2" radius="1">
+		<npc name="Kiru" x="0" y="0" z="2" spawntime="60" />
+	</npc>
 	<npc centerx="32790" centery="31237" centerz="3" radius="1">
 		<npc name="Vincent" x="0" y="0" z="3" spawntime="60" />
 	</npc>
@@ -122,6 +125,9 @@
 	</npc>
 	<npc centerx="31977" centery="32856" centerz="3" radius="1">
 		<npc name="Vulturenose" x="0" y="0" z="3" spawntime="60" />
+	</npc>
+	<npc centerx="33020" centery="32930" centerz="3" radius="1">
+		<npc name="Yerga" x="0" y="0" z="3" spawntime="60" />
 	</npc>
 	<npc centerx="32251" centery="31097" centerz="4" radius="1">
 		<npc name="Iyad" x="0" y="0" z="4" spawntime="60" />
@@ -215,6 +221,9 @@
 	</npc>
 	<npc centerx="33149" centery="32842" centerz="4" radius="1">
 		<npc name="Arkhothep" x="0" y="0" z="4" spawntime="60" />
+	</npc>
+	<npc centerx="33020" centery="32930" centerz="4" radius="1">
+		<npc name="Gerib" x="0" y="0" z="4" spawntime="60" />
 	</npc>
 	<npc centerx="32912" centery="31018" centerz="5" radius="1">
 		<npc name="Tamoril" x="0" y="0" z="5" spawntime="60" />
@@ -2490,6 +2499,9 @@
 	<npc centerx="32242" centery="32599" centerz="9" radius="1">
 		<npc name="Gnomilly" x="0" y="0" z="9" spawntime="60" />
 	</npc>
+	<npc centerx="33028" centery="32911" centerz="9" radius="1">
+		<npc name="Niral" x="0" y="0" z="9" spawntime="60" />
+	</npc>
 	<npc centerx="32256" centery="31101" centerz="10" radius="1">
 		<npc name="A Restless Soul" x="0" y="0" z="10" spawntime="60" />
 	</npc>
@@ -3042,18 +3054,5 @@
 	</npc>
 	<npc centerx="33587" centery="32966" centerz="15" radius="1">
 		<npc name="Gnomish Operative (Raiders)" x="0" y="0" z="15" spawntime="60" />
-	</npc>
-	<!-- Oskayaat -->
-	<npc centerx="33020" centery="32930" centerz="4" radius="1">
-		<npc name="Gerib" x="0" y="0" z="4" spawntime="60" />
-	</npc>
-	<npc centerx="33023" centery="32913" centerz="2" radius="1">
-		<npc name="Kiru" x="0" y="0" z="2" spawntime="60" />
-	</npc>
-	<npc centerx="33020" centery="32930" centerz="3" radius="1">
-		<npc name="Yerga" x="0" y="0" z="3" spawntime="60" />
-	</npc>
-	<npc centerx="33028" centery="32911" centerz="9" radius="1">
-		<npc name="Niral" x="0" y="0" z="9" spawntime="60" />
 	</npc>
 </npcs>
