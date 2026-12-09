@@ -11,6 +11,7 @@
 ---@field private onUseExtra function
 ---@field private onTimeout function?
 ---@field private _position Position
+---@field private leverItemId number?
 ---@field private _uid number
 ---@field private _aid number
 ---@field private playerPositions {pos: Position, teleport: Position}[]
@@ -81,6 +82,7 @@ setmetatable(BossLever, {
 			area = config.specPos,
 			monsters = config.monsters or {},
 			disableCooldown = config.disableCooldown,
+			leverItemId = config.leverItemId,
 			_position = nil,
 			_uid = nil,
 			_aid = nil,
@@ -305,6 +307,9 @@ function BossLever:register()
 	if not self._position and not self._uid and not self._aid then
 		table.insert(missingParams, "position or uid or aid")
 	end
+	if self.leverItemId and not self._position then
+		table.insert(missingParams, "position for leverItemId")
+	end
 	if #missingParams > 0 then
 		local name = self.name or "unknown"
 		logger.error("BossLever:register() - boss with name {} missing parameters: {}", name, table.concat(missingParams, ", "))
@@ -319,6 +324,12 @@ function BossLever:register()
 
 	local action = Action()
 	action.onUse = function(player)
+		if self.leverItemId then
+			local tile = Tile(self._position)
+			if not tile or not tile:getItemById(self.leverItemId) then
+				return false
+			end
+		end
 		self:onUse(player)
 	end
 	if self._position then

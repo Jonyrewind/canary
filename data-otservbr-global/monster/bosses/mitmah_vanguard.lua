@@ -18,12 +18,8 @@ monster.bosstiary = {
 	bossRace = RARITY_ARCHFOE,
 }
 
-monster.events = {
-	"iksupanBossesDeath",
-}
-
-monster.health = 200000
-monster.maxHealth = 200000
+monster.health = 50000
+monster.maxHealth = 50000
 monster.race = "blood"
 monster.corpse = 44687
 monster.speed = 350
@@ -110,7 +106,6 @@ monster.attacks = {
 	{ name = "melee", interval = 1500, chance = 100, minDamage = -600, maxDamage = -800 },
 	{ name = "combat", interval = 2000, chance = 25, type = COMBAT_ENERGYDAMAGE, minDamage = -300, maxDamage = -400, range = 8, effect = CONST_ME_ENERGYHIT, shootType = CONST_ANI_BOLT, target = true }, -- bolt
 	{ name = "combat", interval = 2000, chance = 20, type = COMBAT_ENERGYDAMAGE, minDamage = -500, maxDamage = -1200, length = 12, spread = 0, effect = CONST_ME_ENERGYHIT, target = false }, -- beam
-	{ name = "combat", interval = 4000, chance = 10, type = COMBAT_ENERGYDAMAGE, minDamage = -4300, maxDamage = -5970, radius = 10, effect = CONST_ME_SLASH, target = false }, -- slash ring
 	{ name = "boulder ring", interval = 2000, chance = 20, minDamage = -460, maxDamage = -850, target = false },
 	{ name = "root", interval = 4000, chance = 10, target = true },
 }
@@ -118,21 +113,21 @@ monster.attacks = {
 monster.defenses = {
 	defense = 150,
 	armor = 150,
-	--	mitigation = ???,
+	mitigation = 6.85,
 	{ name = "combat", interval = 10000, chance = 10, type = COMBAT_HEALING, minDamage = 1000, maxDamage = 2500, effect = CONST_ME_MAGIC_BLUE, target = false },
 }
 
 monster.elements = {
-	{ type = COMBAT_PHYSICALDAMAGE, percent = 0 },
-	{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
-	{ type = COMBAT_EARTHDAMAGE, percent = 100 },
-	{ type = COMBAT_FIREDAMAGE, percent = 30 },
+	{ type = COMBAT_PHYSICALDAMAGE, percent = 20 },
+	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
+	{ type = COMBAT_EARTHDAMAGE, percent = -10 },
+	{ type = COMBAT_FIREDAMAGE, percent = 25 },
 	{ type = COMBAT_LIFEDRAIN, percent = 0 },
 	{ type = COMBAT_MANADRAIN, percent = 0 },
 	{ type = COMBAT_DROWNDAMAGE, percent = 0 },
-	{ type = COMBAT_ICEDAMAGE, percent = 0 },
+	{ type = COMBAT_ICEDAMAGE, percent = 15 },
 	{ type = COMBAT_HOLYDAMAGE, percent = 0 },
-	{ type = COMBAT_DEATHDAMAGE, percent = 100 },
+	{ type = COMBAT_DEATHDAMAGE, percent = 50 },
 }
 
 monster.immunities = {
@@ -142,18 +137,10 @@ monster.immunities = {
 	{ type = "bleed", condition = false },
 }
 
-mType.onThink = function(monster, interval) end
-
 mType.onAppear = function(monster, creature)
-	if monster:getType():isRewardBoss() then
-		monster:setReward(true)
+	if monster == creature then
+		monster:setRewardBoss()
 	end
 end
-
-mType.onDisappear = function(monster, creature) end
-
-mType.onMove = function(monster, creature, fromPosition, toPosition) end
-
-mType.onSay = function(monster, creature, type, message) end
 
 mType:register(monster)

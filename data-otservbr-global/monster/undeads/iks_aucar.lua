@@ -3,6 +3,7 @@ local monster = {}
 
 monster.description = "an iks aucar"
 monster.experience = 1150
+monster.events = { "IksupanCrossedSpearsKill" }
 monster.outfit = {
 	lookType = 1587,
 	lookHead = 0,

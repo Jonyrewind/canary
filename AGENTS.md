@@ -12,6 +12,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Give each action position and each movement event type and position one registration across the loaded scripts, including registrations through helpers such as `SimpleTeleport`. Scope encounter routes to their map positions and validate registration plus active and inactive portals.
 - For stateful floor tiles, register gameplay effects for both item forms even when the visual transformation only applies to one. Resend tile-dependent menus during client session setup. Validate both tile forms on entry and exit, and reconnect while still on the tile.
 - Check the bundled map flags when migrating monster spawns. Preserve forced placement for monsters staged on protection-zone tiles and validate entry through the registered lever.
+- When populating an area, reconcile monster definitions against both world spawn data and encounter registrations. Use world spawns for recurring hunting creatures and trigger scripts for rare or encounter-only creatures. Validate spawn tiles, failed placement, and trigger expiry.
 
 ## Combat, Currency, and Catalog Validation
 

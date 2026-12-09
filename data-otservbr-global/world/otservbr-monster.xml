@@ -195541,4 +195541,159 @@
 		<monster name="Mahrdis" x="1" y="4" z="15" spawntime="90" weight="25" />
 		<monster name="Flamethrower" x="4" y="4" z="15" spawntime="90" weight="25" />
 	</monster>
+	<!-- Iksupan Last Stand -->
+	<monster centerx="34072" centery="31675" centerz="9" radius="3">
+		<monster name="Iks Yapunac" x="0" y="1" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="-2" y="1" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34077" centery="31683" centerz="9" radius="3">
+		<monster name="Mitmah Scout" x="0" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="0" y="-2" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34065" centery="31683" centerz="9" radius="3">
+		<monster name="Mitmah Seer" x="-1" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Iks Yapunac" x="1" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34082" centery="31693" centerz="9" radius="3">
+		<monster name="Iks Yapunac" x="0" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="0" y="-2" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34089" centery="31693" centerz="9" radius="3">
+		<monster name="Mitmah Scout" x="0" y="1" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="-2" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34056" centery="31690" centerz="9" radius="3">
+		<monster name="Mitmah Seer" x="0" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Iks Yapunac" x="-2" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34055" centery="31699" centerz="9" radius="3">
+		<monster name="Iks Yapunac" x="0" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="-2" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34078" centery="31702" centerz="9" radius="3">
+		<monster name="Mitmah Scout" x="0" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="0" y="2" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34090" centery="31703" centerz="9" radius="3">
+		<monster name="Mitmah Seer" x="-1" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Iks Yapunac" x="-1" y="2" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34066" centery="31708" centerz="9" radius="3">
+		<monster name="Iks Yapunac" x="-1" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="0" y="-2" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34079" centery="31719" centerz="9" radius="3">
+		<monster name="Mitmah Seer" x="-1" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Iks Yapunac" x="0" y="2" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34092" centery="31718" centerz="9" radius="3">
+		<monster name="Iks Yapunac" x="0" y="1" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="-2" y="2" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34076" centery="31728" centerz="9" radius="3">
+		<monster name="Mitmah Scout" x="0" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="0" y="-2" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34061" centery="31722" centerz="9" radius="3">
+		<monster name="Mitmah Seer" x="-1" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Iks Yapunac" x="1" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34051" centery="31724" centerz="9" radius="3">
+		<monster name="Iks Yapunac" x="0" y="-1" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="0" y="2" z="9" spawntime="60" weight="25" />
+	</monster>
+	<!-- Iksupan Waterways -->
+	<monster centerx="34061" centery="31537" centerz="9" radius="3">
+		<monster name="Iks Yapunac" x="0" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="-2" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34049" centery="31538" centerz="9" radius="3">
+		<monster name="Mitmah Scout" x="0" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="-2" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34048" centery="31533" centerz="9" radius="3">
+		<monster name="Mitmah Seer" x="-1" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Iks Yapunac" x="1" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34091" centery="31539" centerz="9" radius="3">
+		<monster name="Iks Yapunac" x="0" y="1" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="2" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34095" centery="31532" centerz="9" radius="3">
+		<monster name="Mitmah Scout" x="-1" y="2" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="2" y="-1" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34071" centery="31550" centerz="9" radius="3">
+		<monster name="Iks Yapunac" x="0" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="0" y="-2" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34074" centery="31557" centerz="9" radius="3">
+		<monster name="Mitmah Scout" x="1" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="1" y="-2" z="9" spawntime="60" weight="25" />
+	</monster>
+	<!-- Iksupan Undercity and Occupied Sanctuary -->
+	<monster centerx="34064" centery="31450" centerz="11" radius="3">
+		<monster name="Iks Yapunac" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="-2" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34080" centery="31452" centerz="11" radius="3">
+		<monster name="Mitmah Scout" x="0" y="1" z="11" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="-2" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34092" centery="31453" centerz="11" radius="3">
+		<monster name="Mitmah Seer" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Iks Yapunac" x="-2" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34070" centery="31458" centerz="11" radius="3">
+		<monster name="Iks Yapunac" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="-2" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34062" centery="31467" centerz="11" radius="3">
+		<monster name="Mitmah Scout" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="-2" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34079" centery="31466" centerz="11" radius="3">
+		<monster name="Mitmah Seer" x="-2" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Iks Yapunac" x="0" y="2" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34096" centery="31469" centerz="11" radius="3">
+		<monster name="Iks Yapunac" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="-2" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34060" centery="31479" centerz="11" radius="3">
+		<monster name="Mitmah Scout" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="-2" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34046" centery="31481" centerz="11" radius="3">
+		<monster name="Mitmah Seer" x="0" y="-2" z="11" spawntime="60" weight="25" />
+		<monster name="Iks Yapunac" x="2" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34070" centery="31483" centerz="11" radius="3">
+		<monster name="Iks Yapunac" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="-2" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34080" centery="31485" centerz="11" radius="3">
+		<monster name="Mitmah Scout" x="0" y="1" z="11" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="-2" y="1" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34092" centery="31485" centerz="11" radius="3">
+		<monster name="Mitmah Seer" x="0" y="-1" z="11" spawntime="60" weight="25" />
+		<monster name="Iks Yapunac" x="0" y="1" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34060" centery="31497" centerz="11" radius="3">
+		<monster name="Iks Yapunac" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="0" y="-2" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34078" centery="31496" centerz="11" radius="3">
+		<monster name="Mitmah Scout" x="0" y="1" z="11" spawntime="60" weight="25" />
+		<monster name="Mitmah Seer" x="-2" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34091" centery="31499" centerz="11" radius="3">
+		<monster name="Mitmah Seer" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Iks Yapunac" x="-2" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="34070" centery="31501" centerz="11" radius="3">
+		<monster name="Iks Yapunac" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Mitmah Scout" x="0" y="-2" z="11" spawntime="60" weight="25" />
+	</monster>
 </monsters>

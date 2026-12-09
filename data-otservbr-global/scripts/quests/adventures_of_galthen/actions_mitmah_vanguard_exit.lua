@@ -6,11 +6,13 @@ local mitmahVanguardExitConfig = {
 local mitmahVanguardExit = Action()
 
 function mitmahVanguardExit.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if not player then
+	local tile = Tile(mitmahVanguardExitConfig.arenaExit)
+	if not tile or not tile:getItemById(33017) then
 		return false
 	end
 	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 	player:teleportTo(mitmahVanguardExitConfig.destination)
+	return true
 end
 
 mitmahVanguardExit:position(mitmahVanguardExitConfig.arenaExit)
