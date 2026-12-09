@@ -84,7 +84,7 @@ monster.loot = {
 	{ name = "demonic core essence", chance = 100 },
 	{ name = "demonic matter", chance = 4761 },
 	{ name = "great mana potion", chance = 2846 },
-	{ id = 36706, chance = 900 }, -- red gem
+	{ id = 3039, chance = 900 }, -- red gem
 	{ name = "sineater wing", chance = 1000 },
 	{ name = "mummified demon finger", chance = 155 },
 	{ name = "ruby necklace", chance = 1052 },

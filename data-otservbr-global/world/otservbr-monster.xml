@@ -195687,14 +195687,14 @@
 		<monster name="Mitmah Scout" x="0" y="2" z="10" spawntime="60" weight="25" />
 		<monster name="Mitmah Seer" x="-2" y="-2" z="10" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="34008" centery="31591" centerz="10" radius="0">
+		<monster name="Atab" x="0" y="0" z="10" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="34070" centery="31578" centerz="10" radius="3">
 		<monster name="Iks Yapunac" x="0" y="0" z="10" spawntime="60" weight="25" />
 		<monster name="Mitmah Seer" x="3" y="0" z="10" spawntime="60" weight="25" />
 		<monster name="Mitmah Scout" x="3" y="-2" z="10" spawntime="60" weight="25" />
 		<monster name="Cursed Ape" x="3" y="2" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="34049" centery="31581" centerz="10" radius="2">
-		<monster name="Undercity Vaultkeeper" x="0" y="0" z="10" spawntime="900" weight="25" />
 	</monster>
 	<monster centerx="34031" centery="31586" centerz="10" radius="3">
 		<monster name="Mitmah Seer" x="0" y="0" z="10" spawntime="60" weight="25" />

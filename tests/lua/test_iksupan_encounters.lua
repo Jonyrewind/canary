@@ -12,6 +12,9 @@ function methods:getDistance(other)
 	return math.max(math.abs(self.x - other.x), math.abs(self.y - other.y))
 end
 function methods:sendMagicEffect() end
+function methods:isSightClear()
+	return true
+end
 local positionType = { __index = methods, __eq = function(a, b)
 	return key(a) == key(b)
 end }
@@ -118,6 +121,7 @@ function stopEvent(id)
 end
 
 local nextId, failSpawn, hits, now = 0, nil, {}, 0
+COMBAT_HEALING, COMBAT_ENERGYDAMAGE, COMBAT_PHYSICALDAMAGE, COMBAT_NONE = 1, 2, 3, 0
 os.time = function()
 	return now
 end
@@ -126,6 +130,12 @@ math.random = function()
 end
 Game = {}
 GlobalBosses = {}
+local monsterDefinitions = {}
+function Game.createMonsterType(name)
+	return { register = function(_, definition)
+		monsterDefinitions[name] = definition
+	end }
+end
 function Game.createMonster(name, pos)
 	if name == failSpawn then
 		return nil
@@ -133,7 +143,8 @@ function Game.createMonster(name, pos)
 	nextId = nextId + 1
 	local id = nextId
 	local spawn = pos
-	local monster = { events = {}, health = 1 }
+	local definition = monsterDefinitions[name]
+	local monster = { events = {}, health = definition and definition.health or 1 }
 	function monster:getId()
 		return id
 	end
@@ -147,6 +158,10 @@ function Game.createMonster(name, pos)
 		return spawn
 	end
 	function monster:getPlayer() end
+	function monster:getMaster() end
+	function monster:isRemoved()
+		return not monsters[id]
+	end
 	function monster:setDropLoot(enabled)
 		self.dropLoot = enabled
 	end
@@ -160,7 +175,7 @@ function Game.createMonster(name, pos)
 		return self.health
 	end
 	function monster:getMaxHealth()
-		return 9000
+		return definition and definition.maxHealth or 9000
 	end
 	function monster:addHealth(amount)
 		self.health = self.health + amount
@@ -173,8 +188,11 @@ function Game.createMonster(name, pos)
 	end
 	function monster:say() end
 	monsters[id] = monster
-	if name == "Mitmah Vanguard" then
+	if name == "Mitmah Vanguard" or (definition and definition.flags.rewardBoss) then
 		monster:setReward(true)
+	end
+	for _, event in ipairs(definition and definition.events or {}) do
+		monster:registerEvent(event)
 	end
 	return monster
 end
@@ -189,10 +207,11 @@ function doTargetCombatHealth(_, target)
 end
 
 local player = { data = {}, location = Position(34038, 31725, 10), idols = 0, addons = {}, level = 150 }
+local visitor
 function Game.getSpectators(pos, _, _, minX, maxX, minY, maxY)
 	local p = player.location
 	if p.z == pos.z and p.x >= pos.x - minX and p.x <= pos.x + maxX and p.y >= pos.y - minY and p.y <= pos.y + maxY then
-		return { player }
+		return { player, visitor }
 	end
 	return {}
 end
@@ -359,6 +378,7 @@ dofile(quest .. "movements_iksupan_last_stand.lua")
 dofile(quest .. "actions_ahau.lua")
 dofile(quest .. "actions_mitmah_vanguard.lua")
 dofile(quest .. "creaturescripts_crossed_spears.lua")
+dofile("data-otservbr-global/monster/bosses/atab.lua")
 
 local entrance = Position(32728, 32878, 7)
 assert(not actions[key(entrance)](player))
@@ -447,8 +467,40 @@ assert(prepareDeath(secondAhau))
 death(secondAhau, completion)
 assert(player.idols == 1)
 
-local vaultkeeper = "Undercity Vaultkeeper"
-local vaultDeath = events.IksupanVaultkeeperDefeated.onDeath
+local atab = "Atab"
+local vaultDeath = events.IksupanAtabDefeated.onDeath
+local vaultHit = events.IksupanAtabCharge.onHealthChange
+local vaultThink = events.IksupanAtabCombat.onThink
+local keeperCamp = Position(34008, 31591, 10)
+local publicKeeper = Game.createMonster(atab, keeperCamp)
+assert(publicKeeper.events.IksupanAtabDefeated and publicKeeper.events.IksupanAtabCharge and publicKeeper.events.IksupanAtabCombat)
+player:teleportTo(keeperCamp)
+local beforeBurst = #hits
+local primary, primaryType, secondary, secondaryType = vaultHit(publicKeeper, player, -999, COMBAT_PHYSICALDAMAGE, -350, COMBAT_ENERGYDAMAGE)
+assert(primary == -999 and primaryType == COMBAT_PHYSICALDAMAGE and secondary == -350 and secondaryType == COMBAT_ENERGYDAMAGE)
+vaultHit(publicKeeper, player, -400, COMBAT_ENERGYDAMAGE, -40, COMBAT_PHYSICALDAMAGE)
+vaultHit(publicKeeper, player, 5000, COMBAT_HEALING, 0, COMBAT_NONE)
+assert(vaultThink(publicKeeper))
+now = 4
+assert(vaultThink(publicKeeper) and #hits == beforeBurst)
+vaultHit(publicKeeper, player, -200, COMBAT_ENERGYDAMAGE, -250, COMBAT_ENERGYDAMAGE)
+assert(vaultThink(publicKeeper))
+now = 6
+assert(vaultThink(publicKeeper) and #hits == beforeBurst)
+player:teleportTo(Position(34013, 31591, 10))
+now = 7
+assert(vaultThink(publicKeeper) and #hits == beforeBurst)
+player:teleportTo(keeperCamp)
+vaultHit(publicKeeper, player, 0, COMBAT_NONE, -1200, COMBAT_ENERGYDAMAGE)
+assert(vaultThink(publicKeeper))
+publicKeeper:teleportTo(Position(34013, 31591, 10))
+now = 10
+assert(vaultThink(publicKeeper) and #hits == beforeBurst + 1 and hits[#hits] == player)
+publicKeeper:teleportTo(Position(34021, 31591, 10))
+assert(vaultThink(publicKeeper) and publicKeeper:isRemoved() and not player.data["seal-east"])
+assert(not GlobalBosses[publicKeeper:getId()])
+assert(vaultThink(publicKeeper) and #hits == beforeBurst + 1)
+
 local trialDoor = Position(34035, 31567, 10)
 local vaultDoor = Position(34043, 31567, 10)
 local vaultCrate = Position(34039, 31562, 10)
@@ -459,15 +511,38 @@ assert(globalEvents.IksupanVaultFixtures.onStartup())
 assert(actions[key(vaultDoor)](player) and not player.data["seal-east"])
 player.hasFirstAddon = true
 assert(IksupanPartTwo.resetTrapCounter(player) == 99)
-assert(actions[key(trialDoor)](player) and count(vaultkeeper) == 1)
-local _, expiredKeeper = count(vaultkeeper)
-now = 300
-assert(globalEvents.IksupanVaultTrialTimeout.onThink() and count(vaultkeeper) == 0)
+publicKeeper = Game.createMonster(atab, keeperCamp)
+publicKeeper.health = publicKeeper:getMaxHealth() / 2
+player:teleportTo(keeperCamp)
+visitor = {}
+vaultHit(publicKeeper, player, -150, COMBAT_PHYSICALDAMAGE, 0, COMBAT_NONE)
+assert(vaultThink(publicKeeper) and not publicKeeper:isRemoved() and player.location == keeperCamp)
+visitor = nil
+failSpawn = atab
+vaultHit(publicKeeper, player, -150, COMBAT_PHYSICALDAMAGE, 0, COMBAT_NONE)
+assert(vaultThink(publicKeeper) and not publicKeeper:isRemoved() and player.location == keeperCamp)
+failSpawn = nil
+vaultHit(publicKeeper, player, -150, COMBAT_PHYSICALDAMAGE, 0, COMBAT_NONE)
+assert(vaultThink(publicKeeper) and publicKeeper:isRemoved() and player.location == Position(34042, 31564, 10))
+assert(count(atab) == 1 and not player.data["seal-east"] and not GlobalBosses[publicKeeper:getId()])
+local _, expiredKeeper = count(atab)
+assert(expiredKeeper:getHealth() == 8100 and GlobalBosses[expiredKeeper:getId()])
+now = 310
+assert(globalEvents.IksupanVaultTrialTimeout.onThink() and count(atab) == 0 and not GlobalBosses[expiredKeeper:getId()])
 assert(vaultDeath(expiredKeeper, nil, nil, player) and not player.data["seal-east"])
-assert(actions[key(trialDoor)](player) and count(vaultkeeper) == 1)
-local _, keeper = count(vaultkeeper)
+assert(actions[key(trialDoor)](player) and count(atab) == 1)
+local _, keeper = count(atab)
 assert(keeper.dropLoot ~= false and vaultDeath(keeper, nil, nil, player) and player.data["seal-east"])
 keeper:remove()
+player.data["seal-east"] = nil
+player:teleportTo(keeperCamp)
+local untrackedAtab = Game.createMonster(atab, Position(34009, 31591, 10))
+assert(vaultDeath(untrackedAtab, nil, nil, player) and not player.data["seal-east"])
+untrackedAtab:setReward(false)
+untrackedAtab:remove()
+publicKeeper = Game.createMonster(atab, keeperCamp)
+assert(vaultDeath(publicKeeper, nil, nil, player) and player.data["seal-east"])
+publicKeeper:remove()
 now = 600
 assert(actions[key(vaultCrate)](player) and player.data["seal-south"])
 

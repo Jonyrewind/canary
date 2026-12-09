@@ -47,9 +47,11 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, _, mess
 		quest.progress(player):set("part-two-started", true)
 		npcHandler:say("Take the southern blue flame to Last Stand. Follow the marked stones north and take the stairs. Ask me about the {seals} if you lose your way.", npc, creature)
 	elseif MsgContains(message, "seals") then
-		npcHandler:say("The Vaultkeeper holds the east seal. Ask about the {caches} for the south seal. Repair the {pipes} for the west seal. Restore the {reservoir} and repaint three doors for the north seal. An Aucar can also ask about {regalia}.", npc, creature)
+		npcHandler:say("{Atab} holds the east seal. Ask about the {caches} for the south seal. Repair the {pipes} for the west seal. Restore the {reservoir} and repaint three doors for the north seal. An Aucar can also ask about {regalia}.", npc, creature)
 	elseif MsgContains(message, "caches") then
-		npcHandler:say("Check the chest near the Undercity entrance, the crate by the Vaultkeeper, and the crate in the sealed vault. The location changes over time.", npc, creature)
+		npcHandler:say("Check the chest near the Undercity entrance, the crate in the southeast room, and the crate in the sealed vault. The location changes over time.", npc, creature)
+	elseif MsgContains(message, "atab") then
+		npcHandler:say("Find Atab at (34008, 31591, 10). Energy attacks charge his blast. Back away when he warns you. An Aucar with the first adornment may be drawn into the vault while fighting him alone.", npc, creature)
 	elseif MsgContains(message, "pipes") then
 		npcHandler:say("Look for the basin control at (34077, 31580, 10). Select a direction in the hub, then repair that branch at the far end. The central console checks all four repairs.", npc, creature)
 	elseif MsgContains(message, "reservoir") then

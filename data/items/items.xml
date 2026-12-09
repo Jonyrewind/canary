@@ -77824,6 +77824,12 @@ Granted by TibiaGoals.com"/>
 		<attribute key="stacksize" value="250"/>
 		<attribute key="weight" value="200"/>
 	</item>
+	<item id="44448" name="remains of atab">
+		<attribute key="containerSize" value="20"/>
+		<attribute key="decayTo" value="0"/>
+		<attribute key="duration" value="180"/>
+		<attribute key="fluidSource" value="blood"/>
+	</item>
 	<item id="44602" article="a" name="lesser guardian gem" plural="lesser guardian gems">
 		<attribute key="description" value="Shines with the strength of knights" />
 		<attribute key="loottype" value="valuable" />
