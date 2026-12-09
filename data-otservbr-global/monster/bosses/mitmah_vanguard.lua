@@ -76,6 +76,7 @@ monster.voices = {
 }
 
 monster.loot = {
+	{ id = 44433, chance = 12000 }, -- ceremonial brush
 	{ name = "gold coin", chance = 100000, minCount = 1, maxCount = 360 },
 	{ name = "platinum coin", chance = 20000, maxCount = 60 },
 	{ name = "great health potion", chance = 40000, maxCount = 13 },

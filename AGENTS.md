@@ -20,6 +20,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - In Lua health-change callbacks, convert signed hit values to positive damage before comparing against a phase threshold. Return zero damage for invulnerable phases, and validate both damage components and healing through the registered event.
 - Scripted phase immunity must cover originless combat, which skips health-change events. Validate reflected neutral damage during and after the protected phase.
 - When a scripted monster death replaces the body with a tile mechanic, disable the default corpse with `corpse = 0` and keep normal death events enabled. Validate that only the replacement appears and the intended creature can step onto it.
+- Keep loot processing enabled for unmastered monsters whose death events award progress. Use the loot table or loot callback for reward filtering and validate the event through the normal creature-death path.
 - When assigning a nonzero monster corpse ID, verify the corpse flag in the bundled appearances and the decay chain in the item definitions. Decorative items must never be used as corpses.
 - Use a verified item ID for monster loot when multiple registered items share the same name. Check new name-based loot against both item definitions and bundled appearances.
 - Resolve numeric bestiary race IDs with `MonsterType(raceId)` before passing them to a binding that requires a registered bestiary entry. Exercise kills without a bestiary entry alongside valid kills.

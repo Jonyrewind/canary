@@ -80,6 +80,7 @@ monster.voices = {
 }
 
 monster.loot = {
+	{ id = 44433, chance = 4000 }, -- ceremonial brush
 	{ name = "platinum coin", chance = 100000, maxCount = 15 },
 	{ name = "great mana potion", chance = 11880 },
 	{ name = "crystal of the mitmah", chance = 11410 }, -- 280gp yasir

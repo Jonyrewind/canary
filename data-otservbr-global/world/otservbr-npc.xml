@@ -3055,4 +3055,7 @@
 	<npc centerx="33587" centery="32966" centerz="15" radius="1">
 		<npc name="Gnomish Operative (Raiders)" x="0" y="0" z="15" spawntime="60" />
 	</npc>
+	<npc centerx="34039" centery="31725" centerz="10" radius="0">
+		<npc name="Archivist's Echo" x="0" y="0" z="10" spawntime="60" />
+	</npc>
 </npcs>

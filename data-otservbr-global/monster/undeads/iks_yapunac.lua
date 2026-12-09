@@ -76,6 +76,7 @@ monster.voices = {
 }
 
 monster.loot = {
+	{ id = 44432, chance = 3500 }, -- ancient iks ritual chalice
 	{ name = "platinum coin", chance = 100000, maxCount = 10 },
 	{ name = "gold coin", chance = 100000, maxCount = 50 },
 	{ id = 281, chance = 14830 }, -- giant shimmering pearl

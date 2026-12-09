@@ -1,6 +1,7 @@
 local quest = "data-otservbr-global/scripts/quests/adventures_of_galthen/"
 local actions, movements, events, jobs = {}, {}, {}, {}
-local fixtures, monsters, zones = {}, {}, {}
+local fixtures, grounds, monsters, zones = {}, {}, {}, {}
+local globalEvents, callbacks = {}, {}
 
 local function key(pos)
 	return ("%d/%d/%d"):format(pos.x, pos.y, pos.z)
@@ -42,6 +43,10 @@ function Tile(pos)
 		getItemById = function(_, id)
 			return (fixtures[key(pos)] or {})[id]
 		end,
+		getGround = function()
+			local id = grounds[key(pos)]
+			return id and fixture(pos, id)
+		end,
 		isWalkable = function()
 			for _, monster in pairs(monsters) do
 				if monster:getPosition() == pos then
@@ -72,9 +77,16 @@ function Action()
 end
 function MoveEvent()
 	local event = Action()
+	local positions = {}
+	function event:position(position)
+		positions[#positions + 1] = key(position)
+	end
+	function event:type() end
 	function event:register()
-		assert(not movements[self.key])
-		movements[self.key] = self.onStepIn
+		for _, position in ipairs(positions) do
+			assert(not movements[position])
+			movements[position] = self.onStepIn
+		end
 	end
 	return event
 end
@@ -84,8 +96,15 @@ function CreatureEvent(name)
 		events[name] = self
 	end }
 end
-function GlobalEvent()
-	return { interval = function() end, register = function() end }
+function GlobalEvent(name)
+	return { interval = function() end, register = function(self)
+		globalEvents[name] = self
+	end }
+end
+function EventCallback(name)
+	return { register = function(self)
+		callbacks[name] = self
+	end }
 end
 function Condition()
 	return { setParameter = function() end }
@@ -113,6 +132,7 @@ function Game.createMonster(name, pos)
 	end
 	nextId = nextId + 1
 	local id = nextId
+	local spawn = pos
 	local monster = { events = {}, health = 1 }
 	function monster:getId()
 		return id
@@ -122,6 +142,13 @@ function Game.createMonster(name, pos)
 	end
 	function monster:getPosition()
 		return pos
+	end
+	function monster:getSpawnPosition()
+		return spawn
+	end
+	function monster:getPlayer() end
+	function monster:setDropLoot(enabled)
+		self.dropLoot = enabled
 	end
 	function monster:teleportTo(destination)
 		pos = destination
@@ -154,11 +181,21 @@ end
 function Monster(id)
 	return monsters[id]
 end
+function Game.createItem(id, _, position)
+	return fixture(position, id)
+end
 function doTargetCombatHealth(_, target)
 	hits[#hits + 1] = target
 end
 
 local player = { data = {}, location = Position(34038, 31725, 10), idols = 0, addons = {}, level = 150 }
+function Game.getSpectators(pos, _, _, minX, maxX, minY, maxY)
+	local p = player.location
+	if p.z == pos.z and p.x >= pos.x - minX and p.x <= pos.x + maxX and p.y >= pos.y - minY and p.y <= pos.y + maxY then
+		return { player }
+	end
+	return {}
+end
 function player:getPlayer()
 	return self
 end
@@ -177,6 +214,7 @@ function player:getPosition()
 end
 function player:teleportTo(pos)
 	self.location = pos
+	return true
 end
 function player:kv()
 	return { scoped = function()
@@ -193,8 +231,8 @@ end
 function player:getSex()
 	return 1
 end
-function player:hasOutfit()
-	return false
+function player:hasOutfit(_, addon)
+	return addon == 1 and self.hasFirstAddon
 end
 function player:getItemCount()
 	return self.idols
@@ -215,6 +253,26 @@ function player:addCondition()
 end
 function player:sendCancelMessage() end
 function player:sendTextMessage() end
+
+local talk
+function Game.createNpcType()
+	return { register = function() end }
+end
+function Player(creature)
+	return creature
+end
+function MsgContains(message, keyword)
+	return message == keyword
+end
+KeywordHandler = { new = function() end }
+FocusModule = { new = function() end }
+NpcHandler = { new = function()
+	return { setCallback = function(_, _, callback)
+		talk = callback
+	end, checkInteraction = function()
+		return true
+	end, say = function() end, addModule = function() end, setMessage = function() end }
+end }
 
 function Zone(name)
 	if zones[name] then
@@ -263,6 +321,9 @@ dofile("data/libs/functions/boss_lever.lua")
 dofile("data/libs/functions/teleport.lua")
 
 function BossLever:onUse()
+	if self.onUseExtra(player) == false then
+		return
+	end
 	self.lever = { getPlayers = function()
 		return { player }
 	end }
@@ -287,7 +348,13 @@ local function death(monster, event)
 	monster:remove()
 end
 
+dofile("data-otservbr-global/lib/quests/iksupan_part_two.lua")
+dofile("data-otservbr-global/npc/archivists_echo.lua")
 dofile(quest .. "actions_iksupan_entrance.lua")
+dofile(quest .. "actions_iksupan_undercity.lua")
+dofile(quest .. "actions_iksupan_waterways.lua")
+dofile(quest .. "actions_iksupan_reservoir.lua")
+dofile(quest .. "actions_iksupan_sanctuary.lua")
 dofile(quest .. "movements_iksupan_last_stand.lua")
 dofile(quest .. "actions_ahau.lua")
 dofile(quest .. "actions_mitmah_vanguard.lua")
@@ -306,6 +373,7 @@ assert(player.location == Position(34015, 31890, 8))
 local flame = Position(34036, 31728, 10)
 fixture(flame, 1959)
 assert(not movements[key(flame)](player, nil, flame))
+assert(talk(nil, player, nil, "yes") and not player.data["part-two-started"])
 
 local lever = Position(34038, 31714, 10)
 local amphora = Position(34000, 31693, 10)
@@ -341,11 +409,33 @@ local completion = "IksupanAhauDefeated"
 death(ahau, completion)
 events[completion].onDeath(ahau)
 assert(count("Cursed Ape") == 0 and urn:getId() == 30927 and player.idols == 1)
+assert(not movements[key(flame)](player, nil, flame))
+assert(talk(nil, player, nil, "yes") and player.data["part-two-started"])
 assert(movements[key(flame)](player, nil, flame) and player.location == Position(34073, 31673, 9))
+local trap = Position(34072, 31663, 9)
+assert(movements[key(trap)](player, nil, trap) and player.data["trap-steps"] == 3)
+fixture(trap, 44530)
+player:teleportTo(trap)
+assert(movements[key(trap)](player, nil, trap) and player.data["trap-steps"] == 2)
+assert(movements[key(trap)](player, nil, trap) and player.data["trap-steps"] == 1)
+assert(movements[key(trap)](player, nil, trap) and player.location == Position(34073, 31673, 9) and player.data["trap-steps"] == 3)
 local passage = Position(34073, 31671, 9)
 assert(not movements[key(passage)](player, nil, passage))
 fixture(passage, 44530)
 assert(movements[key(passage)](player, nil, passage) and player.location == Position(34038, 31725, 10))
+
+local waterwaysEntrance = Position(34077, 31580, 10)
+local waterwaysReturn = Position(34072, 31539, 9)
+local undercityLanding = Position(34078, 31580, 10)
+local waterwaysLanding = Position(34074, 31540, 9)
+player:teleportTo(undercityLanding)
+assert(actions[key(waterwaysEntrance)](player) == false and player.location == undercityLanding)
+local stonework = fixture(waterwaysEntrance, 23140)
+fixture(waterwaysEntrance, 33017)
+assert(actions[key(waterwaysEntrance)](player, stonework) and player.location == waterwaysLanding)
+assert(actions[key(waterwaysReturn)](player) == false and player.location == waterwaysLanding)
+fixture(waterwaysReturn, 33017)
+assert(actions[key(waterwaysReturn)](player) and player.location == undercityLanding)
 
 actions[key(lever)]()
 local _, secondAhau = count("Ahau")
@@ -357,6 +447,127 @@ assert(prepareDeath(secondAhau))
 death(secondAhau, completion)
 assert(player.idols == 1)
 
+local vaultkeeper = "Undercity Vaultkeeper"
+local vaultDeath = events.IksupanVaultkeeperDefeated.onDeath
+local trialDoor = Position(34035, 31567, 10)
+local vaultDoor = Position(34043, 31567, 10)
+local vaultCrate = Position(34039, 31562, 10)
+fixture(trialDoor, 40458)
+fixture(vaultDoor, 40458)
+grounds[key(vaultCrate)] = 44578
+assert(globalEvents.IksupanVaultFixtures.onStartup())
+assert(actions[key(vaultDoor)](player) and not player.data["seal-east"])
+player.hasFirstAddon = true
+assert(IksupanPartTwo.resetTrapCounter(player) == 99)
+assert(actions[key(trialDoor)](player) and count(vaultkeeper) == 1)
+local _, expiredKeeper = count(vaultkeeper)
+now = 300
+assert(globalEvents.IksupanVaultTrialTimeout.onThink() and count(vaultkeeper) == 0)
+assert(vaultDeath(expiredKeeper, nil, nil, player) and not player.data["seal-east"])
+assert(actions[key(trialDoor)](player) and count(vaultkeeper) == 1)
+local _, keeper = count(vaultkeeper)
+assert(keeper.dropLoot ~= false and vaultDeath(keeper, nil, nil, player) and player.data["seal-east"])
+keeper:remove()
+now = 600
+assert(actions[key(vaultCrate)](player) and player.data["seal-south"])
+
+local branches = {
+	{ "north", Position(34072, 31537, 9), Position(34072, 31532, 9), 8363, Position(34072, 31533, 9), Position(34072, 31531, 9), Position(34071, 31479, 9) },
+	{ "east", Position(34074, 31539, 9), Position(34079, 31539, 9), 8361, Position(34078, 31539, 9), Position(34080, 31539, 9), Position(34083, 31496, 9) },
+	{ "south", Position(34072, 31541, 9), Position(34072, 31545, 9), 8363, Position(34072, 31544, 9), Position(34072, 31546, 9), Position(34072, 31597, 9) },
+	{ "west", Position(34070, 31539, 9), Position(34064, 31539, 9), 8361, Position(34065, 31539, 9), Position(34063, 31539, 9), Position(34014, 31538, 9) },
+}
+assert(actions[key(waterwaysEntrance)](player))
+for i, branch in ipairs(branches) do
+	local name, selector, door, id, hub, passage, repair = unpack(branch)
+	fixture(selector, 2772)
+	fixture(door, i % 2 == 0 and id + 1 or id)
+	fixture(repair, 33017)
+	player:teleportTo(hub)
+	assert(actions[key(door)](player) and player.location == hub)
+	assert(actions[key(repair)](player) and not player.data["pipe-" .. name])
+	assert(actions[key(selector)](player))
+	assert(actions[key(door)](player) and player.location == passage)
+	assert(actions[key(repair)](player) and player.data["pipe-" .. name])
+	assert(actions[key(repair)](player) and player.data["pipe-" .. name])
+	assert(actions[key(door)](player) and player.location == hub)
+end
+assert(not player.data["seal-west"])
+assert(actions[key(waterwaysReturn)](player) and player.data["seal-west"])
+
+local gate = Position(34070, 31445, 11)
+local southLanding = Position(34070, 31446, 11)
+fixture(gate, 44700)
+player:teleportTo(southLanding)
+assert(actions[key(gate)](player) and player.location == southLanding)
+
+local intake = Position(34071, 31551, 11)
+local leftBasin = Position(34069, 31527, 11)
+local rightBasin = Position(34074, 31527, 11)
+local receivingTile = Position(34069, 31528, 11)
+local pigment = Position(34068, 31526, 11)
+local bridge = Position(34070, 31523, 11)
+local southBank = Position(34070, 31524, 11)
+fixture(bridge, 15059)
+player:teleportTo(bridge)
+assert(movements[key(bridge)](player, nil, bridge, southBank) and player.location == southBank)
+grounds[key(intake)] = 38068
+grounds[key(leftBasin)] = 38067
+grounds[key(rightBasin)] = 38069
+grounds[key(pigment)] = 38069
+assert(globalEvents.IksupanReservoirFixtures.onStartup())
+local bucket = Tile(intake):getItemById(7142)
+assert(bucket)
+local chalices = 2
+local chalice = { remove = function()
+	chalices = chalices - 1
+	return true
+end }
+player:teleportTo(intake)
+failSpawn = "Iks Yapunac"
+assert(not actions[44432](player, chalice, nil, bucket, intake))
+assert(chalices == 2 and count("Reservoir Wisp") == 0)
+failSpawn = nil
+assert(actions[44432](player, chalice, nil, bucket, intake) and chalices == 1)
+local _, staleWisp = count("Reservoir Wisp")
+now = 900
+assert(globalEvents.IksupanReservoirWatchdog.onThink() and count("Reservoir Wisp") == 0)
+assert(movements[key(receivingTile)](staleWisp, nil, receivingTile) and not player.data["reservoir-cleared"])
+assert(actions[44432](player, chalice, nil, bucket, intake) and chalices == 0)
+local _, wisp = count("Reservoir Wisp")
+local push = callbacks.IksupanReservoirPush.playerOnMoveCreature
+assert(not push(player, wisp, wisp:getPosition(), southLanding))
+assert(push(player, wisp, wisp:getPosition(), receivingTile))
+player:teleportTo(receivingTile)
+wisp:teleportTo(receivingTile)
+assert(movements[key(receivingTile)](wisp, nil, receivingTile))
+assert(player.data["reservoir-cleared"] and count("Cursed Ape") == 3 and count("Reservoir Wisp") == 0)
+player:teleportTo(bridge)
+assert(movements[key(bridge)](player, nil, bridge, southBank) and player.location == bridge)
+assert(actions[key(pigment)](player))
+
+local brushCount = 1
+local brush = { remove = function()
+	brushCount = brushCount - 1
+	return true
+end }
+local northPanel = Position(34071, 31445, 11)
+fixture(northPanel, 44695)
+assert(actions[key(northPanel)](player) and not player.data["seal-north"])
+for _, door in ipairs({
+	{ Position(34008, 31611, 10), 8363 },
+	{ Position(34002, 31618, 10), 8362 },
+	{ Position(34007, 31622, 10), 8364 },
+}) do
+	local target = fixture(door[1], door[2])
+	assert(actions[44433](player, brush, nil, target, door[1]))
+	assert(actions[44433](player, brush, nil, target, door[1]))
+end
+assert(brushCount == 0 and not player.data["seal-north"])
+assert(actions[key(northPanel)](player) and player.data["seal-north"])
+assert(actions[key(gate)](player) and player.location == Position(34071, 31440, 11))
+
+now = 0
 local vanguardLever = Position(34047, 31431, 11)
 local vanguard = "Mitmah Vanguard"
 fixture(vanguardLever, 33017)

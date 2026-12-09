@@ -121,6 +121,7 @@ local config = {
 	},
 	leverItemId = 33017,
 	timeAfterKill = 60,
+	onUseExtra = IksupanPartTwo.checkSanctuaryAccess,
 	onTimeout = reset,
 	playerPositions = {
 		{ pos = Position(34048, 31431, 11), teleport = Position(34067, 31415, 11) },
