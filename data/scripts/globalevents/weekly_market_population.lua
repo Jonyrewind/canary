@@ -60,19 +60,14 @@ local function loadWeeklyItems()
 end
 
 local function expireOldOffers(cutoff)
-	local query = string.format(
-		"DELETE FROM `market_offers` WHERE `system_owned` = 1 AND `player_id` IS NULL AND `sale` = 1 AND `created` < %d",
-		cutoff
-	)
+	local query = string.format("DELETE FROM `market_offers` WHERE `system_owned` = 1 AND `player_id` IS NULL AND `sale` = 1 AND `created` < %d", cutoff)
 	if db.query(query) then
 		log("Removed expired system offers older than {} days", config.offerLifetimeDays)
 	end
 end
 
 local function countActiveOffers()
-	local resultId = db.storeQuery(string.format(
-		"SELECT COUNT(*) AS `count` FROM `market_offers` WHERE `system_owned` = 1 AND `player_id` IS NULL AND `sale` = 1"
-	))
+	local resultId = db.storeQuery(string.format("SELECT COUNT(*) AS `count` FROM `market_offers` WHERE `system_owned` = 1 AND `player_id` IS NULL AND `sale` = 1"))
 	if not resultId then
 		return nil
 	end
@@ -85,13 +80,11 @@ local function getEligibleItems()
 	local eligible = {}
 	for _, entry in ipairs(weeklyItems) do
 		local itemId = tonumber(entry.id)
-		if itemId and itemId > 0 and not contains(config.blacklistItemIds, itemId)
-			and (#config.whitelistItemIds == 0 or contains(config.whitelistItemIds, itemId)) then
+		if itemId and itemId > 0 and not contains(config.blacklistItemIds, itemId) and (#config.whitelistItemIds == 0 or contains(config.whitelistItemIds, itemId)) then
 			local itemType = ItemType(itemId)
 			local npcSellPrice = itemType and tonumber(itemType:getSellPrice())
 			local isSoldByNpc = itemType and itemType:getBuyPrice() > 0
-			if itemType and itemType:getId() == itemId and itemType:isMarketable()
-				and itemType:isPickupable() and not isSoldByNpc and npcSellPrice and npcSellPrice > 0 then
+			if itemType and itemType:getId() == itemId and itemType:isMarketable() and itemType:isPickupable() and not isSoldByNpc and npcSellPrice and npcSellPrice > 0 then
 				table.insert(eligible, { id = itemId, npcSellPrice = npcSellPrice })
 			end
 		end
@@ -100,10 +93,7 @@ local function getEligibleItems()
 end
 
 local function getOtherOfferCount(itemId)
-	local resultId = db.storeQuery(string.format(
-		"SELECT COUNT(*) AS `count` FROM `market_offers` WHERE `sale` = 1 AND `itemtype` = %d AND `system_owned` = 0",
-		itemId
-	))
+	local resultId = db.storeQuery(string.format("SELECT COUNT(*) AS `count` FROM `market_offers` WHERE `sale` = 1 AND `itemtype` = %d AND `system_owned` = 0", itemId))
 	if not resultId then
 		return nil
 	end
@@ -128,13 +118,7 @@ local function createOffer(item, amount)
 	if not price then
 		return false
 	end
-	local query = string.format(
-		"INSERT INTO `market_offers` (`player_id`, `system_owned`, `sale`, `itemtype`, `amount`, `created`, `anonymous`, `price`, `tier`) VALUES (NULL, 1, 1, %d, %d, %d, 1, %d, 0)",
-		item.id,
-		amount,
-		os.time(),
-		price
-	)
+	local query = string.format("INSERT INTO `market_offers` (`player_id`, `system_owned`, `sale`, `itemtype`, `amount`, `created`, `anonymous`, `price`, `tier`) VALUES (NULL, 1, 1, %d, %d, %d, 1, %d, 0)", item.id, amount, os.time(), price)
 	if db.query(query) then
 		log("Created anonymous sell offer: item={} amount={} price={}", item.id, amount, price)
 		return true
@@ -152,10 +136,7 @@ local function refresh()
 		logger.error("[WeeklyMarketPopulation] offerLifetimeDays must be positive and no longer than marketOfferDuration ({} days)", math.floor(nativeLifetime / SECONDS_PER_DAY))
 		return false
 	end
-	if config.minimumAmount <= 0 or config.maximumAmount < config.minimumAmount
-		or config.maximumPrice < config.minimumPrice or config.maximumActiveOffers < 0
-		or config.maximumPrice > 999999999999 or config.npcSellPriceMarkupPercent < 0
-		or config.extraMarkupMinPercent < 0 or config.extraMarkupMaxPercent < config.extraMarkupMinPercent then
+	if config.minimumAmount <= 0 or config.maximumAmount < config.minimumAmount or config.maximumPrice < config.minimumPrice or config.maximumActiveOffers < 0 or config.maximumPrice > 999999999999 or config.npcSellPriceMarkupPercent < 0 or config.extraMarkupMinPercent < 0 or config.extraMarkupMaxPercent < config.extraMarkupMinPercent then
 		logger.error("[WeeklyMarketPopulation] Invalid amount, price, offer cap, or markup configuration")
 		return false
 	end
