@@ -2648,6 +2648,14 @@ void ProtocolGame::parseQuickLoot(NetworkMessage &msg) {
 	bool lootAllCorpses = variant == 1;
 
 	g_logger().debug("[{}] variant {}, pos {}, itemId {}, stackPos {}", __FUNCTION__, variant, pos.toString(), itemId, stackpos);
+	if (variant == 1 && itemId == ITEM_REWARD_CHEST) {
+		if (g_configManager().getBoolean(REWARD_CHEST_COLLECT_ENABLED)) {
+			const auto maxCollectItems = g_configManager().getNumber(REWARD_CHEST_MAX_COLLECT_ITEMS);
+			g_game().playerRewardChestCollect(player->getID(), pos, itemId, stackpos, maxCollectItems);
+		}
+		return;
+	}
+
 	g_game().playerQuickLoot(player->getID(), pos, itemId, stackpos, nullptr, lootAllCorpses, false);
 }
 

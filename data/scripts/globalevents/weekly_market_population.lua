@@ -1,6 +1,6 @@
 -- Keeps anonymous offers available for weekly task items which NPCs do not sell.
 local config = {
-	maximumActiveOffers = 70,
+	maximumActiveOffers = 250,
 	offerLifetimeDays = 7,
 
 	-- Price = NPC purchase price (what an NPC pays players) + this markup,
