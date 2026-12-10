@@ -1,0 +1,50 @@
+local mType = Game.createMonsterType("Ancient Ugly Monster")
+
+mType:register({
+	description = "an ancient ugly monster",
+	experience = 0,
+	outfit = {
+		lookType = 1218,
+		lookHead = 0,
+		lookBody = 0,
+		lookLegs = 0,
+		lookFeet = 0,
+		lookAddons = 0,
+		lookMount = 0,
+	},
+	health = 10000,
+	maxHealth = 10000,
+	race = "blood",
+	corpse = 0,
+	speed = 120,
+	manaCost = 0,
+	changeTarget = {
+		interval = 4000,
+		chance = 10,
+	},
+	strategiesTarget = {
+		nearest = 100,
+	},
+	flags = {
+		summonable = false,
+		attackable = true,
+		hostile = true,
+		convinceable = false,
+		pushable = false,
+		rewardBoss = false,
+		illusionable = false,
+		canPushItems = true,
+		canPushCreatures = true,
+		staticAttackChance = 90,
+		targetDistance = 1,
+		runHealth = 0,
+		healthHidden = false,
+		isBlockable = false,
+		canWalkOnEnergy = true,
+		canWalkOnFire = true,
+		canWalkOnPoison = true,
+	},
+	attacks = {
+		{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -305 },
+	},
+})

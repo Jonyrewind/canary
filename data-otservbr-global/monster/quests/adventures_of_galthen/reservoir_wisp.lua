@@ -1,8 +1,8 @@
-local mType = Game.createMonsterType("Reservoir Wisp")
+local mType = Game.createMonsterType("Ritualwater")
 local health = 100
 
 mType:register({
-	description = "a reservoir wisp",
+	description = "ritualwater",
 	outfit = { lookType = 286 },
 	health = health,
 	maxHealth = health,

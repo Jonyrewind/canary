@@ -45,17 +45,19 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, _, mess
 			return true
 		end
 		quest.progress(player):set("part-two-started", true)
-		npcHandler:say("Take the southern blue flame to Last Stand. Follow the marked stones north and take the stairs. Ask me about the {seals} if you lose your way.", npc, creature)
+		npcHandler:say("Take the southern blue flame to Last Stand. Follow the marked stones north and take the stairs. Ask me about the {keys} if you lose your way.", npc, creature)
 	elseif MsgContains(message, "seals") then
-		npcHandler:say("{Atab} holds the east seal. Ask about the {caches} for the south seal. Repair the {pipes} for the west seal. Restore the {reservoir} and repaint three doors for the north seal. An Aucar can also ask about {regalia}.", npc, creature)
+		npcHandler:say("{Atab} guards the East Key. Ask about the {caches} for the South Key. Repair the {pipes} and search the ornate case for the West Key. Restore the {reservoir}, consecrate three doors, and search the bones for the North Key. An Aucar can also ask about {regalia}.", npc, creature)
+	elseif MsgContains(message, "keys") then
+		npcHandler:say("{Atab} guards the East Key. Ask about the {caches} for the South Key. Repair the {pipes} and search the ornate case for the West Key. Restore the {reservoir}, consecrate three doors, and search the bones for the North Key.", npc, creature)
 	elseif MsgContains(message, "caches") then
-		npcHandler:say("Check the chest near the Undercity entrance, the crate in the southeast room, and the crate in the sealed vault. The location changes over time.", npc, creature)
+		npcHandler:say("Check the chest near the Undercity entrance, the crate in the southeast room, and the crate in the sealed vault. The South Key is transferred among these caches.", npc, creature)
 	elseif MsgContains(message, "atab") then
 		npcHandler:say("Find Atab at (34008, 31591, 10). Energy attacks charge his blast. Back away when he warns you. An Aucar with the first adornment may be drawn into the vault while fighting him alone.", npc, creature)
 	elseif MsgContains(message, "pipes") then
 		npcHandler:say("Look for the basin control at (34077, 31580, 10). Select a direction in the hub, then repair that branch at the far end. The central console checks all four repairs.", npc, creature)
 	elseif MsgContains(message, "reservoir") then
-		npcHandler:say("Take an ancient ritual chalice down the stairs near (34072, 31553, 10). Use it on the bucket beside the stairs and push the wisp toward a basin to the north.", npc, creature)
+		npcHandler:say("Take an Ancient Iks Ritual Chalice down the stairs near (34072, 31553, 10). Use it on the bucket beside the stairs and push the Ritualwater into one of the basins to the north.", npc, creature)
 	elseif MsgContains(message, "regalia") then
 		local lookType = player:getSex() == PLAYERSEX_FEMALE and 1598 or 1597
 		if not quest.hasDefeatedAhau(player) or not player:hasOutfit(lookType) then

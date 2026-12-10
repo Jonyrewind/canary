@@ -3,6 +3,7 @@ IksupanPartTwo = IksupanPartTwo or {}
 local start = Position(34073, 31673, 9)
 local directions = { "north", "east", "south", "west" }
 local seals = { "east", "south", "west", "north" }
+local keyItems = { east = 44673, south = 44674, west = 44675, north = 44672 }
 
 function IksupanPartTwo.progress(player)
 	return player:kv():scoped("iksupan")
@@ -82,24 +83,35 @@ function IksupanPartTwo.hasAllPipes(progress)
 	return true
 end
 
-function IksupanPartTwo.missingSeals(progress)
-	local missing = {}
-	for _, seal in ipairs(seals) do
-		if not progress:get("seal-" .. seal) then
-			missing[#missing + 1] = seal
-		end
+function IksupanPartTwo.hasKey(player, seal)
+	return player:getItemCount(keyItems[seal]) > 0
+end
+
+function IksupanPartTwo.giveKey(player, seal)
+	local itemId = keyItems[seal]
+	if not itemId then
+		return false
 	end
-	return missing
+	if IksupanPartTwo.hasKey(player, seal) then
+		return true
+	end
+	if player:addItem(itemId, 1) then
+		return true
+	end
+	local inbox = player:getInbox()
+	return inbox and inbox:addItem(itemId, 1, INDEX_WHEREEVER, FLAG_NOLIMIT) ~= nil or false
 end
 
 function IksupanPartTwo.checkSanctuaryAccess(player)
-	if (player:getBosstiaryKills("Mitmah Vanguard") or 0) > 0 then
-		return true
+	local missing = {}
+	for _, seal in ipairs(seals) do
+		if not IksupanPartTwo.hasKey(player, seal) then
+			missing[#missing + 1] = seal
+		end
 	end
-	local missing = IksupanPartTwo.missingSeals(IksupanPartTwo.progress(player))
 	if #missing == 0 then
 		return true
 	end
-	player:sendCancelMessage("The sanctuary is missing these seals: " .. table.concat(missing, ", ") .. ".")
+	player:sendCancelMessage("You need all four Mitmah keys to open the Monumental Gate. Missing: " .. table.concat(missing, ", ") .. ".")
 	return false
 end

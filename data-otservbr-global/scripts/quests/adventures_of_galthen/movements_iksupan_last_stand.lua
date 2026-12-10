@@ -1,24 +1,30 @@
 local upperFlame = Position(34036, 31728, 10)
+local mitmahHallLanding = Position(33998, 31724, 9)
+local mitmahHallExit = Position(34000, 31732, 9)
+local flameRoomLanding = Position(34035, 31726, 10)
 local upperLanding = Position(34038, 31725, 10)
 local lowerPassage = Position(34073, 31671, 9)
-local lowerLanding = Position(34073, 31673, 9)
+local lastStandStart = Position(34073, 31673, 9)
 
-SimpleTeleport(upperFlame, lowerLanding, function(player, _, position)
+-- Retail's third mystic flame connects the Ahau flame room to the Mitmah hall.
+SimpleTeleport(upperFlame, mitmahHallLanding, function(_, _, position)
 	local tile = Tile(position)
-	if not tile or not tile:getItemById(1959) then
-		return false
-	end
-	if not IksupanPartTwo.hasDefeatedAhau(player) then
-		player:sendCancelMessage("Defeat Ahau to open the passage to the undercity.")
-		return false
-	end
-	if not IksupanPartTwo.requireStarted(player) then
-		return false
-	end
-	local wards = IksupanPartTwo.resetTrapCounter(player)
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, ("You enter Last Stand with %d spike-trap wards."):format(wards))
-	return true
+	return tile and tile:getItemById(1959) ~= nil
 end)
+SimpleTeleport(mitmahHallExit, flameRoomLanding)
+
+local entry = MoveEvent()
+function entry.onStepIn(creature, _, position, fromPosition)
+	local player = creature:getPlayer()
+	if player and fromPosition.z ~= position.z and IksupanPartTwo.requireStarted(player) then
+		local wards = IksupanPartTwo.resetTrapCounter(player)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, ("You enter Last Stand with %d spike-trap wards."):format(wards))
+	end
+	return true
+end
+entry:type("stepin")
+entry:position(lastStandStart)
+entry:register()
 
 local traps = MoveEvent()
 function traps.onStepIn(creature, _, position)

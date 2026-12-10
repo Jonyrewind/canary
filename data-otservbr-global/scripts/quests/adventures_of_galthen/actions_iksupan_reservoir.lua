@@ -1,6 +1,6 @@
 local quest = IksupanPartTwo
-local wispName = "Reservoir Wisp"
-local guardName = "Iks Yapunac"
+local wispName = "Ritualwater"
+local guardName = "Ancient Ugly Monster"
 local intake = { position = Position(34071, 31551, 11), ground = 38068, itemId = 7142 }
 local pigment = { position = Position(34068, 31526, 11), ground = 38069, itemId = 30303 }
 local basins = {
@@ -99,7 +99,7 @@ function chalice.onUse(player, item, _, target, toPosition)
 		releaseRun(false)
 		return false
 	end
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Push the reservoir wisp into either intake basin to the north. You have five minutes.")
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Push the Ritualwater into either empty basin to the north. You have five minutes.")
 	return true
 end
 chalice:id(44432)
@@ -167,7 +167,7 @@ function bridge.onStepIn(creature, _, position, fromPosition)
 		return true
 	end
 	local bridgeId = position.x == 34070 and 15059 or 15058
-	if quest.fixture(position, bridgeId) and not quest.progress(player):get("reservoir-cleared") and (player:getBosstiaryKills("Mitmah Vanguard") or 0) <= 0 then
+	if quest.fixture(position, bridgeId) and not quest.progress(player):get("reservoir-cleared") then
 		quest.travel(player, Position(position.x, 31524, position.z))
 		player:sendCancelMessage("The way north is sealed until the reservoir flows again.")
 	end
@@ -182,9 +182,13 @@ quest.registerAction(pigment.position, pigment.itemId, function(player)
 	local progress = quest.progress(player)
 	if not progress:get("reservoir-cleared") then
 		player:sendCancelMessage("Restore the reservoir before taking pigment.")
-	else
+	elseif player:getItemCount(44434) > 0 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You already have Pilchi with Paint.")
+	elseif player:addItem(44434, 1) then
 		progress:set("reservoir-pigment", true)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You collect pigment. Use a ceremonial brush on the three doors surrounding the flooded Undercity room near (34007, 31616, 10).")
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You collect Pilchi with Paint. Use a ceremonial brush on three consecration doors.")
+	else
+		player:sendCancelMessage("Make room in your inventory to receive Pilchi with Paint.")
 	end
 	return true
 end)
@@ -200,8 +204,8 @@ function brush.onUse(player, item, _, target, toPosition)
 	for _, door in ipairs(doors) do
 		if validTarget(door.position, door.itemId, target, toPosition) or validTarget(door.position, door.itemId + 1, target, toPosition) then
 			local progress = quest.progress(player)
-			if not progress:get("reservoir-cleared") or not progress:get("reservoir-pigment") then
-				player:sendCancelMessage("Collect pigment from the restored reservoir first.")
+			if not progress:get("reservoir-cleared") or not progress:get("reservoir-pigment") or player:getItemCount(44434) < 1 then
+				player:sendCancelMessage("Collect Pilchi with Paint from the restored reservoir first.")
 				return true
 			end
 			if progress:get(door.key) then
@@ -219,7 +223,7 @@ function brush.onUse(player, item, _, target, toPosition)
 			end
 			progress:set(door.key, true)
 			door.position:sendMagicEffect(CONST_ME_MAGIC_GREEN)
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, count == #doors and "All three doors are consecrated. Read the archive panel beside the Monumental Gate to claim the north seal." or ("Doors consecrated: %d of %d."):format(count, #doors))
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, count == #doors and "All three doors are consecrated. Search the skeleton in the opened room for the Mitmah North Key." or ("Doors consecrated: %d of %d."):format(count, #doors))
 			return true
 		end
 	end
@@ -228,17 +232,21 @@ end
 brush:id(44433)
 brush:register()
 
-quest.registerAction(Position(34071, 31445, 11), 44695, function(player)
+quest.registerAction(Position(34025, 31474, 11), 4024, function(player)
 	local progress = quest.progress(player)
 	for _, door in ipairs(doors) do
 		if not progress:get(door.key) then
-			player:sendCancelMessage("The archive panel will open once all three doors are consecrated.")
+			player:sendCancelMessage("The bone pile is accessible after all three doors are consecrated.")
 			return true
 		end
 	end
-	if not progress:get("seal-north") then
-		progress:set("seal-north", true)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The archive panel releases the north seal.")
+	if not quest.hasKey(player, "north") then
+		if quest.giveKey(player, "north") then
+			progress:set("seal-north", true)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You find the Mitmah North Key in the skeleton.")
+		else
+			player:sendCancelMessage("Make room in your inventory to receive the Mitmah North Key.")
+		end
 	end
 	return true
 end)

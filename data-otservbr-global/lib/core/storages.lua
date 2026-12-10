@@ -3098,6 +3098,7 @@ GlobalStorage = {
 	BullwarkTimer = 65015,
 	IceCrack = 65016,
 	UglyMonster = 65017,
+	IksupanSouthKeyChest = 65043,
 	KeysUpdate = 40000, -- Reserved storage from 40000 - 40000
 }
 

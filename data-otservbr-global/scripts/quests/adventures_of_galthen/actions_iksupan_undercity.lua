@@ -29,7 +29,7 @@ end
 
 local function canChallenge(player)
 	local progress = quest.progress(player)
-	return progress:get("part-two-started") and not progress:get("seal-east") and quest.hasAucarAddon(player)
+	return progress:get("part-two-started") and not quest.hasKey(player, "east") and quest.hasAucarAddon(player)
 end
 
 local function removeAtab(creature)
@@ -64,10 +64,10 @@ end
 quest.registerAction(Position(34043, 31567, 10), 40458, function(player)
 	if trial then
 		player:sendCancelMessage("A trial is in progress inside the vault.")
-	elseif quest.progress(player):get("seal-east") then
+	elseif quest.hasKey(player, "east") then
 		return quest.travel(player, vaultEntrance)
 	else
-		player:sendCancelMessage("Claim the east seal from Atab to open this passage.")
+		player:sendCancelMessage("Obtain the Mitmah East Key from Atab to open this passage.")
 	end
 	return true
 end)
@@ -77,7 +77,7 @@ quest.registerAction(Position(34035, 31567, 10), 40458, function(player)
 		return true
 	end
 	if not canChallenge(player) then
-		player:sendCancelMessage("The solo trial is for an Ancient Aucar with the first addon who still needs the east seal.")
+		player:sendCancelMessage("The solo trial is for an Ancient Aucar with the first addon who still needs the Mitmah East Key.")
 		return true
 	end
 	if trial or #vaultPlayers() > 0 then
@@ -244,9 +244,12 @@ function defeated.onDeath(creature, _, _, mostDamage)
 	local player = responsiblePlayer(mostDamage)
 	if player and within(player:getPosition(), position, publicRange) and (not privateTrial or privateTrial.playerGuid == player:getGuid()) then
 		local progress = quest.progress(player)
-		if progress:get("part-two-started") and not progress:get("seal-east") then
-			progress:set("seal-east", true)
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You claimed the east seal. The sealed vault is open to you.")
+		if progress:get("part-two-started") and not quest.hasKey(player, "east") then
+			if quest.giveKey(player, "east") then
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You obtained the Mitmah East Key. The sealed vault is open to you.")
+			else
+				player:sendCancelMessage("Make room in your inventory to receive the Mitmah East Key.")
+			end
 		end
 	end
 	return true
@@ -255,6 +258,10 @@ defeated:register()
 
 local fixtures = GlobalEvent("IksupanVaultFixtures")
 function fixtures.onStartup()
+	local activeCache = Game.getStorageValue(GlobalStorage.IksupanSouthKeyChest)
+	if type(activeCache) ~= "number" or activeCache < 1 or activeCache > 3 then
+		Game.setStorageValue(GlobalStorage.IksupanSouthKeyChest, math.random(1, 3))
+	end
 	local tile = Tile(vaultCache)
 	local ground = tile and tile:getGround()
 	if ground and ground:getId() == 44578 and not tile:getItemById(12764) then
@@ -276,14 +283,17 @@ for index, cache in ipairs(caches) do
 			return true
 		end
 		local progress = quest.progress(player)
-		local active = (math.floor(os.time() / 600) + player:getGuid()) % #caches + 1
-		if progress:get("seal-south") then
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have already claimed the south seal.")
-		elseif active == index then
-			progress:set("seal-south", true)
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You find the south seal inside the shifting cache.")
+		if quest.hasKey(player, "south") then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You already have the Mitmah South Key.")
+		elseif Game.getStorageValue(GlobalStorage.IksupanSouthKeyChest) == index then
+			if quest.giveKey(player, "south") then
+				progress:set("seal-south", true)
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You find the Mitmah South Key inside the cache.")
+			else
+				player:sendCancelMessage("Make room in your inventory to receive the Mitmah South Key.")
+			end
 		else
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The shifting cache is empty. Check the other caches or try again later.")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "This cache is empty. The transferred content is in another cache.")
 		end
 		return true
 	end)

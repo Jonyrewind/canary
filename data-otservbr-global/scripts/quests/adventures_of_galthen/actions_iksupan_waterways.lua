@@ -13,12 +13,27 @@ quest.registerAction(Position(34077, 31580, 10), 33017, function(player)
 end)
 
 quest.registerAction(Position(34072, 31539, 9), 33017, function(player)
-	local progress = quest.progress(player)
-	if quest.hasAllPipes(progress) and not progress:get("seal-west") then
-		progress:set("seal-west", true)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "All four pipes now hold pressure. The console releases the west seal.")
-	end
+	-- Retail allows this sphere to return to the lower floor at any time.
 	return quest.travel(player, Position(34078, 31580, 10))
+end)
+
+quest.registerAction(Position(34007, 31617, 10), 6104, function(player)
+	local progress = quest.progress(player)
+	if not quest.hasAllPipes(progress) then
+		player:sendCancelMessage("The ornate case is sealed until all four water pipes are repaired.")
+		return true
+	end
+	if quest.hasKey(player, "west") then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You already have the Mitmah West Key.")
+		return true
+	end
+	if quest.giveKey(player, "west") then
+		progress:set("seal-west", true)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You find the Mitmah West Key inside the ornate case.")
+	else
+		player:sendCancelMessage("Make room in your inventory to receive the Mitmah West Key.")
+	end
+	return true
 end)
 
 local branches = {
@@ -99,7 +114,7 @@ for _, branch in ipairs(branches) do
 			return true
 		end
 		progress:set(key, true)
-		local message = quest.hasAllPipes(progress) and "All pipes are repaired. Use the central console to claim the west seal." or "You repair the " .. branch.name .. " pipe."
+		local message = quest.hasAllPipes(progress) and "All pipes are repaired. Use the central teleporter, then search the ornate case for the West Key." or "You repair the " .. branch.name .. " pipe."
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, message)
 		return true
 	end)
