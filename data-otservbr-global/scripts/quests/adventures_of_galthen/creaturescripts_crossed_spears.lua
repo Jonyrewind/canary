@@ -18,11 +18,7 @@ local generation = 0
 local function fireIsActive(index, now)
 	local position = fires[index]
 	local tile = Tile(position)
-	return (now + (index - 1) * 30) % 300 < 60
-		and tile
-		and tile:getItemById(10965)
-		and tile:getItemById(10966)
-		and (tile:getItemById(1996) or tile:getItemById(1997))
+	return (now + (index - 1) * 30) % 300 < 60 and tile and tile:getItemById(10965) and tile:getItemById(10966) and (tile:getItemById(1996) or tile:getItemById(1997))
 end
 
 local function spawnNear(name, center)

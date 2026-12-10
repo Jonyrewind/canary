@@ -15,9 +15,12 @@ function methods:sendMagicEffect() end
 function methods:isSightClear()
 	return true
 end
-local positionType = { __index = methods, __eq = function(a, b)
-	return key(a) == key(b)
-end }
+local positionType = {
+	__index = methods,
+	__eq = function(a, b)
+		return key(a) == key(b)
+	end,
+}
 function Position(x, y, z)
 	return setmetatable({ x = x, y = y, z = z }, positionType)
 end
@@ -94,20 +97,27 @@ function MoveEvent()
 	return event
 end
 function CreatureEvent(name)
-	return { register = function(self)
-		assert(not events[name])
-		events[name] = self
-	end }
+	return {
+		register = function(self)
+			assert(not events[name])
+			events[name] = self
+		end,
+	}
 end
 function GlobalEvent(name)
-	return { interval = function() end, register = function(self)
-		globalEvents[name] = self
-	end }
+	return {
+		interval = function() end,
+		register = function(self)
+			globalEvents[name] = self
+		end,
+	}
 end
 function EventCallback(name)
-	return { register = function(self)
-		callbacks[name] = self
-	end }
+	return {
+		register = function(self)
+			callbacks[name] = self
+		end,
+	}
 end
 function Condition()
 	return { setParameter = function() end }
@@ -132,9 +142,11 @@ Game = {}
 GlobalBosses = {}
 local monsterDefinitions = {}
 function Game.createMonsterType(name)
-	return { register = function(_, definition)
-		monsterDefinitions[name] = definition
-	end }
+	return {
+		register = function(_, definition)
+			monsterDefinitions[name] = definition
+		end,
+	}
 end
 function Game.createMonster(name, pos)
 	if name == failSpawn then
@@ -236,13 +248,18 @@ function player:teleportTo(pos)
 	return true
 end
 function player:kv()
-	return { scoped = function()
-		return { set = function(_, name, value)
-			self.data[name] = value
-		end, get = function(_, name)
-			return self.data[name]
-		end }
-	end }
+	return {
+		scoped = function()
+			return {
+				set = function(_, name, value)
+					self.data[name] = value
+				end,
+				get = function(_, name)
+					return self.data[name]
+				end,
+			}
+		end,
+	}
 end
 function player:getBosstiaryKills()
 	return 0
@@ -285,13 +302,21 @@ function MsgContains(message, keyword)
 end
 KeywordHandler = { new = function() end }
 FocusModule = { new = function() end }
-NpcHandler = { new = function()
-	return { setCallback = function(_, _, callback)
-		talk = callback
-	end, checkInteraction = function()
-		return true
-	end, say = function() end, addModule = function() end, setMessage = function() end }
-end }
+NpcHandler = {
+	new = function()
+		return {
+			setCallback = function(_, _, callback)
+				talk = callback
+			end,
+			checkInteraction = function()
+				return true
+			end,
+			say = function() end,
+			addModule = function() end,
+			setMessage = function() end,
+		}
+	end,
+}
 
 function Zone(name)
 	if zones[name] then
@@ -329,9 +354,11 @@ function Zone(name)
 end
 
 Teleport = {}
-configManager = { getNumber = function()
-	return 60
-end }
+configManager = {
+	getNumber = function()
+		return 60
+	end,
+}
 configKeys = {}
 function toKey(name)
 	return name:lower():gsub(" ", "-")
@@ -343,9 +370,11 @@ function BossLever:onUse()
 	if self.onUseExtra(player) == false then
 		return
 	end
-	self.lever = { getPlayers = function()
-		return { player }
-	end }
+	self.lever = {
+		getPlayers = function()
+			return { player }
+		end,
+	}
 	if self.createBoss() then
 		player:teleportTo(self.playerPositions[1].teleport)
 	end
@@ -414,10 +443,12 @@ local revival = "IksupanAhauRevival"
 assert(ahau.events[revival])
 local prepareDeath = events[revival].onPrepareDeath
 local charges = 2
-local chisel = { remove = function()
-	charges = charges - 1
-	return true
-end }
+local chisel = {
+	remove = function()
+		charges = charges - 1
+		return true
+	end,
+}
 assert(actions[40522](player, chisel, nil, urn, amphora))
 assert(not actions[40522](player, chisel, nil, urn, amphora) and charges == 1)
 for _ = 1, 2 do
@@ -594,10 +625,12 @@ assert(globalEvents.IksupanReservoirFixtures.onStartup())
 local bucket = Tile(intake):getItemById(7142)
 assert(bucket)
 local chalices = 2
-local chalice = { remove = function()
-	chalices = chalices - 1
-	return true
-end }
+local chalice = {
+	remove = function()
+		chalices = chalices - 1
+		return true
+	end,
+}
 player:teleportTo(intake)
 failSpawn = "Iks Yapunac"
 assert(not actions[44432](player, chalice, nil, bucket, intake))
@@ -622,10 +655,12 @@ assert(movements[key(bridge)](player, nil, bridge, southBank) and player.locatio
 assert(actions[key(pigment)](player))
 
 local brushCount = 1
-local brush = { remove = function()
-	brushCount = brushCount - 1
-	return true
-end }
+local brush = {
+	remove = function()
+		brushCount = brushCount - 1
+		return true
+	end,
+}
 local northPanel = Position(34071, 31445, 11)
 fixture(northPanel, 44695)
 assert(actions[key(northPanel)](player) and not player.data["seal-north"])
@@ -671,9 +706,11 @@ death(nextBoss, "IksupanVanguardDefeated")
 assert(player.achievement == "Museum Goer" and player.addons[1597] == 2 and player.addons[1598] == 2)
 
 local fire = Position(33977, 31843, 8)
-local killed = { getPosition = function()
-	return fire
-end }
+local killed = {
+	getPosition = function()
+		return fire
+	end,
+}
 local trigger = events.IksupanCrossedSpearsKill.onDeath
 local wave, rare = "Iks Churrascan", "Iks Ahpututu"
 assert(trigger(killed, nil, player) and count(wave) == 0)
