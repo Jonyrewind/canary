@@ -1672,6 +1672,7 @@ struct MarketOfferEx {
 	MarketOfferEx(MarketOfferEx &&other) noexcept :
 		id(other.id),
 		playerId(other.playerId),
+		systemOwned(other.systemOwned),
 		timestamp(other.timestamp),
 		price(other.price),
 		amount(other.amount),
@@ -1683,6 +1684,7 @@ struct MarketOfferEx {
 
 	uint32_t id {};
 	uint32_t playerId {};
+	bool systemOwned {};
 	uint32_t timestamp {};
 	uint64_t price {};
 	uint16_t amount {};

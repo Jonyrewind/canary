@@ -24,6 +24,7 @@ void ItemTypeFunctions::init(lua_State* L) {
 	Lua::registerMethod(L, "ItemType", "isMovable", ItemTypeFunctions::luaItemTypeIsMovable);
 	Lua::registerMethod(L, "ItemType", "isRune", ItemTypeFunctions::luaItemTypeIsRune);
 	Lua::registerMethod(L, "ItemType", "isStackable", ItemTypeFunctions::luaItemTypeIsStackable);
+	Lua::registerMethod(L, "ItemType", "isMarketable", ItemTypeFunctions::luaItemTypeIsMarketable);
 	Lua::registerMethod(L, "ItemType", "isStowable", ItemTypeFunctions::luaItemTypeIsStowable);
 	Lua::registerMethod(L, "ItemType", "isReadable", ItemTypeFunctions::luaItemTypeIsReadable);
 	Lua::registerMethod(L, "ItemType", "isWritable", ItemTypeFunctions::luaItemTypeIsWritable);
@@ -36,6 +37,8 @@ void ItemTypeFunctions::init(lua_State* L) {
 	Lua::registerMethod(L, "ItemType", "isQuiver", ItemTypeFunctions::luaItemTypeIsQuiver);
 	Lua::registerMethod(L, "ItemType", "isPodium", ItemTypeFunctions::luaItemTypeIsPodium);
 	Lua::registerMethod(L, "ItemType", "isWeapon", ItemTypeFunctions::luaItemTypeIsWeapon);
+	Lua::registerMethod(L, "ItemType", "getBuyPrice", ItemTypeFunctions::luaItemTypeGetBuyPrice);
+	Lua::registerMethod(L, "ItemType", "getSellPrice", ItemTypeFunctions::luaItemTypeGetSellPrice);
 
 	Lua::registerMethod(L, "ItemType", "getType", ItemTypeFunctions::luaItemTypeGetType);
 	Lua::registerMethod(L, "ItemType", "getId", ItemTypeFunctions::luaItemTypeGetId);
@@ -181,6 +184,39 @@ int ItemTypeFunctions::luaItemTypeIsStowable(lua_State* L) {
 	const auto* itemType = Lua::getUserdata<const ItemType>(L, 1);
 	if (itemType) {
 		Lua::pushBoolean(L, itemType->stackable && itemType->wareId > 0);
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int ItemTypeFunctions::luaItemTypeIsMarketable(lua_State* L) {
+	// ItemType:isMarketable() mirrors the market offer validation's wareId check.
+	const auto* itemType = Lua::getUserdata<const ItemType>(L, 1);
+	if (itemType) {
+		Lua::pushBoolean(L, itemType->id != 0 && itemType->wareId != 0);
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int ItemTypeFunctions::luaItemTypeGetBuyPrice(lua_State* L) {
+	// ItemType:getBuyPrice() returns the highest price an NPC charges players.
+	const auto* itemType = Lua::getUserdata<const ItemType>(L, 1);
+	if (itemType) {
+		lua_pushnumber(L, itemType->buyPrice);
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int ItemTypeFunctions::luaItemTypeGetSellPrice(lua_State* L) {
+	// ItemType:getSellPrice() returns the highest price an NPC pays players.
+	const auto* itemType = Lua::getUserdata<const ItemType>(L, 1);
+	if (itemType) {
+		lua_pushnumber(L, itemType->sellPrice);
 	} else {
 		lua_pushnil(L);
 	}

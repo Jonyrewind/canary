@@ -80,7 +80,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if MsgContains(message, "transport") or MsgContains(message, "passage") then
+	if MsgContains(message, "transport") or MsgContains(message, "passage") or MsgContains(message, "sail") then
 		npcHandler:say("You want me to transport you to forbidden land?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif npcHandler:getTopic(playerId) == 1 then

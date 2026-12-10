@@ -32,7 +32,7 @@ MarketOfferList IOMarket::getActiveOffers(MarketAction_t action) {
 	MarketOfferList offerList;
 
 	std::string query = fmt::format(
-		"SELECT `id`, `itemtype`, `amount`, `price`, `tier`, `created`, `anonymous`, "
+		"SELECT `id`, `itemtype`, `amount`, `price`, `tier`, `created`, `anonymous`, `system_owned`, "
 		"(SELECT `name` FROM `players` WHERE `id` = `player_id`) AS `player_name` "
 		"FROM `market_offers` WHERE `sale` = {}",
 		action
@@ -52,7 +52,7 @@ MarketOfferList IOMarket::getActiveOffers(MarketAction_t action) {
 		offer.price = result->getNumber<uint64_t>("price");
 		offer.timestamp = result->getNumber<uint32_t>("created") + marketOfferDuration;
 		offer.counter = (result->getNumber<uint32_t>("id") ^ 0xABCDEF) & 0xFFFF;
-		if (result->getNumber<uint16_t>("anonymous") == 0) {
+		if (result->getNumber<uint16_t>("anonymous") == 0 && result->getNumber<uint16_t>("system_owned") == 0) {
 			offer.playerName = result->getString("player_name");
 		} else {
 			offer.playerName = "Anonymous";
@@ -68,7 +68,7 @@ MarketOfferList IOMarket::getActiveOffers(MarketAction_t action, uint16_t itemId
 
 	const std::string priceOrder = (action == MARKETACTION_BUY) ? "DESC" : "ASC";
 	std::ostringstream query;
-	query << "SELECT `id`, `amount`, `price`, `tier`, `created`, `anonymous`, (SELECT `name` FROM `players` WHERE `id` = `player_id`) AS `player_name` FROM `market_offers` WHERE `sale` = " << action << " AND `itemtype` = " << itemId << " AND `tier` = " << std::to_string(tier) << " ORDER BY `price` " << priceOrder << ", `created` ASC";
+	query << "SELECT `id`, `amount`, `price`, `tier`, `created`, `anonymous`, `system_owned`, (SELECT `name` FROM `players` WHERE `id` = `player_id`) AS `player_name` FROM `market_offers` WHERE `sale` = " << action << " AND `itemtype` = " << itemId << " AND `tier` = " << std::to_string(tier) << " ORDER BY `price` " << priceOrder << ", `created` ASC";
 
 	DBResult_ptr result = Database::getInstance().storeQuery(query.str());
 	if (!result) {
@@ -84,7 +84,7 @@ MarketOfferList IOMarket::getActiveOffers(MarketAction_t action, uint16_t itemId
 		offer.price = result->getNumber<uint64_t>("price");
 		offer.timestamp = result->getNumber<uint32_t>("created") + marketOfferDuration;
 		offer.counter = (result->getNumber<uint32_t>("id") ^ 0xABCDEF) & 0xFFFF;
-		if (result->getNumber<uint16_t>("anonymous") == 0) {
+		if (result->getNumber<uint16_t>("anonymous") == 0 && result->getNumber<uint16_t>("system_owned") == 0) {
 			offer.playerName = result->getString("player_name");
 		} else {
 			offer.playerName = "Anonymous";
@@ -171,6 +171,10 @@ void IOMarket::processExpiredOffers(const DBResult_ptr &result, bool) {
 				continue;
 			}
 
+			if (result->getNumber<uint16_t>("system_owned") != 0) {
+				continue;
+			}
+
 			const auto &player = g_game().getPlayerByGUID(playerId, true);
 			if (!player) {
 				continue;
@@ -218,7 +222,7 @@ void IOMarket::processExpiredOffers(const DBResult_ptr &result, bool) {
 			if (player->isOffline()) {
 				g_saveManager().savePlayer(player);
 			}
-		} else {
+		} else if (result->getNumber<uint16_t>("system_owned") == 0) {
 			uint64_t totalPrice = result->getNumber<uint64_t>("price") * amount;
 
 			const auto &player = g_game().getPlayerByGUID(playerId);
@@ -235,7 +239,7 @@ void IOMarket::checkExpiredOffers() {
 	const time_t lastExpireDate = getTimeNow() - g_configManager().getNumber(MARKET_OFFER_DURATION);
 
 	std::ostringstream query;
-	query << "SELECT `id`, `amount`, `price`, `itemtype`, `player_id`, `sale`, `tier` FROM `market_offers` WHERE `created` <= " << lastExpireDate;
+	query << "SELECT `id`, `amount`, `price`, `itemtype`, `player_id`, `system_owned`, `sale`, `tier` FROM `market_offers` WHERE `created` <= " << lastExpireDate;
 	g_databaseTasks().store(query.str(), IOMarket::processExpiredOffers);
 
 	int32_t checkExpiredMarketOffersEachMinutes = g_configManager().getNumber(CHECK_EXPIRED_MARKET_OFFERS_EACH_MINUTES);
@@ -263,7 +267,7 @@ MarketOfferEx IOMarket::getOfferByCounter(uint32_t timestamp, uint16_t counter) 
 	const int32_t created = timestamp - g_configManager().getNumber(MARKET_OFFER_DURATION);
 
 	std::ostringstream query;
-	query << "SELECT `id`, `sale`, `itemtype`, `amount`, `created`, `price`, `player_id`, `anonymous`, `tier`, (SELECT `name` FROM `players` WHERE `id` = `player_id`) AS `player_name` FROM `market_offers` WHERE `created` = " << created << " AND ((`id` ^ 0xABCDEF) & 65535) = " << counter << " LIMIT 1";
+	query << "SELECT `id`, `sale`, `itemtype`, `amount`, `created`, `price`, `player_id`, `anonymous`, `system_owned`, `tier`, (SELECT `name` FROM `players` WHERE `id` = `player_id`) AS `player_name` FROM `market_offers` WHERE `created` = " << created << " AND ((`id` ^ 0xABCDEF) & 65535) = " << counter << " LIMIT 1";
 
 	DBResult_ptr result = Database::getInstance().storeQuery(query.str());
 	if (!result) {
@@ -279,8 +283,9 @@ MarketOfferEx IOMarket::getOfferByCounter(uint32_t timestamp, uint16_t counter) 
 	offer.price = result->getNumber<uint64_t>("price");
 	offer.itemId = result->getNumber<uint16_t>("itemtype");
 	offer.playerId = result->getNumber<uint32_t>("player_id");
+	offer.systemOwned = result->getNumber<uint16_t>("system_owned") != 0;
 	offer.tier = getTierFromDatabaseTable(result->getString("tier"));
-	if (result->getNumber<uint16_t>("anonymous") == 0) {
+	if (result->getNumber<uint16_t>("anonymous") == 0 && !offer.systemOwned) {
 		offer.playerName = result->getString("player_name");
 	} else {
 		offer.playerName = "Anonymous";
@@ -306,10 +311,11 @@ void IOMarket::deleteOffer(uint32_t offerId) {
 	Database::getInstance().executeQuery(query.str());
 }
 
-void IOMarket::appendHistory(uint32_t playerId, MarketAction_t type, uint16_t itemId, uint16_t amount, uint64_t price, time_t timestamp, uint8_t tier, MarketOfferState_t state) {
+void IOMarket::appendHistory(uint32_t playerId, MarketAction_t type, uint16_t itemId, uint16_t amount, uint64_t price, time_t timestamp, uint8_t tier, MarketOfferState_t state, bool systemOwned) {
 	std::ostringstream query;
-	query << "INSERT INTO `market_history` (`player_id`, `sale`, `itemtype`, `amount`, `price`, `expires_at`, `inserted`, `state`, `tier`) VALUES ("
-		  << playerId << ',' << type << ',' << itemId << ',' << amount << ',' << price << ','
+	const std::string historyPlayerId = systemOwned ? std::string("NULL") : std::to_string(playerId);
+	query << "INSERT INTO `market_history` (`player_id`, `system_owned`, `sale`, `itemtype`, `amount`, `price`, `expires_at`, `inserted`, `state`, `tier`) VALUES ("
+		  << historyPlayerId << ',' << systemOwned << ',' << type << ',' << itemId << ',' << amount << ',' << price << ','
 		  << timestamp << ',' << getTimeNow() << ',' << state << ',' << std::to_string(tier) << ')';
 	g_databaseTasks().execute(query.str());
 }
@@ -318,7 +324,7 @@ bool IOMarket::moveOfferToHistory(uint32_t offerId, MarketOfferState_t state) {
 	Database &db = Database::getInstance();
 
 	std::ostringstream query;
-	query << "SELECT `player_id`, `sale`, `itemtype`, `amount`, `price`, `created`, `tier` FROM `market_offers` WHERE `id` = " << offerId;
+	query << "SELECT `player_id`, `system_owned`, `sale`, `itemtype`, `amount`, `price`, `created`, `tier` FROM `market_offers` WHERE `id` = " << offerId;
 
 	DBResult_ptr result = db.storeQuery(query.str());
 	if (!result) {
@@ -338,7 +344,7 @@ bool IOMarket::moveOfferToHistory(uint32_t offerId, MarketOfferState_t state) {
 		result->getNumber<uint16_t>("amount"),
 		result->getNumber<uint64_t>("price"),
 		getTimeNow(),
-		getTierFromDatabaseTable(result->getString("tier")), state
+		getTierFromDatabaseTable(result->getString("tier")), state, result->getNumber<uint16_t>("system_owned") != 0
 	);
 	return true;
 }

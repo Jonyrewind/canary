@@ -516,7 +516,8 @@ CREATE TABLE IF NOT EXISTS `ip_bans` (
 -- Table structure `market_history`
 CREATE TABLE IF NOT EXISTS `market_history` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
-    `player_id` int(11) NOT NULL,
+    `player_id` int(11) DEFAULT NULL,
+    `system_owned` tinyint(1) NOT NULL DEFAULT '0',
     `sale` tinyint(1) NOT NULL DEFAULT '0',
     `itemtype` int(10) UNSIGNED NOT NULL,
     `amount` smallint(5) UNSIGNED NOT NULL,
@@ -535,7 +536,8 @@ CREATE TABLE IF NOT EXISTS `market_history` (
 -- Table structure `market_offers`
 CREATE TABLE IF NOT EXISTS `market_offers` (
     `id` int(11) NOT NULL AUTO_INCREMENT,
-    `player_id` int(11) NOT NULL,
+    `player_id` int(11) DEFAULT NULL,
+    `system_owned` tinyint(1) NOT NULL DEFAULT '0',
     `sale` tinyint(1) NOT NULL DEFAULT '0',
     `itemtype` int(10) UNSIGNED NOT NULL,
     `amount` smallint(5) UNSIGNED NOT NULL,

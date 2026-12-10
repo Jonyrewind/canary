@@ -25,6 +25,7 @@ private:
 	static int luaItemTypeIsMovable(lua_State* L);
 	static int luaItemTypeIsRune(lua_State* L);
 	static int luaItemTypeIsStackable(lua_State* L);
+	static int luaItemTypeIsMarketable(lua_State* L);
 	static int luaItemTypeIsStowable(lua_State* L);
 	static int luaItemTypeIsReadable(lua_State* L);
 	static int luaItemTypeIsWritable(lua_State* L);
@@ -37,6 +38,8 @@ private:
 	static int luaItemTypeIsQuiver(lua_State* L);
 	static int luaItemTypeIsPodium(lua_State* L);
 	static int luaItemTypeIsWeapon(lua_State* L);
+	static int luaItemTypeGetBuyPrice(lua_State* L);
+	static int luaItemTypeGetSellPrice(lua_State* L);
 
 	static int luaItemTypeGetType(lua_State* L);
 	static int luaItemTypeGetId(lua_State* L);

@@ -63,7 +63,8 @@ addTravelKeyword("east", 7, Position(32679, 32777, 7))
 addTravelKeyword("west", 7, Position(32558, 32780, 7))
 
 -- Basic
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you either to the east end of Port Hope or to the west end of the town, where would you like to go?" })
+keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can bring you either to the {east} end of Port Hope or to the {west} end of the town, where would you like to go?" })
+keywordHandler:addAliasKeyword({ "sail" })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

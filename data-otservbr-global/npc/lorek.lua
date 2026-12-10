@@ -71,7 +71,8 @@ addTravelKeyword("mountain", nil, 30, Position(32987, 32729, 7), true)
 addTravelKeyword("mountain pass", nil, 30, Position(32987, 32729, 7), true)
 -- Basic
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "I heard he is some scary magician or so." })
-keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can travel you to west, centre, darama, chor or banuta." })
+keywordHandler:addKeyword({ "passage" }, StdModule.say, { npcHandler = npcHandler, text = "I can travel you to {west}, {centre}, {darama}, {chor} or {banuta}." })
+keywordHandler:addAliasKeyword({ "sail" })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 

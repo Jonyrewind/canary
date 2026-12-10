@@ -10940,6 +10940,10 @@ void Game::playerAcceptMarketOffer(uint32_t playerId, uint32_t timestamp, uint16
 		offerStatus << "Failed to load offer id";
 		return;
 	}
+	if (offer.systemOwned && offer.type != MARKETACTION_SELL) {
+		g_logger().error("{} - System-owned market offer {} is not a sell offer", __FUNCTION__, offer.id);
+		return;
+	}
 
 	const ItemType &it = Item::items[offer.itemId];
 	if (it.id == 0) {
@@ -11060,14 +11064,21 @@ void Game::playerAcceptMarketOffer(uint32_t playerId, uint32_t timestamp, uint16
 			}
 		}
 	} else if (offer.type == MARKETACTION_SELL) {
-		std::shared_ptr<Player> sellerPlayer = getPlayerByGUID(offer.playerId, true);
-		if (!sellerPlayer) {
+		std::shared_ptr<Player> sellerPlayer;
+		if (!offer.systemOwned) {
+			sellerPlayer = getPlayerByGUID(offer.playerId, true);
+		}
+		if (!offer.systemOwned && !sellerPlayer) {
 			offerStatus << "Failed to load seller player";
 			return;
 		}
 
-		if (player == sellerPlayer || player->getAccount() == sellerPlayer->getAccount()) {
+		if (!offer.systemOwned && (player == sellerPlayer || player->getAccount() == sellerPlayer->getAccount())) {
 			player->sendTextMessage(MESSAGE_MARKET, "You cannot accept your own offer.");
+			return;
+		}
+		if (offer.systemOwned && it.id == ITEM_STORE_COIN) {
+			player->sendTextMessage(MESSAGE_MARKET, "This system offer cannot sell transferable coins.");
 			return;
 		}
 
@@ -11100,18 +11111,21 @@ void Game::playerAcceptMarketOffer(uint32_t playerId, uint32_t timestamp, uint16
 		}
 
 		if (offerStatus.str().empty()) {
-			g_metrics().addCounter("balance_decrease", totalPrice, { { "player", player->getName() }, { "context", "market_purchase" } });
-			sellerPlayer->setBankBalance(sellerPlayer->getBankBalance() + totalPrice);
-			g_metrics().addCounter("balance_increase", totalPrice, { { "player", sellerPlayer->getName() }, { "context", "market_sale" } });
-			if (it.id == ITEM_STORE_COIN) {
-				sellerPlayer->getAccount()->registerCoinTransaction(CoinTransactionType::Remove, CoinType::Transferable, amount, "Sold on Market");
+			// System-owned offers have no seller account, so the full payment is a gold sink.
+			g_metrics().addCounter("balance_decrease", totalPrice, { { "player", player->getName() }, { "context", offer.systemOwned ? "market_system_sink" : "market_purchase" } });
+			if (!offer.systemOwned) {
+				sellerPlayer->setBankBalance(sellerPlayer->getBankBalance() + totalPrice);
+				g_metrics().addCounter("balance_increase", totalPrice, { { "player", sellerPlayer->getName() }, { "context", "market_sale" } });
+				if (it.id == ITEM_STORE_COIN) {
+					sellerPlayer->getAccount()->registerCoinTransaction(CoinTransactionType::Remove, CoinType::Transferable, amount, "Sold on Market");
+				}
 			}
 
 			if (it.id != ITEM_STORE_COIN) {
 				player->onReceiveMail();
 			}
 
-			if (sellerPlayer->isOffline()) {
+			if (sellerPlayer && sellerPlayer->isOffline()) {
 				g_saveManager().savePlayer(sellerPlayer);
 			}
 		}
@@ -11130,7 +11144,7 @@ void Game::playerAcceptMarketOffer(uint32_t playerId, uint32_t timestamp, uint16
 
 	IOMarket::appendHistory(player->getGUID(), (offer.type == MARKETACTION_BUY ? MARKETACTION_SELL : MARKETACTION_BUY), offer.itemId, amount, offer.price, time(nullptr), offer.tier, OFFERSTATE_ACCEPTEDEX);
 
-	IOMarket::appendHistory(offer.playerId, offer.type, offer.itemId, amount, offer.price, time(nullptr), offer.tier, OFFERSTATE_ACCEPTED);
+	IOMarket::appendHistory(offer.playerId, offer.type, offer.itemId, amount, offer.price, time(nullptr), offer.tier, OFFERSTATE_ACCEPTED, offer.systemOwned);
 
 	offer.amount -= amount;
 
