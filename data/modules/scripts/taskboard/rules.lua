@@ -1089,9 +1089,23 @@ return function(api)
 	end
 
 	function rules.getShopOfferState(player, state, offer)
-		local price = api.getShopOfferPrice(offer)
+		local price = api.getShopOfferPrice(offer, player, state)
 		if price == nil then
 			return api.offerState.notAvailable
+		end
+		if offer.soulsealPurchase then
+			local purchase = offer.soulsealPurchase
+			local amount = math.max(1, math.floor(api.toFiniteNumber(purchase.amount, 1)))
+			local weeklyLimit = math.max(0, math.floor(api.toFiniteNumber(purchase.weeklyLimit, 0)))
+			local purchased = math.max(0, math.floor(api.toFiniteNumber(state.weekly.soulsealPurchases, 0)))
+			if weeklyLimit == 0 or purchased + amount > weeklyLimit then
+				return api.offerState.notAvailable
+			end
+			local balance = api.clampU32(state.general.soulseals)
+			if balance > 0xFFFFFFFF - amount then
+				return api.offerState.notAvailable
+			end
+			return getTaskPoints(player) >= price and api.offerState.available or api.offerState.notEnoughPoints
 		end
 		-- The engine hides premium cosmetics from hasMount/hasOutfit after
 		-- premium expires, even when the player already owns them.
@@ -1127,6 +1141,19 @@ return function(api)
 	end
 
 	local function grantOffer(player, state, offer)
+		if offer.soulsealPurchase then
+			local purchase = offer.soulsealPurchase
+			local amount = math.max(1, math.floor(api.toFiniteNumber(purchase.amount, 1)))
+			local weeklyLimit = math.max(0, math.floor(api.toFiniteNumber(purchase.weeklyLimit, 0)))
+			local purchased = math.max(0, math.floor(api.toFiniteNumber(state.weekly.soulsealPurchases, 0)))
+			local balance = api.clampU32(state.general.soulseals)
+			if weeklyLimit == 0 or purchased + amount > weeklyLimit or balance > 0xFFFFFFFF - amount then
+				return false
+			end
+			state.general.soulseals = balance + amount
+			state.weekly.soulsealPurchases = purchased + amount
+			return true
+		end
 		if offer.kind == api.offerKind.item or offer.kind == api.offerKind.decoration then
 			return deliverStoreRewards(player, offer)
 		end
@@ -1186,7 +1213,7 @@ return function(api)
 		if not offer or rules.getShopOfferState(player, state, offer) ~= api.offerState.available then
 			return false
 		end
-		local price = api.getShopOfferPrice(offer)
+		local price = api.getShopOfferPrice(offer, player, state)
 		if price == nil or not changeTaskPoints(player, -price) then
 			return false
 		end

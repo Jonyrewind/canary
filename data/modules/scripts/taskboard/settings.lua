@@ -790,6 +790,19 @@ return function(api)
 				name = "Bone Bed",
 				price = 35000,
 			},
+			{
+				kind = api.offerKind.item,
+				id = 0,
+				name = "Soulseals",
+				description = "Buy up to 60 Soulseals per week. The price increases by 5 HTP after each purchase.",
+				price = 20,
+				soulsealPurchase = {
+					amount = 1,
+					weeklyLimit = 60,
+					basePrice = 20,
+					priceIncrease = 5,
+				},
+			},
 		},
 		soulpit = {
 			authorizationSeconds = 10,
@@ -934,11 +947,21 @@ return function(api)
 		return math.min(#offers, 0xFE)
 	end
 
-	function api.getShopOfferPrice(offer)
+	function api.getShopOfferPrice(offer, player, state)
 		if type(offer) ~= "table" then
 			return nil
 		end
 		local price = tonumber(offer.price)
+		if offer.soulsealPurchase then
+			local purchase = offer.soulsealPurchase
+			local purchased = state and state.weekly and tonumber(state.weekly.soulsealPurchases) or 0
+			local basePrice = tonumber(purchase.basePrice)
+			local priceIncrease = tonumber(purchase.priceIncrease)
+			if not basePrice or not priceIncrease or not purchased then
+				return nil
+			end
+			price = basePrice + (math.max(0, math.floor(purchased)) * priceIncrease)
+		end
 		if not price or price ~= price or price % 1 ~= 0 or price < 0 or price > 0xFFFFFFFF then
 			return nil
 		end

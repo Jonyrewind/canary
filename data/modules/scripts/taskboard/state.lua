@@ -62,6 +62,7 @@ return function(api)
 			itemsCompleted = 0,
 			points = 0,
 			soulseals = 0,
+			soulsealPurchases = 0,
 			killExperience = 0,
 			itemExperience = 0,
 		}
@@ -355,6 +356,7 @@ return function(api)
 		state.weekly.itemsCompleted = integer(read(weekly, "items-completed", 0), 0, 0xFF)
 		state.weekly.points = integer(read(weekly, "points", 0), 0, 0xFFFFFFFF)
 		state.weekly.soulseals = integer(read(weekly, "soulseals", 0), 0, 0xFFFFFFFF)
+		state.weekly.soulsealPurchases = integer(read(weekly, "soulseal-purchases", 0), 0, 0xFFFFFFFF)
 		state.weekly.killExperience = integer(read(weekly, "kill-experience", 0), 0, 0xFFFFFFFF)
 		state.weekly.itemExperience = integer(read(weekly, "item-experience", 0), 0, 0xFFFFFFFF)
 
@@ -471,6 +473,7 @@ return function(api)
 		weekly:set("items-completed", api.clampByte(state.weekly.itemsCompleted))
 		weekly:set("points", api.clampU32(state.weekly.points))
 		weekly:set("soulseals", api.clampU32(state.weekly.soulseals))
+		weekly:set("soulseal-purchases", api.clampU32(state.weekly.soulsealPurchases))
 		weekly:set("kill-experience", api.clampU32(state.weekly.killExperience))
 		weekly:set("item-experience", api.clampU32(state.weekly.itemExperience))
 		local anyCreature = weekly:scoped("any-creature")

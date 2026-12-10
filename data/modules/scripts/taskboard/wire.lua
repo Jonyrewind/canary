@@ -181,7 +181,7 @@ return function(api)
 			if offer.kind == api.offerKind.decoration then
 				msg:addU32(api.clampU32(offer.secondId))
 			end
-			msg:addU32(api.getShopOfferPrice(offer) or 0)
+			msg:addU32(api.getShopOfferPrice(offer, player, state) or 0)
 			msg:addByte(api.clampByte(api.rules.getShopOfferState(player, state, offer)))
 		end
 
