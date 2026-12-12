@@ -83,8 +83,8 @@ local function loadMapEmpty()
 	if playersInZone > 0 or monstersInZone > 0 then
 		local creatures = SoulWarQuest.ebbAndFlow.getZone():getCreatures()
 		for _, creature in ipairs(creatures) do
-			local creatureMaster = creature:getMaster()
 			local player = creature:getPlayer()
+			local creatureMaster = creature:getMaster()
 			if creature:isPlayer() or (creature:isMonster() and creatureMaster and creatureMaster:getPlayer()) then
 				if creature:getPosition().z == 8 then
 					if creature:isInBoatSpot() then
@@ -155,8 +155,8 @@ local function loadMapInundate()
 	if playersInZone > 0 or monstersInZone > 0 then
 		local creatures = SoulWarQuest.ebbAndFlow.getZone():getCreatures()
 		for _, creature in ipairs(creatures) do
-			local creatureMaster = creature:getMaster()
 			local player = creature:getPlayer()
+			local creatureMaster = creature:getMaster()
 			if creature:isPlayer() or (creature:isMonster() and creatureMaster and creatureMaster:getPlayer()) then
 				local creaturePosition = creature:getPosition()
 				if creaturePosition.z == 9 then
@@ -230,7 +230,6 @@ local cleanupOnSave = GlobalEvent("EbbFlowCleanupOnSave")
 
 function cleanupOnSave.onSave()
 	clearPendingEvents()
-	unregisterEventCallbacks()
 	return true
 end
 

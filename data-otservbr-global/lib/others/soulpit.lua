@@ -23,7 +23,9 @@ SoulPit = {
 		},
 	},
 	nextRunId = SoulPit and SoulPit.nextRunId or 0,
-	soulCores = Game.getSoulCoreItems(),
+	getSoulCores = function()
+		return Game.getSoulCoreItems()
+	end,
 	ominousCoreId = 49163,
 	soulPrismId = 49164,
 	keepsakeWins = 758,
@@ -146,14 +148,19 @@ SoulPit = {
 SoulPit.zone:addArea(Position(32362, 31132, 8), Position(32390, 31153, 8))
 SoulPit.zone:setRemoveDestination(SoulPit.exit)
 
-local coresByName = {}
-local coresById = {}
-for _, itemType in ipairs(SoulPit.soulCores) do
-	if itemType:getId() ~= SoulPit.soulPrismId then
-		local name = itemType:getName():lower()
-		coresByName[name] = itemType:getId()
-		coresById[itemType:getId()] = name
+local function getCoreLookupTables()
+	local coresByName = {}
+	local coresById = {}
+
+	for _, itemType in ipairs(SoulPit.getSoulCores()) do
+		if itemType:getId() ~= SoulPit.soulPrismId then
+			local name = itemType:getName():lower()
+			coresByName[name] = itemType:getId()
+			coresById[itemType:getId()] = name
+		end
 	end
+
+	return coresByName, coresById
 end
 
 local variantsByName = {}
@@ -163,22 +170,33 @@ end
 variantsByName["butterfly soul core (blue)"] = "Butterfly"
 variantsByName["butterfly soul core (purple)"] = "Purple Butterfly"
 
-function SoulPit.getMonsterForCore(coreId)
+function SoulPit.getMonsterForCore(coreId, coresById)
+	if not coresById then
+		local _, lookup = getCoreLookupTables()
+		coresById = lookup
+	end
+
 	local coreName = coresById[coreId]
 	if coreName and coreId ~= SoulPit.ominousCoreId then
 		local monsterName = variantsByName[coreName] or coreName:match("^(.-) soul core$")
 		local monsterType = monsterName and MonsterType(monsterName)
+
 		if monsterType and monsterType:raceId() > 0 and monsterType:Bestiaryrace() > 0 and not monsterType:isRewardBoss() then
 			return monsterType
 		end
 	end
 end
 
-function SoulPit.getCoreForMonster(monsterType)
+function SoulPit.getCoreForMonster(monsterType, coresByName, coresById)
+	if not coresByName or not coresById then
+		coresByName, coresById = getCoreLookupTables()
+	end
+
 	local name = monsterType:name()
 	local itemName = SoulPit.SoulCoresConfiguration.monsterVariationsSoulCore[name] or name:lower() .. " soul core"
 	local coreId = coresByName[itemName]
-	local resolvedType = coreId and SoulPit.getMonsterForCore(coreId)
+	local resolvedType = coreId and SoulPit.getMonsterForCore(coreId, coresById)
+
 	if resolvedType and resolvedType:raceId() == monsterType:raceId() then
 		return coreId
 	end
@@ -192,9 +210,11 @@ end
 
 function SoulPit.randomCore(stars)
 	local candidates = {}
+	local coresByName, coresById = getCoreLookupTables()
+
 	if stars then
 		for _, monsterType in ipairs(Game.getMonstersByBestiaryStars(stars)) do
-			local coreId = SoulPit.getCoreForMonster(monsterType)
+			local coreId = SoulPit.getCoreForMonster(monsterType, coresByName, coresById)
 			if coreId then
 				table.insert(candidates, coreId)
 			end
@@ -202,12 +222,13 @@ function SoulPit.randomCore(stars)
 	else
 		for _, name in ipairs(Game.getBestiaryList(nil, true)) do
 			local monsterType = MonsterType(name)
-			local coreId = monsterType and SoulPit.getCoreForMonster(monsterType)
+			local coreId = monsterType and SoulPit.getCoreForMonster(monsterType, coresByName, coresById)
 			if coreId then
 				table.insert(candidates, coreId)
 			end
 		end
 	end
+
 	if #candidates > 0 then
 		return candidates[math.random(#candidates)]
 	end
@@ -233,20 +254,25 @@ function SoulPit.exchangeCores(player, item, target, resultId, keepTarget)
 end
 
 function SoulPit.onFuseSoulCores(player, item, target)
+	local _, coresById = getCoreLookupTables()
+
 	if not coresById[item:getId()] or not coresById[target:getId()] then
 		return false
 	end
+
 	if item == target and item:getCount() < 2 then
 		return false
 	end
+
 	return SoulPit.exchangeCores(player, item, target, SoulPit.randomCore())
 end
 
 function SoulPit.refreshTitle(player)
 	local found = false
+	local coresByName, coresById = getCoreLookupTables()
 	for _, name in ipairs(Game.getBestiaryList(nil, true)) do
 		local monsterType = MonsterType(name)
-		if monsterType and SoulPit.getCoreForMonster(monsterType) then
+		if monsterType and SoulPit.getCoreForMonster(monsterType, coresByName, coresById) then
 			found = true
 			if not player:hasAnimusMastery(name) then
 				player:setTitleUnlocked(SoulPit.titleId, false)
@@ -276,9 +302,10 @@ function SoulPit.rewardVictory(player, monsterName)
 		return
 	end
 	local missingClasses = {}
+	local coresByName, coresById = getCoreLookupTables()
 	for _, name in ipairs(Game.getBestiaryList(nil, true)) do
 		local monsterType = MonsterType(name)
-		if monsterType and SoulPit.getCoreForMonster(monsterType) then
+		if monsterType and SoulPit.getCoreForMonster(monsterType, coresByName, coresById) then
 			local class = monsterType:Bestiaryrace()
 			if player:hasAnimusMastery(name) then
 				missingClasses[class] = false

@@ -20,6 +20,34 @@
 #include "lib/metrics/metrics.hpp"
 #include "utils/pugicast.hpp"
 #include "creatures/players/player.hpp"
+#include "world/world_runtime.hpp"
+
+namespace {
+	bool containsBoundWorldItem(WorldLayerRuntime &world, const std::shared_ptr<Item> &item) {
+		if (!item) {
+			return false;
+		}
+		if (!world.identity(item).empty()) {
+			return true;
+		}
+		if (const auto &container = item->getContainer()) {
+			for (const auto &child : container->getItemList()) {
+				if (containsBoundWorldItem(world, child)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	bool keepWorldContentOnStartup(const std::shared_ptr<Item> &item) {
+		auto &game = g_game();
+		auto &world = game.worldLayers();
+		// Keep declared content and its parent containers in place when house
+		// transfers run after World is bound. Other children can still move out.
+		return game.getGameState() == GAME_STATE_INIT && world.declarations() && containsBoundWorldItem(world, item);
+	}
+}
 
 #ifndef USE_PRECOMPILED_HEADERS
 	#include <limits>
@@ -534,9 +562,11 @@ void House::collectMovableItems(ItemList &moveItemList, const std::shared_ptr<It
 		return;
 	}
 
+	const bool keepItem = keepWorldContentOnStartup(item);
 	const bool wrapable = item->isWrapable();
 	const bool pickupable = item->isPickupable();
-	if ((wrapable && item->isWrapContainer()) || (!wrapable && !pickupable)) {
+
+	if (keepItem || (wrapable && item->isWrapContainer()) || (!wrapable && !pickupable)) {
 		if (const auto &container = item->getContainer()) {
 			for (const auto &child : container->getItemList()) {
 				collectMovableItems(moveItemList, child);
@@ -544,7 +574,7 @@ void House::collectMovableItems(ItemList &moveItemList, const std::shared_ptr<It
 		}
 	}
 
-	if (wrapable || pickupable) {
+	if (!keepItem && (wrapable || pickupable)) {
 		moveItemList.push_back(item);
 	}
 }

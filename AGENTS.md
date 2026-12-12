@@ -13,6 +13,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - For stateful floor tiles, register gameplay effects for both item forms even when the visual transformation only applies to one. Resend tile-dependent menus during client session setup. Validate both tile forms on entry and exit, and reconnect while still on the tile.
 - Check the bundled map flags when migrating monster spawns. Preserve forced placement for monsters staged on protection-zone tiles and validate entry through the registered lever.
 - When populating an area, reconcile monster definitions against both world spawn data and encounter registrations. Use world spawns for recurring hunting creatures and trigger scripts for rare or encounter-only creatures. Validate spawn tiles, failed placement, and trigger expiry.
+- Send gameplay skill advances through `sendSkillAdvance`. Verify the event-specific IDs against the client decoder and cover the emitted packet bytes when changing the mapping.
 
 ## Combat, Currency, and Catalog Validation
 
@@ -64,6 +65,11 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - `src/pch.hpp` owns broad shared standard includes; do not duplicate an unguarded PCH include.
 - Headers must declare their public dependencies. When a source needs a PCH-provided include without PCH, guard it with `#ifndef USE_PRECOMPILED_HEADERS`; add broad includes to the PCH with the same local fallback.
 - Include the owning project header for each new dependency in the source file that uses it. Use the non-unity Linux Debug CI job to check include completeness.
+
+## Declaration Parameter Order
+
+- A definition names its parameters as its declaration does, in the same order. Same-typed parameters reordered in either one still compile, and a call written against one passes values the body reads under the other's names; before reordering a call's arguments to match a declaration, read the definition.
+- Validate with `cppcheck --enable=warning -I src` on the files that define the changed functions: each changed `.cpp`, and for a changed header the `.cpp` that defines its functions, or the header itself where it defines them. It reports a reorder as `funcArgOrderDifferent`, which it misses without `-I src`.
 
 ## Lua Shared Userdata Gate
 

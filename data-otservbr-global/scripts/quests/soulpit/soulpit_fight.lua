@@ -335,7 +335,7 @@ end
 
 -- The farthest staging tile is five squares from the obelisk.
 soulPitAction:allowFarUse(true)
-for _, itemType in pairs(SoulPit.soulCores) do
+for _, itemType in pairs(SoulPit.getSoulCores()) do
 	if itemType:getId() ~= SoulPit.soulPrismId then
 		soulPitAction:id(itemType:getId())
 	end
