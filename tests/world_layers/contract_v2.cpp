@@ -6,6 +6,7 @@
 #include <map>
 #include <stdexcept>
 #include <tuple>
+#include <algorithm>
 
 namespace {
 	using namespace world_layers;
