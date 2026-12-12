@@ -1,3 +1,4 @@
+---
 name: Cleanup old workflow runs
 
 on:

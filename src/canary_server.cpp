@@ -157,7 +157,7 @@ int CanaryServer::generateLuaApiDocsOnly() {
 	const auto shutdownDocgenRuntime = [] {
 		g_monsterComputeService().shutdown();
 		g_dispatcher().shutdown();
-		g_threadPool().shutdown();
+		g_threadPool().shutdown(false);
 	};
 
 	try {

@@ -110,7 +110,7 @@ void ThreadPool::start() const {
 	logger.info("Running with {} threads.", get_thread_count());
 }
 
-void ThreadPool::shutdown() {
+void ThreadPool::shutdown(bool shutdownGame) {
 	if (stopped) {
 		return;
 	}
@@ -119,8 +119,10 @@ void ThreadPool::shutdown() {
 
 	logger.info("Shutting down thread pool...");
 
-	// Trigger graceful shutdown
-	g_game().setGameState(GAME_STATE_SHUTDOWN);
+	// Only trigger gameplay shutdown when running the game server.
+	if (shutdownGame) {
+		g_game().setGameState(GAME_STATE_SHUTDOWN);
+	}
 
 	pool.reset();
 

@@ -1,5 +1,9 @@
 -- Keeps anonymous offers available for weekly task items which NPCs do not sell.
 local config = {
+	-- Datapacks supported by the weekly market population system.
+	enabledDatapacks = {
+		["data-otservbr-global"] = true,
+	},
 	maximumActiveOffers = 250,
 	offerLifetimeDays = 7,
 
@@ -26,6 +30,11 @@ local config = {
 	maximumOtherSellOffersPerItem = 8,
 	logChanges = true,
 }
+
+-- Do not register market population events for unsupported datapacks.
+if not config.enabledDatapacks[DATA_DIRECTORY] then
+	return
+end
 
 local SECONDS_PER_DAY = 24 * 60 * 60
 local weeklyItems = {}

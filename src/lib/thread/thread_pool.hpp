@@ -49,7 +49,7 @@ public:
 	static void setCurrentThreadName(std::string_view name) noexcept;
 
 	void start() const;
-	void shutdown();
+	void shutdown(bool shutdownGame = true);
 
 	static int16_t getThreadId() {
 		static std::atomic_int16_t lastId = -1;

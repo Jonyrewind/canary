@@ -98,20 +98,47 @@ jobs:
           persist-credentials: false
           ref: ${{ inputs.checkout_ref }}
 
-      # mise-action extracts its archive with `unzip`, which newer Windows runner
-      # images no longer put on PATH. Expose only Git's unzip through a shim: adding
-      # Git's whole usr/bin would shadow MSVC tools such as link.exe.
+      # Expose unzip without adding Git's entire usr/bin directory to PATH,
+      # which could shadow MSVC tools such as link.exe.
       - name: Expose unzip for mise
         if: matrix.type == 'CMake'
         shell: pwsh
         run: |
-          if (Get-Command unzip -ErrorAction SilentlyContinue) { exit 0 }
-          $unzip = Join-Path $env:ProgramFiles 'Git\usr\bin\unzip.exe'
-          if (-not (Test-Path $unzip)) { throw "unzip not found at $unzip" }
-          $shimDir = Join-Path $env:RUNNER_TEMP 'unzip-shim'
-          New-Item -ItemType Directory -Force -Path $shimDir | Out-Null
-          Set-Content -Path (Join-Path $shimDir 'unzip.cmd') -Value "@`"$unzip`" %*" -Encoding ascii
-          $shimDir | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+          $existing = Get-Command unzip -ErrorAction SilentlyContinue
+          if ($existing) {
+            unzip -v
+            exit $LASTEXITCODE
+          }
+
+          $gitUnzip = Join-Path $env:ProgramFiles 'Git\usr\bin\unzip.exe'
+
+          if (Test-Path $gitUnzip) {
+            $shimDir = Join-Path $env:RUNNER_TEMP 'unzip-shim'
+            New-Item -ItemType Directory -Force -Path $shimDir | Out-Null
+            Set-Content -Path (Join-Path $shimDir 'unzip.cmd') -Value "@`"$gitUnzip`" %*" -Encoding ascii
+            $shimDir | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+            & $gitUnzip -v
+          } else {
+            choco install unzip --yes --no-progress
+            if ($LASTEXITCODE -ne 0) {
+              throw "Failed to install unzip"
+            }
+
+            $chocoBin = Join-Path $env:ChocolateyInstall 'bin'
+            $env:PATH = "$chocoBin;$env:PATH"
+            $chocoBin | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
+
+            $unzip = Get-Command unzip.exe -ErrorAction SilentlyContinue
+            if (-not $unzip) {
+              throw "unzip.exe not found after installation"
+            }
+
+            & $unzip.Source -v
+          }
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "unzip verification failed"
+          }
 
       - name: Set up pinned build tools
         if: matrix.type == 'CMake'

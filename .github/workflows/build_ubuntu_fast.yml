@@ -1,3 +1,4 @@
+---
 name: Build - Ubuntu Fast Release
 
 on:
@@ -121,6 +122,21 @@ jobs:
           buildPreset: linux-release
           configurePresetAdditionalArgs: "['-DTOGGLE_BIN_FOLDER=ON','-DOPTIONS_ENABLE_SCCACHE=OFF','-DCMAKE_C_COMPILER_LAUNCHER=ccache','-DCMAKE_CXX_COMPILER_LAUNCHER=ccache']"
           buildPresetAdditionalArgs: "['--parallel','$(nproc)']"
+      - name: Generate Lua API documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          build/linux-release/bin/canary --generate-lua-api-docs-only
+
+      - name: Upload Lua API documentation
+        uses: actions/upload-artifact@v4
+        with:
+          name: lua-api-docs
+          path: |
+            docs/lua-api/lua_api.d.lua
+            docs/lua-api/lua_api.json
+            docs/lua-api/lua_api.md
+          if-no-files-found: error
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
