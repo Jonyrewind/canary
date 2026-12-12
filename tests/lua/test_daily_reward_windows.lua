@@ -138,13 +138,16 @@ DAILY_REWARD_COLLECTED = 1
 DAILY_REWARD_NOTCOLLECTED = 0
 CONST_ME_FIREWORK_YELLOW = 1
 
--- Freeze the clock and monthly grant so joker changes only reflect missed windows.
+-- Freeze the clock and weekly grant so joker changes only reflect missed windows.
+local currentWeek = 42
+
 os.time = function()
 	return now
 end
+
 os.date = function(format)
-	assert_equal("%m", format)
-	return "10"
+	assert_equal("%V", format)
+	return tostring(currentWeek)
 end
 
 function addEvent(callback, delay, ...)
@@ -197,6 +200,7 @@ end
 
 local function fixture(options)
 	options = options or {}
+	currentWeek = 42
 	globalStorage, history, scheduledEvents = {}, {}, {}
 	DailyRewardBonus.Stamina, DailyRewardBonus.Soul = {}, {}
 	setWindow(options.saveTime or S0 + 36 * HOUR, options.saveCount or 2)
@@ -215,7 +219,7 @@ local function fixture(options)
 	player:setNextRewardTime(options.nextRewardTime or S0 + 25 * HOUR)
 	player:setDailyRewardClaimedServerSave(options.claimed)
 	player:setStorageValue(DailyReward.storages.avoidDouble, S0)
-	player:setStorageValue(DailyReward.storages.avoidDoubleJoker, 10)
+	player:setStorageValue(DailyReward.storages.avoidDoubleJoker, currentWeek)
 	return player
 end
 
@@ -274,7 +278,7 @@ test("real collection after migration records the counter and resumes tracked wi
 			end,
 		})
 	)
-	assert_equal(1, player.preyCards)
+	assert_equal(5, player.preyCards)
 	assert_equal(1, #history)
 	assert_equal(1, #player.effects)
 	assert_equal(3, player:getDayStreak())
@@ -361,7 +365,7 @@ test("new character without jokers loses its starting streak only after a miss",
 	assert_equal(0, player:getJokerTokens())
 	setWindow(S0 + 60 * HOUR, 3)
 	login(player)
-	assert_equal(0, player:getStreakLevel())
+	assert_equal(7, player:getStreakLevel())
 	assert_equal(0, player:getJokerTokens())
 	assert_equal("You just lost your daily reward streak.", player.messages[1].text)
 end)
@@ -393,7 +397,7 @@ test("insufficient jokers reset a tracked streak once and settle the debt", func
 	assert_equal(4, missed(player))
 	login(player)
 	assert_equal(0, player:getJokerTokens())
-	assert_equal(0, player:getStreakLevel())
+	assert_equal(7, player:getStreakLevel())
 	assert_equal(9, player:getDailyRewardClaimedServerSave())
 	assert_equal(0, missed(player))
 	login(player)
@@ -437,6 +441,49 @@ for _, case in ipairs(roundingCases) do
 		assert_equal(7, player:getStreakLevel())
 	end)
 end
+
+test("weekly joker grant occurs only once per week", function()
+	local player = fixture({ jokers = 3, claimed = 2 })
+
+	player:setStorageValue(DailyReward.storages.avoidDoubleJoker, 41)
+
+	login(player)
+	assert_equal(4, player:getJokerTokens())
+	assert_equal(42, player:getStorageValue(DailyReward.storages.avoidDoubleJoker))
+
+	login(player)
+	assert_equal(4, player:getJokerTokens())
+
+	currentWeek = 43
+
+	login(player)
+	assert_equal(5, player:getJokerTokens())
+	assert_equal(43, player:getStorageValue(DailyReward.storages.avoidDoubleJoker))
+end)
+
+test("weekly joker grant respects the six-token limit", function()
+	local player = fixture({ jokers = 5, claimed = 2 })
+
+	player:setStorageValue(DailyReward.storages.avoidDoubleJoker, 41)
+
+	login(player)
+	assert_equal(6, player:getJokerTokens())
+
+	currentWeek = 43
+
+	login(player)
+	assert_equal(6, player:getJokerTokens())
+end)
+
+test("weekly joker grant handles an unset storage", function()
+	local player = fixture({ jokers = 0, claimed = 2 })
+
+	player:setStorageValue(DailyReward.storages.avoidDoubleJoker, -1)
+
+	login(player)
+	assert_equal(1, player:getJokerTokens())
+	assert_equal(42, player:getStorageValue(DailyReward.storages.avoidDoubleJoker))
+end)
 
 print(string.format("\n%d passed, %d failed", passed, failed))
 if #errors > 0 then

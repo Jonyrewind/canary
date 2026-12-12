@@ -139,6 +139,10 @@ math.random = function()
 	return 1
 end
 Game = {}
+GlobalStorage = { IksupanSouthKeyChest = 65043 }
+local globalStorage = {}
+function Game.getStorageValue(id) return globalStorage[id] end
+function Game.setStorageValue(id, value) globalStorage[id] = value end
 GlobalBosses = {}
 local monsterDefinitions = {}
 function Game.createMonsterType(name)
@@ -270,12 +274,13 @@ end
 function player:hasOutfit(_, addon)
 	return addon == 1 and self.hasFirstAddon
 end
-function player:getItemCount()
-	return self.idols
+player.inventory = {}
+function player:getItemCount(id)
+	return self.inventory[id] or 0
 end
-function player:addItem(id)
-	assert(id == 40578)
-	self.idols = self.idols + 1
+function player:addItem(id, amount)
+	self.inventory[id] = self:getItemCount(id) + (amount or 1)
+	if id == 40578 then self.idols = self.inventory[id] end
 	return true
 end
 function player:addOutfitAddon(lookType, addon)
@@ -421,7 +426,7 @@ assert(player.location == Position(34015, 31890, 8))
 
 local flame = Position(34036, 31728, 10)
 fixture(flame, 1959)
-assert(not movements[key(flame)](player, nil, flame))
+assert(movements[key(flame)](player, nil, flame) and player.location == Position(33998, 31724, 9))
 assert(talk(nil, player, nil, "yes") and not player.data["part-two-started"])
 
 local lever = Position(34038, 31714, 10)
@@ -460,9 +465,11 @@ local completion = "IksupanAhauDefeated"
 death(ahau, completion)
 events[completion].onDeath(ahau)
 assert(count("Cursed Ape") == 0 and urn:getId() == 30927 and player.idols == 1)
-assert(not movements[key(flame)](player, nil, flame))
+assert(movements[key(flame)](player, nil, flame) and player.location == Position(33998, 31724, 9))
 assert(talk(nil, player, nil, "yes") and player.data["part-two-started"])
-assert(movements[key(flame)](player, nil, flame) and player.location == Position(34073, 31673, 9))
+local start = Position(34073, 31673, 9)
+player:teleportTo(start)
+assert(movements[key(start)](player, nil, start, flame) and player.data["trap-steps"] == 3)
 local trap = Position(34072, 31663, 9)
 assert(movements[key(trap)](player, nil, trap) and player.data["trap-steps"] == 3)
 fixture(trap, 44530)
@@ -528,7 +535,7 @@ publicKeeper:teleportTo(Position(34013, 31591, 10))
 now = 10
 assert(vaultThink(publicKeeper) and #hits == beforeBurst + 1 and hits[#hits] == player)
 publicKeeper:teleportTo(Position(34021, 31591, 10))
-assert(vaultThink(publicKeeper) and publicKeeper:isRemoved() and not player.data["seal-east"])
+assert(vaultThink(publicKeeper) and publicKeeper:isRemoved() and player:getItemCount(44673) == 0)
 assert(not GlobalBosses[publicKeeper:getId()])
 assert(vaultThink(publicKeeper) and #hits == beforeBurst + 1)
 
@@ -539,7 +546,7 @@ fixture(trialDoor, 40458)
 fixture(vaultDoor, 40458)
 grounds[key(vaultCrate)] = 44578
 assert(globalEvents.IksupanVaultFixtures.onStartup())
-assert(actions[key(vaultDoor)](player) and not player.data["seal-east"])
+assert(actions[key(vaultDoor)](player) and player:getItemCount(44673) == 0)
 player.hasFirstAddon = true
 assert(IksupanPartTwo.resetTrapCounter(player) == 99)
 publicKeeper = Game.createMonster(atab, keeperCamp)
@@ -555,27 +562,30 @@ assert(vaultThink(publicKeeper) and not publicKeeper:isRemoved() and player.loca
 failSpawn = nil
 vaultHit(publicKeeper, player, -150, COMBAT_PHYSICALDAMAGE, 0, COMBAT_NONE)
 assert(vaultThink(publicKeeper) and publicKeeper:isRemoved() and player.location == Position(34042, 31564, 10))
-assert(count(atab) == 1 and not player.data["seal-east"] and not GlobalBosses[publicKeeper:getId()])
+assert(count(atab) == 1 and player:getItemCount(44673) == 0 and not GlobalBosses[publicKeeper:getId()])
 local _, expiredKeeper = count(atab)
 assert(expiredKeeper:getHealth() == 8100 and GlobalBosses[expiredKeeper:getId()])
 now = 310
 assert(globalEvents.IksupanVaultTrialTimeout.onThink() and count(atab) == 0 and not GlobalBosses[expiredKeeper:getId()])
-assert(vaultDeath(expiredKeeper, nil, nil, player) and not player.data["seal-east"])
+assert(vaultDeath(expiredKeeper, nil, nil, player) and player:getItemCount(44673) == 0)
 assert(actions[key(trialDoor)](player) and count(atab) == 1)
 local _, keeper = count(atab)
-assert(keeper.dropLoot ~= false and vaultDeath(keeper, nil, nil, player) and player.data["seal-east"])
+assert(keeper.dropLoot ~= false and vaultDeath(keeper, nil, nil, player) and player:getItemCount(44673) == 1)
 keeper:remove()
-player.data["seal-east"] = nil
+player.inventory[44673] = nil
 player:teleportTo(keeperCamp)
 local untrackedAtab = Game.createMonster(atab, Position(34009, 31591, 10))
-assert(vaultDeath(untrackedAtab, nil, nil, player) and not player.data["seal-east"])
+assert(vaultDeath(untrackedAtab, nil, nil, player) and player:getItemCount(44673) == 0)
 untrackedAtab:setReward(false)
 untrackedAtab:remove()
 publicKeeper = Game.createMonster(atab, keeperCamp)
-assert(vaultDeath(publicKeeper, nil, nil, player) and player.data["seal-east"])
+assert(vaultDeath(publicKeeper, nil, nil, player) and player:getItemCount(44673) == 1)
 publicKeeper:remove()
 now = 600
-assert(actions[key(vaultCrate)](player) and player.data["seal-south"])
+assert(actions[key(vaultCrate)](player) and player:getItemCount(44674) == 0)
+Game.setStorageValue(GlobalStorage.IksupanSouthKeyChest, 3)
+assert(actions[key(vaultCrate)](player) and player:getItemCount(44674) == 1)
+assert(actions[key(vaultCrate)](player) and player:getItemCount(44674) == 1)
 
 local branches = {
 	{ "north", Position(34072, 31537, 9), Position(34072, 31532, 9), 8363, Position(34072, 31533, 9), Position(34072, 31531, 9), Position(34071, 31479, 9) },
@@ -599,7 +609,11 @@ for i, branch in ipairs(branches) do
 	assert(actions[key(door)](player) and player.location == hub)
 end
 assert(not player.data["seal-west"])
-assert(actions[key(waterwaysReturn)](player) and player.data["seal-west"])
+assert(actions[key(waterwaysReturn)](player) and player:getItemCount(44675) == 0)
+local ornateCase = Position(34007, 31617, 10)
+fixture(ornateCase, 6104)
+assert(actions[key(ornateCase)](player) and player:getItemCount(44675) == 1)
+assert(actions[key(ornateCase)](player) and player:getItemCount(44675) == 1)
 
 local gate = Position(34070, 31445, 11)
 local southLanding = Position(34070, 31446, 11)
@@ -632,27 +646,27 @@ local chalice = {
 	end,
 }
 player:teleportTo(intake)
-failSpawn = "Iks Yapunac"
+failSpawn = "Ancient Ugly Monster"
 assert(not actions[44432](player, chalice, nil, bucket, intake))
-assert(chalices == 2 and count("Reservoir Wisp") == 0)
+assert(chalices == 2 and count("Ritualwater") == 0)
 failSpawn = nil
 assert(actions[44432](player, chalice, nil, bucket, intake) and chalices == 1)
-local _, staleWisp = count("Reservoir Wisp")
+local _, staleWisp = count("Ritualwater")
 now = 900
-assert(globalEvents.IksupanReservoirWatchdog.onThink() and count("Reservoir Wisp") == 0)
+assert(globalEvents.IksupanReservoirWatchdog.onThink() and count("Ritualwater") == 0)
 assert(movements[key(receivingTile)](staleWisp, nil, receivingTile) and not player.data["reservoir-cleared"])
 assert(actions[44432](player, chalice, nil, bucket, intake) and chalices == 0)
-local _, wisp = count("Reservoir Wisp")
+local _, wisp = count("Ritualwater")
 local push = callbacks.IksupanReservoirPush.playerOnMoveCreature
 assert(not push(player, wisp, wisp:getPosition(), southLanding))
 assert(push(player, wisp, wisp:getPosition(), receivingTile))
 player:teleportTo(receivingTile)
 wisp:teleportTo(receivingTile)
 assert(movements[key(receivingTile)](wisp, nil, receivingTile))
-assert(player.data["reservoir-cleared"] and count("Cursed Ape") == 3 and count("Reservoir Wisp") == 0)
+assert(player.data["reservoir-cleared"] and count("Cursed Ape") == 3 and count("Ritualwater") == 0)
 player:teleportTo(bridge)
 assert(movements[key(bridge)](player, nil, bridge, southBank) and player.location == bridge)
-assert(actions[key(pigment)](player))
+assert(actions[key(pigment)](player) and player:getItemCount(44434) == 1)
 
 local brushCount = 1
 local brush = {
@@ -661,8 +675,8 @@ local brush = {
 		return true
 	end,
 }
-local northPanel = Position(34071, 31445, 11)
-fixture(northPanel, 44695)
+local northPanel = Position(34025, 31474, 11)
+fixture(northPanel, 4024)
 assert(actions[key(northPanel)](player) and not player.data["seal-north"])
 for _, door in ipairs({
 	{ Position(34008, 31611, 10), 8363 },
@@ -674,7 +688,11 @@ for _, door in ipairs({
 	assert(actions[44433](player, brush, nil, target, door[1]))
 end
 assert(brushCount == 0 and not player.data["seal-north"])
-assert(actions[key(northPanel)](player) and player.data["seal-north"])
+assert(actions[key(northPanel)](player) and player:getItemCount(44672) == 1)
+player:teleportTo(southLanding)
+player.inventory[44673] = nil
+assert(actions[key(gate)](player) and player.location == southLanding)
+player.inventory[44673] = 1
 assert(actions[key(gate)](player) and player.location == Position(34071, 31440, 11))
 
 now = 0

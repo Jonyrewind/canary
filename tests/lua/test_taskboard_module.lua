@@ -1989,7 +1989,7 @@ test("default Hunting Task Shop previews and delivers registered rewards", funct
 	local items = readFile("data/items/items.xml"):lower()
 	local mounts = readFile("data/XML/mounts.xml")
 	local outfits = readFile("data/XML/outfits.xml")
-	local prices = { 100000, 35000, 35000, 145000, 135000, 75000, 80000, 80000, 80000, 50000, 15000, 15000, 3000, 3000, 37500, 37500, 35000 }
+	local prices = { 100000, 35000, 35000, 145000, 135000, 75000, 80000, 80000, 80000, 50000, 15000, 15000, 3000, 3000, 37500, 37500, 35000, 20 }
 	local buyer = setmetatable({ taskPoints = 1500000, premium = true, outfits = {}, mounts = {} }, { __index = player })
 	local inbox = { items = {} }
 	function inbox:getItems()
@@ -2068,13 +2068,19 @@ test("default Hunting Task Shop previews and delivers registered rewards", funct
 			local outfit = offer.kind == api.offerKind.outfit and api.getOutfitOfferData(offer)
 			local balance = buyer.taskPoints
 			local itemsBefore = #inbox.items
+			local soulsealsBefore = state.general.soulseals
+			local purchasesBefore = state.weekly.soulsealPurchases
 			assert_equal(true, api.rules.purchaseShopOffer(buyer, state, index - 1), offer.name)
 			assert_equal(balance - prices[index], buyer.taskPoints, offer.name)
 			checkField("byte", offer.kind)
 			checkField("string", offer.name)
 			checkField("string", offer.description or "")
 			checkField("u32", outfit and outfit.female or offer.id)
-			if outfit then
+			if offer.soulsealPurchase then
+				assert_equal(soulsealsBefore + 1, state.general.soulseals)
+				assert_equal(purchasesBefore + 1, state.weekly.soulsealPurchases)
+				assert_equal(itemsBefore, #inbox.items)
+			elseif outfit then
 				for sex, id in pairs({ [0] = outfit.female, [1] = outfit.male }) do
 					assert_true(outfits:find('type="' .. sex .. '" looktype="' .. id .. '" name="Falconer"', 1, true))
 					assert_equal(true, buyer:hasOutfit(id, outfit.addon))
@@ -2095,6 +2101,45 @@ test("default Hunting Task Shop previews and delivers registered rewards", funct
 		end
 		checkField("byte", api.offerKind.wheelBonus)
 		assert_equal(14, #inbox.items)
+
+		-- Verify custom Soulseal purchases.
+		local soulsealOffer = offers[#offers]
+		local soulsealIndex = #offers - 1
+
+		assert_true(soulsealOffer.soulsealPurchase ~= nil)
+		assert_equal(1, state.weekly.soulsealPurchases)
+		assert_equal(25, api.getShopOfferPrice(soulsealOffer, buyer, state))
+
+		local initialSoulseals = state.general.soulseals
+		local initialPoints = buyer.taskPoints
+		local initialInboxCount = #inbox.items
+		local totalCost = 0
+
+		-- Purchase the remaining 59 Soulseals.
+		for purchased = 1, 59 do
+			local expectedPrice = 20 + purchased * 5
+
+			assert_equal(expectedPrice, api.getShopOfferPrice(soulsealOffer, buyer, state))
+			assert_equal(api.offerState.available, api.rules.getShopOfferState(buyer, state, soulsealOffer))
+			assert_equal(true, api.rules.purchaseShopOffer(buyer, state, soulsealIndex))
+
+			totalCost = totalCost + expectedPrice
+		end
+
+		assert_equal(60, state.weekly.soulsealPurchases)
+		assert_equal(initialSoulseals + 59, state.general.soulseals)
+		assert_equal(initialPoints - totalCost, buyer.taskPoints)
+		assert_equal(initialInboxCount, #inbox.items)
+
+		-- A 61st purchase must be rejected without deducting points.
+		local pointsAtLimit = buyer.taskPoints
+		local soulsealsAtLimit = state.general.soulseals
+
+		assert_equal(api.offerState.notAvailable, api.rules.getShopOfferState(buyer, state, soulsealOffer))
+		assert_equal(false, api.rules.purchaseShopOffer(buyer, state, soulsealIndex))
+		assert_equal(pointsAtLimit, buyer.taskPoints)
+		assert_equal(soulsealsAtLimit, state.general.soulseals)
+		assert_equal(60, state.weekly.soulsealPurchases)
 
 		local balance = buyer.taskPoints
 		for index = 1, 4 do
