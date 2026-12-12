@@ -1,4 +1,3 @@
-
 -- Soulpit item catalogue reload regression tests.
 -- Adapted for the custom Soulpit implementation.
 -- Run: luajit tests/lua/test_soulpit_soul_cores.lua
@@ -17,12 +16,7 @@ end
 
 local function assert_equal(actual, expected, msg)
 	if actual ~= expected then
-		error(string.format(
-			"%s (expected %s, got %s)",
-			msg or "values differ",
-			tostring(expected),
-			tostring(actual)
-		), 2)
+		error(string.format("%s (expected %s, got %s)", msg or "values differ", tostring(expected), tostring(actual)), 2)
 	end
 end
 
@@ -219,10 +213,7 @@ test("fusion uses the current catalogue", function()
 		}
 	end
 
-	assert_equal(
-		SoulPit.onFuseSoulCores(player, makeItem(100), makeItem(200)),
-		true
-	)
+	assert_equal(SoulPit.onFuseSoulCores(player, makeItem(100), makeItem(200)), true)
 
 	assert_equal(reward.id == 100 or reward.id == 200, true)
 	assert_equal(reward.count, 1)
@@ -246,10 +237,7 @@ test("fusion rejects obsolete core IDs", function()
 		end,
 	}
 
-	assert_equal(
-		SoulPit.onFuseSoulCores({}, obsoleteItem, currentItem),
-		false
-	)
+	assert_equal(SoulPit.onFuseSoulCores({}, obsoleteItem, currentItem), false)
 end)
 
 print(string.format("\n%d passed, %d failed", passed, failed))
