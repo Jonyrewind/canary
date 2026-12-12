@@ -1700,6 +1700,12 @@
         "source": "src/lua/functions/core/game/game_functions.cpp"
       },
       {
+        "name": "globalServerSave",
+        "params": [],
+        "return": "boolean",
+        "source": "src/lua/functions/core/game/game_functions.cpp"
+      },
+      {
         "name": "hasDistanceEffect",
         "params": [
           "effectId: number"
@@ -1721,6 +1727,14 @@
           "id: string"
         ],
         "return": "boolean",
+        "source": "src/lua/functions/core/game/game_functions.cpp"
+      },
+      {
+        "name": "loadCustomMaps",
+        "params": [
+          "path: string"
+        ],
+        "return": "nil",
         "source": "src/lua/functions/core/game/game_functions.cpp"
       },
       {
@@ -1818,6 +1832,22 @@
           "interval: number"
         ],
         "return": "boolean|nil",
+        "source": "src/lua/functions/events/global_event_functions.cpp"
+      },
+      {
+        "name": "onCustomMapStartup",
+        "params": [
+          "callback: fun(): boolean"
+        ],
+        "return": "boolean",
+        "source": "src/lua/functions/events/global_event_functions.cpp"
+      },
+      {
+        "name": "onGlobalServerSave",
+        "params": [
+          "callback: fun(): boolean"
+        ],
+        "return": "boolean",
         "source": "src/lua/functions/events/global_event_functions.cpp"
       },
       {
@@ -2681,6 +2711,12 @@
         "source": "src/lua/functions/items/item_type_functions.cpp"
       },
       {
+        "name": "getBuyPrice",
+        "params": [],
+        "return": "number|nil",
+        "source": "src/lua/functions/items/item_type_functions.cpp"
+      },
+      {
         "name": "getCapacity",
         "params": [],
         "return": "number|nil",
@@ -2786,6 +2822,12 @@
       },
       {
         "name": "getRequiredLevel",
+        "params": [],
+        "return": "number|nil",
+        "source": "src/lua/functions/items/item_type_functions.cpp"
+      },
+      {
+        "name": "getSellPrice",
         "params": [],
         "return": "number|nil",
         "source": "src/lua/functions/items/item_type_functions.cpp"
@@ -2919,6 +2961,12 @@
         "source": "src/lua/functions/items/item_type_functions.cpp"
       },
       {
+        "name": "isMarketable",
+        "params": [],
+        "return": "boolean|nil",
+        "source": "src/lua/functions/items/item_type_functions.cpp"
+      },
+      {
         "name": "isMovable",
         "params": [],
         "return": "boolean|nil",
@@ -3024,6 +3072,15 @@
         "params": [
           "key: string|KV",
           "value: number"
+        ],
+        "return": "boolean",
+        "source": "src/lua/functions/core/libs/kv_functions.cpp"
+      },
+      {
+        "name": "setPersistent",
+        "params": [
+          "key: string",
+          "value: boolean|number|string|table"
         ],
         "return": "boolean",
         "source": "src/lua/functions/core/libs/kv_functions.cpp"
@@ -7798,6 +7855,15 @@
           "value: number"
         ],
         "return": "boolean|nil",
+        "source": "src/lua/functions/creatures/player/player_functions.cpp"
+      },
+      {
+        "name": "setTitleUnlocked",
+        "params": [
+          "id: number",
+          "unlocked: boolean"
+        ],
+        "return": "boolean",
         "source": "src/lua/functions/creatures/player/player_functions.cpp"
       },
       {

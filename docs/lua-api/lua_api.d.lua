@@ -1477,6 +1477,9 @@ function ItemType:getAttack() end
 function ItemType:getBaseSpeed() end
 
 ---@return number|nil
+function ItemType:getBuyPrice() end
+
+---@return number|nil
 function ItemType:getCapacity() end
 
 ---@return number|nil
@@ -1530,6 +1533,9 @@ function ItemType:getPluralName() end
 
 ---@return number|nil
 function ItemType:getRequiredLevel() end
+
+---@return number|nil
+function ItemType:getSellPrice() end
 
 ---@return number|nil
 function ItemType:getShootRange() end
@@ -1594,6 +1600,9 @@ function ItemType:isKey() end
 
 ---@return boolean|nil
 function ItemType:isMagicField() end
+
+---@return boolean|nil
+function ItemType:isMarketable() end
 
 ---@return boolean|nil
 function ItemType:isMovable() end

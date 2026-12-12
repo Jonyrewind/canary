@@ -1133,6 +1133,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `boolean`
 - Source: `src/lua/functions/core/game/game_functions.cpp`
 
+#### `Game.isWorldObjectDeclared(id: string)`
+
+- Returns: `boolean`
+- Source: `src/lua/functions/core/game/game_functions.cpp`
+
 #### `Game.loadCustomMaps(path: string)`
 
 - Returns: `nil`
@@ -1827,6 +1832,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `number|nil`
 - Source: `src/lua/functions/items/item_type_functions.cpp`
 
+#### `ItemType:getBuyPrice()`
+
+- Returns: `number|nil`
+- Source: `src/lua/functions/items/item_type_functions.cpp`
+
 #### `ItemType:getCapacity()`
 
 - Returns: `number|nil`
@@ -1913,6 +1923,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Source: `src/lua/functions/items/item_type_functions.cpp`
 
 #### `ItemType:getRequiredLevel()`
+
+- Returns: `number|nil`
+- Source: `src/lua/functions/items/item_type_functions.cpp`
+
+#### `ItemType:getSellPrice()`
 
 - Returns: `number|nil`
 - Source: `src/lua/functions/items/item_type_functions.cpp`
@@ -2018,6 +2033,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Source: `src/lua/functions/items/item_type_functions.cpp`
 
 #### `ItemType:isMagicField()`
+
+- Returns: `boolean|nil`
+- Source: `src/lua/functions/items/item_type_functions.cpp`
+
+#### `ItemType:isMarketable()`
 
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/items/item_type_functions.cpp`
