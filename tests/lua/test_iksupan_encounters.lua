@@ -141,8 +141,12 @@ end
 Game = {}
 GlobalStorage = { IksupanSouthKeyChest = 65043 }
 local globalStorage = {}
-function Game.getStorageValue(id) return globalStorage[id] end
-function Game.setStorageValue(id, value) globalStorage[id] = value end
+function Game.getStorageValue(id)
+	return globalStorage[id]
+end
+function Game.setStorageValue(id, value)
+	globalStorage[id] = value
+end
 GlobalBosses = {}
 local monsterDefinitions = {}
 function Game.createMonsterType(name)
@@ -280,7 +284,9 @@ function player:getItemCount(id)
 end
 function player:addItem(id, amount)
 	self.inventory[id] = self:getItemCount(id) + (amount or 1)
-	if id == 40578 then self.idols = self.inventory[id] end
+	if id == 40578 then
+		self.idols = self.inventory[id]
+	end
 	return true
 end
 function player:addOutfitAddon(lookType, addon)
