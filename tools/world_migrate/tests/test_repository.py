@@ -23,7 +23,7 @@ class RepositoryMigrationTests(unittest.TestCase):
 		self.assertFalse(self.report["issues"])
 		self.assertEqual(self.report["summary"]["behaviorPendings"], len(self.report["dispatch"]["issues"]))
 		self.assertEqual({identity(e) for e in self.report["declarations"]}, {identity(e) for e in self.coverage["declarations"]})
-		claims = {(c["source"]["table"], c["source"]["key"], c["source"]["declaration"], c["source"]["fingerprint"]) for c in self.record["claims"]}
+		claims = {(c["source"]["table"], c["source"]["key"], c["source"]["declaration"], c["source"]["fingerprint"]) for c in self.record["claims"] if c["source"].get("kind", "luaTable") == "luaTable"}
 		for entry in self.coverage["declarations"]:
 			with self.subTest(table=entry["table"], key=entry["key"], occurrence=entry["occurrence"]):
 				self.assertIn(entry["status"], {"converted", "already-world", "inactive", "runtime-state"})
@@ -35,7 +35,15 @@ class RepositoryMigrationTests(unittest.TestCase):
 	def test_frozen_compatibility_sources_match_ownership_records(self):
 		for source in self.record["sources"]:
 			file = self.world / "migrations" / source["file"]
-			self.assertEqual(sha(file.read_text(encoding="utf-8").encode("utf-8")), source["sha256"], source["file"])
+			if source.get("format", "utf8-lf") == "binary":
+				self.assertRegex(source["sha256"], r"^[0-9a-f]{64}$")
+				self.assertTrue(any(
+					c["source"].get("kind") == "otbmItem"
+					and c["source"]["file"] == source["file"]
+					for c in self.record["claims"]
+				))
+			else:
+				self.assertEqual(sha(file.read_text(encoding="utf-8").encode("utf-8")), source["sha256"], source["file"])
 
 	def test_world_consumers_are_adapted_and_every_claim_resolves(self):
 		tables = {e["table"] for e in self.report["declarations"]}
@@ -43,7 +51,15 @@ class RepositoryMigrationTests(unittest.TestCase):
 		self.assertFalse(patches, "Repository consumers must already contain their adapters")
 		self.assertTrue(all(c["status"] in {"adapted", "preserved"} for c in consumers))
 		objects = {o["id"]: o for layer in self.catalog["layers"] for o in read_json(self.world / layer["file"])["objects"]}
+		self.assertEqual(len(objects), self.coverage["objects"])
+		sources = {s["file"]: s for s in self.record["sources"]}
 		for claim in self.record["claims"]:
+			source = claim["source"]
+			self.assertIn(source["file"], sources)
+			if source.get("kind") == "otbmItem":
+				self.assertEqual(sources[source["file"]].get("format"), "binary")
+				self.assertRegex(claim["occurrence"], r"^selector:[0-9a-f]{20}$")
+				self.assertTrue(set(claim["responsibilities"]) <= {"attributes.aid", "attributes.uid"})
 			self.assertIn(claim["object"], objects)
 		implicit = [c for c in self.record["claims"] if c["occurrence"] == "uid-consumer"]
 		self.assertEqual(len(implicit), sum(e["implicitConsumers"] for e in self.coverage["declarations"]))

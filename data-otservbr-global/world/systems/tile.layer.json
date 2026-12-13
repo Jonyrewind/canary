@@ -14295,6 +14295,44 @@
         "y": 31576,
         "z": 5
       }
+    },
+    {
+      "id": "legacy.tileaction.25030.cb367500d502",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 10840,
+          "part": "item",
+          "position": {
+            "x": 33397,
+            "y": 32200,
+            "z": 9
+          }
+        }
+      },
+      "attributes": {
+        "aid": 25030
+      }
+    },
+    {
+      "id": "legacy.tileaction.25030.d0d2f6b3e082",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 10840,
+          "part": "item",
+          "position": {
+            "x": 33372,
+            "y": 32241,
+            "z": 9
+          }
+        }
+      },
+      "attributes": {
+        "aid": 25030
+      }
     }
   ]
 }

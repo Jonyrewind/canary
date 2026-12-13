@@ -29916,6 +29916,443 @@
         "y": 32263,
         "z": 14
       }
+    },
+    {
+      "id": "legacy.itemaction.4925.35868e8223bf",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1760,
+          "part": "item",
+          "position": {
+            "x": 33809,
+            "y": 31506,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.292b8f7cb448",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 4597,
+          "part": "ground",
+          "position": {
+            "x": 33809,
+            "y": 31506,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.efa98592658e",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1763,
+          "part": "item",
+          "position": {
+            "x": 33810,
+            "y": 31506,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.c236f098f268",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 4597,
+          "part": "ground",
+          "position": {
+            "x": 33810,
+            "y": 31506,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.bb31ed2bab6e",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1760,
+          "part": "item",
+          "position": {
+            "x": 33782,
+            "y": 31682,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.d730fdcfd502",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 4597,
+          "part": "ground",
+          "position": {
+            "x": 33782,
+            "y": 31682,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.3af62f480133",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1761,
+          "part": "item",
+          "position": {
+            "x": 33783,
+            "y": 31682,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.a925f858e9b9",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 6209,
+          "part": "ground",
+          "position": {
+            "x": 33783,
+            "y": 31682,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.7cd3991b5324",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1766,
+          "part": "item",
+          "position": {
+            "x": 33784,
+            "y": 31682,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.d1135a1841f1",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1762,
+          "part": "item",
+          "position": {
+            "x": 33784,
+            "y": 31682,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.eab418743314",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 4600,
+          "part": "ground",
+          "position": {
+            "x": 33784,
+            "y": 31682,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.e218d46ce91d",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1760,
+          "part": "item",
+          "position": {
+            "x": 33891,
+            "y": 31568,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.292da0398aae",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 4597,
+          "part": "ground",
+          "position": {
+            "x": 33891,
+            "y": 31568,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.55e19f0d5e67",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1761,
+          "part": "item",
+          "position": {
+            "x": 33892,
+            "y": 31568,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.7220637d69ab",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 4599,
+          "part": "ground",
+          "position": {
+            "x": 33892,
+            "y": 31568,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.7291030ac1d8",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1766,
+          "part": "item",
+          "position": {
+            "x": 33893,
+            "y": 31568,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.ba38c749c4fb",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1762,
+          "part": "item",
+          "position": {
+            "x": 33893,
+            "y": 31568,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.1d5abd5d414d",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 4598,
+          "part": "ground",
+          "position": {
+            "x": 33893,
+            "y": 31568,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.8bff9c397015",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1765,
+          "part": "item",
+          "position": {
+            "x": 33915,
+            "y": 31654,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.dda190e1b303",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1757,
+          "part": "item",
+          "position": {
+            "x": 33915,
+            "y": 31654,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.b7480be69bed",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 4599,
+          "part": "ground",
+          "position": {
+            "x": 33915,
+            "y": 31654,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.7669b439147e",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 1758,
+          "part": "item",
+          "position": {
+            "x": 33915,
+            "y": 31655,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
+    },
+    {
+      "id": "legacy.itemaction.4925.6d77d50c30c6",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 4602,
+          "part": "ground",
+          "position": {
+            "x": 33915,
+            "y": 31655,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "aid": 4925
+      }
     }
   ]
 }

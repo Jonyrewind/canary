@@ -4,6 +4,11 @@
   "receipt": "migration-230b58e139dae15c4335.receipt.json",
   "sources": [
     {
+      "file": "../otservbr.otbm",
+      "sha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+      "format": "binary"
+    },
+    {
       "file": "../../startup/tables/chest.lua",
       "sha256": "2b130d4196afc9700eb0b7c2f5594e331edee4d25811a0d2020fb9d8757d6cda"
     },
@@ -25,11 +30,11 @@
     },
     {
       "file": "../../startup/tables/door_quest.lua",
-      "sha256": "bfcfdf9c66ae540922f5e05aace80106d1f1e2945b1f06ad4a35bf7da14191d1"
+      "sha256": "74fa991fb8125668ee01dd7d913cb12b318fa94c2efd56ae01d47d207de0e7da"
     },
     {
       "file": "../../startup/tables/item.lua",
-      "sha256": "47813c52059b27a6102729fe9c297b76956e9026fb5178c069e2f59167cf87c0"
+      "sha256": "6303fed3641b6922a612b46c7ba4712bbe0fd2104103967c2d9961b62cec62f1"
     },
     {
       "file": "../../startup/tables/item_unmovable.lua",
@@ -37,7 +42,7 @@
     },
     {
       "file": "../../startup/tables/lever.lua",
-      "sha256": "d1736a882e067d9eb2e25e8886278c5715ceb93514bdd6e7007d8cb16d71a35a"
+      "sha256": "25e0c7e269fbcb26e03d4ecddecb738cd7e82eb886c552a3f19272a8ea8ebfc3"
     },
     {
       "file": "../../startup/tables/storage_keys_update.lua",
@@ -45,7 +50,7 @@
     },
     {
       "file": "../../startup/tables/teleport.lua",
-      "sha256": "b249e52c2b3b7952d67ebeba52a518cab98586a9b1e3756a4901aeb9f12479f0"
+      "sha256": "7a0b0d0d163c65b4f8db4bfb1f513d574020a02efa594d6ac5df2fe94101f8fb"
     },
     {
       "file": "../../startup/tables/teleport_item.lua",
@@ -53,7 +58,7 @@
     },
     {
       "file": "../../startup/tables/tile.lua",
-      "sha256": "1b674409e03ab16b868b1aef070f8fa68a7e51e8976c716634e5d4a7b810b74d"
+      "sha256": "f6130fc3d67db19ff47ff1aa2568e6bc0d6b727ca10ed519bc7e6c246e2fe3fe"
     },
     {
       "file": "../../startup/tables/tile_pick.lua",
@@ -10196,48 +10201,6 @@
       },
       "occurrence": "1.ground",
       "object": "legacy.questdooraction.45698.dad81b3dbec6",
-      "responsibilities": [
-        "attributes.aid"
-      ]
-    },
-    {
-      "source": {
-        "file": "../../startup/tables/door_quest.lua",
-        "table": "QuestDoorAction",
-        "key": "45214",
-        "declaration": 1,
-        "fingerprint": "f3c671c429c5fb4a8b437020713eb45cfb6c09fd4e57dd3f76a292aaf82799cb"
-      },
-      "occurrence": "1.topDown",
-      "object": "legacy.questdooraction.45214.d0282eb04007",
-      "responsibilities": [
-        "attributes.aid"
-      ]
-    },
-    {
-      "source": {
-        "file": "../../startup/tables/door_quest.lua",
-        "table": "QuestDoorAction",
-        "key": "45214",
-        "declaration": 1,
-        "fingerprint": "f3c671c429c5fb4a8b437020713eb45cfb6c09fd4e57dd3f76a292aaf82799cb"
-      },
-      "occurrence": "1.topTop",
-      "object": "legacy.questdooraction.45214.fcff9eb93e19",
-      "responsibilities": [
-        "attributes.aid"
-      ]
-    },
-    {
-      "source": {
-        "file": "../../startup/tables/door_quest.lua",
-        "table": "QuestDoorAction",
-        "key": "45214",
-        "declaration": 1,
-        "fingerprint": "f3c671c429c5fb4a8b437020713eb45cfb6c09fd4e57dd3f76a292aaf82799cb"
-      },
-      "occurrence": "1.ground",
-      "object": "legacy.questdooraction.45214.d5eac6a30c33",
       "responsibilities": [
         "attributes.aid"
       ]
@@ -40010,34 +39973,6 @@
       "source": {
         "file": "../../startup/tables/lever.lua",
         "table": "LeverUnique",
-        "key": "1022",
-        "declaration": 1,
-        "fingerprint": "dfff548952c290d2c5985c33a22c3019552320cccedeec866fae002b05d4c6bd"
-      },
-      "occurrence": "item",
-      "object": "legacy.leverunique.1022.0db90ab5be5e",
-      "responsibilities": [
-        "attributes.uid"
-      ]
-    },
-    {
-      "source": {
-        "file": "../../startup/tables/lever.lua",
-        "table": "LeverUnique",
-        "key": "1023",
-        "declaration": 1,
-        "fingerprint": "7ebee656c0f945720e6671214b9ae52cd62267c054224abe785ec6cf0c8d8acd"
-      },
-      "occurrence": "item",
-      "object": "legacy.leverunique.1023.26aafe0198e7",
-      "responsibilities": [
-        "attributes.uid"
-      ]
-    },
-    {
-      "source": {
-        "file": "../../startup/tables/lever.lua",
-        "table": "LeverUnique",
         "key": "1024",
         "declaration": 1,
         "fingerprint": "4dd1bea92377c32bad3a6d8da24448433ed6015d30ca62b06af0063495dc2947"
@@ -42916,20 +42851,6 @@
       },
       "occurrence": "item",
       "object": "legacy.teleportunique.39017.99beaa4cab26",
-      "responsibilities": [
-        "attributes.uid"
-      ]
-    },
-    {
-      "source": {
-        "file": "../../startup/tables/teleport.lua",
-        "table": "TeleportUnique",
-        "key": "39018",
-        "declaration": 1,
-        "fingerprint": "4e60d396d9ff031135f278d787a0ed49b4d9e95538bda9964cac431d81d71c59"
-      },
-      "occurrence": "item",
-      "object": "legacy.teleportunique.39018.a13d72b1404e",
       "responsibilities": [
         "attributes.uid"
       ]
@@ -59906,20 +59827,6 @@
       "source": {
         "file": "../../startup/tables/teleport.lua",
         "table": "TeleportUnique",
-        "key": "39018",
-        "declaration": 1,
-        "fingerprint": "4e60d396d9ff031135f278d787a0ed49b4d9e95538bda9964cac431d81d71c59"
-      },
-      "occurrence": "item",
-      "object": "legacy.teleportunique.39018.a13d72b1404e",
-      "responsibilities": [
-        "onStepIn"
-      ]
-    },
-    {
-      "source": {
-        "file": "../../startup/tables/teleport.lua",
-        "table": "TeleportUnique",
         "key": "39019",
         "declaration": 1,
         "fingerprint": "26f1229dac1e0dd4536e87e7f22110fa911b84b5ed845652ee0ada67240a16e4"
@@ -60197,6 +60104,1048 @@
       "object": "legacy.chestunique.5001.ce5b27981cee",
       "responsibilities": [
         "onUse"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "1.topTop",
+      "object": "legacy.itemaction.4925.35868e8223bf",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "9e21f6b312f1742355c33b12362f64e34e353dfb183d59f5af8e2fb3e0cb2dbd"
+      },
+      "occurrence": "selector:b63c49de1ca65d7e43c8",
+      "object": "legacy.itemaction.4925.35868e8223bf",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "1.ground",
+      "object": "legacy.itemaction.4925.292b8f7cb448",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "07c65e394788488bc0d76efe93cc8dc154cef6a8b6b61c7a872d924cbdf96365"
+      },
+      "occurrence": "selector:aa91a78cd4feffa1adb4",
+      "object": "legacy.itemaction.4925.292b8f7cb448",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "2.topTop",
+      "object": "legacy.itemaction.4925.efa98592658e",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "8ebc4a5a5a933774c3d7fd76fab88c232f2372ef151b53751ba7cee74d96b56d"
+      },
+      "occurrence": "selector:2a1dd11cb2ebbdc4f23e",
+      "object": "legacy.itemaction.4925.efa98592658e",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "2.ground",
+      "object": "legacy.itemaction.4925.c236f098f268",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "ddd817de4967c652df96979cbaa854634d2eff4b6bb1b1146ff46af61b8c6e83"
+      },
+      "occurrence": "selector:f3b2b2a225f1f30cab8b",
+      "object": "legacy.itemaction.4925.c236f098f268",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "3.topTop",
+      "object": "legacy.itemaction.4925.bb31ed2bab6e",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "4440b7e5974d49c107a12c10ea9f0df0d21cb5851dc2062a82e542b3aa40ec21"
+      },
+      "occurrence": "selector:2a53d9acee6dd11a88af",
+      "object": "legacy.itemaction.4925.bb31ed2bab6e",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "3.ground",
+      "object": "legacy.itemaction.4925.d730fdcfd502",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "efa4f815a4e043fc985ddf6769127cf60b6be3190da2f334cd35ef39353b1b78"
+      },
+      "occurrence": "selector:5aff0d7fef69ccf5c9ac",
+      "object": "legacy.itemaction.4925.d730fdcfd502",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "4.topTop",
+      "object": "legacy.itemaction.4925.3af62f480133",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "ddc7e54617541d2b45bbbc19d550f6c942c7bc111bf56e0560cd62dc6aaa6e2b"
+      },
+      "occurrence": "selector:d90509e144df26f0ba42",
+      "object": "legacy.itemaction.4925.3af62f480133",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "4.ground",
+      "object": "legacy.itemaction.4925.a925f858e9b9",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "cdb5ac48bc9f3e628e3d8a6e80493445befb71566daa152861d653a6d67072ce"
+      },
+      "occurrence": "selector:2b2a5c1ad5b711818e6b",
+      "object": "legacy.itemaction.4925.a925f858e9b9",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "5.topDown",
+      "object": "legacy.itemaction.4925.7cd3991b5324",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "3c7de6223fbcc723fd8ac2a9f3256e97eecdc958ee33c74e8bfdbe6f4e6a8468"
+      },
+      "occurrence": "selector:6ed8f5dcb3379a106ca2",
+      "object": "legacy.itemaction.4925.7cd3991b5324",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "5.topTop",
+      "object": "legacy.itemaction.4925.d1135a1841f1",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "bd5377fa1c6548a8e81018760d137649810b65715120541e61509d0ee169e066"
+      },
+      "occurrence": "selector:37b9f91c7b3c61b4a98a",
+      "object": "legacy.itemaction.4925.d1135a1841f1",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "5.ground",
+      "object": "legacy.itemaction.4925.eab418743314",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "035e8b3a3c845e6caf1975e749c541a1254bea3b40cf82f1356812b98c869abb"
+      },
+      "occurrence": "selector:76ce06e1f993deac9763",
+      "object": "legacy.itemaction.4925.eab418743314",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "6.topTop",
+      "object": "legacy.itemaction.4925.e218d46ce91d",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "e33f6d039ac2377b2b9a4a79be1be995c84e4b3d3085dfc18da8f40973b37e14"
+      },
+      "occurrence": "selector:b0706b853e0e0c9b7f5b",
+      "object": "legacy.itemaction.4925.e218d46ce91d",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "6.ground",
+      "object": "legacy.itemaction.4925.292da0398aae",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "c75d9a919d7692a79d9e85c81bd3a970554b019a158b9e114d5cfd649086b9d5"
+      },
+      "occurrence": "selector:090037e2b1b0c9561823",
+      "object": "legacy.itemaction.4925.292da0398aae",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "7.topTop",
+      "object": "legacy.itemaction.4925.55e19f0d5e67",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "2a24bc4ed4994e1e217c92a91541dc54340c2590869d1877f9b365e6fc39e16e"
+      },
+      "occurrence": "selector:79cf2dcbce831765d6e8",
+      "object": "legacy.itemaction.4925.55e19f0d5e67",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "7.ground",
+      "object": "legacy.itemaction.4925.7220637d69ab",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "8cede0266ad53673cab46b3099f99d0a003e1db2820032dd2873a8bb40c513f9"
+      },
+      "occurrence": "selector:0e7d5da7bd51fd564b80",
+      "object": "legacy.itemaction.4925.7220637d69ab",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "8.topDown",
+      "object": "legacy.itemaction.4925.7291030ac1d8",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "460199998e49448cfd895a69420e3438184b4691b33a34c3afa51dbc00c5208d"
+      },
+      "occurrence": "selector:a9f1927bece762d1e09a",
+      "object": "legacy.itemaction.4925.7291030ac1d8",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "8.topTop",
+      "object": "legacy.itemaction.4925.ba38c749c4fb",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "b963af3b87bdf3c05cb8fba3f77da0c7e5fb53f91bfe3380ef7627ab29044b42"
+      },
+      "occurrence": "selector:0546b37f78a9a2cbe66a",
+      "object": "legacy.itemaction.4925.ba38c749c4fb",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "8.ground",
+      "object": "legacy.itemaction.4925.1d5abd5d414d",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "21cf0fc0b833e276f8663f4f6d397f3169a5d717879dbe26191a65337b29dfb1"
+      },
+      "occurrence": "selector:d98714920ca6d657f9f1",
+      "object": "legacy.itemaction.4925.1d5abd5d414d",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "9.topDown",
+      "object": "legacy.itemaction.4925.8bff9c397015",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "1828a4d461a59f054603161414ba298da94424c704b14532ffb1e39d0cd0c0d9"
+      },
+      "occurrence": "selector:94c9d898c60d85ae38f6",
+      "object": "legacy.itemaction.4925.8bff9c397015",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "9.topTop",
+      "object": "legacy.itemaction.4925.dda190e1b303",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "9c573eb455729cd28beae83d8f0d6530256855b313ac0e9d8740ec885dbd31fe"
+      },
+      "occurrence": "selector:0eb198151bc516c11152",
+      "object": "legacy.itemaction.4925.dda190e1b303",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "9.ground",
+      "object": "legacy.itemaction.4925.b7480be69bed",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "70aefa8f0cbc029f12ca98969ef74ea2cbcb24053fa92cb00ac39d15b1be5b04"
+      },
+      "occurrence": "selector:2870b069090ceeaff18b",
+      "object": "legacy.itemaction.4925.b7480be69bed",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "10.topTop",
+      "object": "legacy.itemaction.4925.7669b439147e",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "ac8ead4311544e0906cb90914e32107dafd2a884ba7d423d700b16f5ec380f32"
+      },
+      "occurrence": "selector:32bf7ab691753e7f9df0",
+      "object": "legacy.itemaction.4925.7669b439147e",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/item.lua",
+        "table": "ItemAction",
+        "key": "4925",
+        "declaration": 1,
+        "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d"
+      },
+      "occurrence": "10.ground",
+      "object": "legacy.itemaction.4925.6d77d50c30c6",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "880ef317874f956455557e583619ac4b290891d7c644bc1e91175136d6b93d8b"
+      },
+      "occurrence": "selector:fa5ffe62eb83ec78ea7c",
+      "object": "legacy.itemaction.4925.6d77d50c30c6",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/teleport.lua",
+        "table": "TeleportUnique",
+        "key": "39030",
+        "declaration": 1,
+        "fingerprint": "33b02cf7bf29610cedc8008d3cfb7d89ca7638c0de3c0f101dd3fd06c8368998"
+      },
+      "occurrence": "item",
+      "object": "legacy.teleportunique.39030.8b24f1ff0a84",
+      "responsibilities": [
+        "attributes.uid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "98c5db116cbc30a3fd1e2fcc70f9ee0ad94ea5ac44f309e478700f35c915a5ad"
+      },
+      "occurrence": "selector:04228a7f5141a2f99624",
+      "object": "legacy.teleportunique.39030.8b24f1ff0a84",
+      "responsibilities": [
+        "attributes.uid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/teleport.lua",
+        "table": "TeleportUnique",
+        "key": "39029",
+        "declaration": 1,
+        "fingerprint": "416e5ffbd600aa4a345967a145445c5d8234a0b1e143149182aed1f84e28a1fa"
+      },
+      "occurrence": "item",
+      "object": "legacy.teleportunique.39029.6ec47ced2a14",
+      "responsibilities": [
+        "attributes.uid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "530c6c0dc2ee2b80ac7982343cf7dfabf29b1191b17102064a1668651e6115e3"
+      },
+      "occurrence": "selector:63c56f9311cfd1ad2634",
+      "object": "legacy.teleportunique.39029.6ec47ced2a14",
+      "responsibilities": [
+        "attributes.uid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/tile.lua",
+        "table": "TileAction",
+        "key": "25030",
+        "declaration": 1,
+        "fingerprint": "4d5fa79a646c1ba79e341aef5f4c17c609eb5347de14cc0d4793621106530c63"
+      },
+      "occurrence": "1.item",
+      "object": "legacy.tileaction.25030.cb367500d502",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "878c0546b8e1eeeeb704f3779c50e86da2dfb0c8ee86a0f3d5a085ddce4352ab"
+      },
+      "occurrence": "selector:3c042eac107209babbd8",
+      "object": "legacy.tileaction.25030.cb367500d502",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/tile.lua",
+        "table": "TileAction",
+        "key": "25030",
+        "declaration": 1,
+        "fingerprint": "4d5fa79a646c1ba79e341aef5f4c17c609eb5347de14cc0d4793621106530c63"
+      },
+      "occurrence": "2.item",
+      "object": "legacy.tileaction.25030.d0d2f6b3e082",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "45f19e271b35f68ae6efdb5ecccdd603d4912fceb93fe79385752736722c7019"
+      },
+      "occurrence": "selector:aa8d69e725d5e8c9ea4e",
+      "object": "legacy.tileaction.25030.d0d2f6b3e082",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/teleport.lua",
+        "table": "TeleportUnique",
+        "key": "39030",
+        "declaration": 1,
+        "fingerprint": "33b02cf7bf29610cedc8008d3cfb7d89ca7638c0de3c0f101dd3fd06c8368998"
+      },
+      "occurrence": "item",
+      "object": "legacy.teleportunique.39030.8b24f1ff0a84",
+      "responsibilities": [
+        "onStepIn"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/teleport.lua",
+        "table": "TeleportUnique",
+        "key": "39029",
+        "declaration": 1,
+        "fingerprint": "416e5ffbd600aa4a345967a145445c5d8234a0b1e143149182aed1f84e28a1fa"
+      },
+      "occurrence": "item",
+      "object": "legacy.teleportunique.39029.6ec47ced2a14",
+      "responsibilities": [
+        "onStepIn"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "1.topDown",
+      "object": "legacy.questdooraction.45214.d0282eb04007",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "5476c5a7d3e027c9b442d0f7a54a4b935ae6cb89b1ab6134471c4970285e44bf"
+      },
+      "occurrence": "selector:2322c2ff7ff808a2bbdf",
+      "object": "legacy.questdooraction.45214.d0282eb04007",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "1.topTop",
+      "object": "legacy.questdooraction.45214.fcff9eb93e19",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "cdd335e45808f09f6168ce30739c556316c45568f04cb8b88c9a2643364f464e"
+      },
+      "occurrence": "selector:f99a5219e197e7286629",
+      "object": "legacy.questdooraction.45214.fcff9eb93e19",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "1.ground",
+      "object": "legacy.questdooraction.45214.d5eac6a30c33",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "d1be46adea66be40923bc58a5614aaaff9209de36f8b95ba64eb0f136da9de12"
+      },
+      "occurrence": "selector:c2fd58c83c88ba616ff9",
+      "object": "legacy.questdooraction.45214.d5eac6a30c33",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "2.topDown",
+      "object": "legacy.questdooraction.45214.649a69085b23",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "ecea68f389cadf9ff5a7d5bb38b94ef297e45eced1dc409fd2e0c0e3947a3ece"
+      },
+      "occurrence": "selector:a0443fe1bc70ac4dd4bf",
+      "object": "legacy.questdooraction.45214.649a69085b23",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "2.topTop",
+      "object": "legacy.questdooraction.45214.bf5ed980cfb3",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "a59083860bfae3603a37405641411a4b5417c38a5e0c20cae251689e02b17bc6"
+      },
+      "occurrence": "selector:01309c87062e47ebde72",
+      "object": "legacy.questdooraction.45214.bf5ed980cfb3",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "2.ground",
+      "object": "legacy.questdooraction.45214.fdb9882efdf1",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "a7b3708dbf01cbaa7b989fcffb9eb02566c260cf30d71baa4d48eff092a2ba41"
+      },
+      "occurrence": "selector:b34670c7d67f0c684e0c",
+      "object": "legacy.questdooraction.45214.fdb9882efdf1",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "3.topDown",
+      "object": "legacy.questdooraction.45216.0260001dc92e",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "3fb16619f8c17e59dfe06a5d485c2dcd92b98d0e7370844121152c6925bc6504"
+      },
+      "occurrence": "selector:babdd406cd9f1814d301",
+      "object": "legacy.questdooraction.45216.0260001dc92e",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "3.topTop",
+      "object": "legacy.questdooraction.45214.96c2e9d8f4ba",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "ec8eb4f6d7f7b877ca8b5ca33c40b299598d12c3728c2708e20a4d01089c4c54"
+      },
+      "occurrence": "selector:e9aa72e59bff0ebe84ce",
+      "object": "legacy.questdooraction.45214.96c2e9d8f4ba",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "3.ground",
+      "object": "legacy.questdooraction.45214.612ff09f0051",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "kind": "otbmItem",
+        "file": "../otservbr.otbm",
+        "declaration": 1,
+        "fingerprint": "591ea8f82a3f578801725559486fc01c9b3c2058b1fced27fecbeb82cf0c254e"
+      },
+      "occurrence": "selector:6df93f027c14055e708f",
+      "object": "legacy.questdooraction.45214.612ff09f0051",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "4.topDown",
+      "object": "legacy.questdooraction.45214.d0282eb04007",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "4.topTop",
+      "object": "legacy.questdooraction.45214.fcff9eb93e19",
+      "responsibilities": [
+        "attributes.aid"
+      ]
+    },
+    {
+      "source": {
+        "file": "../../startup/tables/door_quest.lua",
+        "table": "QuestDoorAction",
+        "key": "45214",
+        "declaration": 1,
+        "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665"
+      },
+      "occurrence": "4.ground",
+      "object": "legacy.questdooraction.45214.d5eac6a30c33",
+      "responsibilities": [
+        "attributes.aid"
       ]
     }
   ]

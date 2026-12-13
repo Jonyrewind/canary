@@ -9806,6 +9806,101 @@
       "attributes": {
         "uid": 22006
       }
+    },
+    {
+      "id": "legacy.questdooraction.45214.649a69085b23",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 22506,
+          "part": "item",
+          "position": {
+            "x": 33460,
+            "y": 32797,
+            "z": 11
+          }
+        }
+      },
+      "attributes": {
+        "aid": 45214
+      }
+    },
+    {
+      "id": "legacy.questdooraction.45214.bf5ed980cfb3",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 19261,
+          "part": "item",
+          "position": {
+            "x": 33460,
+            "y": 32797,
+            "z": 11
+          }
+        }
+      },
+      "attributes": {
+        "aid": 45214
+      }
+    },
+    {
+      "id": "legacy.questdooraction.45214.fdb9882efdf1",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 20324,
+          "part": "ground",
+          "position": {
+            "x": 33460,
+            "y": 32797,
+            "z": 11
+          }
+        }
+      },
+      "attributes": {
+        "aid": 45214
+      }
+    },
+    {
+      "id": "legacy.questdooraction.45214.96c2e9d8f4ba",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 19260,
+          "part": "item",
+          "position": {
+            "x": 33476,
+            "y": 32791,
+            "z": 11
+          }
+        }
+      },
+      "attributes": {
+        "aid": 45214
+      }
+    },
+    {
+      "id": "legacy.questdooraction.45214.612ff09f0051",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 20324,
+          "part": "ground",
+          "position": {
+            "x": 33476,
+            "y": 32791,
+            "z": 11
+          }
+        }
+      },
+      "attributes": {
+        "aid": 45214
+      }
     }
   ]
 }

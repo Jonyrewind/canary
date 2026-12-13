@@ -2343,42 +2343,6 @@
       ]
     },
     {
-      "id": "legacy.teleportunique.39018.a13d72b1404e",
-      "kind": "item",
-      "source": {
-        "mode": "map",
-        "selector": {
-          "itemId": 32415,
-          "part": "item",
-          "position": {
-            "x": 33443,
-            "y": 31539,
-            "z": 13
-          }
-        }
-      },
-      "attributes": {
-        "uid": 39018
-      },
-      "behaviors": [
-        {
-          "id": "world.player_teleport",
-          "contractVersion": 1,
-          "events": [
-            "onStepIn"
-          ],
-          "parameters": {
-            "effect": 11
-          },
-          "relations": {
-            "destination": {
-              "object": "legacy.teleportunique.39018.9572cfd28536"
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "legacy.teleportunique.39019.28f9b129f293",
       "kind": "item",
       "source": {
@@ -3072,15 +3036,6 @@
       }
     },
     {
-      "id": "legacy.teleportunique.39018.9572cfd28536",
-      "kind": "anchor",
-      "position": {
-        "x": 32172,
-        "y": 31917,
-        "z": 8
-      }
-    },
-    {
       "id": "legacy.teleportunique.39019.9795800958bc",
       "kind": "anchor",
       "position": {
@@ -3168,6 +3123,96 @@
         "x": 33430,
         "y": 31564,
         "z": 13
+      }
+    },
+    {
+      "id": "legacy.teleportunique.39030.8b24f1ff0a84",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 22761,
+          "part": "item",
+          "position": {
+            "x": 33463,
+            "y": 31550,
+            "z": 13
+          }
+        }
+      },
+      "attributes": {
+        "uid": 39030
+      },
+      "behaviors": [
+        {
+          "id": "world.player_teleport",
+          "contractVersion": 1,
+          "events": [
+            "onStepIn"
+          ],
+          "parameters": {
+            "effect": 11
+          },
+          "relations": {
+            "destination": {
+              "object": "legacy.teleportunique.39030.fef11ce81047"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "legacy.teleportunique.39029.6ec47ced2a14",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 25098,
+          "part": "item",
+          "position": {
+            "x": 32870,
+            "y": 32723,
+            "z": 14
+          }
+        }
+      },
+      "attributes": {
+        "uid": 39029
+      },
+      "behaviors": [
+        {
+          "id": "world.player_teleport",
+          "contractVersion": 1,
+          "events": [
+            "onStepIn"
+          ],
+          "parameters": {
+            "effect": 11
+          },
+          "relations": {
+            "destination": {
+              "object": "legacy.teleportunique.39029.953d587493f9"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "legacy.teleportunique.39030.fef11ce81047",
+      "kind": "anchor",
+      "position": {
+        "x": 33462,
+        "y": 31555,
+        "z": 13
+      }
+    },
+    {
+      "id": "legacy.teleportunique.39029.953d587493f9",
+      "kind": "anchor",
+      "position": {
+        "x": 32870,
+        "y": 32723,
+        "z": 15
       }
     }
   ]

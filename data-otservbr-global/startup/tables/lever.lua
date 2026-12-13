@@ -303,14 +303,6 @@ LeverUnique = {
 		itemPos = { x = 33172, y = 31896, z = 8 },
 	},
 	-- Ferumbras' Ascension Quest
-	[1022] = {
-		itemId = 8911,
-		itemPos = { x = 33229, y = 31499, z = 13 },
-	},
-	[1023] = {
-		itemId = 8911,
-		itemPos = { x = 33455, y = 32356, z = 13 },
-	},
 	[1024] = {
 		itemId = 8911,
 		itemPos = { x = 33385, y = 32455, z = 14 },

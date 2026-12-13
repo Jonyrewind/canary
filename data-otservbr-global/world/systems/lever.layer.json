@@ -2493,44 +2493,6 @@
       }
     },
     {
-      "id": "legacy.leverunique.1022.0db90ab5be5e",
-      "kind": "item",
-      "source": {
-        "mode": "map",
-        "selector": {
-          "itemId": 8911,
-          "part": "item",
-          "position": {
-            "x": 33229,
-            "y": 31499,
-            "z": 13
-          }
-        }
-      },
-      "attributes": {
-        "uid": 1022
-      }
-    },
-    {
-      "id": "legacy.leverunique.1023.26aafe0198e7",
-      "kind": "item",
-      "source": {
-        "mode": "map",
-        "selector": {
-          "itemId": 8911,
-          "part": "item",
-          "position": {
-            "x": 33455,
-            "y": 32356,
-            "z": 13
-          }
-        }
-      },
-      "attributes": {
-        "uid": 1023
-      }
-    },
-    {
       "id": "legacy.leverunique.1024.4a7c87ef4039",
       "kind": "item",
       "source": {

@@ -3,7 +3,7 @@
   "datapack": "data-otservbr-global",
   "migration": "migration-230b58e139dae15c4335",
   "mapSha256": "0069eb0378c901455304eb8066588d94cb8054ecaecc5690c9427a44276fccb7",
-  "objects": 3930,
+  "objects": 3960,
   "declarations": [
     {
       "file": "startup/tables/chest.lua",
@@ -4461,15 +4461,6 @@
       "key": "45698",
       "occurrence": 1,
       "fingerprint": "4ee9e2e2182a71146be1670d28773aaa86380d9b4972cafeaacb04312adb9edd",
-      "status": "converted",
-      "implicitConsumers": 0
-    },
-    {
-      "file": "startup/tables/door_quest.lua",
-      "table": "QuestDoorAction",
-      "key": "45214",
-      "occurrence": 1,
-      "fingerprint": "f3c671c429c5fb4a8b437020713eb45cfb6c09fd4e57dd3f76a292aaf82799cb",
       "status": "converted",
       "implicitConsumers": 0
     },
@@ -10949,24 +10940,6 @@
     {
       "file": "startup/tables/lever.lua",
       "table": "LeverUnique",
-      "key": "1022",
-      "occurrence": 1,
-      "fingerprint": "dfff548952c290d2c5985c33a22c3019552320cccedeec866fae002b05d4c6bd",
-      "status": "converted",
-      "implicitConsumers": 0
-    },
-    {
-      "file": "startup/tables/lever.lua",
-      "table": "LeverUnique",
-      "key": "1023",
-      "occurrence": 1,
-      "fingerprint": "7ebee656c0f945720e6671214b9ae52cd62267c054224abe785ec6cf0c8d8acd",
-      "status": "converted",
-      "implicitConsumers": 0
-    },
-    {
-      "file": "startup/tables/lever.lua",
-      "table": "LeverUnique",
       "key": "1024",
       "occurrence": 1,
       "fingerprint": "4dd1bea92377c32bad3a6d8da24448433ed6015d30ca62b06af0063495dc2947",
@@ -12725,15 +12698,6 @@
       "key": "39017",
       "occurrence": 1,
       "fingerprint": "a158db8936699d3d71f5cad6cd2a993ade10ae470a4e92e1bcbaa06738737320",
-      "status": "converted",
-      "implicitConsumers": 0
-    },
-    {
-      "file": "startup/tables/teleport.lua",
-      "table": "TeleportUnique",
-      "key": "39018",
-      "occurrence": 1,
-      "fingerprint": "4e60d396d9ff031135f278d787a0ed49b4d9e95538bda9964cac431d81d71c59",
       "status": "converted",
       "implicitConsumers": 0
     },
@@ -15023,6 +14987,51 @@
       "fingerprint": "29314c37be1fe5f93a28ac97b242c47645a87d18c424598210050e7a3c9dcd6b",
       "status": "runtime-state",
       "reason": "existing storage migration",
+      "implicitConsumers": 0
+    },
+    {
+      "file": "startup/tables/door_quest.lua",
+      "table": "QuestDoorAction",
+      "key": "45214",
+      "occurrence": 1,
+      "fingerprint": "4fe4253c0fca7ce88103a7ccd0561afa8862e88edda64b8142b49c0131f3d665",
+      "status": "converted",
+      "implicitConsumers": 0
+    },
+    {
+      "file": "startup/tables/item.lua",
+      "table": "ItemAction",
+      "key": "4925",
+      "occurrence": 1,
+      "fingerprint": "f658be5a12fcfc4410a7ad585a4b271a910838bc0e1bce271b36a09b33f51d7d",
+      "status": "converted",
+      "implicitConsumers": 0
+    },
+    {
+      "file": "startup/tables/teleport.lua",
+      "table": "TeleportUnique",
+      "key": "39030",
+      "occurrence": 1,
+      "fingerprint": "33b02cf7bf29610cedc8008d3cfb7d89ca7638c0de3c0f101dd3fd06c8368998",
+      "status": "converted",
+      "implicitConsumers": 0
+    },
+    {
+      "file": "startup/tables/teleport.lua",
+      "table": "TeleportUnique",
+      "key": "39029",
+      "occurrence": 1,
+      "fingerprint": "416e5ffbd600aa4a345967a145445c5d8234a0b1e143149182aed1f84e28a1fa",
+      "status": "converted",
+      "implicitConsumers": 0
+    },
+    {
+      "file": "startup/tables/tile.lua",
+      "table": "TileAction",
+      "key": "25030",
+      "occurrence": 1,
+      "fingerprint": "4d5fa79a646c1ba79e341aef5f4c17c609eb5347de14cc0d4793621106530c63",
+      "status": "converted",
       "implicitConsumers": 0
     }
   ]
