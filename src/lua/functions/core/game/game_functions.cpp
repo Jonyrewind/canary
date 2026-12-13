@@ -793,8 +793,7 @@ int GameFunctions::luaGameStartRaid(lua_State* L) {
 	}
 
 	g_game().raids.setRunning(raid);
-	raid->startRaid();
-	lua_pushnumber(L, RETURNVALUE_NOERROR);
+	lua_pushnumber(L, raid->startRaid() ? RETURNVALUE_NOERROR : RETURNVALUE_NOTPOSSIBLE);
 	return 1;
 }
 

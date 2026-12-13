@@ -185,6 +185,12 @@ bool GameReload::reloadGroups() {
 }
 
 bool GameReload::reloadScripts() {
+	auto* luaState = g_luaEnvironment().getLuaState();
+	if (luaL_dostring(luaState, "if Raid and Raid.clear then Raid.clear() end") != 0) {
+		g_logger().error("Failed to clear Lua raids: {}", lua_tostring(luaState, -1));
+		lua_pop(luaState, 1);
+		return false;
+	}
 	g_scripts().clearAllScripts();
 	Zone::clearZones();
 

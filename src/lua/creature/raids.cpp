@@ -102,16 +102,26 @@ bool Raids::startup() {
 
 	setLastRaidEnd(OTSYS_TIME());
 
-	checkRaidsEvent = g_dispatcher().scheduleEvent(
-		CHECK_RAIDS_INTERVAL * 1000, [this] { checkRaids(); }, "Raids::checkRaids", DispatcherLane::Maintenance
-	);
-	if (checkRaidsEvent == 0) {
+	if (!scheduleCheck()) {
 		g_logger().warn("[Raids::startup] Failed to schedule raid checks");
 		return false;
 	}
 
 	started = true;
 	return started;
+}
+
+bool Raids::scheduleCheck() {
+	checkRaidsEvent = g_dispatcher().scheduleEvent(
+		CHECK_RAIDS_INTERVAL * 1000, [generation = checkGeneration] {
+			auto &raids = g_game().raids;
+			if (raids.checkGeneration == generation) {
+				raids.checkRaids();
+			}
+		},
+		"Raids::checkRaids", DispatcherLane::Maintenance
+	);
+	return checkRaidsEvent != 0;
 }
 
 void Raids::checkRaids() {
@@ -122,18 +132,15 @@ void Raids::checkRaids() {
 	if (!getRunning()) {
 		const uint64_t now = OTSYS_TIME();
 
-		for (auto it = raidList.begin(), end = raidList.end(); it != end; ++it) {
-			const auto &raid = *it;
-			if (now >= (getLastRaidEnd() + raid->getMargin())) {
+		for (const auto &raid : raidList) {
+			if (raid->canStartAutomatically() && now >= (getLastRaidEnd() + raid->getMargin())) {
 				const auto roll = static_cast<uint32_t>(uniform_random(0, MAX_RAND_RANGE));
 				const auto required = static_cast<uint64_t>(MAX_RAND_RANGE) * CHECK_RAIDS_INTERVAL / raid->getInterval();
 				const auto shouldStart = required >= roll;
 				if (shouldStart) {
 					setRunning(raid);
-					raid->startRaid();
-
-					if (!raid->canBeRepeated()) {
-						raidList.erase(it);
+					if (raid->startRaid()) {
+						raid->markAutomaticStart();
 					}
 					break;
 				}
@@ -141,15 +148,13 @@ void Raids::checkRaids() {
 		}
 	}
 
-	checkRaidsEvent = g_dispatcher().scheduleEvent(
-		CHECK_RAIDS_INTERVAL * 1000, [this] { checkRaids(); }, "Raids::checkRaids", DispatcherLane::Maintenance
-	);
-	if (checkRaidsEvent == 0) {
+	if (!scheduleCheck()) {
 		g_logger().warn("[Raids::checkRaids] Failed to reschedule raid checks");
 	}
 }
 
 void Raids::clear() {
+	++checkGeneration;
 	g_dispatcher().stopEvent(checkRaidsEvent);
 	checkRaidsEvent = 0;
 
@@ -172,6 +177,9 @@ bool Raids::reload() {
 }
 
 std::shared_ptr<Raid> Raids::getRaidByName(const std::string &name) const {
+	if (g_configManager().getBoolean(DISABLE_LEGACY_RAIDS)) {
+		return nullptr;
+	}
 	for (const auto &raid : raidList) {
 		if (strcasecmp(raid->getName().c_str(), name.c_str()) == 0) {
 			return raid;
@@ -224,35 +232,47 @@ bool Raid::loadFromXml(const std::string &filename) {
 	return true;
 }
 
-void Raid::startRaid() {
+bool Raid::scheduleEvent(const std::shared_ptr<RaidEvent> &raidEvent, uint32_t delay) {
+	nextEventEvent = g_dispatcher().scheduleEvent(
+		delay, [weakRaid = weak_from_this(), generation = eventGeneration, raidEvent] {
+			if (const auto raid = weakRaid.lock(); raid && raid->eventGeneration == generation) {
+				raid->executeRaidEvent(raidEvent);
+			}
+		},
+		"Raid::executeRaidEvent", DispatcherLane::Maintenance
+	);
+	return nextEventEvent != 0;
+}
+
+bool Raid::startRaid() {
 	const auto raidEvent = getNextRaidEvent();
 	if (raidEvent) {
 		state = RAIDSTATE_EXECUTING;
-		nextEventEvent = g_dispatcher().scheduleEvent(
-			raidEvent->getDelay(), [this, raidEvent] { executeRaidEvent(raidEvent); }, "Raid::executeRaidEvent", DispatcherLane::Maintenance
-		);
-		if (nextEventEvent == 0) {
-			g_logger().warn("[Raid::startRaid] Failed to schedule the first event for raid {}", name);
-			resetRaid();
+		if (scheduleEvent(raidEvent, raidEvent->getDelay())) {
+			return true;
 		}
+		g_logger().warn("[Raid::startRaid] Failed to schedule the first event for raid {}", name);
 	} else {
 		g_logger().warn("[raids] Raid {} has no events", name);
-		resetRaid();
 	}
+	resetRaid();
+	return false;
 }
 
 void Raid::executeRaidEvent(const std::shared_ptr<RaidEvent> &raidEvent) {
 	nextEventEvent = 0;
-	if (raidEvent->executeEvent()) {
+	const auto generation = eventGeneration;
+	const bool succeeded = raidEvent->executeEvent();
+	if (generation != eventGeneration) {
+		return;
+	}
+	if (succeeded) {
 		nextEvent++;
 		const auto newRaidEvent = getNextRaidEvent();
 
 		if (newRaidEvent) {
-			const uint32_t ticks = static_cast<uint32_t>(std::max<int32_t>(RAID_MINTICKS, newRaidEvent->getDelay() - raidEvent->getDelay()));
-			nextEventEvent = g_dispatcher().scheduleEvent(
-				ticks, [this, newRaidEvent] { executeRaidEvent(newRaidEvent); }, __FUNCTION__, DispatcherLane::Maintenance
-			);
-			if (nextEventEvent == 0) {
+			const uint32_t delay = std::max<uint32_t>(RAID_MINTICKS, newRaidEvent->getDelay() - raidEvent->getDelay());
+			if (!scheduleEvent(newRaidEvent, delay)) {
 				g_logger().warn("[Raid::executeRaidEvent] Failed to schedule the next event for raid {}", name);
 				resetRaid();
 			}
@@ -265,6 +285,7 @@ void Raid::executeRaidEvent(const std::shared_ptr<RaidEvent> &raidEvent) {
 }
 
 void Raid::resetRaid() {
+	stopEvents();
 	nextEvent = 0;
 	state = RAIDSTATE_IDLE;
 	g_game().raids.setRunning(nullptr);
@@ -272,6 +293,7 @@ void Raid::resetRaid() {
 }
 
 void Raid::stopEvents() {
+	++eventGeneration;
 	if (nextEventEvent != 0) {
 		g_dispatcher().stopEvent(nextEventEvent);
 		nextEventEvent = 0;

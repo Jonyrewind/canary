@@ -9,7 +9,8 @@
 ---@field minGapBetween string|number The minimum gap between raids of this type in seconds
 ---@field maxChecksPerDay number The maximum number of checks per day
 ---@field kv KV
-Raid = {
+---@field private spawnedMonsters Monster[]
+Raid = Raid or {
 	registry = {},
 	checkInterval = "1m",
 	idleTime = "5m",
@@ -20,6 +21,9 @@ setmetatable(Raid, {
 	__index = Encounter,
 	---@param config { name: string, global: boolean, allowedDays: Weekday|Weekday[], minActivePlayers: number, targetChancePerDay: number, maxChancePerCheck: number, minGapBetween: string|number, initialChance: number, maxChecksPerDay: number }
 	__call = function(self, name, config)
+		if Encounter.registry[name] then
+			error("Raid already registered: " .. name)
+		end
 		config.global = true
 		local raid = setmetatable(Encounter(name, config), { __index = Raid })
 		raid.allowedDays = config.allowedDays
@@ -30,17 +34,53 @@ setmetatable(Raid, {
 		raid.initialChance = config.initialChance
 		raid.maxChecksPerDay = config.maxChecksPerDay
 		raid.kv = kv.scoped("raids"):scoped(name)
+		raid.spawnedMonsters = {}
 		return raid
 	end,
 })
+
+-- A core reload replaces Encounter.registry while the datapack remains loaded.
+for name, raid in pairs(Raid.registry) do
+	Encounter.registry[name] = raid
+end
 
 ---Registers the raid
 ---@param self Raid The raid to register
 ---@return boolean True if the raid is registered successfully, false otherwise
 function Raid:register()
+	if Encounter.registry[self.name] then
+		error("Raid already registered: " .. self.name)
+	end
 	Encounter.register(self)
 	Raid.registry[self.name] = self
-	self.registered = true
+	return true
+end
+
+function Raid.clear()
+	for name, raid in pairs(Raid.registry) do
+		raid:reset()
+		raid.registered = false
+		if Encounter.registry[name] == raid then
+			Encounter.registry[name] = nil
+		end
+	end
+	Raid.registry = {}
+end
+
+function Raid:onMonsterSpawn(monster)
+	table.insert(self.spawnedMonsters, monster)
+end
+
+function Raid:reset()
+	if not Encounter.reset(self) then
+		return false
+	end
+	for _, monster in ipairs(self.spawnedMonsters) do
+		if not monster:isRemoved() then
+			monster:remove()
+		end
+	end
+	self.spawnedMonsters = {}
 	return true
 end
 
@@ -51,9 +91,13 @@ function Raid:tryStart(force)
 	if not force and not self:canStart() then
 		return false
 	end
+	if not self:start() then
+		return false
+	end
 	logger.info("Starting raid {}", self.name)
 	self.kv:set("last-occurrence", os.time())
-	self:start()
+	self.kv:set("trigger-when-possible", false)
+	self.kv:set("failed-attempts", 0)
 	return true
 end
 
@@ -126,8 +170,6 @@ function Raid:canStart()
 		return false
 	end
 
-	self.kv:set("trigger-when-possible", false)
-	self.kv:set("failed-attempts", 0)
 	return true
 end
 

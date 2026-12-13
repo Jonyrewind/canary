@@ -956,7 +956,7 @@ end
 --- Get the next occurrence of a time string
 ---@param timeStr string The time string in the format HH:MM:SS
 ---@return number|nil The timestamp of the next occurrence, or nil if the string is invalid
-function GetNextOccurrence(timeStr)
+function GetNextOccurrence(timeStr, currentTime)
 	local hours, minutes, seconds = string.match(timeStr, "(%d+):(%d+):(%d+)")
 	if not hours or not minutes or not seconds then
 		error("Invalid time string format.")
@@ -967,17 +967,20 @@ function GetNextOccurrence(timeStr)
 	minutes = tonumber(minutes)
 	seconds = tonumber(seconds)
 
-	local currentTime = os.time()
+	currentTime = currentTime or os.time()
 	local dateTable = os.date("*t", currentTime)
 
 	dateTable.hour = hours
 	dateTable.min = minutes
 	dateTable.sec = seconds
+	dateTable.isdst = nil
 
 	local nextTime = os.time(dateTable)
 
 	if nextTime <= currentTime then
-		nextTime = nextTime + (24 * 60 * 60)
+		dateTable.day = dateTable.day + 1
+		dateTable.isdst = nil
+		nextTime = os.time(dateTable)
 	end
 
 	return nextTime

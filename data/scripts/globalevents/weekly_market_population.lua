@@ -215,6 +215,11 @@ function startup.onStartup()
 end
 startup:register()
 
+local registerAdminJob = dofile(CORE_DIRECTORY .. "/libs/systems/server_manager_job.lua")
+registerAdminJob("WeeklyMarketPopulationAdminRefresh", "weekly_market_refresh", function()
+	return refresh() and "done" or "failed"
+end)
+
 if config.refreshIntervalMinutes > 0 then
 	local periodic = GlobalEvent("WeeklyMarketPopulationPeriodic")
 	function periodic.onThink()

@@ -118,11 +118,18 @@ end
 ---@param callable function The callable function for the event
 ---@param delay number The delay time for the event
 function Encounter:addEvent(callable, delay, ...)
-	local event = addEvent(function(callable, ...)
-		pcall(callable, ...)
-		self.events:remove(event)
-	end, ParseDuration(delay), callable, ...)
-	self.events:insert(event)
+	local events = self.events
+	local event
+	event = addEvent(function(...)
+		if self.events ~= events or not events:contains(event) then
+			return
+		end
+		events:remove(event)
+		callable(...)
+	end, ParseDuration(delay), ...)
+	if event then
+		events:insert(event)
+	end
 end
 
 ---Cancels all the events associated with the encounter
@@ -215,6 +222,9 @@ function Encounter:spawnMonsters(config)
 				return false
 			end
 			monster:setRewardBoss()
+			if self.onMonsterSpawn then
+				self:onMonsterSpawn(monster)
+			end
 			if spawn then
 				spawn(monster)
 			end

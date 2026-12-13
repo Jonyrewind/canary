@@ -1,7 +1,7 @@
-local zone = Zone("farmine.draptor")
-zone:addArea(Position(31909, 32554, 7), Position(31983, 32579, 7))
+local zone = Zone("liberty-bay.undead-cavebear")
+zone:addArea(Position(31909, 32554, 10), Position(31983, 32579, 10))
 
-local raid = Raid("farmine.draptor", {
+local raid = Raid("liberty-bay.undead-cavebear", {
 	zone = zone,
 	allowedDays = { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" },
 	minActivePlayers = 2,

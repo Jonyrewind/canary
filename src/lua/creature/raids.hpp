@@ -13,6 +13,10 @@
 #include "lua/scripts/luascript.hpp"
 #include "utils/utils_definitions.hpp"
 
+#ifndef USE_PRECOMPILED_HEADERS
+	#include <memory>
+#endif
+
 struct Position;
 
 struct MonsterSpawn {
@@ -70,24 +74,26 @@ public:
 		lastRaidEnd = newLastRaidEnd;
 	}
 
-	void checkRaids();
-
 	LuaScriptInterface &getScriptInterface() {
 		return scriptInterface;
 	}
 
 private:
+	bool scheduleCheck();
+	void checkRaids();
+
 	LuaScriptInterface scriptInterface { "Raid Interface" };
 
 	std::list<std::shared_ptr<Raid>> raidList;
 	std::shared_ptr<Raid> running = nullptr;
 	uint64_t lastRaidEnd = 0;
+	uint64_t checkGeneration = 0;
 	uint32_t checkRaidsEvent = 0;
 	bool loaded = false;
 	bool started = false;
 };
 
-class Raid {
+class Raid : public std::enable_shared_from_this<Raid> {
 public:
 	Raid(std::string initName, uint32_t initInterval, uint32_t initMarginTime, bool initRepeat) :
 		name(std::move(initName)), interval(initInterval), margin(initMarginTime), repeat(initRepeat) { }
@@ -99,7 +105,7 @@ public:
 
 	bool loadFromXml(const std::string &filename);
 
-	void startRaid();
+	bool startRaid();
 
 	void executeRaidEvent(const std::shared_ptr<RaidEvent> &raidEvent);
 	void resetRaid();
@@ -121,13 +127,18 @@ public:
 	uint32_t getInterval() const {
 		return interval;
 	}
-	bool canBeRepeated() const {
-		return repeat;
+	bool canStartAutomatically() const {
+		return repeat || !startedAutomatically;
+	}
+	void markAutomaticStart() {
+		startedAutomatically = true;
 	}
 
 	void stopEvents();
 
 private:
+	bool scheduleEvent(const std::shared_ptr<RaidEvent> &raidEvent, uint32_t delay);
+
 	std::vector<std::shared_ptr<RaidEvent>> raidEvents;
 	std::string name;
 	uint32_t interval;
@@ -135,8 +146,10 @@ private:
 	uint64_t margin;
 	RaidState_t state = RAIDSTATE_IDLE;
 	uint32_t nextEventEvent = 0;
+	uint64_t eventGeneration = 0;
 	bool loaded = false;
 	bool repeat;
+	bool startedAutomatically = false;
 };
 
 class RaidEvent {

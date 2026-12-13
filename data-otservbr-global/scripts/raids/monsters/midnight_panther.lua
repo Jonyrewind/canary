@@ -17,12 +17,14 @@ local possiblePositions = {
 }
 
 raid
-	:addSpawnMonsters({
-		{
-			name = "Midnight Panther",
-			amount = 1,
-			position = possiblePositions[math.random(1, #possiblePositions)],
-		},
+	:addStage({
+		start = function()
+			raid:spawnMonsters({
+				name = "Midnight Panther",
+				amount = 1,
+				position = possiblePositions[math.random(1, #possiblePositions)],
+			})
+		end,
 	})
 	:autoAdvance("24h")
 
