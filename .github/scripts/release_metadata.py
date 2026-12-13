@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -12,7 +13,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TAG_RE = re.compile(r"^v(?P<version>\d+\.\d+\.\d+)$")
-MAP_URL_RE = re.compile(r"https://github\.com/opentibiabr/canary/releases/download/v\d+\.\d+\.\d+/otservbr\.otbm")
+MAP_URL_RE = re.compile(r"https://github\.com/[^/]+/[^/]+/releases/download/[^/\s\"\x27]+/otservbr\.otbm")
 
 MAP_URL_FILES = [
     "config.lua.dist",
@@ -63,7 +64,14 @@ def parse_tag(tag: str) -> str:
 
 
 def map_url_for_tag(tag: str) -> str:
-    return f"https://github.com/opentibiabr/canary/releases/download/{tag}/otservbr.otbm"
+    # Map revisions are independent of Canary executable releases.
+    revision = json.loads(read_text(".github/map-revision.json"))
+    url = revision["url"]
+    if not MAP_URL_RE.fullmatch(url):
+        raise ValueError(f"Invalid pinned map URL: {url}")
+    if not re.fullmatch(r"[0-9a-f]{64}", revision["sha256"]):
+        raise ValueError("Invalid pinned map SHA256")
+    return url
 
 
 def read_core_metadata() -> CoreMetadata:

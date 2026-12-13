@@ -15,7 +15,15 @@ CANARY_STATUS_PORT="${CANARY_STATUS_PORT:-7173}"
 CANARY_STATUS_TIMEOUT="${CANARY_STATUS_TIMEOUT:-5000}"
 CANARY_TEST_ACCOUNTS="${CANARY_TEST_ACCOUNTS:-false}"
 CANARY_DATA_PACK="${CANARY_DATA_PACK:-data-otservbr-global}"
-CANARY_MAP_URL="${CANARY_MAP_URL:-https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm}"
+CANARY_MAP_URL="${CANARY_MAP_URL:-https://github.com/Jonyrewind/canary/releases/download/map-2026.12.13/otservbr.otbm}"
+
+CANARY_MAP_SHA256="${CANARY_MAP_SHA256:-}"
+
+# Automatically verify the default map revision.
+# Custom map URLs may provide their own checksum.
+if [ "$CANARY_MAP_URL" = "https://github.com/Jonyrewind/canary/releases/download/map-2026.12.13/otservbr.otbm" ] && [ -z "$CANARY_MAP_SHA256" ]; then
+    CANARY_MAP_SHA256="216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7"
+fi
 
 validate_identifier() {
 	local name="$1"
@@ -139,6 +147,13 @@ if [ "$CANARY_DATA_PACK" = "data-otservbr-global" ] && [ ! -f data-otservbr-glob
 		"$CANARY_MAP_URL" -o "$tmp_map"; then
 		rm -f "$tmp_map"
 		exit 1
+	fi
+	if [ -n "$CANARY_MAP_SHA256" ]; then
+	    if ! printf "%s  %s\n" "$CANARY_MAP_SHA256" "$tmp_map" | sha256sum -c -; then
+	        echo "Map checksum verification failed" >&2
+	        rm -f "$tmp_map"
+	        exit 1
+	    fi
 	fi
 	mv "$tmp_map" data-otservbr-global/world/otservbr.otbm
 	echo "Done"

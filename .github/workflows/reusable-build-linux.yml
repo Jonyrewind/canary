@@ -213,13 +213,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          map_url="$(grep -E '^mapDownloadUrl[[:space:]]*=' config.lua.dist | sed -E 's/.*"([^"]+)".*/\1/')"
-          if [[ -z "${map_url}" ]]; then
-            echo "mapDownloadUrl not found in config.lua.dist" >&2
-            exit 1
-          fi
-          map_hash="$(printf '%s' "${map_url}" | sha256sum | cut -c1-16)"
+          map_url="$(python3 -c 'import json; print(json.load(open(".github/map-revision.json"))["url"])')"
+          map_hash="$(python3 -c 'import json; print(json.load(open(".github/map-revision.json"))["sha256"])')"
           echo "url=${map_url}" >> "$GITHUB_OUTPUT"
+          echo "sha256=${map_hash}" >> "$GITHUB_OUTPUT"
           echo "key=canary-global-map-${map_hash}" >> "$GITHUB_OUTPUT"
 
       - name: Restore global map cache
@@ -229,6 +226,24 @@ jobs:
         with:
           path: .cache/canary-maps/otservbr.otbm
           key: ${{ steps.global-map.outputs.key }}
+
+      - name: Verify pinned global map
+        if: matrix.buildtype == 'linux-release' && inputs.run_global_smoke
+        env:
+          MAP_URL: ${{ steps.global-map.outputs.url }}
+          MAP_SHA256: ${{ steps.global-map.outputs.sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          map=".cache/canary-maps/otservbr.otbm"
+          mkdir -p "$(dirname "$map")"
+          if [[ ! -f "$map" ]] || ! echo "$MAP_SHA256  $map" | sha256sum --check --status; then
+            rm -f "$map" "$map.tmp"
+            curl --fail --location --retry 3 "$MAP_URL" --output "$map.tmp"
+            echo "$MAP_SHA256  $map.tmp" | sha256sum --check
+            mv "$map.tmp" "$map"
+          fi
+          echo "$MAP_SHA256  $map" | sha256sum --check
 
       - name: Smoke test Global legacy, World and mixed startup
         if: matrix.buildtype == 'linux-release' && inputs.run_global_smoke

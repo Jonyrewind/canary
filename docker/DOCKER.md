@@ -237,7 +237,7 @@ the Docker service name.
 ```env
 CANARY_TEST_ACCOUNTS=true
 CANARY_DATA_PACK=data-otservbr-global
-CANARY_MAP_URL=https://github.com/opentibiabr/canary/releases/download/v3.6.1/otservbr.otbm
+CANARY_MAP_URL=https://github.com/Jonyrewind/canary/releases/download/map-2026.12.13/otservbr.otbm
 ```
 
 The Docker image intentionally does not embed the large `.otbm` map file. On the
@@ -280,7 +280,7 @@ MYAAC_ADMIN_ACCOUNT=myaacadmin
 MYAAC_ADMIN_EMAIL=admin@localhost.local
 MYAAC_ADMIN_PASSWORD=admin123
 MYAAC_ADMIN_PLAYER=ADM1
-MYAAC_CLIENT_VERSION=1513
+MYAAC_CLIENT_VERSION=1525
 MYAAC_TIMEZONE=America/Fortaleza
 ```
 
@@ -396,3 +396,13 @@ If the server waits for the database, check:
 docker compose logs db
 docker compose ps
 ```
+
+### Map integrity verification
+
+The default OTServBR map download is automatically verified against
+the pinned SHA256 checksum.
+
+When overriding `CANARY_MAP_URL`, optionally set `CANARY_MAP_SHA256`
+to the expected SHA256 checksum of the custom map.
+
+Existing map files are not replaced or modified by this download check.

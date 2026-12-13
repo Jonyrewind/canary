@@ -360,28 +360,19 @@ jobs:
           download_artifact_zip "canary-macos-release" "canary-macos-release.zip"
           download_artifact_zip "canary-docker" "canary-docker.zip"
 
-      - name: Copy map from latest published release
+      - name: Download pinned world map
         id: map
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p dist
 
-          source_tag="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq .tag_name)"
-          if [[ "${source_tag}" == "${RELEASE_TAG}" && -n "${PREVIOUS_TAG}" ]]; then
-            source_tag="${PREVIOUS_TAG}"
-          fi
-          if [[ -z "${source_tag}" ]]; then
-            echo "Could not determine a source release for otservbr.otbm." >&2
-            exit 1
-          fi
+          map_url="$(python3 -c 'import json; print(json.load(open(".github/map-revision.json"))["url"])')"
+          map_hash="$(python3 -c 'import json; print(json.load(open(".github/map-revision.json"))["sha256"])')"
+          source_tag="$(python3 -c 'import json; print(json.load(open(".github/map-revision.json"))["tag"])')"
 
-          gh release download "${source_tag}" \
-            --repo "${GITHUB_REPOSITORY}" \
-            --pattern "otservbr.otbm" \
-            --dir dist
-
-          test -s dist/otservbr.otbm
+          curl --fail --location --retry 3 "$map_url" --output dist/otservbr.otbm
+          echo "$map_hash  dist/otservbr.otbm" | sha256sum --check
           echo "source_tag=${source_tag}" >> "$GITHUB_OUTPUT"
 
       - name: Create or update draft release
