@@ -1,4 +1,5 @@
 local upperFlame = Position(34036, 31728, 10)
+local upperGlobe = Position(34038, 31726, 10)
 local mitmahHallLanding = Position(33998, 31724, 9)
 local mitmahHallExit = Position(34000, 31732, 9)
 local flameRoomLanding = Position(34035, 31726, 10)
@@ -11,7 +12,8 @@ SimpleTeleport(upperFlame, mitmahHallLanding, function(_, _, position)
 	local tile = Tile(position)
 	return tile and tile:getItemById(1959) ~= nil
 end)
-SimpleTeleport(mitmahHallExit, flameRoomLanding)
+SimpleTeleport(mitmahHallExit, flameRoomLanding, nil, false, 33017)
+SimpleTeleport(upperGlobe, flameRoomLanding, nil, false, 33017)
 
 local entry = MoveEvent()
 function entry.onStepIn(creature, _, position, fromPosition)

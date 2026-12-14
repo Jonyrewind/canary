@@ -133,12 +133,12 @@ return function(api)
 		preferenceSlots = 5,
 		bounty = {
 			slotCount = 3,
-			maxDailyRerolls = 10,
-			rerollCooldownSeconds = 24 * 60 * 60,
-			goldTaskChance = 5,
-			silverTaskChance = 10,
-			preferredRaceChance = 15,
-			unwantedRaceSkipChance = 15,
+			maxDailyRerolls = 20,
+			rerollCooldownSeconds = 12 * 60 * 60,
+			goldTaskChance = 15,
+			silverTaskChance = 20,
+			preferredRaceChance = 35,
+			unwantedRaceSkipChance = 25,
 			preferenceClearCost = 10,
 			preferenceUnlockBaseCost = 300,
 		},
@@ -152,8 +152,8 @@ return function(api)
 		},
 		talisman = {
 			itemId = 51978,
-			damageActivationChance = 15,
-			lifeLeechActivationChance = 10,
+			damageActivationChance = 25,
+			lifeLeechActivationChance = 20,
 		},
 		weekly = {
 			baseAnyCreatureKills = 1000,
@@ -161,9 +161,9 @@ return function(api)
 			expandedKillSlots = 8,
 			itemSlots = 6,
 			expandedItemSlots = 9,
-			killCompletionPoints = 25,
-			itemCompletionPoints = 75,
-			completionSeals = 1,
+			killCompletionPoints = 50,
+			itemCompletionPoints = 150,
+			completionSeals = 5,
 		},
 		weeklyItems = {
 			-- Existing delivery items
@@ -459,7 +459,7 @@ return function(api)
 			{ id = 51477, min = 25, max = 50 }, -- Orcish Toothbrush
 			{ id = 22729, min = 50, max = 100 }, -- Pair of Hellflayer Horns
 			{ id = 51420, min = 25, max = 50 }, -- Paper Boat
-			{ id = 51419, min = 50, max = 100 }, -- Paper Plane
+			--{ id = 51419, min = 50, max = 100 }, -- Paper Plane
 			{ id = 5889, min = 10, max = 20 }, -- Piece of Draconian Steel
 			{ id = 51474, min = 29, max = 42 }, -- Piece of Frozen Night
 			{ id = 5888, min = 10, max = 20 }, -- Piece of Hell Steel
@@ -818,8 +818,8 @@ return function(api)
 			maximumStars = 2,
 			minimumKills = 50,
 			maximumKills = 100,
-			points = 3,
-			experienceFactor = 15,
+			points = 3 * 2,
+			experienceFactor = 15 * 2,
 			weeklyKillMinimum = 10,
 			weeklyKillMaximum = 30,
 			weeklyItemMinimum = 5,
@@ -832,8 +832,8 @@ return function(api)
 			maximumStars = 3,
 			minimumKills = 100,
 			maximumKills = 200,
-			points = 7,
-			experienceFactor = 97.5,
+			points = 7 * 2,
+			experienceFactor = 97.5 * 2,
 			weeklyKillMinimum = 30,
 			weeklyKillMaximum = 60,
 			weeklyItemMinimum = 15,
@@ -846,8 +846,8 @@ return function(api)
 			maximumStars = 4,
 			minimumKills = 200,
 			maximumKills = 400,
-			points = 16,
-			experienceFactor = 510,
+			points = 16 * 2,
+			experienceFactor = 510 * 2,
 			weeklyKillMinimum = 50,
 			weeklyKillMaximum = 80,
 			weeklyItemMinimum = 30,
@@ -860,8 +860,8 @@ return function(api)
 			maximumStars = 5,
 			minimumKills = 300,
 			maximumKills = 600,
-			points = 27,
-			experienceFactor = 1875,
+			points = 27 * 2,
+			experienceFactor = 1875 * 2,
 			weeklyKillMinimum = 80,
 			weeklyKillMaximum = 200,
 			weeklyItemMinimum = 50,
