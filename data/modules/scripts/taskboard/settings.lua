@@ -141,6 +141,12 @@ return function(api)
 			unwantedRaceSkipChance = 25,
 			preferenceClearCost = 10,
 			preferenceUnlockBaseCost = 300,
+			-- These multipliers apply to both base XP and Bounty Points.
+			taskMultipliers = {
+				[api.taskKind.normal] = 1,
+				[api.taskKind.silver] = 2,
+				[api.taskKind.gold] = 4,
+			},
 		},
 		upgrades = {
 			maxLevel = 355,
@@ -161,9 +167,79 @@ return function(api)
 			expandedKillSlots = 8,
 			itemSlots = 6,
 			expandedItemSlots = 9,
-			killCompletionPoints = 50,
-			itemCompletionPoints = 150,
-			completionSeals = 5,
+		},
+		rewards = {
+			mode = "custom", -- "retail" or "custom" for new Bounties and weekly cycles
+			retail = {
+				bounty = {
+					completionRerolls = 1,
+					completionSeals = 0,
+					levelBonusPerLevel = 0,
+					-- Each tier's XP factor is a minimum per required kill.
+					monsterExperiencePercent = 15,
+					difficulties = {
+						[api.difficulty.beginner] = { points = 3, experienceFactor = 15 },
+						[api.difficulty.adept] = { points = 7, experienceFactor = 97.5 },
+						[api.difficulty.expert] = { points = 16, experienceFactor = 510 },
+						[api.difficulty.master] = { points = 27, experienceFactor = 1875 },
+					},
+				},
+				weekly = {
+					killCompletionPoints = {
+						[api.difficulty.beginner] = 25,
+						[api.difficulty.adept] = 50,
+						[api.difficulty.expert] = 100,
+						[api.difficulty.master] = 110,
+					},
+					itemCompletionPoints = 75,
+					completionSeals = 1,
+					experience = {
+						lowLevelMax = 82,
+						lowLevelPercent = 50,
+						midLevelXpPerLevel = 1994.008,
+						highLevelMin = 1000,
+						highLevelPercent = 4,
+						killCaps = {
+							[api.difficulty.beginner] = 200000,
+							[api.difficulty.adept] = 800000,
+							[api.difficulty.expert] = 3000000,
+							[api.difficulty.master] = 0,
+						},
+					},
+				},
+			},
+			custom = {
+				bounty = {
+					completionRerolls = 2,
+					completionSeals = 3,
+					-- Fraction of the base reward added per player level above 1.
+					levelBonusPerLevel = 0.001,
+					monsterExperiencePercent = 0,
+					difficulties = {
+						[api.difficulty.beginner] = { points = 3 * 2, experienceFactor = 15 * 2 },
+						[api.difficulty.adept] = { points = 7 * 3, experienceFactor = 97.5 * 3 },
+						[api.difficulty.expert] = { points = 16 * 4, experienceFactor = 510 * 4 },
+						[api.difficulty.master] = { points = 27 * 5, experienceFactor = 1875 * 2 },
+					},
+				},
+				weekly = {
+					killCompletionPoints = {
+						[api.difficulty.beginner] = 50,
+						[api.difficulty.adept] = 50,
+						[api.difficulty.expert] = 50,
+						[api.difficulty.master] = 50,
+					},
+					itemCompletionPoints = 150,
+					completionSeals = 5,
+					experience = {
+						lowLevelMax = 82,
+						lowLevelPercent = 50,
+						midLevelXpPerLevel = 1994.008,
+						highLevelMin = 1000,
+						highLevelPercent = 8,
+					},
+				},
+			},
 		},
 		weeklyItems = {
 			-- Existing delivery items
@@ -818,13 +894,10 @@ return function(api)
 			maximumStars = 2,
 			minimumKills = 50,
 			maximumKills = 100,
-			points = 3 * 2,
-			experienceFactor = 15 * 2,
 			weeklyKillMinimum = 10,
 			weeklyKillMaximum = 30,
 			weeklyItemMinimum = 5,
 			weeklyItemMaximum = 15,
-			weeklyKillCap = 200000,
 		},
 		[api.difficulty.adept] = {
 			minimumLevel = 30,
@@ -832,13 +905,10 @@ return function(api)
 			maximumStars = 3,
 			minimumKills = 100,
 			maximumKills = 200,
-			points = 7 * 2,
-			experienceFactor = 97.5 * 2,
 			weeklyKillMinimum = 30,
 			weeklyKillMaximum = 60,
 			weeklyItemMinimum = 15,
 			weeklyItemMaximum = 30,
-			weeklyKillCap = 800000,
 		},
 		[api.difficulty.expert] = {
 			minimumLevel = 150,
@@ -846,13 +916,10 @@ return function(api)
 			maximumStars = 4,
 			minimumKills = 200,
 			maximumKills = 400,
-			points = 16 * 2,
-			experienceFactor = 510 * 2,
 			weeklyKillMinimum = 50,
 			weeklyKillMaximum = 80,
 			weeklyItemMinimum = 30,
 			weeklyItemMaximum = 50,
-			weeklyKillCap = 3000000,
 		},
 		[api.difficulty.master] = {
 			minimumLevel = 400,
@@ -860,13 +927,10 @@ return function(api)
 			maximumStars = 5,
 			minimumKills = 300,
 			maximumKills = 600,
-			points = 27 * 2,
-			experienceFactor = 1875 * 2,
 			weeklyKillMinimum = 80,
 			weeklyKillMaximum = 200,
 			weeklyItemMinimum = 50,
 			weeklyItemMaximum = 100,
-			weeklyKillCap = 0,
 		},
 	}
 
@@ -920,6 +984,23 @@ return function(api)
 			return fallback or api.difficulty.beginner
 		end
 		return clamp(value, api.difficulty.beginner, api.difficulty.master)
+	end
+
+	function api.getRewardMode(mode)
+		return (mode or api.config.rewards.mode) == "retail" and "retail" or "custom"
+	end
+
+	function api.getRewardProfile(mode)
+		return api.config.rewards[api.getRewardMode(mode)]
+	end
+
+	function api.updateWeeklyRewardTotals(weekly)
+		local profile = api.getRewardProfile(weekly.rewardMode).weekly
+		local difficulty = api.normalizeDifficulty(weekly.difficulty, api.difficulty.beginner)
+		local kills = weekly.killsCompleted or 0
+		local deliveries = weekly.itemsCompleted or 0
+		weekly.points = api.clampU32(kills * profile.killCompletionPoints[difficulty] + deliveries * profile.itemCompletionPoints)
+		weekly.soulseals = api.clampU32((kills + deliveries) * profile.completionSeals)
 	end
 
 	function api.getUpgradeCost(level)

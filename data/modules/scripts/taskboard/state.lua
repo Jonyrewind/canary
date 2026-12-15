@@ -50,6 +50,7 @@ return function(api)
 	local function newWeekly(difficulty)
 		return {
 			difficulty = difficulty,
+			rewardMode = api.getRewardMode(),
 			selectionPending = true,
 			anyCreature = {
 				required = 0,
@@ -98,6 +99,7 @@ return function(api)
 			},
 			bounty = {
 				difficulty = difficulty,
+				rewardMode = api.getRewardMode(),
 				dailyRerolls = 0,
 				lastRerollClaim = 0,
 				tasks = {},
@@ -295,8 +297,7 @@ return function(api)
 
 		weekly.killsCompleted = killsCompleted
 		weekly.itemsCompleted = itemsCompleted
-		weekly.points = api.clampU32((killsCompleted * api.config.weekly.killCompletionPoints) + (itemsCompleted * api.config.weekly.itemCompletionPoints))
-		weekly.soulseals = api.clampU32((killsCompleted + itemsCompleted) * api.config.weekly.completionSeals)
+		api.updateWeeklyRewardTotals(weekly)
 	end
 
 	local function loadState(player)
@@ -326,6 +327,7 @@ return function(api)
 
 		local bounty = root:scoped("bounty")
 		state.bounty.difficulty = api.normalizeDifficulty(read(bounty, "difficulty", state.bounty.difficulty), state.bounty.difficulty)
+		state.bounty.rewardMode = api.getRewardMode(read(bounty, "reward-mode", "custom"))
 		state.bounty.dailyRerolls = integer(read(bounty, "daily-rerolls", 0), 0, api.config.bounty.maxDailyRerolls)
 		state.bounty.lastRerollClaim = integer(read(bounty, "last-reroll-claim", 0), 0)
 		local taskCount = integer(read(bounty, "task-count", 0), 0, api.config.bounty.slotCount)
@@ -352,6 +354,9 @@ return function(api)
 		local weekly = root:scoped("weekly")
 		state.weekly.difficulty = api.normalizeDifficulty(read(weekly, "difficulty", state.weekly.difficulty), state.weekly.difficulty)
 		state.weekly.selectionPending = boolean(read(weekly, "selection-pending", true))
+		if not state.weekly.selectionPending then
+			state.weekly.rewardMode = api.getRewardMode(read(weekly, "reward-mode", "custom"))
+		end
 		state.weekly.killsCompleted = integer(read(weekly, "kills-completed", 0), 0, 0xFF)
 		state.weekly.itemsCompleted = integer(read(weekly, "items-completed", 0), 0, 0xFF)
 		state.weekly.points = integer(read(weekly, "points", 0), 0, 0xFFFFFFFF)
@@ -452,6 +457,7 @@ return function(api)
 
 		local bounty = root:scoped("bounty")
 		bounty:set("difficulty", api.clampByte(state.bounty.difficulty))
+		bounty:set("reward-mode", api.getRewardMode(state.bounty.rewardMode))
 		bounty:set("daily-rerolls", api.clampByte(state.bounty.dailyRerolls))
 		bounty:set("last-reroll-claim", integer(state.bounty.lastRerollClaim, 0))
 		bounty:set("task-count", math.min(#state.bounty.tasks, api.config.bounty.slotCount))
@@ -468,6 +474,7 @@ return function(api)
 
 		local weekly = root:scoped("weekly")
 		weekly:set("difficulty", api.clampByte(state.weekly.difficulty))
+		weekly:set("reward-mode", api.getRewardMode(state.weekly.rewardMode))
 		weekly:set("selection-pending", state.weekly.selectionPending == true)
 		weekly:set("kills-completed", api.clampByte(state.weekly.killsCompleted))
 		weekly:set("items-completed", api.clampByte(state.weekly.itemsCompleted))

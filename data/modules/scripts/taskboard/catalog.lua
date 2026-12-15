@@ -40,6 +40,7 @@ return function(api)
 					raceId = raceId,
 					name = name,
 					stars = api.clampByte(safeCall(monsterType, "BestiaryStars") or 0),
+					experience = api.toFiniteNumber(safeCall(monsterType, "experience"), 0),
 					monsterType = monsterType,
 				}
 				catalog.byRaceId[raceId] = entry

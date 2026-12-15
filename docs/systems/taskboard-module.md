@@ -48,7 +48,7 @@ Active Bounty and specific Weekly races are mirrored into viewer-owned creature 
 
 The weekly Soulseals tail is version-gated. It is emitted for numeric client versions 15.21 and newer, for the known `15.20.f23bc3` build prefix, and omitted for unknown 15.20 builds. No hash arithmetic or guessed build ordering is used. `Player:getClient()` exposes both the numeric protocol version and the exact login build string, allowing the module to distinguish the confirmed 15.20 build without broadening support to unknown builds.
 
-The final byte of a bounty task record is the task marker. Generation checks the configured Gold chance first and the Silver chance second; the defaults are 5% Gold and 10% Silver. Normal, Silver, and Gold tasks multiply experience and bounty-point rewards by 1, 2, and 4 respectively, while preserving the same byte width and record position.
+The final byte of a bounty task record is the task marker. Generation checks the configured Gold chance first and the Silver chance second. The `bounty.taskMultipliers` setting applies to both base XP and Bounty Points. Its default multipliers are 1 for Normal, 2 for Silver, and 4 for Gold.
 
 ## Runtime behavior
 
@@ -79,6 +79,18 @@ The bounty talisman is available from the regular jewellery NPC shops for 5,000 
 In `data-otservbr-global`, using the idle Hrodmir obelisk on your own character from a staging tile opens the Soulpit window. The datapack supplies the eligible Common and Uncommon creatures with registered Soul Cores. The optional `raceIds` setting narrows that list. The Task Board deduplicates and sorts the selection by race ID, limits it to supported clients, and grants a short-lived, single-use authorization bound to the current login session.
 
 The adapter checks staging position and arena availability again when the client selects a creature. The six Bestiary difficulties cost 10–60 Soulseals. Admission uses the same arena as Soul Core fights and moves only the payer. The module commits just the Soulseal balance through the scoped KV store. If the debit fails, the module aborts the encounter and the previous balance stays available. A missing adapter or empty eligible list prevents admission and charging.
+
+## Reward profiles
+
+Set `rewards.mode` to `retail` or `custom`. Each profile has its own Bounty and weekly reward settings. New Bounty rolls and new weekly difficulty selections use the configured profile. Saved assignments use their recorded profile through claim or rollover. Assignments from before profiles were introduced load as `custom`. [Task Board settings](../../data/modules/scripts/taskboard/settings.lua)
+
+Retail Bounties award 3, 7, 16, or 27 base points by difficulty. XP per required kill is the greater of the difficulty's `experienceFactor` and 15% of the creature's base XP. A claim gives one reroll credit. [Retail Bounty values](https://stonegypedia.com/task-board?view=guide)
+
+Custom Bounties use their configured points and `experienceFactor` per required kill. The preview and claim add `levelBonusPerLevel` of the saved base XP per level above 1. The profile also sets the reroll credits and Soulseals per claim. `bounty.maxDailyRerolls` controls how many credits a player can store.
+
+Retail weekly XP gives 50% of a level through level 82, roughly 1,994 XP per level from 83 through 999, and 4% of a level from level 1,000. Retail kill tasks cap XP at 200,000 for Beginner, 800,000 for Adept, and 3,000,000 for Expert. Master kills and deliveries use the full curve. Each completed task earns one Soulseal. The base Hunting Task Point awards are 25, 50, 100, or 110 per kill task by difficulty and 75 per delivery. [Retail weekly rewards](https://tibia.gg/en/articles/task-board#rewards)
+
+The default `custom` profile pays 8% of a level from level 1,000 and uses the full XP formula at every difficulty. Weekly kill and delivery XP in both profiles uses the player's current level when each task completes.
 
 ## State outline
 

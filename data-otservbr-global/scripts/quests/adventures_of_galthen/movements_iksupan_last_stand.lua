@@ -13,7 +13,7 @@ SimpleTeleport(upperFlame, mitmahHallLanding, function(_, _, position)
 	return tile and tile:getItemById(1959) ~= nil
 end)
 SimpleTeleport(mitmahHallExit, flameRoomLanding, nil, false, 33017)
-SimpleTeleport(upperGlobe, flameRoomLanding, nil, false, 33017)
+SimpleTeleport(upperGlobe, mitmahHallLanding, nil, false, 33017)
 
 local entry = MoveEvent()
 function entry.onStepIn(creature, _, position, fromPosition)

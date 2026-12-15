@@ -116,7 +116,7 @@ MESSAGE_EVENT_ADVANCE = 18
 PLAYERSEX_FEMALE = 1
 CONST_SLOT_AMMO = 10
 
-local function monster(name, raceId, stars)
+local function monster(name, raceId, stars, experience)
 	return {
 		name = function()
 			return name
@@ -126,6 +126,9 @@ local function monster(name, raceId, stars)
 		end,
 		BestiaryStars = function()
 			return stars
+		end,
+		experience = function()
+			return experience or 0
 		end,
 		isRewardBoss = function()
 			return false
@@ -1472,15 +1475,19 @@ test("gold bounty marker multiplies bounty points", function()
 
 	local task = state.bounty.tasks[1]
 	assert_equal(api.taskKind.gold, task.marker)
-	assert_equal(12, task.bountyPoints)
+	local basePoints = api.getRewardProfile(state.bounty.rewardMode).bounty.difficulties[api.difficulty.beginner].points
+	assert_equal(api.clampByte(basePoints * api.config.bounty.taskMultipliers[api.taskKind.gold]), task.bountyPoints)
 end)
 
 test("bounty marker chances reserve ten percent for silver", function()
 	local originalGetPool = api.catalog.getPool
 	local originalRandom = math.random
+	local bounty = api.config.bounty
+	local originalGold, originalSilver = bounty.goldTaskChance, bounty.silverTaskChance
 	local rolls = { 1, 16, 50 }
 	local state = api.state.load(player)
 	state.bounty.difficulty = api.difficulty.beginner
+	bounty.goldTaskChance, bounty.silverTaskChance = 5, 10
 	api.catalog.getPool = function()
 		return { { raceId = 100 } }
 	end
@@ -1491,6 +1498,7 @@ test("bounty marker chances reserve ten percent for silver", function()
 	local generated, generationError = pcall(api.rules.generateBounty, player, state)
 	api.catalog.getPool = originalGetPool
 	math.random = originalRandom
+	bounty.goldTaskChance, bounty.silverTaskChance = originalGold, originalSilver
 	assert_true(generated, generationError)
 	assert_equal(api.taskKind.normal, state.bounty.tasks[1].marker)
 end)
@@ -1498,9 +1506,16 @@ end)
 test("bounty experience rounds before the task marker multiplier", function()
 	local originalGetPool = api.catalog.getPool
 	local originalRandom = math.random
+	local bounty = api.config.bounty
+	local originalGold, originalSilver = bounty.goldTaskChance, bounty.silverTaskChance
+	local difficulty = api.difficulty.adept
+	local rewards = api.getRewardProfile().bounty.difficulties[difficulty]
+	local originalBaseXp = rewards.experienceFactor
 	local rolls = { 1, 10, 101 }
 	local state = api.state.load(player)
-	state.bounty.difficulty = api.difficulty.adept
+	state.bounty.difficulty = difficulty
+	bounty.goldTaskChance, bounty.silverTaskChance = 5, 10
+	rewards.experienceFactor = 97.5
 	api.catalog.getPool = function()
 		return { { raceId = 100 } }
 	end
@@ -1511,11 +1526,119 @@ test("bounty experience rounds before the task marker multiplier", function()
 	local generated, generationError = pcall(api.rules.generateBounty, player, state)
 	api.catalog.getPool = originalGetPool
 	math.random = originalRandom
+	bounty.goldTaskChance, bounty.silverTaskChance = originalGold, originalSilver
+	rewards.experienceFactor = originalBaseXp
 	assert_true(generated, generationError)
 
 	local task = state.bounty.tasks[1]
 	assert_equal(api.taskKind.silver, task.marker)
 	assert_equal(19694, task.experience)
+end)
+
+test("claiming a legacy bounty uses the custom preview and rerolls after switching to retail", function()
+	local bounty = api.config.bounty
+	local rewards = api.config.rewards
+	local custom = rewards.custom.bounty
+	local bountyStorage = {
+		["root/task-board/bounty/daily-rerolls"] = bounty.maxDailyRerolls - 3,
+		["root/task-board/bounty/task-count"] = 1,
+		["root/task-board/bounty/task-0/race-id"] = 100,
+		["root/task-board/bounty/task-0/required"] = 5,
+		["root/task-board/bounty/task-0/current"] = 5,
+		["root/task-board/bounty/task-0/state"] = api.taskState.completed,
+		["root/task-board/bounty/task-0/experience"] = 1000,
+	}
+	local bountyPlayer = setmetatable({
+		level = 101,
+		experience = 0,
+		raceIconOverlays = {},
+		getLevel = function(self)
+			return self.level
+		end,
+		kv = function()
+			return makeScope(bountyStorage, "root")
+		end,
+	}, { __index = player })
+	local originalRerolls, originalLevelBonus = custom.completionRerolls, custom.levelBonusPerLevel
+	local originalMode = rewards.mode
+	custom.completionRerolls, custom.levelBonusPerLevel = 4, 0.001
+	rewards.mode = "retail"
+	local succeeded, failure = pcall(function()
+		sentMessages = {}
+		api.actions.handle(bountyPlayer, makeReader({ api.action.openBounty }))
+		assert_equal("u32", sentMessages[1].events[7].operation)
+		assert_equal(1100, sentMessages[1].events[7].value)
+		assert_equal(1000, bountyStorage["root/task-board/bounty/task-0/experience"])
+
+		bountyPlayer.level = 1001
+		sentMessages = {}
+		api.actions.handle(bountyPlayer, makeReader({ api.action.openBounty }))
+		assert_equal(2000, sentMessages[1].events[7].value)
+
+		api.actions.handle(bountyPlayer, makeReader({ api.action.claimBounty }))
+		assert_equal(2000, bountyPlayer.experience)
+		assert_equal(bounty.maxDailyRerolls, bountyStorage["root/task-board/bounty/daily-rerolls"])
+		assert_equal("retail", bountyStorage["root/task-board/bounty/reward-mode"])
+		api.actions.handle(bountyPlayer, makeReader({ api.action.claimBounty }))
+		assert_equal(2000, bountyPlayer.experience)
+	end)
+	custom.completionRerolls, custom.levelBonusPerLevel = originalRerolls, originalLevelBonus
+	rewards.mode = originalMode
+	assert_true(succeeded, failure)
+end)
+
+test("master bounties roll and claim rewards under their assigned profile", function()
+	local rewards = api.config.rewards
+	local originalMode, originalMonsterTypes, originalRandom = rewards.mode, Game.getMonsterTypes, math.random
+	local bountyStorage = {}
+	local bountyPlayer = setmetatable({
+		experience = 0,
+		getLevel = function()
+			return 1648
+		end,
+		kv = function()
+			return makeScope(bountyStorage, "root")
+		end,
+	}, { __index = player })
+	local creatureExperience = 10000
+	Game.getMonsterTypes = function()
+		return { alpha = monster("Alpha", 100, 4, creatureExperience) }
+	end
+	math.random = function(minimum, maximum)
+		return maximum == 100 and 100 or minimum
+	end
+	local succeeded, failure = pcall(function()
+		rewards.mode = "retail"
+		api.catalog.rebuild()
+		local state = api.state.load(bountyPlayer)
+		state.bounty.difficulty = api.difficulty.master
+		api.rules.generateBounty(bountyPlayer, state)
+		assert_equal(562500, state.bounty.tasks[1].experience)
+		assert_equal(27, state.bounty.tasks[1].bountyPoints)
+
+		creatureExperience = 20000
+		api.catalog.rebuild()
+		api.rules.generateBounty(bountyPlayer, state)
+		local task = state.bounty.tasks[1]
+		assert_equal(900000, task.experience)
+		task.state, task.current = api.taskState.completed, task.required
+		assert_true(api.state.save(bountyPlayer, state))
+
+		rewards.mode = "custom"
+		state = api.state.load(bountyPlayer)
+		assert_equal("retail", state.bounty.rewardMode)
+		assert_true(api.rules.claimBounty(bountyPlayer, state))
+		assert_equal(900000, bountyPlayer.experience)
+		assert_equal(27, state.general.bountyPoints)
+		assert_equal(1, state.bounty.dailyRerolls)
+		assert_equal(0, state.general.soulseals)
+		assert_equal("custom", state.bounty.rewardMode)
+		assert_equal(1125000, state.bounty.tasks[1].experience)
+		assert_equal(135, state.bounty.tasks[1].bountyPoints)
+	end)
+	rewards.mode, Game.getMonsterTypes, math.random = originalMode, originalMonsterTypes, originalRandom
+	api.catalog.rebuild()
+	assert_true(succeeded, failure)
 end)
 
 test("preferred races receive their configured bounty priority", function()
@@ -1759,6 +1882,82 @@ test("weekly catalog ignores missing items and equipped ammunition", function()
 	api.config.weeklyItems = originalItems
 	rawset(_G, "ItemType", originalItemType)
 	rawset(_G, "WEAPON_AMMO", originalWeaponAmmo)
+	assert_true(succeeded, failure)
+end)
+
+test("weekly XP switches between retail caps and custom level scaling", function()
+	local rewards = api.config.rewards
+	local originalMode = rewards.mode
+	local calculate = api.rules.calculateWeeklyExperience
+	local difficulty = api.difficulty
+	local succeeded, failure = pcall(function()
+		rewards.mode = "retail"
+		assert_equal(162050, calculate(82, difficulty.master, true))
+		assert_equal(165503, calculate(83, difficulty.master, true))
+		assert_equal(1992014, calculate(999, difficulty.master, true))
+		assert_equal(1994008, calculate(1000, difficulty.master, true))
+		assert_equal(200000, calculate(1648, difficulty.beginner, false))
+		assert_equal(800000, calculate(1648, difficulty.adept, false))
+		assert_equal(3000000, calculate(1648, difficulty.expert, false))
+		assert_equal(5421928, calculate(1648, difficulty.master, false))
+		assert_equal(5421928, calculate(1648, difficulty.beginner, true))
+
+		rewards.mode = "custom"
+		local customXp = math.floor(135548200 * rewards.custom.weekly.experience.highLevelPercent / 100)
+		for _, tier in pairs(difficulty) do
+			assert_equal(customXp, calculate(1648, tier, false))
+			assert_equal(customXp, calculate(1648, tier, true))
+			assert_true(calculate(1700, tier, false) > customXp)
+		end
+	end)
+	rewards.mode = originalMode
+	assert_true(succeeded, failure)
+end)
+
+test("an assigned weekly cycle pays its profile before the next cycle adopts the selected mode", function()
+	local rewards = api.config.rewards
+	local originalMode = rewards.mode
+	local weeklyStorage = {}
+	local weeklyPlayer = setmetatable({
+		experience = 0,
+		taskPoints = 0,
+		items = { [3031] = 1 },
+		stashItems = {},
+		getLevel = function()
+			return 1648
+		end,
+		kv = function()
+			return makeScope(weeklyStorage, "root")
+		end,
+	}, { __index = player })
+	local succeeded, failure = pcall(function()
+		rewards.mode = "retail"
+		local state = api.state.ensure(weeklyPlayer)
+		assert_true(api.rules.chooseWeeklyDifficulty(weeklyPlayer, state, api.difficulty.master))
+		state.weekly.anyCreature.required = 1
+		state.weekly.kills = { { raceId = 100, required = 1, current = 0, completed = false } }
+		state.weekly.items = { { itemId = 3031, required = 1, current = 0, completed = false } }
+		assert_true(api.state.save(weeklyPlayer, state))
+
+		rewards.mode = "custom"
+		state = api.state.load(weeklyPlayer)
+		assert_equal("retail", state.weekly.rewardMode)
+		assert_true(api.rules.updateWeeklyOnKill(weeklyPlayer, state, 100))
+		assert_true(api.rules.deliverWeeklyItem(weeklyPlayer, state, 0))
+		assert_equal(3 * 5421928, weeklyPlayer.experience)
+		assert_equal(295, state.weekly.points)
+		assert_equal(3, state.weekly.soulseals)
+		state.meta.nextWeeklyReset = os.time() - 1
+		assert_true(api.state.save(weeklyPlayer, state))
+
+		state = api.state.ensure(weeklyPlayer)
+		assert_equal(295, weeklyPlayer.taskPoints)
+		assert_equal(3, state.general.soulseals)
+		assert_true(api.rules.chooseWeeklyDifficulty(weeklyPlayer, state, api.difficulty.master))
+		assert_equal("custom", state.weekly.rewardMode)
+		assert_equal(10843856, state.weekly.killExperience)
+	end)
+	rewards.mode = originalMode
 	assert_true(succeeded, failure)
 end)
 
@@ -2956,8 +3155,9 @@ test("weekly state derives rewards from normalized assignments", function()
 	assert_equal(5, state.weekly.items[1].current)
 	assert_equal(2, state.weekly.killsCompleted)
 	assert_equal(1, state.weekly.itemsCompleted)
-	assert_equal(125, state.weekly.points)
-	assert_equal(3, state.weekly.soulseals)
+	local profile = api.config.rewards.custom.weekly
+	assert_equal(2 * profile.killCompletionPoints[api.difficulty.beginner] + profile.itemCompletionPoints, state.weekly.points)
+	assert_equal(3 * profile.completionSeals, state.weekly.soulseals)
 end)
 
 test("weekly wire uses the exact soulseals tail version gate", function()

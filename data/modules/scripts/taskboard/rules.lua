@@ -26,16 +26,6 @@ return function(api)
 		return 1
 	end
 
-	local function taskMultiplier(kind)
-		if kind == api.taskKind.gold then
-			return 4
-		end
-		if kind == api.taskKind.silver then
-			return 2
-		end
-		return 1
-	end
-
 	local function talismanPercent(level)
 		level = math.max(0, api.toFiniteNumber(level, 0))
 		if level <= 0 then
@@ -283,22 +273,21 @@ return function(api)
 		return (50 * level * level) - (150 * level) + 200
 	end
 
-	function rules.calculateWeeklyExperience(level, difficulty, itemTask)
+	function rules.calculateWeeklyExperience(level, difficulty, itemTask, rewardMode)
 		level = math.max(1, math.floor(api.toFiniteNumber(level, 1)))
+		local profile = api.getRewardProfile(rewardMode).weekly.experience
 		local experience
-		if level < 84 then
-			experience = math.floor(experienceToNextLevel(level) / 2)
-		elseif level <= 100 then
-			experience = math.min(math.floor((1994.008 * level) + 0.5), math.floor(experienceToNextLevel(level) / 2))
-		elseif level < 1000 then
-			experience = math.floor((1994.008 * level) + 0.5)
+		if level <= profile.lowLevelMax then
+			experience = experienceToNextLevel(level) * profile.lowLevelPercent / 100
+		elseif level < profile.highLevelMin then
+			experience = math.floor(profile.midLevelXpPerLevel * level + 0.5)
 		else
-			experience = math.floor(experienceToNextLevel(level) / 25)
+			experience = experienceToNextLevel(level) * profile.highLevelPercent / 100
 		end
 
-		local settings = difficultySettings(difficulty)
-		if not itemTask and settings.weeklyKillCap > 0 then
-			experience = math.min(experience, settings.weeklyKillCap)
+		local killCap = not itemTask and profile.killCaps and profile.killCaps[api.normalizeDifficulty(difficulty, api.difficulty.beginner)]
+		if killCap and killCap > 0 then
+			experience = math.min(experience, killCap)
 		end
 		return api.clampU32(experience)
 	end
@@ -306,8 +295,8 @@ return function(api)
 	local function refreshWeeklyExperience(player, state)
 		local level = playerLevel(player)
 		local difficulty = api.normalizeDifficulty(state.weekly.difficulty, api.getDifficultyForLevel(level))
-		local killExperience = rules.calculateWeeklyExperience(level, difficulty, false)
-		local itemExperience = rules.calculateWeeklyExperience(level, difficulty, true)
+		local killExperience = rules.calculateWeeklyExperience(level, difficulty, false, state.weekly.rewardMode)
+		local itemExperience = rules.calculateWeeklyExperience(level, difficulty, true, state.weekly.rewardMode)
 		local changed = state.weekly.killExperience ~= killExperience or state.weekly.itemExperience ~= itemExperience
 		state.weekly.killExperience = killExperience
 		state.weekly.itemExperience = itemExperience
@@ -317,24 +306,37 @@ return function(api)
 	function rules.generateBounty(player, state)
 		local difficulty = api.normalizeDifficulty(state.bounty.difficulty, api.getDifficultyForLevel(playerLevel(player)))
 		state.bounty.difficulty = difficulty
+		state.bounty.rewardMode = api.getRewardMode()
 		local settings = difficultySettings(difficulty)
+		local profile = api.getRewardProfile(state.bounty.rewardMode).bounty
+		local rewards = profile.difficulties[difficulty]
 		local selected = selectBountyEntries(state, difficulty, api.config.bounty.slotCount)
 		state.bounty.tasks = {}
 		for _, entry in ipairs(selected) do
 			local kind = randomTaskKind()
-			local multiplier = taskMultiplier(kind)
+			local multiplier = api.config.bounty.taskMultipliers[kind]
 			local required = randomBetween(settings.minimumKills, settings.maximumKills)
+			local monsterExperience = (entry.experience or 0) * profile.monsterExperiencePercent / 100
+			local experienceFactor = math.max(rewards.experienceFactor, monsterExperience)
 			table.insert(state.bounty.tasks, {
 				raceId = entry.raceId,
 				required = required,
-				experience = api.clampU32(math.floor(settings.experienceFactor * required) * multiplier),
-				bountyPoints = api.clampByte(settings.points * multiplier),
+				experience = api.clampU32(math.floor(experienceFactor * required) * multiplier),
+				bountyPoints = api.clampByte(rewards.points * multiplier),
 				current = 0,
 				state = api.taskState.notSelected,
 				marker = kind,
 			})
 		end
 		return true
+	end
+
+	function rules.getBountyExperience(player, task, rewardMode)
+		-- The saved reward includes the task marker. The level bonus applies at preview and claim.
+		local baseExperience = api.clampU32(task.experience)
+		local profile = api.getRewardProfile(rewardMode).bounty
+		local bonusPerLevel = math.max(0, api.toFiniteNumber(profile.levelBonusPerLevel, 0))
+		return api.clampU32(baseExperience + baseExperience * (playerLevel(player) - 1) * bonusPerLevel)
 	end
 
 	function rules.ensureBounty(player, state)
@@ -441,8 +443,7 @@ return function(api)
 
 		state.weekly.killsCompleted = killsCompleted
 		state.weekly.itemsCompleted = itemsCompleted
-		state.weekly.points = api.clampU32((killsCompleted * api.config.weekly.killCompletionPoints) + (itemsCompleted * api.config.weekly.itemCompletionPoints))
-		state.weekly.soulseals = api.clampU32((killsCompleted + itemsCompleted) * api.config.weekly.completionSeals)
+		api.updateWeeklyRewardTotals(state.weekly)
 	end
 
 	function rules.ensureWeeklyAssignments(player, state)
@@ -472,6 +473,7 @@ return function(api)
 	function rules.generateWeekly(player, state, selectionPending)
 		local difficulty = api.normalizeDifficulty(state.weekly.difficulty, api.getDifficultyForLevel(playerLevel(player)))
 		state.weekly.difficulty = difficulty
+		state.weekly.rewardMode = api.getRewardMode()
 		state.weekly.selectionPending = selectionPending == true
 		state.weekly.killsCompleted = 0
 		state.weekly.itemsCompleted = 0
@@ -548,16 +550,12 @@ return function(api)
 		refreshWeeklyExperience(player, state)
 	end
 
-	local function completeWeeklyTask(player, state, task, experience)
-		if task.completed then
-			return false
-		end
+	local function completeWeeklyKill(player, state, task)
 		task.current = task.required
 		task.completed = true
-		state.weekly.points = (state.weekly.points or 0) + api.config.weekly.killCompletionPoints
-		state.weekly.soulseals = (state.weekly.soulseals or 0) + api.config.weekly.completionSeals
-		addExperience(player, state, experience)
-		return true
+		state.weekly.killsCompleted = (state.weekly.killsCompleted or 0) + 1
+		api.updateWeeklyRewardTotals(state.weekly)
+		addExperience(player, state, state.weekly.killExperience)
 	end
 
 	function rules.updateWeeklyOnKill(player, state, raceId)
@@ -573,11 +571,7 @@ return function(api)
 			any.current = math.min(any.required, (any.current or 0) + 1)
 			changed = true
 			if any.current >= any.required and any.required > 0 then
-				any.completed = true
-				state.weekly.killsCompleted = (state.weekly.killsCompleted or 0) + 1
-				state.weekly.points = (state.weekly.points or 0) + api.config.weekly.killCompletionPoints
-				state.weekly.soulseals = (state.weekly.soulseals or 0) + api.config.weekly.completionSeals
-				addExperience(player, state, state.weekly.killExperience)
+				completeWeeklyKill(player, state, any)
 			end
 		end
 
@@ -586,11 +580,9 @@ return function(api)
 				task.current = math.min(task.required, (task.current or 0) + 1)
 				changed = true
 				if task.current >= task.required and task.required > 0 then
-					if completeWeeklyTask(player, state, task, state.weekly.killExperience) then
-						state.weekly.killsCompleted = (state.weekly.killsCompleted or 0) + 1
-						iconsChanged = true
-						api.wire.sendWeeklyTaskSpecificCreatureFinished(player, task.raceId)
-					end
+					completeWeeklyKill(player, state, task)
+					iconsChanged = true
+					api.wire.sendWeeklyTaskSpecificCreatureFinished(player, task.raceId)
 				end
 			end
 		end
@@ -711,9 +703,13 @@ return function(api)
 		if not task or task.state ~= api.taskState.completed then
 			return false
 		end
-		addExperience(player, state, task.experience)
+		local rewardMode = state.bounty.rewardMode
+		local profile = api.getRewardProfile(rewardMode).bounty
+		addExperience(player, state, rules.getBountyExperience(player, task, rewardMode))
 		state.general.bountyPoints = math.max(0, (state.general.bountyPoints or 0) + task.bountyPoints)
-		state.bounty.dailyRerolls = math.min(api.config.bounty.maxDailyRerolls, (state.bounty.dailyRerolls or 0) + 1)
+		local rerolls = api.clampByte(profile.completionRerolls)
+		state.bounty.dailyRerolls = math.min(api.config.bounty.maxDailyRerolls, (state.bounty.dailyRerolls or 0) + rerolls)
+		state.general.soulseals = api.clampU32(state.general.soulseals + profile.completionSeals)
 		rules.generateBounty(player, state)
 		return true
 	end
@@ -885,8 +881,7 @@ return function(api)
 		item.current = item.required
 		item.completed = true
 		state.weekly.itemsCompleted = (state.weekly.itemsCompleted or 0) + 1
-		state.weekly.points = (state.weekly.points or 0) + api.config.weekly.itemCompletionPoints
-		state.weekly.soulseals = (state.weekly.soulseals or 0) + api.config.weekly.completionSeals
+		api.updateWeeklyRewardTotals(state.weekly)
 		addExperience(player, state, state.weekly.itemExperience)
 		return true
 	end
