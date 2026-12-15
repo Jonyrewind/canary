@@ -187,6 +187,7 @@ local actor = {
 		return 1
 	end,
 	registerEvent = noop,
+	say = noop,
 	sendTextMessage = noop,
 	sendCancelMessage = noop,
 	sendBosstiaryCooldownTimer = noop,
@@ -316,6 +317,8 @@ dofile(root .. "lib/core/storages.lua")
 dofile("data/libs/functions/lever.lua")
 dofile("data/libs/functions/boss_lever.lua")
 dofile(root .. "lib/quests/feaster_of_souls.lua")
+dofile(root .. "lib/quests/ferumbras_ascension.lua")
+dofile(root .. "scripts/quests/ferumbras_ascension/actions_sacrifice.lua")
 dofile(root .. "scripts/creaturescripts/customs/freequests.lua")
 local brainEncounter = { startOnEnter = noop, register = noop, removeMonsters = noop }
 for _, method in ipairs({ "addRemoveMonsters", "addBroadcast", "addSpawnMonsters", "addStage", "autoAdvance", "addRemovePlayers" }) do
@@ -511,6 +514,82 @@ assert(p.outfits[1270] == 1 and not p.achievement)
 local natural = character()
 enabled = false
 quest.advance(natural, 1)
+do
+	local ferumbras = Storage.Quest.U10_90.FerumbrasAscension
+	local function reagent(id)
+		return {
+			getId = function()
+				return id
+			end,
+			getName = function()
+				return tostring(id)
+			end,
+			remove = function(self, count)
+				assert(count == 1 and not self.removed)
+				self.removed = true
+			end,
+		}
+	end
+	local flower = reagent(3661)
+	local useFlower = assert(actions[3661]).onUse
+	local distiller = { itemid = 5468 }
+	assert(not useFlower(p, flower, nil, distiller, natural.pos) and not flower.removed)
+	assert(useFlower(natural, flower, nil, distiller, natural.pos) and flower.removed)
+	assert(natural:getItemCount(32603) == 1 and natural:getStorageValue(ferumbras.Fount) == -1)
+
+	local wellPosition = Position(33421, 32383, 12)
+	local decoration = { itemid = 20374 }
+	flower = reagent(3661)
+	assert(not useFlower(natural, flower, nil, decoration, wellPosition) and not flower.removed)
+	local wells = {
+		wellPosition,
+		Position(33422, 32383, 12),
+		Position(33421, 32384, 12),
+		Position(33422, 32384, 12),
+	}
+	for index, pos in ipairs(wells) do
+		Tile(pos).items[2093 + index] = {
+			getActionId = function(self)
+				return self.aid
+			end,
+			setActionId = function(self, aid)
+				self.aid = aid
+			end,
+			transform = function(self, id)
+				self.transformedId = id
+			end,
+			aid = 53805,
+		}
+	end
+	local statue = Tile(Position(33415, 32379, 12))
+	statue.items[22163] = true
+	assert(not useFlower(natural, flower, nil, decoration, wellPosition) and not flower.removed)
+	statue.items[22163] = nil
+	assert(not useFlower(natural, flower, nil, decoration, natural.pos) and not flower.removed)
+	assert(useFlower(natural, flower, nil, decoration, wellPosition) and flower.removed)
+	assert(natural:getStorageValue(ferumbras.Flower) == 1 and natural:getStorageValue(ferumbras.Fount) == 1)
+	flower = reagent(3661)
+	assert(useFlower(natural, flower, nil, decoration, wellPosition) and not flower.removed)
+	assert(natural:getStorageValue(ferumbras.Fount) == 1)
+	for _, id in ipairs({ 9685, 22158 }) do
+		local item = reagent(id)
+		assert(actions[id].onUse(natural, item, nil, decoration, wellPosition) and item.removed)
+	end
+	local ringItem = reagent(22170)
+	local lastTile = Tile(wells[4])
+	local lastWell = lastTile.items[2097]
+	lastTile.items[2097] = nil
+	assert(not actions[22170].onUse(natural, ringItem, nil, decoration, wellPosition) and not ringItem.removed)
+	assert(natural:getStorageValue(ferumbras.Fount) == 3 and natural:getStorageValue(ferumbras.Ring2) == -1)
+	lastTile.items[2097] = lastWell
+	assert(actions[22170].onUse(natural, ringItem, nil, decoration, wellPosition) and ringItem.removed)
+	assert(natural:getStorageValue(ferumbras.Fount) == 4)
+	for index, pos in ipairs(wells) do
+		local well = Tile(pos).items[2093 + index]
+		assert(well.transformedId == 22165 + index and well.aid == 100)
+	end
+	assert(not useFlower(character(), flower, nil, decoration, wellPosition) and not flower.removed)
+end
 local function ring(x, y, z)
 	natural.pos = Position(x, y, z)
 	actions[32582].onUse(natural, {

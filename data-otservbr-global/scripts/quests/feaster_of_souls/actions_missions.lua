@@ -126,12 +126,15 @@ function action.onUse(player, item, from, target, pos)
 	if id == 32582 then
 		return ring(player)
 	end
+	if id == 3661 then
+		if stage == 1 and distillers[targetId] then
+			return convert(player, item, 32603)
+		end
+		return FerumbrasAscension.sacrifice(player, item, pos)
+	end
 	if stage == 1 then
 		if id == 3114 and targetId == 21573 then
 			return convert(player, item, 32602)
-		end
-		if id == 3661 and distillers[targetId] then
-			return convert(player, item, 32603)
 		end
 		if id == 32602 and targetId == 32603 then
 			if player:addItem(32584, 1, false) then
