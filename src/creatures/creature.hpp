@@ -381,6 +381,7 @@ public:
 	ZoneType_t getZoneType();
 
 	std::unordered_set<std::shared_ptr<Zone>> getZones();
+	[[nodiscard]] bool isInTibiadrome() const;
 
 	// walk functions
 	/**

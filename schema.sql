@@ -151,6 +151,7 @@ CREATE TABLE IF NOT EXISTS `players` (
     `forge_dusts` bigint(21) NOT NULL DEFAULT '0',
     `forge_dust_level` bigint(21) NOT NULL DEFAULT '100',
     `randomize_mount` tinyint(1) NOT NULL DEFAULT '0',
+    `drome_score` int unsigned NOT NULL DEFAULT 0,
     `boss_points` int NOT NULL DEFAULT '0',
     `comment` varchar(255) NOT NULL DEFAULT '',
     `animus_mastery` mediumblob DEFAULT NULL,
@@ -161,6 +162,18 @@ CREATE TABLE IF NOT EXISTS `players` (
     CONSTRAINT `players_account_fk`
     FOREIGN KEY (`account_id`) REFERENCES `accounts` (`id`)
     ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS `tibiadrome_results` (
+    `rotation` int NOT NULL,
+    `player_id` int(11) NOT NULL,
+    `best` smallint unsigned NOT NULL,
+    `experience` bigint unsigned NOT NULL,
+    `place` int unsigned DEFAULT NULL,
+    `potions` tinyint unsigned DEFAULT NULL,
+    PRIMARY KEY (`rotation`, `player_id`),
+    INDEX `drome_player` (`player_id`, `rotation`),
+    CONSTRAINT `drome_player_fk` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- Table structure `account_bans`

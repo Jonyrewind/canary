@@ -360,6 +360,10 @@ void Weapon::onUsedWeapon(const std::shared_ptr<Player> &player, const std::shar
 		player->changeSoul(-static_cast<int32_t>(soul));
 	}
 
+	if ((item->getAmmoType() == AMMO_ARROW || item->getAmmoType() == AMMO_BOLT) && player->isInTibiadrome()) {
+		return;
+	}
+
 	bool skipRemoveBeginningWeaponAmmo = !g_configManager().getBoolean(REMOVE_BEGINNING_WEAPON_AMMO) && (item->getName() == "arrow" || item->getName() == "bolt" || item->getName() == "spear");
 	if (!skipRemoveBeginningWeaponAmmo && breakChance != 0 && uniform_random(1, 100) <= breakChance) {
 		Weapon::decrementItemCount(item);

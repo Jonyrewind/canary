@@ -80,6 +80,10 @@ function flaskPotion.onUse(player, item, fromPosition, target, toPosition, isHot
 	end
 
 	local potion = potions[item:getId()]
+	local free = (potion.health or potion.mana) and Tibiadrome and Tibiadrome.isFighting(player)
+	if free and not Tibiadrome.isFighting(target) then
+		return false
+	end
 	if not player:getGroup():getAccess() and (potion.level and player:getLevel() < potion.level or potion.vocations and not table.contains(potion.vocations, player:getVocation():getBaseId())) then
 		player:say(potion.description, MESSAGE_POTION)
 		return true
@@ -103,11 +107,13 @@ function flaskPotion.onUse(player, item, fromPosition, target, toPosition, isHot
 			target:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 		end
 
-		player:addAchievementProgress("Potion Addict", 100000)
+		if not free then
+			player:addAchievementProgress("Potion Addict", 100000)
+		end
 		target:say("Aaaah...", MESSAGE_POTION)
 
 		local deactivatedFlasks = player:kv():get("talkaction.potions.flask") or false
-		if not deactivatedFlasks then
+		if not free and not deactivatedFlasks then
 			if fromPosition.x == CONTAINER_POSITION then
 				player:addItem(potion.flask, 1)
 			else
@@ -144,7 +150,7 @@ function flaskPotion.onUse(player, item, fromPosition, target, toPosition, isHot
 		end
 	end
 
-	if not configManager.getBoolean(configKeys.REMOVE_POTION_CHARGES) then
+	if free or not configManager.getBoolean(configKeys.REMOVE_POTION_CHARGES) then
 		return true
 	end
 

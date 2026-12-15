@@ -2021,6 +2021,17 @@ std::unordered_set<std::shared_ptr<Zone>> Creature::getZones() {
 	return {};
 }
 
+bool Creature::isInTibiadrome() const {
+	if (const auto &tile = getTile()) {
+		for (const auto &zone : tile->getZones()) {
+			if (zone && zone->getName() == "tibiadrome.arena") {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
 void Creature::iconChanged() {
 	const auto &tile = getTile();
 	if (!tile) {

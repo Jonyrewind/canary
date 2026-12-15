@@ -69359,6 +69359,9 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="description" value="There is something valuable inside"/>
 		<attribute key="weight" value="4500"/>
 	</item>
+	<item id="36828" article="a" name="Tibiadrome leaderboard"/>
+	<item id="36829" article="a" name="Tibiadrome rules board"/>
+	<item id="36830" article="a" name="Tibiadrome modifier board"/>
 	<item id="36833" article="an" name="arena badge replica">
 		<attribute key="primarytype" value="valuables"/>
 		<attribute key="stacksize" value="250"/>

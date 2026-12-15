@@ -218,8 +218,7 @@ bool PlayerTitle::checkHighscore(uint8_t skill) const {
 			fieldCheck = "player_id";
 			break;
 		case HighscoreCategories_t::DROME:
-			// todo check if player is in the top 5 for the previous rota of the Tibiadrome.
-			return false;
+			return m_player.getStorageValue(64091) == 1;
 		case HighscoreCategories_t::GOSHNAR:
 			// todo check if player is the most killer of Goshnar and his aspects.
 			return false;
@@ -301,7 +300,7 @@ bool PlayerTitle::checkOther(const std::string &name) const {
 	} else if (name == "Chompmeister") {
 		// Complete all Jean Pierre's dishes in Hot Cuisine Quest.
 	} else if (name == "Bringer of Rain") {
-		// Clear wave 100 in the Tibiadrome.
+		return m_player.getStorageValue(64092) == 1;
 	} else if (name == "Beastly") {
 		// Reached 2000 charm points
 		return m_player.getCharmPoints() >= 2000;

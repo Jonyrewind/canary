@@ -472,6 +472,9 @@ ReturnValue Combat::canDoCombat(const std::shared_ptr<Creature> &attacker, const
 		const auto &targetMonster = target ? target->getMonster() : nullptr;
 		const auto &targetMaster = target ? target->getMaster() : nullptr;
 		const auto &targetMasterPlayer = targetMaster ? targetMaster->getPlayer() : nullptr;
+		if ((targetPlayer || targetMasterPlayer) && (attackerPlayer || masterAttackerPlayer) && target->isInTibiadrome()) {
+			return RETURNVALUE_ACTIONNOTPERMITTEDINANOPVPZONE;
+		}
 		if (targetPlayer) {
 			if (targetPlayer->hasFlag(PlayerFlags_t::CannotBeAttacked)) {
 				return RETURNVALUE_YOUMAYNOTATTACKTHISPLAYER;

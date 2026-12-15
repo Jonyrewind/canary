@@ -1191,6 +1191,10 @@ void Player::updateLastAggressiveAction() {
  * @brief Apply online skill tries after script adjustments and notify each level gained.
  */
 void Player::addSkillAdvance(skills_t skill, uint64_t count) {
+	if (isInTibiadrome()) {
+		return;
+	}
+
 	uint64_t currReqTries = vocation->getReqSkillTries(skill, skills[skill].level);
 	uint64_t nextReqTries = vocation->getReqSkillTries(skill, skills[skill].level + 1);
 	if (currReqTries >= nextReqTries) {
@@ -3574,6 +3578,10 @@ void Player::drainMana(const std::shared_ptr<Creature> &attacker, int32_t manaLo
  * @brief Apply mana spent to magic level progression and notify each level gained.
  */
 void Player::addManaSpent(uint64_t amount) {
+	if (isInTibiadrome()) {
+		return;
+	}
+
 	if (hasFlag(PlayerFlags_t::NotGainMana)) {
 		return;
 	}

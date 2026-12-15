@@ -530,6 +530,10 @@ function Player:onTradeRequest(target, item)
 end
 
 function Player:onGainExperience(target, exp, rawExp)
+	if Tibiadrome and Tibiadrome.isFighting(self) then
+		return 0
+	end
+
 	if not target or target:isPlayer() then
 		return exp
 	end
