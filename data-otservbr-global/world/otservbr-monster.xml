@@ -168937,9 +168937,9 @@
 	</monster>
 	<monster centerx="32644" centery="32672" centerz="13" radius="3">
 		<monster name="Burning Book" x="0" y="-1" z="13" spawntime="60" weight="25" />
+		<monster name="Burning Book" x="3" y="3" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32651" centery="32672" centerz="13" radius="3">
-		<monster name="Burning Book" x="-3" y="-2" z="13" spawntime="60" weight="25" />
 		<monster name="Guardian of Tales" x="-1" y="-1" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33616" centery="32672" centerz="13" radius="3">
@@ -169013,6 +169013,9 @@
 		<monster name="Ghoul" x="-3" y="1" z="13" spawntime="90" weight="25" />
 		<monster name="Demon Skeleton" x="0" y="1" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32647" centery="32678" centerz="13" radius="3">
+		<monster name="Rage Squid" x="0" y="1" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33160" centery="32678" centerz="13" radius="5">
 		<monster name="Gargoyle" x="-3" y="-4" z="13" spawntime="90" weight="25" />
 		<monster name="Crypt Shambler" x="2" y="-4" z="13" spawntime="90" weight="25" />
@@ -169064,7 +169067,6 @@
 		<monster name="Rage Squid" x="2" y="-3" z="13" spawntime="60" weight="25" />
 		<monster name="Guardian of Tales" x="0" y="2" z="13" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="32651" centery="32679" centerz="13" radius="3" />
 	<monster centerx="33190" centery="32679" centerz="13" radius="4">
 		<monster name="Mummy" x="0" y="-3" z="13" spawntime="90" weight="25" />
 		<monster name="Demon Skeleton" x="2" y="-1" z="13" spawntime="90" weight="25" />
@@ -169150,7 +169152,6 @@
 		<monster name="Burning Book" x="1" y="-1" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32651" centery="32686" centerz="13" radius="3">
-		<monster name="Rage Squid" x="-3" y="-3" z="13" spawntime="60" weight="25" />
 		<monster name="Guardian of Tales" x="-2" y="-1" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33442" centery="32686" centerz="13" radius="3">
