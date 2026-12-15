@@ -1,39 +1,8 @@
 local config = {
 	boss = {
 		name = "The Unwelcome",
-		createFunction = function()
-			local pos1 = Position(33705, 31539, 14)
-			local pos2 = Position(33708, 31539, 14)
-
-			-- Spawn The Unwelcome immediately
-			local theUnwelcome = Game.createMonster("The Unwelcome", pos2)
-			if not theUnwelcome then
-				print("Failed to spawn The Unwelcome.")
-				return
-			end
-
-			local id = os.time()
-			theUnwelcome:beginSharedLife(id)
-			theUnwelcome:registerEvent("SharedLife")
-			pos2:sendMagicEffect(CONST_ME_TELEPORT)
-
-			-- Delay Brother Worm spawn by 20 seconds (20000 ms)
-			addEvent(function()
-				local brotherWorm = Game.createMonster("Brother Worm", pos1)
-				if not brotherWorm then
-					print("Failed to spawn Brother Worm.")
-					return
-				end
-
-				local id = os.time()
-				brotherWorm:beginSharedLife(id)
-				brotherWorm:registerEvent("SharedLife")
-				pos1:sendMagicEffect(CONST_ME_TELEPORT)
-			end, 20000)
-			return true
-		end,
+		position = Position(33708, 31539, 14),
 	},
-	timeToFightAgain = 20 * 60 * 60, -- 20 hours
 	requiredLevel = 250,
 	playerPositions = {
 		{ pos = Position(33736, 31537, 14), teleport = Position(33707, 31545, 14), effect = CONST_ME_TELEPORT },
@@ -44,11 +13,39 @@ local config = {
 	},
 	specPos = {
 		from = Position(33699, 31529, 14),
-		to = Position(33719, 31546, 14),
+		to = Position(33719, 31547, 14),
 	},
-	exit = Position(33611, 31528, 10),
+	exit = Position(33609, 31522, 10),
 }
 
-local lever = BossLever(config)
-lever:position(Position(33735, 31537, 14))
-lever:register()
+local function cycle(run)
+	local boss = run:monster(run.boss)
+	if not boss then
+		return
+	end
+	local brother = run:monster(run.proxy)
+	if brother and os.time() >= run.hideAt then
+		run:remove(run.proxy)
+		run.proxy = nil
+		run:after(5000, cycle)
+		return
+	end
+	if not brother then
+		brother = run:spawn("Brother Worm", Position(33705, 31539, 14))
+		if not brother then
+			run:after(2000, cycle)
+			return
+		end
+		run.proxy = brother:getId()
+		run.hideAt = os.time() + 20
+	end
+	brother:setHealth(boss:getHealth())
+	run:after(1000, cycle)
+end
+
+FeasterOfSouls.registerLever(config, Position(33735, 31537, 14), {
+	start = function(run)
+		run:after(20000, cycle)
+		return true
+	end,
+})

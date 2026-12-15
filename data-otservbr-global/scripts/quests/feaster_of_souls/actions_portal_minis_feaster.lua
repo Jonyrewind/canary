@@ -1,3 +1,5 @@
+local quest = FeasterOfSouls
+local kills = { quest.storage.IrgixKilled, quest.storage.UnazKilled, quest.storage.VokKilled }
 local config = {
 	[1] = {
 		teleportPosition = { x = 33491, y = 31398, z = 8 },
@@ -55,6 +57,41 @@ local config = {
 	},
 }
 
+local sessions = {}
+local generation = 0
+local function expire(index, token)
+	local current = sessions[index]
+	if FeasterOfSouls == quest and current and current.token == token then
+		sessions[index] = nil
+		local player = Player(current.id)
+		local cfg = config[index]
+		if player and player:getGuid() == current.guid and player:getLastLoginSaved() == current.session and player:getPosition():isInRange(cfg.specPos.from, cfg.specPos.to) then
+			player:teleportTo(cfg.exitPosition, true)
+		end
+		local boss = Monster(current.boss)
+		if boss and boss:getStorageValue("feaster-solo") == token then
+			boss:remove()
+		end
+	end
+end
+local death = CreatureEvent("FeasterSoloVictory")
+function death.onDeath(creature)
+	for index, current in pairs(sessions) do
+		if creature:getId() == current.boss and creature:getStorageValue("feaster-solo") == current.token then
+			local player = Player(current.id)
+			local cfg = config[index]
+			current.boss = 0
+			if player and player:getGuid() == current.guid and player:getLastLoginSaved() == current.session and player:getPosition():isInRange(cfg.specPos.from, cfg.specPos.to) and quest.stage(player) == 9 and player:getStorageValue(kills[index]) < 1 then
+				player:setStorageValue(kills[index], 1)
+				player:addItem(32583, 1)
+			end
+			break
+		end
+	end
+	return true
+end
+death:register()
+
 local teleportBoss = MoveEvent()
 function teleportBoss.onStepIn(creature, item, position, fromPosition)
 	if not creature or not creature:isPlayer() then
@@ -65,6 +102,10 @@ function teleportBoss.onStepIn(creature, item, position, fromPosition)
 			if not value.specPos then
 				creature:teleportTo(value.exitPosition)
 				creature:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+				return true
+			end
+			if not quest.access(creature, 9) then
+				creature:teleportTo(fromPosition, true)
 				return true
 			end
 			local spec = Spectators()
@@ -96,16 +137,18 @@ function teleportBoss.onStepIn(creature, item, position, fromPosition)
 			if not monster then
 				return true
 			end
-			creature:teleportTo(value.destination)
-			creature:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
+			generation = generation + 1
+			local token = generation
+			monster:setStorageValue("feaster-solo", token)
+			monster:registerEvent("FeasterSoloVictory")
+			if not creature:teleportTo(value.destination) then
+				monster:remove()
+				return true
+			end
+			sessions[index] = { token = token, boss = monster:getId(), id = creature:getId(), guid = creature:getGuid(), session = creature:getLastLoginSaved() }
 			creature:setBossCooldown(value.bossName, os.time() + value.timeToFightAgain * 3600)
-			creature:sendBosstiaryCooldownTimer()
-			addEvent(function()
-				spec:clearCreaturesCache()
-				spec:setOnlyPlayer(true)
-				spec:check()
-				spec:removePlayers()
-			end, value.timeToDefeat * 60 * 1000)
+			addEvent(expire, value.timeToDefeat * 60 * 1000, index, token)
+			return true
 		end
 	end
 end

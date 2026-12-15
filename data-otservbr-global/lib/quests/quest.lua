@@ -1,5 +1,6 @@
 dofile(DATA_DIRECTORY .. "/lib/quests/bigfoot_burden.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/demon_oak.lua")
+dofile(DATA_DIRECTORY .. "/lib/quests/feaster_of_souls.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/grave_danger.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/grimvale.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/iksupan_part_two.lua")

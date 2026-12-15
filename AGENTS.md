@@ -45,6 +45,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Removal, replacement, reload, or reinterpretation must cancel pending work or advance a checked generation. Callback-owning types are non-movable unless moving cancels or safely rebinds every event.
 - Use bounded arithmetic for intervals; stale work must become a no-op before gameplay, Lua, combat, movement, persistence, or client output. Cover destroyed/replaced owners, reused IDs, shutdown, and ownership transfer where practical.
 - Award encounter completion from the verified objective of the active run. Keep reset and timeout paths reward-free. Validate a failed spawn, a repeated completion event, and a stale callback after arena reuse.
+- Apply temporary health penalties through scoped conditions after admission succeeds. Never overwrite saved maximum health for an encounter. Check rejected teams, failed spawns, early exit, timeout and victory on every floor.
 
 ## Static Ownership Lifetime Safety
 

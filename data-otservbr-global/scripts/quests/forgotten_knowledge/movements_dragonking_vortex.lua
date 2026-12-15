@@ -39,6 +39,10 @@ end
 local dragonkingVortex = MoveEvent()
 
 function dragonkingVortex.onStepIn(creature, item, position, fromPosition)
+	-- The same red vortex is also used in the Zarganash labyrinth.
+	if position.z ~= 10 or math.abs(position.x - 33358) > 15 or math.abs(position.y - 31183) > 15 then
+		return true
+	end
 	if creature:isMonster() and creature:getName():lower() ~= "dragonking zyrtarch" then
 		return true
 	end

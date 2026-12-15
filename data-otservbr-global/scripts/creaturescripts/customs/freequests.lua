@@ -345,7 +345,6 @@ local questTable = {
 	{ storageName = "CradleOfMonsters.Access.MutatedAbomination", storage = Storage.Quest.U13_10.CradleOfMonsters.Access.MutatedAbomination, storageValue = 1 },
 	{ storageName = "TheNewFrontier.SnakeHeadTeleport", storage = Storage.Quest.U8_54.TheNewFrontier.SnakeHeadTeleport, storageValue = 1 },
 	{ storageName = "LiquidBlackQuest.Visitor", storage = Storage.Quest.U9_4.LiquidBlackQuest.Visitor, storageValue = 5 },
-	{ storageName = "BloodBrothers.VengothAccess", storage = Storage.Quest.U8_4.BloodBrothers.VengothAccess, storageValue = 1 },
 	{ storageName = "KillingInTheNameOf.BudrikMinos", storage = Storage.Quest.U8_5.KillingInTheNameOf.BudrikMinos, storageValue = 0 },
 	{ storageName = "ToOutfoxAFoxQuest.Questline", storage = Storage.Quest.U8_1.ToOutfoxAFoxQuest.Questline, storageValue = 2 },
 	{ storageName = "HunterOutfits.HunterMusicSheet01", storage = Storage.Quest.U7_8.HunterOutfits.HunterMusicSheet01, storageValue = 1 },
@@ -368,24 +367,30 @@ local questTable = {
 	{ storageName = "TheDreamCourts.TheSevenKeys.Questline", storage = Storage.Quest.U12_00.TheDreamCourts.TheSevenKeys.Questline, storageValue = 1 },
 }
 
--- from Position: (33201, 31762, 1)
--- to Position: (33356, 31309, 4)
-local function playerFreeQuestStart(playerId, index)
+-- Login updates lastLoginSaved after placement, so use a separate login generation.
+local pending = {}
+local generation = 0
+local function playerFreeQuestStart(playerId, guid, session, index)
+	if pending[playerId] ~= session then
+		return
+	end
 	local player = Player(playerId)
-	if not player then
+	if not player or player:getGuid() ~= guid or not configManager.getBoolean(configKeys.TOGGLE_FREE_QUEST) then
+		pending[playerId] = nil
 		return
 	end
 
 	for i = 1, 5 do
 		index = index + 1
 		if not questTable[index] then
+			pending[playerId] = nil
 			player:sendTextMessage(MESSAGE_LOOK, "Adding free quests completed.")
 			player:setStorageValue(Storage.FreeQuests, stage)
 			return
 		end
 
 		local questData = questTable[index]
-		local currentStorageValue = player:getStorageValue(questData.storage)
+		local currentStorageValue = questData.storage and player:getStorageValue(questData.storage)
 
 		if not questData.storage then
 			logger.warn("[Freequest System]: error storage for '" .. questData.storageName .. "' is nil for the index")
@@ -396,18 +401,31 @@ local function playerFreeQuestStart(playerId, index)
 		end
 	end
 
-	addEvent(playerFreeQuestStart, 500, playerId, index)
+	addEvent(playerFreeQuestStart, 500, playerId, guid, session, index)
 end
 
 local freeQuests = CreatureEvent("FreeQuests")
 
 function freeQuests.onLogin(player)
-	if not configManager.getBoolean(configKeys.TOGGLE_FREE_QUEST) or player:getStorageValue(Storage.FreeQuests) == stage then
+	pending[player:getId()] = nil
+	if not configManager.getBoolean(configKeys.TOGGLE_FREE_QUEST) then
 		return true
 	end
 
-	player:sendTextMessage(MESSAGE_LOOK, "Adding free acccess quests to your character.")
-	addEvent(playerFreeQuestStart, 500, player:getId(), 0)
+	-- Backfill existing characters without replaying the unrelated staged grants.
+	local access = Storage.Quest.U8_4.BloodBrothers.VengothAccess
+	if player:getStorageValue(access) < 1 then
+		player:setStorageValue(access, 1)
+	end
+	FeasterOfSouls.advance(player, FeasterOfSouls.zarganash)
+	if player:getStorageValue(Storage.FreeQuests) == stage then
+		return true
+	end
+
+	player:sendTextMessage(MESSAGE_LOOK, "Adding free access quests to your character.")
+	generation = generation + 1
+	pending[player:getId()] = generation
+	addEvent(playerFreeQuestStart, 500, player:getId(), player:getGuid(), generation, 0)
 	player:addOutfit(251, 0)
 	player:addOutfit(252, 0)
 

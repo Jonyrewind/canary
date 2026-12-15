@@ -11,12 +11,11 @@ function soulforgedLantern.onUse(player, item, fromPosition, target, toPosition,
 		return false
 	end
 
-	if not player:getCondition(CONDITION_INTENSEHEX) then
+	if not FeasterOfSouls.removeHex(player) then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You are not affected by Greater Hex.")
 		return true
 	end
 
-	removePaleWormGreaterHex(player)
 	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The Soulforged Lantern burns away the Greater Hex.")
 

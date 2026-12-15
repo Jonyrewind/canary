@@ -1,22 +1,21 @@
-local bosses = {
-	["the fear feaster"] = { storage = Storage.Quest.U12_30.FeasterOfSouls.FearFeasterKilled },
-	["the dread maiden"] = { storage = Storage.Quest.U12_30.FeasterOfSouls.DreadMaidenKilled },
-	["the unwelcome"] = { storage = Storage.Quest.U12_30.FeasterOfSouls.UnwelcomeKilled },
-	["the pale worm"] = { storage = Storage.Quest.U12_30.FeasterOfSouls.PaleWormKilled },
-}
-
-local bossesFeasterOfSouls = CreatureEvent("FeasterOfSoulsBossDeath")
-function bossesFeasterOfSouls.onDeath(creature)
-	local bossConfig = bosses[creature:getName():lower()]
-	if not bossConfig then
+local quest = FeasterOfSouls
+local event = CreatureEvent("FeasterOfSoulsBossDeath")
+function event.onDeath(creature)
+	local run = quest.run(creature:getName(), creature)
+	if not run or run.boss ~= creature:getId() or run.completed then
 		return true
 	end
-	onDeathForDamagingPlayers(creature, function(creature, player)
-		if bossConfig.storage then
-			player:setStorageValue(bossConfig.storage, 1)
+	run.completed = true
+	run:eachPlayer(function(player)
+		if run.victory then
+			run.victory(player)
+		else
+			player:setStorageValue(quest.bosses[run.name], 1)
 		end
 	end)
+	local lever = BossLever[run.name:lower()]
+	run:finish()
+	lever:scheduleExit(lever.timeAfterKill)
 	return true
 end
-
-bossesFeasterOfSouls:register()
+event:register()

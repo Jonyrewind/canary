@@ -2,7 +2,7 @@ local mType = Game.createMonsterType("Brother Worm")
 local monster = {}
 
 monster.description = "Brother Worm"
-monster.experience = 30000
+monster.experience = 0
 monster.outfit = {
 	lookType = 295,
 	lookHead = 0,
@@ -14,7 +14,7 @@ monster.outfit = {
 }
 
 monster.events = {
-	"BrotherWormDeath",
+	"FeasterProxy",
 }
 
 monster.health = 300000
@@ -42,7 +42,7 @@ monster.flags = {
 	hostile = true,
 	convinceable = false,
 	pushable = false,
-	rewardBoss = true,
+	rewardBoss = false,
 	illusionable = false,
 	canPushItems = true,
 	canPushCreatures = false,

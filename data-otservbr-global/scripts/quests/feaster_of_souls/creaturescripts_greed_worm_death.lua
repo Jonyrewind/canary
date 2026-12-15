@@ -1,29 +1,12 @@
-local event = CreatureEvent("GreedWormDeath")
-
-local explode = Combat()
-explode:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_HITBYPOISON)
-local area = createCombatArea(AREA_SQUARE1X1)
-explode:setArea(area)
-
-function onTargetTile(cid, pos)
-	local tile = Tile(pos)
-	local target = tile:getTopCreature()
-
-	if tile then
-		if target and target:isPlayer() then
-			doTargetCombatHealth(0, target, COMBAT_EARTHDAMAGE, -750, -750)
-		end
+local function explode(creature)
+	local pos = creature:getPosition()
+	for _, player in ipairs(Game.getSpectators(pos, false, true, 2, 2, 2, 2)) do
+		doTargetCombatHealth(0, player, COMBAT_EARTHDAMAGE, -750, -750, CONST_ME_HITBYPOISON)
 	end
-end
-
-explode:setCallback(CALLBACK_PARAM_TARGETTILE, "onTargetTile")
-
-function event.onDeath(creature, corpse, killer, mostDamage, unjustified, mostDamage_unjustified)
-	local var = { type = 1, number = creature:getId() }
-
-	explode:execute(creature, var)
-	decreaseSpawnedGreedWorms(creature:getPosition())
 	return true
 end
-
-event:register()
+for _, name in ipairs({ "GreedWormDeath", "WormlingDeath" }) do
+	local event = CreatureEvent(name)
+	event.onDeath = explode
+	event:register()
+end

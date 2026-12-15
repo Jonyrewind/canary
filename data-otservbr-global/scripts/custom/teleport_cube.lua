@@ -150,7 +150,7 @@ bosses = {
 	--        { name = "The Mega Magmaoid", teleport = Position( , , ) },
 	--        { name = "The Moonlight Aster", teleport = Position( , , ) },
 	{ name = "The Nightmare Beast", teleport = Position(32212, 32075, 15) },
-	{ name = "The Pale Worm", teleport = Position(33781, 31502, 14) },
+	{ name = "The Pale Worm", teleport = Position(33570, 31445, 10) },
 	{ name = "The Primal Menace", teleport = Position(33556, 32754, 14) },
 	--        { name = "The Percht Queen", teleport = Position( , , ) },
 	{ name = "The Sandking", teleport = Position(33461, 32266, 10) },
@@ -290,6 +290,10 @@ function showTeleportMenu(player, title, list)
 	for _, entry in ipairs(list) do
 		window:addChoice(entry.name, function(p, button)
 			if button and button.name == "Select" then
+				local required = FeasterOfSouls.cubeStages[entry.name]
+				if required and not FeasterOfSouls.access(p, required) then
+					return
+				end
 				p:teleportTo(entry.teleport, true)
 				p:removeMoneyBank(config.price)
 				p:getPosition():sendMagicEffect(CONST_ME_TELEPORT)

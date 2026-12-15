@@ -1350,6 +1350,9 @@
 	<npc centerx="32673" centery="31698" centerz="7" radius="1">
 		<npc name="Olrik" x="0" y="0" z="7" spawntime="60" />
 	</npc>
+	<npc centerx="33233" centery="31698" centerz="7" radius="1">
+		<npc name="The Thaian" x="0" y="0" z="7" spawntime="60" />
+	</npc>
 	<npc centerx="32216" centery="31700" centerz="7" radius="1">
 		<npc name="Arkarra" x="0" y="0" z="7" spawntime="60" />
 	</npc>
@@ -1649,6 +1652,9 @@
 	</npc>
 	<npc centerx="32959" centery="32077" centerz="7" radius="1">
 		<npc name="Yberius" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="32628" centery="32078" centerz="7" radius="1">
+		<npc name="Para Norbert" x="0" y="0" z="7" spawntime="60" />
 	</npc>
 	<npc centerx="32333" centery="32090" centerz="7" radius="1">
 		<npc name="Albinius" x="0" y="0" z="7" spawntime="60" />

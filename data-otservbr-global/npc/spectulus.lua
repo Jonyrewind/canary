@@ -83,6 +83,22 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	if MsgContains(message, "thaian") then
+		local stage = FeasterOfSouls.stage(player)
+		if stage == 16 then
+			FeasterOfSouls.advance(player, 17)
+			npcHandler:say("That explains the disturbances. Look for an invisible passage in Vengoth. It leads to Zarganash.", npc, creature)
+		elseif stage >= 17 then
+			npcHandler:say("The passage to Zarganash lies in Vengoth.", npc, creature)
+		elseif stage < 10 or player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.Mission3) < 4 then
+			npcHandler:say("Finish my Sea of Light investigation and Para Norbert's work in the Netherworld first.", npc, creature)
+		else
+			FeasterOfSouls.advance(player, 11)
+			npcHandler:say("The Thaian keeps a tavern north of Edron. Tell him what you {need}, but beware of his bargains.", npc, creature)
+		end
+		return true
+	end
+
 	if MsgContains(message, "research") and player:getStorageValue(Storage.Quest.U8_7.JackFutureQuest.QuestLine) == 11 then
 		local qStorage = player:getStorageValue(Storage.Quest.U8_7.SpiritHunters.Mission01)
 		local tombsStorage = player:getStorageValue(Storage.Quest.U8_7.SpiritHunters.TombUse)

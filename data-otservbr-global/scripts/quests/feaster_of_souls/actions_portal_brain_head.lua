@@ -1,7 +1,7 @@
 local config = {
 	bossName = "Brain Head",
 	requiredLevel = 250,
-	timeToFightAgain = 10, -- In hour
+	timeToFightAgain = 20, -- In hour
 	destination = Position(31963, 32324, 10),
 	exitPosition = Position(31971, 32325, 10),
 }
@@ -51,9 +51,17 @@ zone:blockFamiliars()
 zone:setRemoveDestination(config.exitPosition)
 
 local locked = false
+local activeBrain
+
+function encounter:onMonsterSpawn(monster)
+	if monster:getName() == config.bossName then
+		activeBrain = monster:getId()
+	end
+end
 
 function encounter:onReset()
 	locked = false
+	activeBrain = nil
 	encounter:removeMonsters()
 end
 
@@ -66,6 +74,10 @@ encounter
 			positions = {
 				Position(31954, 32325, 10),
 			},
+		},
+		{
+			name = "Bad Thought",
+			positions = { Position(31950, 32325, 10), Position(31958, 32325, 10) },
 		},
 		{
 			name = "Cerebellum",
@@ -102,10 +114,13 @@ function teleportBoss.onStepIn(creature, item, position, fromPosition)
 		return false
 	end
 	local player = creature
-	if player:getLevel() < config.requiredLevel then
-		player:teleportTo(config.exitPosition, true)
+	if FeasterOfSouls.stage(player) == 2 then
+		FeasterOfSouls.advance(player, 3)
+	end
+	if not FeasterOfSouls.access(player, 6) then
+		player:teleportTo(fromPosition, true)
 		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You need to be level " .. config.requiredLevel .. " or higher.")
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "A pulsing barrier blocks the way. Report to Para Norbert.")
 		return true
 	end
 	if locked then
@@ -129,10 +144,13 @@ function teleportBoss.onStepIn(creature, item, position, fromPosition)
 		player:getPosition():sendMagicEffect(CONST_ME_POFF)
 		return false
 	end
-	player:teleportTo(config.destination)
+	if not player:teleportTo(config.destination) then
+		return true
+	end
 	player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 	player:setBossCooldown(config.bossName, os.time() + config.timeToFightAgain * 3600)
 	player:sendBosstiaryCooldownTimer()
+	return true
 end
 
 for _, registerPosition in ipairs(entrancesTiles) do
@@ -143,3 +161,35 @@ teleportBoss:type("stepin")
 teleportBoss:register()
 
 SimpleTeleport(Position(31946, 32334, 10), config.exitPosition)
+
+local death = CreatureEvent("FeasterBrainDeath")
+function death.onDeath(creature)
+	if activeBrain == creature:getId() and zone:isInZone(creature:getPosition()) then
+		activeBrain = nil
+		for _, player in ipairs(zone:getPlayers()) do
+			if FeasterOfSouls.stage(player) == 6 then
+				FeasterOfSouls.advance(player, 7)
+			end
+		end
+	end
+	return true
+end
+death:register()
+
+local energy = CreatureEvent("FeasterBrainEnergy")
+function energy.onHealthChange(creature, attacker, primary, primaryType, secondary, secondaryType)
+	local heal = 0
+	if primaryType == COMBAT_ENERGYDAMAGE then
+		heal = math.max(0, -primary)
+		primary = 0
+	end
+	if secondaryType == COMBAT_ENERGYDAMAGE then
+		heal = heal + math.max(0, -secondary)
+		secondary = 0
+	end
+	if heal > 0 then
+		creature:addHealth(heal)
+	end
+	return primary, primaryType, secondary, secondaryType
+end
+energy:register()
