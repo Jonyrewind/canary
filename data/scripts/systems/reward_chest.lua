@@ -109,7 +109,7 @@ function bossDeath.onDeath(creature, corpse, killer, mostDamageKiller, lastHitUn
 				end
 
 				-- Add droped items to reward container
-				reward:addRewardBossItems(playerLoot)
+				reward:addRewardBossItems(playerLoot, creature:getName())
 
 				if con.player then
 					local collorMessage = player:getClient().version > 1200

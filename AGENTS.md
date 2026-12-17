@@ -29,6 +29,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - When a scripted monster death replaces the body with a tile mechanic, disable the default corpse with `corpse = 0` and keep normal death events enabled. Validate that only the replacement appears and the intended creature can step onto it.
 - Keep loot processing enabled for unmastered monsters whose death events award progress. Use the loot table or loot callback for reward filtering and validate the event through the normal creature-death path.
 - When assigning a nonzero monster corpse ID, verify the corpse flag in the bundled appearances and the decay chain in the item definitions. Decorative items must never be used as corpses.
+- Verify the pickup flag for boss reward item IDs against the bundled appearances and XML overrides. Deliver only pickupable items and exercise a mixed reward with a map-only appearance.
 - Use a verified item ID for monster loot when multiple registered items share the same name. Check new name-based loot against both item definitions and bundled appearances.
 - Resolve numeric bestiary race IDs with `MonsterType(raceId)` before passing them to a binding that requires a registered bestiary entry. Exercise kills without a bestiary entry alongside valid kills.
 - Validate player-entered money as finite, positive, integral, and within the accepted range before monetary bindings or mutations. Exercise rejected values and successful operations; preserve explicitly supported nonnumeric commands such as `all`.

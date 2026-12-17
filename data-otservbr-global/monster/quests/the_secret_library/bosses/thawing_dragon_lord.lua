@@ -66,7 +66,7 @@ monster.voices = {
 
 monster.loot = {
 	{ id = 9058, chance = 50000, maxCount = 4 }, -- gold ingot
-	{ id = 7741, chance = 5560 }, -- ice cube
+	{ id = 7441, chance = 5560 }, -- ice cube
 	{ id = 7377, chance = 5560 }, -- ice cream cone
 	{ id = 14112, chance = 50 }, -- bar of gold
 }

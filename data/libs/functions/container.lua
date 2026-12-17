@@ -65,10 +65,12 @@ function Container:addLoot(loot)
 	end
 end
 
-function Container:addRewardBossItems(itemList)
+function Container:addRewardBossItems(itemList, source)
 	for itemId, lootInfo in pairs(itemList) do
 		local iType = ItemType(itemId)
-		if iType then
+		if not iType or iType:getId() ~= itemId or not iType:isPickupable() then
+			logger.warn("[Container:addRewardBossItems] Skipping invalid or non-pickupable item {} from {}", itemId, source or "a stored boss reward")
+		else
 			local itemCount = lootInfo.count
 			local charges = iType:getCharges()
 			if charges > 0 then

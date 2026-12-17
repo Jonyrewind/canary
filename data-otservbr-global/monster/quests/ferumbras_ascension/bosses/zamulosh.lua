@@ -103,7 +103,6 @@ monster.loot = {
 	{ id = 8050, chance = 770 }, -- crystalline armor
 	{ id = 22726, chance = 670 }, -- rift shield
 	{ id = 22762, chance = 500, unique = true }, -- maimer
-	{ id = 22555, chance = 500, unique = true }, -- stone wall
 }
 
 monster.attacks = {
