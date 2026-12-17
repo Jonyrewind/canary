@@ -10269,9 +10269,11 @@
 		<monster name="Frost Dragon" x="-2" y="4" z="5" spawntime="60" weight="25" />
 		<monster name="Frost Dragon" x="1" y="4" z="5" spawntime="60" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32919" centery="31416" centerz="5" radius="5">
 		<monster name="crate" x="0" y="0" z="5" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="32950" centery="31416" centerz="5" radius="5">
 		<monster name="Varg" x="4" y="3" z="5" spawntime="60" weight="25" />
 	</monster>
@@ -10279,9 +10281,11 @@
 		<monster name="Cyclops" x="3" y="-3" z="5" spawntime="90" weight="25" />
 		<monster name="Cyclops" x="-1" y="3" z="5" spawntime="90" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32928" centery="31418" centerz="5" radius="5">
 		<monster name="Blood Totem" x="0" y="0" z="5" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="32935" centery="31418" centerz="5" radius="5">
 		<monster name="Norcferatu Heartless" x="0" y="4" z="5" spawntime="60" weight="25" />
 	</monster>
@@ -10294,7 +10298,7 @@
 		<monster name="Cyclops Drone" x="-2" y="1" z="5" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32912" centery="31420" centerz="5" radius="5">
-		<monster name="Blind Monstrosity" x="0" y="0" z="5" spawntime="60" weight="25" />
+		<!-- Pending quest scripts. <monster name="Blind Monstrosity" x="0" y="0" z="5" spawntime="60" weight="25" /> -->
 		<monster name="Tarantula" x="5" y="5" z="5" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32976" centery="31420" centerz="5" radius="5">
@@ -11642,7 +11646,6 @@
 		<monster name="Deer" x="14" y="11" z="5" spawntime="60" weight="25" />
 		<monster name="Deer" x="13" y="14" z="5" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33896" centery="32188" centerz="5" radius="2" />
 	<monster centerx="33687" centery="32189" centerz="5" radius="3">
 		<monster name="Insane Siren" x="-1" y="-2" z="5" spawntime="60" weight="25" />
 		<monster name="Crazed Summer Rearguard" x="-3" y="1" z="5" spawntime="60" weight="25" />
@@ -14340,7 +14343,6 @@
 	<monster centerx="32051" centery="31208" centerz="6" radius="2">
 		<monster name="Frost Troll" x="-1" y="0" z="6" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="32823" centery="31208" centerz="6" radius="5" />
 	<monster centerx="33015" centery="31208" centerz="6" radius="1">
 		<monster name="Lizard High Guard" x="0" y="0" z="6" spawntime="90" weight="25" />
 	</monster>
@@ -14502,7 +14504,6 @@
 		<monster name="Gladiator" x="3" y="1" z="6" spawntime="90" weight="25" />
 		<monster name="Gladiator" x="-1" y="2" z="6" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="32810" centery="31219" centerz="6" radius="5" />
 	<monster centerx="33063" centery="31219" centerz="6" radius="1">
 		<monster name="Lizard Dragon Priest" x="0" y="0" z="6" spawntime="90" weight="25" />
 	</monster>
@@ -35254,7 +35255,6 @@
 	<monster centerx="32827" centery="31816" centerz="7" radius="1">
 		<monster name="Rorc" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33271" centery="31816" centerz="7" radius="1" />
 	<monster centerx="33277" centery="31816" centerz="7" radius="1">
 		<monster name="Rabbit" x="1" y="-1" z="7" spawntime="90" weight="25" />
 	</monster>
@@ -37749,7 +37749,6 @@
 	<monster centerx="32496" centery="32023" centerz="7" radius="2">
 		<monster name="Wolf" x="0" y="-1" z="7" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33006" centery="32023" centerz="7" radius="5" />
 	<monster centerx="33551" centery="32023" centerz="7" radius="30">
 		<monster name="Blood Beast" x="-6" y="-24" z="7" spawntime="60" weight="25" />
 		<monster name="Minotaur Hunter" x="-9" y="-22" z="7" spawntime="60" weight="25" />
@@ -39175,7 +39174,6 @@
 	<monster centerx="33882" centery="32162" centerz="7" radius="2">
 		<monster name="Raubritter Chastener" x="0" y="0" z="7" spawntime="120" weight="25" />
 	</monster>
-	<monster centerx="33903" centery="32162" centerz="7" radius="2" />
 	<monster centerx="32823" centery="32163" centerz="7" radius="4">
 		<monster name="Dragon" x="-1" y="1" z="7" spawntime="90" weight="25" />
 		<monster name="Dragon Hatchling" x="0" y="2" z="7" spawntime="90" weight="25" />
@@ -60289,10 +60287,12 @@
 		<monster name="Bug" x="2" y="0" z="8" spawntime="90" weight="25" />
 		<monster name="Bug" x="1" y="2" z="8" spawntime="90" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32513" centery="31754" centerz="8" radius="5">
 		<monster name="Ink Splash" x="0" y="0" z="8" spawntime="60" weight="25" />
 		<monster name="Ink Splash" x="4" y="2" z="8" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="32947" centery="31754" centerz="8" radius="3">
 		<monster name="War Wolf" x="2" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Orc Shaman" x="-3" y="-1" z="8" spawntime="90" weight="25" />
@@ -87897,10 +87897,12 @@
 	<monster centerx="34071" centery="31754" centerz="9" radius="1">
 		<monster name="Cursed Ape" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32520" centery="31755" centerz="9" radius="5">
 		<monster name="Ink Splash" x="0" y="0" z="9" spawntime="60" weight="25" />
 		<monster name="Ink Splash" x="1" y="3" z="9" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="33238" centery="31755" centerz="9" radius="1">
 		<monster name="Cave Rat" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -88067,10 +88069,12 @@
 		<monster name="Wailing Widow" x="-2" y="-2" z="9" spawntime="90" weight="25" />
 		<monster name="Brimstone Bug" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32527" centery="31770" centerz="9" radius="5">
 		<monster name="Vicious Ink Splash" x="0" y="0" z="9" spawntime="60" weight="25" />
 		<monster name="Vicious Ink Splash" x="5" y="5" z="9" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="34031" centery="31770" centerz="9" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
@@ -88106,11 +88110,13 @@
 		<monster name="Ghoul" x="-1" y="-1" z="9" spawntime="90" weight="25" />
 		<monster name="Skeleton" x="1" y="-1" z="9" spawntime="90" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32532" centery="31775" centerz="9" radius="5">
 		<monster name="Vicious Ink Splash" x="-3" y="2" z="9" spawntime="60" weight="25" />
 		<monster name="Vicious Ink Splash" x="4" y="3" z="9" spawntime="60" weight="25" />
 		<monster name="Inkwing" x="-4" y="4" z="9" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="33244" centery="31775" centerz="9" radius="1">
 		<monster name="Skeleton" x="1" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -88151,9 +88157,11 @@
 	<monster centerx="32178" centery="31777" centerz="9" radius="3">
 		<monster name="Ghoul" x="0" y="-1" z="9" spawntime="90" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32529" centery="31777" centerz="9" radius="5">
 		<monster name="Vicious Ink Splash" x="-4" y="3" z="9" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="32592" centery="31777" centerz="9" radius="1">
 		<monster name="Goblin" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -127376,7 +127384,6 @@
 	<monster centerx="32546" centery="32644" centerz="10" radius="3">
 		<monster name="Smuggler" x="2" y="1" z="10" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="32553" centery="32644" centerz="10" radius="3" />
 	<monster centerx="32567" centery="32644" centerz="10" radius="3">
 		<monster name="Smuggler" x="-2" y="-2" z="10" spawntime="90" weight="25" />
 		<monster name="Smuggler" x="-1" y="-2" z="10" spawntime="90" weight="25" />
@@ -135916,11 +135923,9 @@
 		<monster name="Betrayed Wraith" x="3" y="2" z="11" spawntime="90" weight="25" />
 		<monster name="Betrayed Wraith" x="-1" y="3" z="11" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="32878" centery="31607" centerz="11" radius="2" />
 	<monster centerx="32679" centery="31608" centerz="11" radius="3">
 		<monster name="Troll" x="3" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="32893" centery="31608" centerz="11" radius="2" />
 	<monster centerx="32973" centery="31608" centerz="11" radius="3">
 		<monster name="Vampire Viscount" x="-2" y="-3" z="11" spawntime="90" weight="25" />
 		<monster name="Vampire Viscount" x="-3" y="1" z="11" spawntime="90" weight="25" />
@@ -135964,7 +135969,6 @@
 		<monster name="Plaguesmith" x="2" y="-3" z="11" spawntime="90" weight="25" />
 		<monster name="Plaguesmith" x="-2" y="-2" z="11" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="32886" centery="31611" centerz="11" radius="2" />
 	<monster centerx="32686" centery="31612" centerz="11" radius="2">
 		<monster name="Troll Champion" x="1" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -144378,11 +144382,13 @@
 		<monster name="Crusader" x="-3" y="3" z="11" spawntime="60" weight="25" />
 		<monster name="Headwalker" x="4" y="4" z="11" spawntime="60" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32670" centery="32540" centerz="11" radius="3">
 		<monster name="Crusader Guardian" x="1" y="0" z="11" spawntime="60" weight="25" />
 		<monster name="Crusader Guardian" x="1" y="1" z="11" spawntime="60" weight="25" />
 		<monster name="Crusader Guardian" x="3" y="2" z="11" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="32842" centery="32540" centerz="11" radius="4">
 		<monster name="Bonebeast" x="-2" y="-4" z="11" spawntime="90" weight="25" />
 		<monster name="Bonebeast" x="2" y="-2" z="11" spawntime="90" weight="25" />
@@ -144527,6 +144533,7 @@
 		<monster name="Headwalker" x="3" y="4" z="11" spawntime="60" weight="25" />
 		<monster name="Headwalker" x="1" y="5" z="11" spawntime="60" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32670" centery="32548" centerz="11" radius="4">
 		<monster name="Crusader Guardian" x="1" y="-2" z="11" spawntime="60" weight="25" />
 		<monster name="Crusader Guardian" x="1" y="-1" z="11" spawntime="60" weight="25" />
@@ -144535,6 +144542,7 @@
 		<monster name="Crusader Guardian" x="4" y="2" z="11" spawntime="60" weight="25" />
 		<monster name="Crusader Guardian" x="-2" y="4" z="11" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="33755" centery="32548" centerz="11" radius="1">
 		<monster name="Harpy" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
@@ -145144,7 +145152,6 @@
 		<monster name="Gargoyle" x="-1" y="-2" z="11" spawntime="60" weight="25" />
 		<monster name="Tarantula" x="-2" y="3" z="11" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="32504" centery="32588" centerz="11" radius="3" />
 	<monster centerx="32594" centery="32588" centerz="11" radius="5">
 		<monster name="Crusader" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
@@ -187712,9 +187719,11 @@
 		<monster name="Demon Skeleton" x="-2" y="2" z="14" spawntime="90" weight="25" />
 		<monster name="Mummy" x="2" y="2" z="14" spawntime="90" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32290" centery="32823" centerz="14" radius="5">
 		<monster name="Tropical Desolator" x="-2" y="3" z="14" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="33598" centery="32823" centerz="14" radius="1">
 		<monster name="Nighthunter" x="0" y="0" z="14" spawntime="60" weight="25" />
 	</monster>
@@ -187751,12 +187760,16 @@
 	<monster centerx="33736" centery="32826" centerz="14" radius="1">
 		<monster name="Nighthunter" x="0" y="0" z="14" spawntime="60" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32152" centery="32827" centerz="14" radius="5">
 		<monster name="Blight Mariner" x="0" y="0" z="14" spawntime="60" weight="25" />
 	</monster>
+	-->
+	<!-- Pending quest scripts.
 	<monster centerx="32230" centery="32829" centerz="14" radius="5">
 		<monster name="Wrathful Archivist" x="0" y="0" z="14" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="33297" centery="32829" centerz="14" radius="6">
 		<monster name="Fire Elemental" x="-1" y="-4" z="14" spawntime="90" weight="25" />
 		<monster name="Crypt Shambler" x="3" y="-3" z="14" spawntime="90" weight="25" />
@@ -190563,11 +190576,13 @@
 		<monster name="Deathling Scout" x="-2" y="2" z="15" spawntime="60" weight="25" />
 		<monster name="Deathling Spellsinger" x="0" y="3" z="15" spawntime="60" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32909" centery="31403" centerz="15" radius="5">
 		<monster name="Norcferatu Minion" x="0" y="0" z="15" spawntime="60" weight="25" />
 		<monster name="Norcferatu Minion" x="2" y="0" z="15" spawntime="60" weight="25" />
 		<monster name="Norcferatu Abomination" x="1" y="2" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="33589" centery="31405" centerz="15" radius="3">
 		<monster name="Deathling Spellsinger" x="-3" y="-1" z="15" spawntime="60" weight="25" />
 	</monster>
@@ -190767,9 +190782,11 @@
 	<monster centerx="33554" centery="31454" centerz="15" radius="3">
 		<monster name="Deathling Scout" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32912" centery="31455" centerz="15" radius="5">
 		<monster name="Vampiric Essence" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="32138" centery="31456" centerz="15" radius="1">
 		<monster name="Streaked Devourer" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
@@ -190791,12 +190808,14 @@
 	<monster centerx="32161" centery="31459" centerz="15" radius="1">
 		<monster name="Lavafungus" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32914" centery="31459" centerz="15" radius="5">
 		<monster name="Vampire Bat" x="-2" y="3" z="15" spawntime="60" weight="25" />
 		<monster name="Vampire Bat" x="-1" y="3" z="15" spawntime="60" weight="25" />
 		<monster name="Vladrukh" x="-2" y="4" z="15" spawntime="60" weight="25" />
 		<monster name="Vampire Bat" x="-1" y="4" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="32147" centery="31461" centerz="15" radius="1">
 		<monster name="Streaked Devourer" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
@@ -190823,12 +190842,16 @@
 		<monster name="Troll Legionnaire" x="1" y="0" z="15" spawntime="90" weight="25" />
 		<monster name="Furious Troll" x="0" y="1" z="15" spawntime="90" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32904" centery="31463" centerz="15" radius="5">
 		<monster name="Vampiric Essence" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
+	<!-- Pending quest scripts.
 	<monster centerx="32920" centery="31463" centerz="15" radius="5">
 		<monster name="Vampiric Essence" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="32749" centery="31465" centerz="15" radius="1">
 		<monster name="Troll Legionnaire" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
@@ -190875,9 +190898,11 @@
 	<monster centerx="32755" centery="31471" centerz="15" radius="1">
 		<monster name="Troll Legionnaire" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32912" centery="31471" centerz="15" radius="5">
 		<monster name="Vampiric Essence" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="32683" centery="31472" centerz="15" radius="1">
 		<monster name="Dwarf Guard" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
@@ -190925,20 +190950,28 @@
 		<monster name="Dwarf Guard" x="0" y="-1" z="15" spawntime="90" weight="25" />
 		<monster name="Dwarf Guard" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32911" centery="31499" centerz="15" radius="5">
 		<monster name="Digestive Ooze" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
+	<!-- Pending quest scripts.
 	<monster centerx="32929" centery="31500" centerz="15" radius="5">
 		<monster name="Digestive Ooze" x="0" y="0" z="15" spawntime="60" weight="25" />
 		<monster name="Digestive Ooze" x="0" y="3" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
+	<!-- Pending quest scripts.
 	<monster centerx="32940" centery="31501" centerz="15" radius="5">
 		<monster name="Vampiric Flesh" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
+	<!-- Pending quest scripts.
 	<monster centerx="32905" centery="31511" centerz="15" radius="5">
 		<monster name="Digestive Ooze" x="0" y="0" z="15" spawntime="60" weight="25" />
 		<monster name="Digestive Ooze" x="-2" y="3" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="32587" centery="31512" centerz="15" radius="1">
 		<monster name="Fire Devil" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
@@ -190959,9 +190992,12 @@
 	<monster centerx="32587" centery="31521" centerz="15" radius="1">
 		<monster name="Dwarf Soldier" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
+	<!-- Pending quest scripts.
 	<monster centerx="32928" centery="31521" centerz="15" radius="5">
 		<monster name="Digestive Ooze" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
+	<!-- Pending quest scripts.
 	<monster centerx="32939" centery="31522" centerz="15" radius="5">
 		<monster name="Digestive Ooze" x="0" y="0" z="15" spawntime="60" weight="25" />
 		<monster name="Digestive Ooze" x="2" y="0" z="15" spawntime="60" weight="25" />
@@ -190969,10 +191005,13 @@
 		<monster name="Digestive Ooze" x="-1" y="3" z="15" spawntime="60" weight="25" />
 		<monster name="Digestive Ooze" x="0" y="5" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
+	<!-- Pending quest scripts.
 	<monster centerx="32939" centery="31523" centerz="15" radius="5">
 		<monster name="Digestive Ooze" x="-1" y="5" z="15" spawntime="60" weight="25" />
 		<monster name="Digestive Ooze" x="3" y="5" z="15" spawntime="60" weight="25" />
 	</monster>
+	-->
 	<monster centerx="32665" centery="31524" centerz="15" radius="3">
 		<monster name="Dwarf Soldier" x="-1" y="2" z="15" spawntime="90" weight="25" />
 	</monster>

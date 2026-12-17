@@ -86707,6 +86707,115 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="extra slot"/>
 		<attribute key="weight" value="75"/>
 	</item>
+	<!-- Summer 2025 hunting loot -->
+	<item id="51275" article="a" name="greater garlic necklace">
+		<attribute key="primarytype" value="amulets and necklaces"/>
+		<attribute key="weight" value="630"/>
+		<attribute key="showCharges" value="1"/>
+		<attribute key="showAttributes" value="1"/>
+		<attribute key="absorbpercentlifedrain" value="50"/>
+		<attribute key="charges" value="500"/>
+		<attribute key="script" value="moveevent">
+			<attribute key="slot" value="necklace"/>
+		</attribute>
+	</item>
+	<item id="51419" article="a" name="paper plane">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="50"/>
+	</item>
+	<item id="51420" article="a" name="paper boat">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="50"/>
+	</item>
+	<item id="51422" article="a" name="star ink">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51423" article="a" name="book with a dragon">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="800"/>
+	</item>
+	<item id="51426" article="a" name="sealing wax">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51428" article="a" name="pressed flower">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="5"/>
+	</item>
+	<item id="51471" article="a" name="tiny bat coffin">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51472" article="a" name="chain leash">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51473" article="a" name="blood amulet">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51474" article="a" name="piece of frozen night">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51475" article="a" name="ritual bone knife">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51476" article="a" name="pot of orcish warpaint">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51477" article="an" name="orcish toothbrush">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51478" article="a" name="bone rattle">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51479" article="a" name="spiked bracers">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51480" article="a" name="blood hood">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51482" article="a" name="bloodshot giant eye">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51484" article="a" name="heart amphora">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51485" article="a" name="bone fibula">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51486" article="a" name="spiked gorget">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51487" article="a" name="norcferatu talisman">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
+	<!-- Book World hunting loot -->
+	<item id="51424" article="a" name="cookbook">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="800"/>
+	</item>
+	<item id="51425" article="a" name="book with an hourglass">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="800"/>
+	</item>
+	<item id="51427" article="a" name="torn page">
+		<attribute key="primarytype" value="creature products"/>
+		<attribute key="weight" value="100"/>
+	</item>
 	<!-- Winter 2025 -->
 	<item id="51976" article="a" name="jade dragon head">
 		<attribute key="primarytype" value="quest items"/>

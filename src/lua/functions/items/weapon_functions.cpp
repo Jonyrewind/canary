@@ -308,7 +308,7 @@ int WeaponFunctions::luaWeaponElement(lua_State* L) {
 	// weapon:element(combatType)
 	const WeaponShared_ptr &weapon = Lua::getUserdataShared<Weapon>(L, 1, "Weapon");
 	if (weapon) {
-		if (!Lua::getNumber<CombatType_t>(L, 2)) {
+		if (!lua_isnumber(L, 2)) {
 			std::string element = Lua::getString(L, 2);
 			const std::string tmpStrValue = asLowerCaseString(element);
 			if (tmpStrValue == "earth") {
@@ -627,7 +627,7 @@ int WeaponFunctions::luaWeaponExtraElement(lua_State* L) {
 		const ItemType &it = Item::items.getItemType(id);
 		it.abilities->elementDamage = Lua::getNumber<uint16_t>(L, 2);
 
-		if (!Lua::getNumber<CombatType_t>(L, 3)) {
+		if (!lua_isnumber(L, 3)) {
 			std::string element = Lua::getString(L, 3);
 			const std::string tmpStrValue = asLowerCaseString(element);
 			if (tmpStrValue == "earth") {

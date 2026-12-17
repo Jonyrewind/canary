@@ -13,9 +13,11 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Register each source item ID in one Lua `Action` per datapack profile. Route shared items by target in that handler and validate registration and each use through the shared action.
 - For stateful floor tiles, register gameplay effects for both item forms even when the visual transformation only applies to one. Resend tile-dependent menus during client session setup. Validate both tile forms on entry and exit, and reconnect while still on the tile.
 - Check the bundled map flags when migrating monster spawns. Preserve forced placement for monsters staged on protection-zone tiles and validate entry through the registered lever.
+- After a map spawn export, check that every active spawn name resolves in the selected datapack and that each group has children. Preserve placements for unfinished encounters as inactive references until their scripts own placement.
 - When populating an area, reconcile monster definitions against both world spawn data and encounter registrations. Use world spawns for recurring hunting creatures and trigger scripts for rare or encounter-only creatures. Validate spawn tiles, failed placement, and trigger expiry.
 - Define each Lua raid ID and spawn zone in one loaded script. Resolve calendar entries against their engine's registered IDs and record slots only after a successful start. Validate the catalog, busy-slot retries, and reloads.
 - Send gameplay skill advances through `sendSkillAdvance`. Verify the event-specific IDs against the client decoder and cover the emitted packet bytes when changing the mapping.
+- In Lua bindings that accept both numeric enums and names, check the Lua argument before conversion. Treat zero as a valid enum value where defined. Test zero, a nonzero enum, and a named value.
 - In Lua request parsers, check unread bytes before consuming required fields and leave unused packet suffixes unread. Validate the shortest supported request, a truncated required field, and a request with the suffix present.
 
 ## Combat, Currency, and Catalog Validation
