@@ -84,23 +84,23 @@ namespace {
 		return Item::items.getItemType(currency).name;
 	}
 
-	bool hasInsufficientFunds(const std::shared_ptr<Player> &player, uint16_t itemId, const std::string &npcName, uint16_t currency, uint64_t totalCost, uint64_t bagsCost) {
+	bool hasInsufficientFunds(const std::shared_ptr<Player> &player, uint16_t currency, uint64_t totalCost, uint64_t bagsCost) {
+		const uint64_t availableGold = player->getMoney() + player->getBankBalance();
 		if (currency == ITEM_GOLD_COIN) {
-			const uint64_t totalRequired = totalCost + bagsCost;
-			const uint64_t availableFunds = player->getMoney() + player->getBankBalance();
-			if (availableFunds < totalRequired) {
-				g_logger().error("[Npc::onPlayerBuyItem (getMoney)] - Player {} have a problem for buy item {} on shop for npc {}", player->getName(), itemId, npcName);
-				g_logger().debug("[Information] Player {} tried to buy item {} on shop for npc {}, at position {}", player->getName(), itemId, npcName, player->getPosition().toString());
+			if (availableGold < totalCost + bagsCost) {
+				player->sendCancelMessage("You do not have enough gold for this purchase.");
 				return true;
 			}
 			return false;
 		}
 
 		const Cylinder* cylinder = player.get();
-		const uint64_t availableCurrency = cylinder->getItemTypeCount(currency);
-		if (availableCurrency < totalCost || ((player->getMoney() + player->getBankBalance()) < bagsCost)) {
-			g_logger().error("[Npc::onPlayerBuyItem (getItemTypeCount)] - Player {} have a problem for buy item {} on shop for npc {}", player->getName(), itemId, npcName);
-			g_logger().debug("[Information] Player {} tried to buy item {} on shop for npc {}, at position {}", player->getName(), itemId, npcName, player->getPosition().toString());
+		if (cylinder->getItemTypeCount(currency) < totalCost) {
+			player->sendCancelMessage(fmt::format("You do not have enough {} for this purchase.", Item::items[currency].getPluralName()));
+			return true;
+		}
+		if (availableGold < bagsCost) {
+			player->sendCancelMessage("You do not have enough gold for the shopping bags.");
 			return true;
 		}
 
@@ -764,7 +764,7 @@ void Npc::onPlayerBuyItem(const std::shared_ptr<Player> &player, uint16_t itemId
 	const uint64_t totalCost = static_cast<uint64_t>(buyPrice) * amount;
 	const uint64_t bagsCost = calculateBagsCost(itemType, amount, inBackpacks);
 	const uint64_t totalRequired = totalCost + bagsCost;
-	if (hasInsufficientFunds(player, itemId, getName(), getCurrency(), totalCost, bagsCost)) {
+	if (hasInsufficientFunds(player, getCurrency(), totalCost, bagsCost)) {
 		return;
 	}
 

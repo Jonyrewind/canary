@@ -16,6 +16,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - When populating an area, reconcile monster definitions against both world spawn data and encounter registrations. Use world spawns for recurring hunting creatures and trigger scripts for rare or encounter-only creatures. Validate spawn tiles, failed placement, and trigger expiry.
 - Define each Lua raid ID and spawn zone in one loaded script. Resolve calendar entries against their engine's registered IDs and record slots only after a successful start. Validate the catalog, busy-slot retries, and reloads.
 - Send gameplay skill advances through `sendSkillAdvance`. Verify the event-specific IDs against the client decoder and cover the emitted packet bytes when changing the mapping.
+- In Lua request parsers, check unread bytes before consuming required fields and leave unused packet suffixes unread. Validate the shortest supported request, a truncated required field, and a request with the suffix present.
 
 ## Combat, Currency, and Catalog Validation
 
@@ -29,6 +30,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Resolve numeric bestiary race IDs with `MonsterType(raceId)` before passing them to a binding that requires a registered bestiary entry. Exercise kills without a bestiary entry alongside valid kills.
 - Validate player-entered money as finite, positive, integral, and within the accepted range before monetary bindings or mutations. Exercise rejected values and successful operations; preserve explicitly supported nonnumeric commands such as `all`.
 - Game Store offer IDs must match the advertised registered item, mount, or outfit, and quantity fields must match the purchase handler's `count` or `charges` contract. Validate the real catalog through delivery helpers against the relevant registrations; XML absence alone does not prove an asset-backed item invalid.
+- NPC shop dialogue must match the registered item currency. Verify the advertised item ID and validate a purchase with sufficient inventory currency and a refusal with insufficient funds.
 - Hunting Task Point shops must check premium eligibility before charging for premium cosmetics when ownership APIs hide them after premium expires. Validate previously owned rewards after premium lapse and a successful purchase with premium.
 
 ## House Ownership and Item Transfer

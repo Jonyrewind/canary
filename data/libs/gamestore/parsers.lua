@@ -55,13 +55,18 @@ local function parseStoreEvent(playerId, msg)
 	end
 end
 
-local function parseRequestStoreOffersTail(oldProtocol, msg)
-	if oldProtocol then
-		return
+local function readStoreOfferString(msg)
+	if msg:getUnreadBytes() < 2 then
+		return nil
 	end
 
-	msg:getByte()
-	msg:getByte()
+	local length = msg:getU16()
+	if msg:getUnreadBytes() < length then
+		return nil
+	end
+
+	msg:skipBytes(-2)
+	return msg:getString()
 end
 
 local function onRecvbyte(player, msg, byte)
@@ -147,23 +152,26 @@ end
 
 local function parseRequestStoreOffers(playerId, msg)
 	local player = Player(playerId)
-	if not player then
+	if not player or msg:getUnreadBytes() < 1 then
 		return false
 	end
 
 	local actionType = msg:getByte()
-	local oldProtocol = player:getClient().version < 1200
+	local clientVersion = player:getClient().version
 
-	if oldProtocol then
-		local stringParam = msg:getString()
+	if clientVersion < 1200 then
+		local stringParam = readStoreOfferString(msg)
+		if not stringParam then
+			return false
+		end
 		local category = GameStore.getCategoryByName(stringParam)
 		if category then
 			addPlayerEvent(sendShowStoreOffersOnOldProtocol, 350, playerId, category)
 		end
 	elseif actionType == GameStore.ActionType.OPEN_CATEGORY then
-		local stringParam = msg:getString()
-		if player:getClient().version >= 1525 then
-			msg:getString()
+		local stringParam = readStoreOfferString(msg)
+		if not stringParam or (clientVersion >= 1525 and not readStoreOfferString(msg)) then
+			return false
 		end
 		local category = GameStore.getCategoryByName(stringParam)
 		if category then
@@ -175,6 +183,9 @@ local function parseRequestStoreOffers(playerId, msg)
 			addPlayerEvent(sendShowStoreOffers, 50, playerId, "Home Offers")
 		end
 	elseif actionType == GameStore.ActionType.OPEN_PREMIUM_BOOST then
+		if msg:getUnreadBytes() < 1 then
+			return false
+		end
 		local subAction = msg:getByte()
 		local category
 
@@ -192,6 +203,9 @@ local function parseRequestStoreOffers(playerId, msg)
 			addPlayerEvent(sendShowStoreOffers, 50, playerId, category)
 		end
 	elseif actionType == GameStore.ActionType.OPEN_USEFUL_THINGS then
+		if msg:getUnreadBytes() < 1 then
+			return false
+		end
 		local subAction = msg:getByte()
 		local offerId = subAction
 		local category
@@ -208,16 +222,21 @@ local function parseRequestStoreOffers(playerId, msg)
 			addPlayerEvent(sendShowStoreOffers, 50, playerId, category, offerId)
 		end
 	elseif actionType == GameStore.ActionType.OPEN_OFFER then
+		if msg:getUnreadBytes() < 4 then
+			return false
+		end
 		local offerId = msg:getU32()
 		local category = GameStore.getCategoryByOffer(offerId)
 		if category then
 			addPlayerEvent(sendShowStoreOffers, 50, playerId, category, offerId)
 		end
 	elseif actionType == GameStore.ActionType.OPEN_SEARCH then
-		local searchString = msg:getString()
+		local searchString = readStoreOfferString(msg)
+		if not searchString then
+			return false
+		end
 		local results = GameStore.fuzzySearchOffer(searchString)
 		if not results or #results == 0 then
-			parseRequestStoreOffersTail(oldProtocol, msg)
 			return addPlayerEvent(sendStoreError, 250, playerId, GameStore.StoreErrors.STORE_ERROR_INFORMATION, 'No results found for "' .. searchString .. '".')
 		end
 
@@ -228,7 +247,6 @@ local function parseRequestStoreOffers(playerId, msg)
 
 		addPlayerEvent(sendShowStoreOffers, 250, playerId, searchResultsCategory)
 	end
-	parseRequestStoreOffersTail(oldProtocol, msg)
 	player:updateUIExhausted()
 end
 

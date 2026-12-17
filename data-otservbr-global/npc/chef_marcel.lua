@@ -3,7 +3,7 @@ local npcType = Game.createNpcType(internalNpcName)
 local npcConfig = {}
 
 npcConfig.name = internalNpcName
-npcConfig.description = "A talented chef who trades his secret recipes for Gold Tokens."
+npcConfig.description = "A talented chef who trades his secret recipes for Tibia Coins."
 
 npcConfig.health = 100
 npcConfig.maxHealth = npcConfig.health
@@ -26,7 +26,7 @@ npcConfig.flags = {
 npcConfig.voices = {
 	interval = 15000,
 	chance = 50,
-	{ text = "Freshly prepared dishes with special effects! Only for Gold Tokens." },
+	{ text = "Freshly prepared dishes with special effects! Only for Tibia Coins." },
 	{ text = "Hungry for power? I have the best recipes in Tibia!" },
 	{ text = "My secret meals can make you faster, stronger or heal you completely." },
 }
@@ -103,11 +103,12 @@ npcType.onCloseChannel = function(npc, creature)
 end
 
 local function greetCallback(npc, creature)
-	npcHandler:say("Greetings, |PLAYERNAME|! Are you hungry for something... special? I sell powerful dishes in exchange for {Gold Tokens}. Just say {trade}!", npc, creature)
+	npcHandler:say("Greetings, |PLAYERNAME|! Are you hungry for something... special? I sell powerful dishes in exchange for {Tibia Coins}. Just say {trade}!", npc, creature)
 	return true
 end
 
-keywordHandler:addKeyword({ "tokens" }, StdModule.say, { npcHandler = npcHandler, text = "Gold Tokens can be obtained from various bosses. I accept them in exchange for my exclusive meals." })
+keywordHandler:addKeyword({ "coins" }, StdModule.say, { npcHandler = npcHandler, text = "I accept Tibia Coins from your inventory in exchange for my exclusive meals." })
+keywordHandler:addAliasKeyword({ "tokens" })
 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, type, message)
