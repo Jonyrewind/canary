@@ -567,6 +567,16 @@ ACHIEVEMENTS = {
 	[568] = { name = "Bat Person", grade = 1, points = 3, description = "No matter your command, this beast is all ears!" },
 	[569] = { name = "Illuminator", grade = 1, points = 3, description = "Joran and Yvette have brought the colours back to the world, and you have freed it from the monsters of this story. The world of books is now yours." },
 	[570] = { name = "Power of Words", grade = 2, points = 5, description = "The pen is mightier than the sword. In a way, yes, you have had this experience. You have seen with your own eyes what the power of words can do, the written word, to be precise." },
+	[572] = { name = "Errand Runner", grade = 1, points = 3, description = "You finished a hundred weekly tasks." },
+	[573] = { name = "Workhorse", grade = 2, points = 5, description = "Five hundred weekly jobs done, from deliveries to hunts." },
+	[574] = { name = "Taskaholic", grade = 3, points = 0, description = "You completed a thousand weekly tasks." },
+	[575] = { name = "Pest Control", grade = 3, points = 7, description = "Ten thousand bounties claimed." },
+	[576] = { name = "Mimic", grade = 1, points = 1, secret = true, description = "Your treasure chest had other plans." },
+	[577] = { name = "Bastard", grade = 2, points = 5, description = "You helped the heir of the Stag reclaim his order." },
+	[578] = { name = "Razor's Edge", grade = 2, points = 4, secret = true, description = "You survived the last moments of a perilous dig." },
+	[579] = { name = "Lost Letters", grade = 1, points = 3, secret = true, description = "You pieced together the letters of three knights." },
+	[580] = { name = "Stagmeister", grade = 1, points = 1, secret = true, description = "You have quite a taste for the fortified lager of Ada." },
+	[581] = { name = "Feral Trapper", grade = 1, points = 2, description = "You acquired the full Feral Trapper outfit." },
 }
 
 --[[

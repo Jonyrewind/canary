@@ -1,5 +1,6 @@
 local holeId = { 294, 369, 370, 385, 394, 411, 412, 413, 432, 433, 435, 482, 483, 594, 595, 609, 610, 615, 868, 874, 1156, 4824, 7515, 7516, 7517, 7518, 7519, 7520, 7521, 7522, 7737, 7755, 7762, 7767, 7768, 8144, 8690, 8709, 12203, 12961, 17239, 19220, 23364 }
 local itemsGrinder = {
+	[52632] = { item_id = 52788, effect = CONST_ME_POFF }, -- night harpy beak
 	[675] = { item_id = 30004, effect = CONST_ME_BLUE_FIREWORKS }, -- Sapphire dust
 	[16122] = { item_id = 21507, effect = CONST_ME_GREENSMOKE }, -- Pinch of crystal dust
 }
@@ -513,6 +514,9 @@ function onUseShovel(player, item, fromPosition, target, toPosition, isHotkey)
 end
 
 function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
+	if WinterQuests.openVault(player, toPosition) then
+		return true
+	end
 	if FeasterOfSouls.mine(player, toPosition) then
 		return true
 	end

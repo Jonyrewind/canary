@@ -2984,6 +2984,10 @@ Storage = {
 				},
 			},
 		},
+		U15_20 = {
+			OrderOfTheStag = 49151,
+			RoostOfTheGraveborn = 49152,
+		},
 		U14_15 = { -- update 14.15 - Reserved Storages 49101 - 49150
 			TheWayOfTheMonk = {
 				QuestLine = 49101,

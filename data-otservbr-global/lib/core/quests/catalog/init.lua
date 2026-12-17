@@ -52,6 +52,8 @@ local questModules = {
 	"051_the_way_of_the_monk",
 	"052_podzilla",
 	"053_feaster_of_souls",
+	"054_order_of_the_stag",
+	"055_roost_of_the_graveborn",
 }
 
 local catalog = dofile(CORE_DIRECTORY .. "/lib/core/quests/catalog.lua")

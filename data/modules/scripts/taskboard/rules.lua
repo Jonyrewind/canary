@@ -550,9 +550,18 @@ return function(api)
 		refreshWeeklyExperience(player, state)
 	end
 
+	local function advanceWeeklyAchievements(player)
+		if type(player.addAchievementProgress) == "function" then
+			player:addAchievementProgress("Errand Runner", 100)
+			player:addAchievementProgress("Workhorse", 500)
+			player:addAchievementProgress("Taskaholic", 1000)
+		end
+	end
+
 	local function completeWeeklyKill(player, state, task)
 		task.current = task.required
 		task.completed = true
+		advanceWeeklyAchievements(player)
 		state.weekly.killsCompleted = (state.weekly.killsCompleted or 0) + 1
 		api.updateWeeklyRewardTotals(state.weekly)
 		addExperience(player, state, state.weekly.killExperience)
@@ -702,6 +711,9 @@ return function(api)
 		local task = state.bounty.tasks[1]
 		if not task or task.state ~= api.taskState.completed then
 			return false
+		end
+		if type(player.addAchievementProgress) == "function" then
+			player:addAchievementProgress("Pest Control", 10000)
 		end
 		local rewardMode = state.bounty.rewardMode
 		local profile = api.getRewardProfile(rewardMode).bounty
@@ -880,6 +892,7 @@ return function(api)
 
 		item.current = item.required
 		item.completed = true
+		advanceWeeklyAchievements(player)
 		state.weekly.itemsCompleted = (state.weekly.itemsCompleted or 0) + 1
 		api.updateWeeklyRewardTotals(state.weekly)
 		addExperience(player, state, state.weekly.itemExperience)
@@ -1177,6 +1190,9 @@ return function(api)
 			ownership.base = true
 			if outfit.addon > 0 then
 				ownership["addon" .. outfit.addon] = true
+			end
+			if offer.achievement and ownership.addon1 and ownership.addon2 and type(player.addAchievement) == "function" then
+				player:addAchievement(offer.achievement)
 			end
 			return true
 		end

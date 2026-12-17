@@ -37,18 +37,7 @@
 	<house name="Park Lane 1a" houseid="2689" entryx="32335" entryy="31767" entryz="7" rent="150000" townid="6" size="30" clientid="20201" beds="2" />
 	<house name="Park Lane 4" houseid="2690" entryx="32327" entryy="31768" entryz="7" rent="150000" townid="6" size="24" clientid="20205" beds="2" />
 	<house name="Park Lane 2" houseid="2691" entryx="32335" entryy="31768" entryz="7" rent="150000" townid="6" size="5" clientid="20206" beds="2" />
-	<house name="Theater Avenue 7, Flat 04" houseid="2692" entryx="32348" entryy="31780" entryz="7" rent="50000" townid="6" size="0" clientid="20319" beds="1" />
-	<house name="Theater Avenue 7, Flat 03" houseid="2693" entryx="32350" entryy="31780" entryz="7" rent="25000" townid="6" size="0" clientid="20318" beds="1" />
-	<house name="Theater Avenue 7, Flat 05" houseid="2694" entryx="32347" entryy="31782" entryz="7" rent="50000" townid="6" size="0" clientid="20320" beds="1" />
-	<house name="Theater Avenue 7, Flat 06" houseid="2695" entryx="32348" entryy="31786" entryz="7" rent="25000" townid="6" size="0" clientid="20321" beds="1" />
-	<house name="Theater Avenue 7, Flat 02" houseid="2696" entryx="32350" entryy="31783" entryz="7" rent="25000" townid="6" size="0" clientid="20317" beds="1" />
-	<house name="Theater Avenue 7, Flat 01" houseid="2697" entryx="32349" entryy="31786" entryz="7" rent="25000" townid="6" size="0" clientid="20316" beds="1" />
-	<house name="Northern Street 5" houseid="2698" entryx="32380" entryy="31772" entryz="7" rent="200000" townid="6" size="0" clientid="20606" beds="2" />
-	<house name="Northern Street 7" houseid="2699" entryx="32389" entryy="31774" entryz="7" rent="150000" townid="6" size="0" clientid="20607" beds="2" />
-	<house name="Theater Avenue 6e" houseid="2700" entryx="32375" entryy="31794" entryz="7" rent="80000" townid="6" size="0" clientid="20308" beds="2" />
-	<house name="Theater Avenue 6c" houseid="2701" entryx="32376" entryy="31794" entryz="7" rent="25000" townid="6" size="0" clientid="20306" beds="1" />
 	<house name="Theater Avenue 6a" houseid="2702" entryx="32376" entryy="31794" entryz="7" rent="80000" townid="6" size="4" clientid="20304" beds="2" />
-	<house name="Theater Avenue, Tower" houseid="2703" entryx="32389" entryy="31787" entryz="7" rent="300000" townid="6" size="0" clientid="20301" beds="3" />
 	<house name="East Lane 2" houseid="2705" entryx="32399" entryy="31798" entryz="7" rent="300000" townid="6" size="90" clientid="20803" beds="2" />
 	<house name="Harbour Lane 2a (Shop)" houseid="2706" entryx="32380" entryy="31809" entryz="7" rent="80000" townid="6" size="14" clientid="20703" beds="0" />
 	<house name="Harbour Lane 2b (Shop)" houseid="2707" entryx="32383" entryy="31809" entryz="7" rent="80000" townid="6" size="15" clientid="20704" beds="0" />
@@ -74,22 +63,10 @@
 	<house name="Central Plaza 3 (Shop)" houseid="2729" entryx="32345" entryy="31800" entryz="7" rent="50000" townid="6" size="13" clientid="20102" beds="1" />
 	<house name="Central Plaza 2 (Shop)" houseid="2730" entryx="32345" entryy="31806" entryz="7" rent="25000" townid="6" size="12" clientid="20103" beds="1" />
 	<house name="Central Plaza 1 (Shop)" houseid="2731" entryx="32345" entryy="31812" entryz="7" rent="50000" townid="6" size="13" clientid="20104" beds="1" />
-	<house name="Theater Avenue 8b" houseid="2732" entryx="32357" entryy="31795" entryz="6" rent="100000" townid="6" size="0" clientid="20315" beds="3" />
 	<house name="Harbour Lane 1 (Shop)" houseid="2733" entryx="32366" entryy="31799" entryz="6" rent="100000" townid="6" size="1" clientid="20701" beds="0" />
-	<house name="Theater Avenue 6f" houseid="2734" entryx="32375" entryy="31794" entryz="6" rent="80000" townid="6" size="0" clientid="20309" beds="2" />
-	<house name="Theater Avenue 6d" houseid="2735" entryx="32376" entryy="31794" entryz="6" rent="25000" townid="6" size="0" clientid="20307" beds="1" />
 	<house name="Theater Avenue 6b" houseid="2736" entryx="32376" entryy="31794" entryz="6" rent="50000" townid="6" size="1" clientid="20305" beds="2" />
-	<house name="Northern Street 3a" houseid="2737" entryx="32368" entryy="31767" entryz="6" rent="80000" townid="6" size="0" clientid="20604" beds="2" />
-	<house name="Northern Street 3b" houseid="2738" entryx="32370" entryy="31769" entryz="6" rent="80000" townid="6" size="0" clientid="20605" beds="2" />
 	<house name="Northern Street 1b" houseid="2739" entryx="32356" entryy="31767" entryz="6" rent="80000" townid="6" size="23" clientid="20602" beds="2" />
 	<house name="Northern Street 1c" houseid="2740" entryx="32357" entryy="31767" entryz="6" rent="80000" townid="6" size="7" clientid="20603" beds="2" />
-	<house name="Theater Avenue 7, Flat 14" houseid="2741" entryx="32348" entryy="31780" entryz="6" rent="25000" townid="6" size="0" clientid="20325" beds="1" />
-	<house name="Theater Avenue 7, Flat 13" houseid="2742" entryx="32350" entryy="31780" entryz="6" rent="25000" townid="6" size="0" clientid="20324" beds="1" />
-	<house name="Theater Avenue 7, Flat 15" houseid="2743" entryx="32347" entryy="31783" entryz="6" rent="25000" townid="6" size="0" clientid="20326" beds="1" />
-	<house name="Theater Avenue 7, Flat 12" houseid="2744" entryx="32350" entryy="31783" entryz="6" rent="25000" townid="6" size="0" clientid="20323" beds="1" />
-	<house name="Theater Avenue 7, Flat 11" houseid="2745" entryx="32350" entryy="31783" entryz="6" rent="50000" townid="6" size="0" clientid="20322" beds="1" />
-	<house name="Theater Avenue 7, Flat 16" houseid="2746" entryx="32347" entryy="31783" entryz="6" rent="25000" townid="6" size="0" clientid="20327" beds="1" />
-	<house name="Theater Avenue 5" houseid="2747" entryx="32365" entryy="31782" entryz="6" rent="200000" townid="6" size="0" clientid="20310" beds="4" />
 	<house name="Harbour Flats, Flat 11" houseid="2751" entryx="32378" entryy="31836" entryz="6" rent="25000" townid="6" size="16" clientid="20705" beds="1" />
 	<house name="Harbour Flats, Flat 13" houseid="2752" entryx="32382" entryy="31836" entryz="6" rent="25000" townid="6" size="15" clientid="20707" beds="1" />
 	<house name="Harbour Flats, Flat 15" houseid="2753" entryx="32387" entryy="31836" entryz="6" rent="50000" townid="6" size="23" clientid="20709" beds="2" />
@@ -99,7 +76,6 @@
 	<house name="Harbour Flats, Flat 22" houseid="2760" entryx="32385" entryy="31835" entryz="5" rent="80000" townid="6" size="25" clientid="20714" beds="2" />
 	<house name="Harbour Flats, Flat 23" houseid="2761" entryx="32385" entryy="31843" entryz="5" rent="25000" townid="6" size="15" clientid="20715" beds="1" />
 	<house name="Park Lane 1b" houseid="2763" entryx="32329" entryy="31763" entryz="6" rent="200000" townid="6" size="32" clientid="20202" beds="2" />
-	<house name="Theater Avenue 8a" houseid="2764" entryx="32357" entryy="31792" entryz="5" rent="100000" townid="6" size="0" clientid="20314" beds="2" />
 	<house name="Theater Avenue 11a" houseid="2765" entryx="32314" entryy="31781" entryz="5" rent="100000" townid="6" size="32" clientid="20404" beds="2" />
 	<house name="Theater Avenue 11b" houseid="2767" entryx="32311" entryy="31781" entryz="5" rent="100000" townid="6" size="31" clientid="20405" beds="2" />
 	<house name="Caretaker's Residence" houseid="2768" entryx="32407" entryy="31772" entryz="7" rent="600000" townid="6" size="95" clientid="20012" beds="6" />
@@ -378,7 +354,6 @@
 	<house name="Silver Street 2" houseid="3047" entryx="32998" entryy="32088" entryz="6" rent="200000" townid="9" size="44" clientid="35053" beds="1" />
 	<house name="Silver Street 3" houseid="3048" entryx="32998" entryy="32084" entryz="6" rent="200000" townid="9" size="44" clientid="35054" beds="1" />
 	<house name="Mystic Lane 3 (Tower)" houseid="3049" entryx="33008" entryy="32072" entryz="6" rent="800000" townid="9" size="121" clientid="35066" beds="5" />
-	<house name="Market Street 7" houseid="3050" entryx="33004" entryy="32052" entryz="6" rent="200000" townid="9" size="0" clientid="35064" beds="2" />
 	<house name="Market Street 6" houseid="3051" entryx="32993" entryy="32052" entryz="6" rent="600000" townid="9" size="32" clientid="35063" beds="5" />
 	<house name="Iron Alley Watch, Upper" houseid="3052" entryx="32869" entryy="32125" entryz="6" rent="600000" townid="9" size="121" clientid="35069" beds="5" />
 	<house name="Iron Alley Watch, Lower" houseid="3053" entryx="32869" entryy="32126" entryz="6" rent="600000" townid="9" size="127" clientid="35070" beds="5" />
@@ -438,7 +413,6 @@
 	<house name="Edron Flats, Flat 08" houseid="3107" entryx="33175" entryy="31844" entryz="7" rent="25000" townid="11" size="10" clientid="50308" beds="1" />
 	<house name="Edron Flats, Flat 05" houseid="3108" entryx="33179" entryy="31844" entryz="7" rent="25000" townid="11" size="10" clientid="50305" beds="1" />
 	<house name="Edron Flats, Flat 04" houseid="3109" entryx="33183" entryy="31844" entryz="7" rent="25000" townid="11" size="6" clientid="50304" beds="1" />
-	<house name="Edron Flats, Flat 01" houseid="3110" entryx="33189" entryy="31844" entryz="7" rent="50000" townid="11" size="0" clientid="50301" beds="1" />
 	<house name="Edron Flats, Flat 07" houseid="3111" entryx="33175" entryy="31845" entryz="7" rent="25000" townid="11" size="11" clientid="50307" beds="1" />
 	<house name="Edron Flats, Flat 06" houseid="3112" entryx="33179" entryy="31845" entryz="7" rent="25000" townid="11" size="11" clientid="50306" beds="1" />
 	<house name="Edron Flats, Flat 03" houseid="3113" entryx="33183" entryy="31845" entryz="7" rent="25000" townid="11" size="11" clientid="50303" beds="1" />
@@ -448,16 +422,10 @@
 	<house name="Edron Flats, Flat 13" houseid="3119" entryx="33183" entryy="31844" entryz="6" rent="80000" townid="11" size="22" clientid="50312" beds="2" />
 	<house name="Edron Flats, Flat 14" houseid="3121" entryx="33177" entryy="31844" entryz="6" rent="100000" townid="11" size="31" clientid="50315" beds="2" />
 	<house name="Edron Flats, Flat 12" houseid="3123" entryx="33183" entryy="31845" entryz="6" rent="80000" townid="11" size="24" clientid="50311" beds="2" />
-	<house name="Edron Flats, Flat 11" houseid="3124" entryx="33186" entryy="31844" entryz="6" rent="100000" townid="11" size="0" clientid="50309" beds="2" />
 	<house name="Edron Flats, Flat 25" houseid="3125" entryx="33177" entryy="31844" entryz="5" rent="80000" townid="11" size="31" clientid="50323" beds="2" />
 	<house name="Edron Flats, Flat 24" houseid="3127" entryx="33183" entryy="31844" entryz="5" rent="80000" townid="11" size="22" clientid="50321" beds="2" />
 	<house name="Edron Flats, Flat 21" houseid="3128" entryx="33189" entryy="31844" entryz="5" rent="80000" townid="11" size="0" clientid="50317" beds="2" />
 	<house name="Edron Flats, Flat 23" houseid="3131" entryx="33183" entryy="31845" entryz="5" rent="80000" townid="11" size="24" clientid="50319" beds="2" />
-	<house name="Castle Shop 1" houseid="3133" entryx="33205" entryy="31794" entryz="7" rent="400000" townid="11" size="0" clientid="50101" beds="1" />
-	<house name="Castle Shop 2" houseid="3134" entryx="33205" entryy="31801" entryz="7" rent="400000" townid="11" size="0" clientid="50102" beds="1" />
-	<house name="Castle Shop 3" houseid="3135" entryx="33205" entryy="31808" entryz="7" rent="300000" townid="11" size="0" clientid="50103" beds="1" />
-	<house name="Central Circle 1" houseid="3136" entryx="33203" entryy="31841" entryz="7" rent="800000" townid="11" size="0" clientid="50401" beds="2" />
-	<house name="Central Circle 2" houseid="3137" entryx="33210" entryy="31841" entryz="7" rent="800000" townid="11" size="0" clientid="50402" beds="2" />
 	<house name="Central Circle 3" houseid="3138" entryx="33201" entryy="31848" entryz="7" rent="800000" townid="11" size="79" clientid="50403" beds="5" />
 	<house name="Central Circle 4" houseid="3139" entryx="33208" entryy="31848" entryz="7" rent="800000" townid="11" size="77" clientid="50404" beds="5" />
 	<house name="Central Circle 5" houseid="3140" entryx="33215" entryy="31848" entryz="7" rent="800000" townid="11" size="80" clientid="50405" beds="5" />
@@ -475,8 +443,6 @@
 	<house name="Wood Avenue 7" houseid="3152" entryx="33231" entryy="31847" entryz="7" rent="800000" townid="11" size="43" clientid="50508" beds="3" />
 	<house name="Wood Avenue 10a" houseid="3153" entryx="33228" entryy="31859" entryz="7" rent="200000" townid="11" size="35" clientid="50512" beds="2" />
 	<house name="Wood Avenue 9a" houseid="3154" entryx="33228" entryy="31854" entryz="7" rent="200000" townid="11" size="29" clientid="50510" beds="2" />
-	<house name="Wood Avenue 6a" houseid="3155" entryx="33225" entryy="31841" entryz="7" rent="300000" townid="11" size="0" clientid="50506" beds="2" />
-	<house name="Wood Avenue 6b" houseid="3156" entryx="33228" entryy="31843" entryz="6" rent="200000" townid="11" size="0" clientid="50507" beds="2" />
 	<house name="Wood Avenue 9b" houseid="3157" entryx="33228" entryy="31850" entryz="6" rent="200000" townid="11" size="20" clientid="50511" beds="2" />
 	<house name="Wood Avenue 10b" houseid="3158" entryx="33228" entryy="31857" entryz="6" rent="200000" townid="11" size="35" clientid="50513" beds="3" />
 	<house name="Stronghold" houseid="3159" entryx="33255" entryy="31867" entryz="6" rent="800000" townid="11" size="194" clientid="50518" beds="6" />
@@ -525,9 +491,6 @@
 	<house name="Luminous Arc 5" houseid="3212" entryx="32858" entryy="31199" entryz="7" rent="800000" townid="17" size="145" clientid="37018" beds="6" />
 	<house name="Luminous Arc 2" houseid="3213" entryx="32840" entryy="31217" entryz="7" rent="600000" townid="17" size="37" clientid="37010" beds="4" />
 	<house name="Luminous Arc 1" houseid="3214" entryx="32849" entryy="31229" entryz="7" rent="800000" townid="17" size="46" clientid="37009" beds="2" />
-	<house name="Luminous Arc 3" houseid="3215" entryx="32834" entryy="31220" entryz="7" rent="600000" townid="17" size="0" clientid="37011" beds="3" />
-	<house name="Luminous Arc 4" houseid="3216" entryx="32834" entryy="31243" entryz="7" rent="800000" townid="17" size="0" clientid="37012" beds="5" />
-	<house name="Harbour Promenade 1" houseid="3217" entryx="32780" entryy="31259" entryz="6" rent="800000" townid="17" size="0" clientid="37017" beds="5" />
 	<house name="Sun Palace" houseid="3218" entryx="32760" entryy="31209" entryz="7" rent="5000000" guildhall="true" townid="17" size="533" clientid="38003" beds="27" />
 	<house name="Haggler's Hangout 3" houseid="3219" entryx="32612" entryy="32739" entryz="7" rent="300000" townid="15" size="164" clientid="45003" beds="4" />
 	<house name="Haggler's Hangout 7" houseid="3220" entryx="32614" entryy="32728" entryz="7" rent="400000" townid="15" size="155" clientid="45008" beds="7" />
@@ -804,11 +767,8 @@
 	<house name="Cormaya 9c" houseid="3497" entryx="33288" entryy="32013" entryz="6" rent="80000" townid="11" size="28" clientid="54023" beds="2" />
 	<house name="Cormaya 10" houseid="3498" entryx="33294" entryy="32005" entryz="7" rent="300000" townid="11" size="85" clientid="54025" beds="3" />
 	<house name="Cormaya 11" houseid="3499" entryx="33305" entryy="32005" entryz="7" rent="150000" townid="11" size="47" clientid="54026" beds="2" />
-	<house name="Edron Flats, Flat 22" houseid="3500" entryx="33189" entryy="31845" entryz="5" rent="50000" townid="11" size="0" clientid="50318" beds="1" />
 	<house name="Magic Academy, Shop" houseid="3501" entryx="33254" entryy="31840" entryz="8" rent="150000" townid="11" size="8" clientid="50702" beds="1" />
-	<house name="Magic Academy, Flat 1" houseid="3502" entryx="33282" entryy="31832" entryz="8" rent="100000" townid="11" size="0" clientid="50703" beds="3" />
 	<house name="Magic Academy, Guild" houseid="3503" entryx="33271" entryy="31825" entryz="6" rent="500000" guildhall="true" townid="11" size="10" clientid="50701" beds="14" />
-	<house name="Magic Academy, Flat 2" houseid="3504" entryx="33282" entryy="31832" entryz="7" rent="80000" townid="11" size="0" clientid="50704" beds="2" />
 	<house name="Magic Academy, Flat 3" houseid="3505" entryx="33282" entryy="31832" entryz="5" rent="100000" townid="11" size="6" clientid="50705" beds="1" />
 	<house name="Magic Academy, Flat 4" houseid="3506" entryx="33282" entryy="31832" entryz="4" rent="100000" townid="11" size="3" clientid="50706" beds="2" />
 	<house name="Magic Academy, Flat 5" houseid="3507" entryx="33282" entryy="31832" entryz="3" rent="80000" townid="11" size="0" clientid="50707" beds="1" />

@@ -52,6 +52,10 @@ function keyDoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		end
 	end
 
+	if WinterQuests and table.contains(keysID, item.itemid) and WinterQuests.useKey(player, item, toPosition) then
+		return true
+	end
+
 	-- Key use on door (locked key door)
 	if target.actionid > 0 then
 		for index, value in ipairs(KeyDoorTable) do

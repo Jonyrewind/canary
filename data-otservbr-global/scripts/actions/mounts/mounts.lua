@@ -2,6 +2,7 @@ local ACTION_RUN, ACTION_BREAK, ACTION_NONE, ACTION_ALL = 1, 2, 3, 4
 local TYPE_MONSTER, TYPE_NPC, TYPE_ITEM, TYPE_ACTION, TYPE_UNIQUE = 1, 2, 3, 4, 5
 
 local config = {
+	[52638] = { NAME = "Tamed Frazzlemaw", ID = 237, PREMIUM = true, BREAK = true, TYPE = TYPE_MONSTER, CHANCE = 30, FAIL_MSG = { { ACTION_BREAK, "The frazzlemaw snatches the fish and turns away." }, { ACTION_NONE, "It eyes the sturgeon suspiciously." } }, SUCCESS_MSG = "The Battlefrazzle accepts you as its rider." },
 	[5907] = { NAME = "Bear", ID = 3, BREAK = true, TYPE = TYPE_MONSTER, CHANCE = 20, FAIL_MSG = { { 1, "The bear ran away." }, { 2, "Oh no! The slingshot broke." }, { 3, "The bear is trying to hit you with its claws." } }, SUCCESS_MSG = "You have tamed the war bear.", ACHIEV = "Bearbaiting" },
 	[12308] = { NAME = "Black Sheep", ID = 4, BREAK = true, TYPE = TYPE_MONSTER, CHANCE = 25, FAIL_MSG = { { 1, "The black sheep ran away." }, { 2, "Oh no! The reins were torn." }, { 3, "The black sheep is trying to run away." } }, SUCCESS_MSG = "You have tamed the sheep.", ACHIEV = "Little Ball of Wool" },
 	[12260] = { NAME = "Boar", ID = 10, BREAK = true, TYPE = TYPE_MONSTER, CHANCE = 40, FAIL_MSG = { { 1, "The boar has run away" }, { 3, "The boar attacks you." } }, SUCCESS_MSG = "You have tamed the boar.", ACHIEV = "Pig-Headed" },
@@ -81,7 +82,7 @@ function mounts.onUse(cid, item, fromPosition, itemEx, toPosition)
 	local targetNpc = Npc(itemEx.uid)
 	local targetItem = Item(itemEx.uid)
 	local mount = config[item.itemid]
-	if mount == nil or player:hasMount(mount.ID) then
+	if mount == nil or (mount.PREMIUM and not player:isPremium()) or player:hasMount(mount.ID) then
 		return false
 	end
 

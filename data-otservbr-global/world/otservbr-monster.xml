@@ -2042,9 +2042,15 @@
 		<monster name="Bat" x="3" y="0" z="2" spawntime="90" weight="25" />
 		<monster name="Bat" x="-2" y="2" z="2" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33873" centery="32120" centerz="2" radius="2">
+		<monster name="Overseer Osverger" x="0" y="0" z="2" spawntime="300" weight="25" />
+	</monster>
 	<monster centerx="33075" centery="32167" centerz="2" radius="2">
 		<monster name="Elf Arcanist" x="0" y="-2" z="2" spawntime="90" weight="25" />
 		<monster name="Elf Scout" x="-2" y="1" z="2" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33863" centery="32167" centerz="2" radius="2">
+		<monster name="Adlerauge" x="0" y="0" z="2" spawntime="300" weight="25" />
 	</monster>
 	<monster centerx="33075" centery="32173" centerz="2" radius="2">
 		<monster name="Elf Scout" x="-2" y="-2" z="2" spawntime="60" weight="25" />
@@ -4050,6 +4056,15 @@
 		<monster name="Dark Magician" x="-2" y="0" z="3" spawntime="90" weight="25" />
 		<monster name="Dark Apprentice" x="-1" y="2" z="3" spawntime="90" weight="25" />
 		<monster name="Dark Apprentice" x="2" y="2" z="3" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33859" centery="32108" centerz="3" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="3" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33866" centery="32110" centerz="3" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="3" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33863" centery="32114" centerz="3" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="3" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32560" centery="32119" centerz="3" radius="3">
 		<monster name="Dwarf Geomancer" x="2" y="-3" z="3" spawntime="90" weight="25" />
@@ -11494,6 +11509,12 @@
 		<monster name="Orc Shaman" x="1" y="-2" z="5" spawntime="90" weight="25" />
 		<monster name="Orc Shaman" x="3" y="1" z="5" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33882" centery="32141" centerz="5" radius="2">
+		<monster name="Clavius" x="0" y="0" z="5" spawntime="300" weight="25" />
+	</monster>
+	<monster centerx="33899" centery="32142" centerz="5" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32086" centery="32143" centerz="5" radius="2">
 		<monster name="Spider" x="-1" y="-2" z="5" spawntime="90" weight="25" />
 		<monster name="Spider" x="-1" y="1" z="5" spawntime="90" weight="25" />
@@ -11508,6 +11529,18 @@
 		<monster name="Dragon Lord" x="1" y="-1" z="5" spawntime="90" weight="25" />
 		<monster name="Dragon" x="-3" y="0" z="5" spawntime="90" weight="25" />
 		<monster name="Dragon" x="-1" y="0" z="5" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33880" centery="32154" centerz="5" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33899" centery="32155" centerz="5" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33872" centery="32156" centerz="5" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33889" centery="32159" centerz="5" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="5" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32826" centery="32161" centerz="5" radius="3">
 		<monster name="Dragon" x="-1" y="2" z="5" spawntime="90" weight="25" />
@@ -11528,8 +11561,23 @@
 	<monster centerx="33364" centery="32161" centerz="5" radius="3">
 		<monster name="Chocolate Blob" x="2" y="1" z="5" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33882" centery="32162" centerz="5" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33865" centery="32163" centerz="5" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33076" centery="32168" centerz="5" radius="1">
 		<monster name="Elf Arcanist" x="0" y="0" z="5" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33892" centery="32168" centerz="5" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33872" centery="32169" centerz="5" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33879" centery="32169" centerz="5" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="5" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33072" centery="32170" centerz="5" radius="1">
 		<monster name="Elf Scout" x="0" y="0" z="5" spawntime="60" weight="25" />
@@ -11541,6 +11589,9 @@
 		<monster name="Elf Scout" x="0" y="0" z="5" spawntime="60" weight="25" />
 		<monster name="Elf Arcanist" x="0" y="1" z="5" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33860" centery="32171" centerz="5" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33075" centery="32173" centerz="5" radius="1">
 		<monster name="Elf Scout" x="0" y="0" z="5" spawntime="60" weight="25" />
 	</monster>
@@ -11551,6 +11602,9 @@
 		<monster name="Deer" x="-1" y="-1" z="5" spawntime="60" weight="25" />
 		<monster name="Deer" x="-3" y="0" z="5" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33892" centery="32181" centerz="5" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32049" centery="32182" centerz="5" radius="3">
 		<monster name="Troll" x="-3" y="-3" z="5" spawntime="90" weight="25" />
 	</monster>
@@ -11558,12 +11612,28 @@
 		<monster name="Crazed Summer Rearguard" x="-3" y="1" z="5" spawntime="60" weight="25" />
 		<monster name="Crazed Summer Rearguard" x="2" y="3" z="5" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33865" centery="32182" centerz="5" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33872" centery="32182" centerz="5" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33327" centery="32183" centerz="5" radius="2">
 		<monster name="Ghost" x="1" y="0" z="5" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33880" centery="32183" centerz="5" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33855" centery="32186" centerz="5" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="5" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33889" centery="32188" centerz="5" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="5" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33895" centery="32188" centerz="5" radius="17">
 		<monster name="Deer" x="5" y="-10" z="5" spawntime="60" weight="25" />
 		<monster name="Deer" x="8" y="-9" z="5" spawntime="60" weight="25" />
+		<monster name="Raubritter Chastener" x="1" y="0" z="5" spawntime="120" weight="25" />
 		<monster name="Deer" x="9" y="5" z="5" spawntime="60" weight="25" />
 		<monster name="Deer" x="10" y="5" z="5" spawntime="60" weight="25" />
 		<monster name="Deer" x="12" y="6" z="5" spawntime="60" weight="25" />
@@ -11572,6 +11642,7 @@
 		<monster name="Deer" x="14" y="11" z="5" spawntime="60" weight="25" />
 		<monster name="Deer" x="13" y="14" z="5" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33896" centery="32188" centerz="5" radius="2" />
 	<monster centerx="33687" centery="32189" centerz="5" radius="3">
 		<monster name="Insane Siren" x="-1" y="-2" z="5" spawntime="60" weight="25" />
 		<monster name="Crazed Summer Rearguard" x="-3" y="1" z="5" spawntime="60" weight="25" />
@@ -17984,6 +18055,9 @@
 	<monster centerx="33685" centery="32124" centerz="6" radius="1">
 		<monster name="Thanatursus" x="0" y="0" z="6" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33869" centery="32125" centerz="6" radius="2">
+		<monster name="Tamed Frazzlemaw" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32098" centery="32126" centerz="6" radius="3">
 		<monster name="Poison Spider" x="-1" y="-3" z="6" spawntime="90" weight="25" />
 		<monster name="Poison Spider" x="0" y="-2" z="6" spawntime="90" weight="25" />
@@ -17996,11 +18070,17 @@
 		<monster name="Crazed Winter Rearguard" x="2" y="0" z="6" spawntime="60" weight="25" />
 		<monster name="Arachnophobica" x="2" y="3" z="6" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33868" centery="32128" centerz="6" radius="2">
+		<monster name="Tamed Frazzlemaw" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33015" centery="32133" centerz="6" radius="3">
 		<monster name="Rat" x="1" y="3" z="6" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33715" centery="32133" centerz="6" radius="3">
 		<monster name="Crazed Winter Rearguard" x="-3" y="2" z="6" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33869" centery="32133" centerz="6" radius="2">
+		<monster name="Tamed Frazzlemaw" x="0" y="0" z="6" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33693" centery="32135" centerz="6" radius="1">
 		<monster name="Arachnophobica" x="0" y="0" z="6" spawntime="60" weight="25" />
@@ -18037,6 +18117,9 @@
 	<monster centerx="33413" centery="32140" centerz="6" radius="3">
 		<monster name="Gingerbread Man" x="2" y="2" z="6" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33879" centery="32140" centerz="6" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32254" centery="32142" centerz="6" radius="5">
 		<monster name="Snake" x="-2" y="-3" z="6" spawntime="90" weight="25" />
 		<monster name="War Wolf" x="-1" y="-2" z="6" spawntime="90" weight="25" />
@@ -18044,6 +18127,9 @@
 		<monster name="Snake" x="3" y="1" z="6" spawntime="90" weight="25" />
 		<monster name="War Wolf" x="3" y="3" z="6" spawntime="90" weight="25" />
 		<monster name="Snake" x="4" y="5" z="6" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33872" centery="32143" centerz="6" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="6" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32779" centery="32145" centerz="6" radius="4">
 		<monster name="Dragon Hatchling" x="-2" y="-2" z="6" spawntime="90" weight="25" />
@@ -18066,8 +18152,20 @@
 	<monster centerx="33435" centery="32147" centerz="6" radius="3">
 		<monster name="Truffle Cook" x="-1" y="1" z="6" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33865" centery="32147" centerz="6" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="31972" centery="32154" centerz="6" radius="3">
 		<monster name="Orc" x="2" y="-3" z="6" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33868" centery="32154" centerz="6" radius="2">
+		<monster name="Michael the Stalwart" x="0" y="0" z="6" spawntime="300" weight="25" />
+	</monster>
+	<monster centerx="33852" centery="32157" centerz="6" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33859" centery="32157" centerz="6" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="6" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="31986" centery="32161" centerz="6" radius="3">
 		<monster name="Orc" x="-2" y="3" z="6" spawntime="90" weight="25" />
@@ -18084,6 +18182,12 @@
 	<monster centerx="33364" centery="32161" centerz="6" radius="3">
 		<monster name="Chocolate Blob" x="3" y="1" z="6" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33840" centery="32163" centerz="6" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33871" centery="32165" centerz="6" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33077" centery="32168" centerz="6" radius="1">
 		<monster name="Elf Scout" x="0" y="0" z="6" spawntime="60" weight="25" />
 	</monster>
@@ -18095,6 +18199,12 @@
 	</monster>
 	<monster centerx="32624" centery="32170" centerz="6" radius="1">
 		<monster name="Troll" x="1" y="0" z="6" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33845" centery="32170" centerz="6" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33852" centery="32170" centerz="6" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="6" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32622" centery="32172" centerz="6" radius="1">
 		<monster name="Wild Warrior" x="1" y="0" z="6" spawntime="90" weight="25" />
@@ -18110,8 +18220,20 @@
 		<monster name="Ghoul" x="1" y="0" z="6" spawntime="90" weight="25" />
 		<monster name="Ghoul" x="-2" y="1" z="6" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33838" centery="32174" centerz="6" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33870" centery="32174" centerz="6" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33064" centery="32175" centerz="6" radius="3">
 		<monster name="Firestarter" x="-2" y="-3" z="6" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33849" centery="32177" centerz="6" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33877" centery="32177" centerz="6" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="6" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32042" centery="32182" centerz="6" radius="3">
 		<monster name="Troll" x="2" y="-3" z="6" spawntime="90" weight="25" />
@@ -18131,10 +18253,16 @@
 		<monster name="Insane Siren" x="-2" y="2" z="6" spawntime="60" weight="25" />
 		<monster name="Crazed Summer Rearguard" x="2" y="3" z="6" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33865" centery="32182" centerz="6" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33319" centery="32183" centerz="6" radius="2">
 		<monster name="Ghoul" x="-1" y="-2" z="6" spawntime="90" weight="25" />
 		<monster name="Demon Skeleton" x="2" y="-1" z="6" spawntime="90" weight="25" />
 		<monster name="Ghoul" x="2" y="1" z="6" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33838" centery="32183" centerz="6" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="6" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32084" centery="32189" centerz="6" radius="3">
 		<monster name="Cat" x="-3" y="-3" z="6" spawntime="90" weight="25" />
@@ -18157,6 +18285,12 @@
 		<monster name="Wolf" x="1" y="-1" z="6" spawntime="90" weight="25" />
 		<monster name="Wolf" x="-2" y="1" z="6" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33863" centery="32190" centerz="6" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33871" centery="32191" centerz="6" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="31986" centery="32196" centerz="6" radius="3">
 		<monster name="Wolf" x="-1" y="0" z="6" spawntime="90" weight="25" />
 		<monster name="Wolf" x="-2" y="2" z="6" spawntime="90" weight="25" />
@@ -18177,6 +18311,12 @@
 		<monster name="Poison Spider" x="-1" y="0" z="6" spawntime="90" weight="25" />
 		<monster name="Poison Spider" x="-2" y="1" z="6" spawntime="90" weight="25" />
 		<monster name="Poison Spider" x="2" y="2" z="6" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33811" centery="32197" centerz="6" radius="2">
+		<monster name="Stag" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33801" centery="32199" centerz="6" radius="2">
+		<monster name="Stag" x="0" y="0" z="6" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33898" centery="32201" centerz="6" radius="11">
 		<monster name="Knight familiar" x="4" y="4" z="6" spawntime="60" weight="25" />
@@ -18202,12 +18342,21 @@
 	<monster centerx="33708" centery="32203" centerz="6" radius="3">
 		<monster name="Insane Siren" x="0" y="0" z="6" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33821" centery="32203" centerz="6" radius="2">
+		<monster name="Stag" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33838" centery="32209" centerz="6" radius="2">
+		<monster name="Stag" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33680" centery="32210" centerz="6" radius="3">
 		<monster name="Insane Siren" x="1" y="-3" z="6" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33687" centery="32210" centerz="6" radius="3">
 		<monster name="Crazed Summer Rearguard" x="-3" y="-3" z="6" spawntime="60" weight="25" />
 		<monster name="Crazed Summer Rearguard" x="-2" y="2" z="6" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33828" centery="32216" centerz="6" radius="2">
+		<monster name="Stag" x="0" y="0" z="6" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33895" centery="32216" centerz="6" radius="10">
 		<monster name="Deer" x="4" y="3" z="6" spawntime="60" weight="25" />
@@ -18230,6 +18379,9 @@
 		<monster name="Thanatursus" x="0" y="-3" z="6" spawntime="60" weight="25" />
 		<monster name="Crazed Summer Rearguard" x="-2" y="3" z="6" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33818" centery="32223" centerz="6" radius="2">
+		<monster name="Stag" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="31994" centery="32224" centerz="6" radius="3">
 		<monster name="Wolf" x="2" y="-3" z="6" spawntime="90" weight="25" />
 		<monster name="Wolf" x="-1" y="3" z="6" spawntime="90" weight="25" />
@@ -18246,6 +18398,15 @@
 	</monster>
 	<monster centerx="32091" centery="32231" centerz="6" radius="3">
 		<monster name="Rabbit" x="0" y="3" z="6" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33824" centery="32235" centerz="6" radius="2">
+		<monster name="Stag" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33838" centery="32235" centerz="6" radius="2">
+		<monster name="Stag" x="0" y="0" z="6" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33811" centery="32236" centerz="6" radius="2">
+		<monster name="Stag" x="0" y="0" z="6" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32794" centery="32242" centerz="6" radius="2">
 		<monster name="Scorpion" x="-1" y="-1" z="6" spawntime="90" weight="25" />
@@ -38604,6 +38765,12 @@
 	<monster centerx="32275" centery="32139" centerz="7" radius="1">
 		<monster name="Bear" x="1" y="-1" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33885" centery="32139" centerz="7" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33892" centery="32139" centerz="7" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="31986" centery="32140" centerz="7" radius="3">
 		<monster name="Orc" x="3" y="-1" z="7" spawntime="90" weight="25" />
 		<monster name="Deer" x="-2" y="3" z="7" spawntime="90" weight="25" />
@@ -38665,6 +38832,9 @@
 		<monster name="Bog Frog" x="-1" y="-2" z="7" spawntime="60" weight="25" />
 		<monster name="Toad" x="2" y="-1" z="7" spawntime="60" weight="25" />
 		<monster name="Bog Frog" x="4" y="0" z="7" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33899" centery="32142" centerz="7" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="7" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32256" centery="32144" centerz="7" radius="9">
 		<monster name="Snake" x="-1" y="-6" z="7" spawntime="90" weight="25" />
@@ -38791,6 +38961,12 @@
 	<monster centerx="33089" centery="32148" centerz="7" radius="1">
 		<monster name="Thornfire Wolf" x="0" y="0" z="7" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33903" centery="32149" centerz="7" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33890" centery="32150" centerz="7" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32348" centery="32151" centerz="7" radius="2">
 		<monster name="Rabbit" x="1" y="1" z="7" spawntime="90" weight="25" />
 	</monster>
@@ -38882,6 +39058,9 @@
 		<monster name="Pixie" x="0" y="0" z="7" spawntime="60" weight="25" />
 		<monster name="Pixie" x="1" y="1" z="7" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33880" centery="32154" centerz="7" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32504" centery="32155" centerz="7" radius="3">
 		<monster name="Poison Spider" x="0" y="-2" z="7" spawntime="90" weight="25" />
 		<monster name="Poison Spider" x="-2" y="0" z="7" spawntime="90" weight="25" />
@@ -38901,6 +39080,7 @@
 	</monster>
 	<monster centerx="33899" centery="32157" centerz="7" radius="9">
 		<monster name="Knight familiar" x="-3" y="4" z="7" spawntime="60" weight="25" />
+		<monster name="Raubritter Marksman" x="4" y="5" z="7" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32719" centery="32158" centerz="7" radius="2">
 		<monster name="Minotaur Mage" x="-1" y="-1" z="7" spawntime="90" weight="25" />
@@ -38992,6 +39172,10 @@
 		<monster name="Pixie" x="-2" y="1" z="7" spawntime="60" weight="25" />
 		<monster name="Boogy" x="0" y="3" z="7" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33882" centery="32162" centerz="7" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33903" centery="32162" centerz="7" radius="2" />
 	<monster centerx="32823" centery="32163" centerz="7" radius="4">
 		<monster name="Dragon" x="-1" y="1" z="7" spawntime="90" weight="25" />
 		<monster name="Dragon Hatchling" x="0" y="2" z="7" spawntime="90" weight="25" />
@@ -39008,6 +39192,15 @@
 		<monster name="Minotaur" x="-2" y="-1" z="7" spawntime="90" weight="25" />
 		<monster name="Minotaur Archer" x="0" y="1" z="7" spawntime="90" weight="25" />
 		<monster name="Minotaur Guard" x="2" y="2" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33856" centery="32164" centerz="7" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33872" centery="32166" centerz="7" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33889" centery="32166" centerz="7" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="7" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32270" centery="32167" centerz="7" radius="3">
 		<monster name="Snake" x="3" y="-2" z="7" spawntime="90" weight="25" />
@@ -39120,6 +39313,12 @@
 	<monster centerx="33561" centery="32168" centerz="7" radius="3">
 		<monster name="Pixie" x="-1" y="3" z="7" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33865" centery="32169" centerz="7" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33905" centery="32169" centerz="7" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32488" centery="32171" centerz="7" radius="6">
 		<monster name="Wolf" x="0" y="-5" z="7" spawntime="90" weight="25" />
 		<monster name="Rat" x="3" y="-2" z="7" spawntime="90" weight="25" />
@@ -39139,6 +39338,9 @@
 	<monster centerx="33075" centery="32171" centerz="7" radius="5">
 		<monster name="Firestarter" x="2" y="-1" z="7" spawntime="90" weight="25" />
 		<monster name="Firestarter" x="-2" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33856" centery="32171" centerz="7" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="7" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32504" centery="32172" centerz="7" radius="6">
 		<monster name="Wolf" x="-5" y="-5" z="7" spawntime="90" weight="25" />
@@ -39284,6 +39486,12 @@
 	<monster centerx="32672" centery="32177" centerz="7" radius="1">
 		<monster name="Wild Warrior" x="1" y="0" z="7" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33849" centery="32177" centerz="7" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33905" centery="32177" centerz="7" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32642" centery="32178" centerz="7" radius="1">
 		<monster name="Deer" x="1" y="0" z="7" spawntime="90" weight="25" />
 	</monster>
@@ -39385,6 +39593,12 @@
 	<monster centerx="33324" centery="32183" centerz="7" radius="2">
 		<monster name="Vampire" x="-1" y="-1" z="7" spawntime="90" weight="25" />
 		<monster name="Demon Skeleton" x="1" y="0" z="7" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33853" centery="32184" centerz="7" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="7" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33860" centery="32184" centerz="7" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="7" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32650" centery="32185" centerz="7" radius="1">
 		<monster name="Snake" x="1" y="0" z="7" spawntime="90" weight="25" />
@@ -65144,6 +65358,9 @@
 		<monster name="Troll" x="-1" y="2" z="8" spawntime="90" weight="25" />
 		<monster name="Troll" x="3" y="2" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33836" centery="32139" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32070" centery="32140" centerz="8" radius="3">
 		<monster name="Young Troll" x="1" y="-2" z="8" spawntime="90" weight="25" />
 	</monster>
@@ -65177,6 +65394,12 @@
 	<monster centerx="33386" centery="32140" centerz="8" radius="3">
 		<monster name="Candy Horror" x="-3" y="-3" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33802" centery="32140" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33809" centery="32140" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32356" centery="32142" centerz="8" radius="2">
 		<monster name="Troll" x="-2" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Troll" x="1" y="1" z="8" spawntime="90" weight="25" />
@@ -65197,6 +65420,18 @@
 		<monster name="Elf" x="-4" y="1" z="8" spawntime="90" weight="25" />
 		<monster name="Elf" x="3" y="1" z="8" spawntime="90" weight="25" />
 		<monster name="Elf" x="-1" y="2" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33852" centery="32144" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33859" centery="32144" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33817" centery="32145" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33825" centery="32145" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32342" centery="32146" centerz="8" radius="3">
 		<monster name="Troll" x="-3" y="-2" z="8" spawntime="90" weight="25" />
@@ -65269,6 +65504,9 @@
 	<monster centerx="33428" centery="32147" centerz="8" radius="3">
 		<monster name="Goggle Cake" x="1" y="-2" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33800" centery="32148" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33101" centery="32150" centerz="8" radius="2">
 		<monster name="Elf" x="-1" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Elf" x="2" y="2" z="8" spawntime="90" weight="25" />
@@ -65276,11 +65514,17 @@
 	<monster centerx="33081" centery="32151" centerz="8" radius="2">
 		<monster name="Elf" x="0" y="1" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33835" centery="32151" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33122" centery="32152" centerz="8" radius="1">
 		<monster name="Elf Overseer" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33225" centery="32152" centerz="8" radius="1">
 		<monster name="Animated Moohtant" x="0" y="0" z="8" spawntime="30" weight="25" />
+	</monster>
+	<monster centerx="33808" centery="32152" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32338" centery="32153" centerz="8" radius="2">
 		<monster name="Troll" x="1" y="-1" z="8" spawntime="90" weight="25" />
@@ -65352,6 +65596,12 @@
 	<monster centerx="33435" centery="32154" centerz="8" radius="3">
 		<monster name="Candy Floss Elemental" x="-3" y="1" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33845" centery="32154" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33859" centery="32154" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32375" centery="32155" centerz="8" radius="1">
 		<monster name="Troll" x="1" y="-1" z="8" spawntime="90" weight="25" />
 		<monster name="Troll" x="-1" y="0" z="8" spawntime="90" weight="25" />
@@ -65362,13 +65612,22 @@
 	<monster centerx="32382" centery="32157" centerz="8" radius="1">
 		<monster name="Troll" x="0" y="-1" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33852" centery="32157" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32812" centery="32158" centerz="8" radius="3">
 		<monster name="Dragon" x="3" y="1" z="8" spawntime="90" weight="25" />
 		<monster name="Dragon Hatchling" x="1" y="3" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33832" centery="32158" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33052" centery="32159" centerz="8" radius="2">
 		<monster name="Elf" x="2" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Elf" x="-1" y="1" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33798" centery="32159" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="31972" centery="32161" centerz="8" radius="3">
 		<monster name="Orc" x="0" y="3" z="8" spawntime="90" weight="25" />
@@ -65418,6 +65677,21 @@
 	</monster>
 	<monster centerx="32337" centery="32162" centerz="8" radius="2">
 		<monster name="Troll" x="1" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33816" centery="32163" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33840" centery="32163" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33862" centery="32163" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33823" centery="32164" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33808" centery="32165" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32014" centery="32168" centerz="8" radius="3">
 		<monster name="Rat" x="1" y="1" z="8" spawntime="90" weight="25" />
@@ -65479,6 +65753,18 @@
 	</monster>
 	<monster centerx="33596" centery="32168" centerz="8" radius="3">
 		<monster name="Dark Faun" x="-3" y="-1" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33845" centery="32170" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33818" centery="32171" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33825" centery="32171" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33832" centery="32171" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32947" centery="32172" centerz="8" radius="2">
 		<monster name="Swamp Troll" x="-1" y="-1" z="8" spawntime="90" weight="25" />
@@ -65544,6 +65830,12 @@
 	<monster centerx="33617" centery="32175" centerz="8" radius="3">
 		<monster name="Twisted Pooka" x="-3" y="-1" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33855" centery="32176" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33862" centery="32176" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33079" centery="32177" centerz="8" radius="1">
 		<monster name="Elf Scout" x="1" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
@@ -65553,6 +65845,9 @@
 	</monster>
 	<monster centerx="32953" centery="32178" centerz="8" radius="2">
 		<monster name="Swamp Troll" x="1" y="1" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33822" centery="32178" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32056" centery="32180" centerz="8" radius="3">
 		<monster name="Spider" x="-2" y="-1" z="8" spawntime="90" weight="25" />
@@ -65617,6 +65912,9 @@
 	</monster>
 	<monster centerx="33610" centery="32182" centerz="8" radius="3">
 		<monster name="Dark Faun" x="3" y="-2" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33813" centery="32183" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33078" centery="32184" centerz="8" radius="2">
 		<monster name="Elf" x="-1" y="-1" z="8" spawntime="90" weight="25" />
@@ -65687,6 +65985,9 @@
 	<monster centerx="33624" centery="32189" centerz="8" radius="3">
 		<monster name="Dark Faun" x="-2" y="-2" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33862" centery="32189" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32352" centery="32190" centerz="8" radius="3">
 		<monster name="Rat" x="-1" y="-1" z="8" spawntime="60" weight="25" />
 		<monster name="Rat" x="2" y="-1" z="8" spawntime="90" weight="25" />
@@ -65698,12 +65999,30 @@
 	<monster centerx="32935" centery="32190" centerz="8" radius="2">
 		<monster name="Swamp Troll" x="1" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33796" centery="32190" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33821" centery="32190" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33828" centery="32190" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33808" centery="32191" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33836" centery="32191" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="31979" centery="32192" centerz="8" radius="3">
 		<monster name="Wolf" x="1" y="0" z="8" spawntime="90" weight="25" />
 		<monster name="Wolf" x="3" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33069" centery="32192" centerz="8" radius="2">
 		<monster name="Elf Scout" x="1" y="1" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33854" centery="32193" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33045" centery="32194" centerz="8" radius="2">
 		<monster name="Elf" x="2" y="0" z="8" spawntime="90" weight="25" />
@@ -65717,6 +66036,9 @@
 		<monster name="Elf" x="1" y="-1" z="8" spawntime="90" weight="25" />
 		<monster name="Elf" x="-2" y="0" z="8" spawntime="90" weight="25" />
 		<monster name="Elf Scout" x="2" y="1" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33847" centery="32195" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="31986" centery="32196" centerz="8" radius="3">
 		<monster name="Wolf" x="-3" y="-1" z="8" spawntime="90" weight="25" />
@@ -65761,8 +66083,14 @@
 	<monster centerx="33610" centery="32196" centerz="8" radius="3">
 		<monster name="Twisted Pooka" x="0" y="2" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33825" centery="32197" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32933" centery="32198" centerz="8" radius="2">
 		<monster name="Swamp Troll" x="1" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33798" centery="32198" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32424" centery="32199" centerz="8" radius="1">
 		<monster name="Cave Rat" x="0" y="-1" z="8" spawntime="90" weight="25" />
@@ -65792,6 +66120,9 @@
 	</monster>
 	<monster centerx="32081" centery="32201" centerz="8" radius="1">
 		<monster name="Rat" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33848" centery="32202" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="31972" centery="32203" centerz="8" radius="3">
 		<monster name="Troll" x="1" y="-3" z="8" spawntime="90" weight="25" />
@@ -65862,6 +66193,9 @@
 	<monster centerx="32935" centery="32204" centerz="8" radius="2">
 		<monster name="Swamp Troll" x="0" y="-1" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33830" centery="32204" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32378" centery="32205" centerz="8" radius="2">
 		<monster name="Spider" x="-2" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Spider" x="-1" y="1" z="8" spawntime="90" weight="25" />
@@ -65869,6 +66203,9 @@
 	</monster>
 	<monster centerx="32425" centery="32206" centerz="8" radius="1">
 		<monster name="Rat" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33796" centery="32206" centerz="8" radius="2">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32369" centery="32207" centerz="8" radius="1">
 		<monster name="Rat" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -65883,6 +66220,9 @@
 	</monster>
 	<monster centerx="33057" centery="32209" centerz="8" radius="2">
 		<monster name="Elf" x="1" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33838" centery="32209" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32000" centery="32210" centerz="8" radius="3">
 		<monster name="Troll" x="2" y="-3" z="8" spawntime="90" weight="25" />
@@ -65940,6 +66280,9 @@
 		<monster name="Dark Faun" x="2" y="0" z="8" spawntime="60" weight="25" />
 		<monster name="Twisted Pooka" x="-3" y="3" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33804" centery="32210" centerz="8" radius="2">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32424" centery="32211" centerz="8" radius="1">
 		<monster name="Rat" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
@@ -65951,6 +66294,9 @@
 	</monster>
 	<monster centerx="32082" centery="32213" centerz="8" radius="1">
 		<monster name="Rat" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33796" centery="32213" centerz="8" radius="2">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="31951" centery="32214" centerz="8" radius="3">
 		<monster name="Troll" x="2" y="-2" z="8" spawntime="90" weight="25" />
@@ -105227,6 +105573,12 @@
 	<monster centerx="32404" centery="32902" centerz="9" radius="2">
 		<monster name="Tortoise" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33001" centery="32902" centerz="9" radius="1">
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33005" centery="32902" centerz="9" radius="1">
+		<monster name="Cunning Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="31965" centery="32903" centerz="9" radius="3">
 		<monster name="Crystal Spider" x="-2" y="-3" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -105293,12 +105645,18 @@
 	<monster centerx="32869" centery="32906" centerz="9" radius="1">
 		<monster name="Tarantula" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33003" centery="32906" centerz="9" radius="1">
+		<monster name="White Weretiger" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32394" centery="32907" centerz="9" radius="2">
 		<monster name="Tortoise" x="0" y="-1" z="9" spawntime="90" weight="25" />
 		<monster name="Thornback Tortoise" x="1" y="2" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32438" centery="32907" centerz="9" radius="2">
 		<monster name="Thornback Tortoise" x="1" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33008" centery="32907" centerz="9" radius="1">
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32239" centery="32908" centerz="9" radius="1">
 		<monster name="Quara Mantassin" x="0" y="0" z="9" spawntime="60" weight="25" />
@@ -105323,6 +105681,15 @@
 		<monster name="Dworc Fleshhunter" x="-3" y="-3" z="9" spawntime="90" weight="25" />
 		<monster name="Dworc Fleshhunter" x="3" y="-1" z="9" spawntime="90" weight="25" />
 		<monster name="Dworc Fleshhunter" x="-2" y="2" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33013" centery="32908" centerz="9" radius="1">
+		<monster name="White Weretiger" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33017" centery="32908" centerz="9" radius="1">
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33020" centery="32908" centerz="9" radius="1">
+		<monster name="Cunning Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32281" centery="32909" centerz="9" radius="1">
 		<monster name="Quara Predator" x="0" y="-1" z="9" spawntime="90" weight="25" />
@@ -105401,6 +105768,24 @@
 		<monster name="Thornback Tortoise" x="-1" y="0" z="9" spawntime="90" weight="25" />
 		<monster name="Tortoise" x="3" y="2" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33025" centery="32911" centerz="9" radius="1">
+		<monster name="Cunning Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33029" centery="32911" centerz="9" radius="1">
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33001" centery="32912" centerz="9" radius="1">
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33032" centery="32912" centerz="9" radius="1">
+		<monster name="Cunning Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33036" centery="32912" centerz="9" radius="1">
+		<monster name="White Weretiger" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33041" centery="32912" centerz="9" radius="1">
+		<monster name="Weretiger" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32231" centery="32913" centerz="9" radius="1">
 		<monster name="Quara Constrictor" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
@@ -105409,6 +105794,9 @@
 	</monster>
 	<monster centerx="32270" centery="32913" centerz="9" radius="1">
 		<monster name="Quara Hydromancer" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33005" centery="32913" centerz="9" radius="1">
+		<monster name="White Weretiger" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32234" centery="32914" centerz="9" radius="1">
 		<monster name="Quara Predator" x="0" y="0" z="9" spawntime="90" weight="25" />
@@ -105430,6 +105818,9 @@
 	</monster>
 	<monster centerx="32847" centery="32916" centerz="9" radius="1">
 		<monster name="Tarantula" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33000" centery="32916" centerz="9" radius="1">
+		<monster name="Cunning Werepanther" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31979" centery="32917" centerz="9" radius="3">
 		<monster name="Wyvern" x="3" y="2" z="9" spawntime="90" weight="25" />
@@ -135401,6 +135792,9 @@
 	<monster centerx="33492" centery="31596" centerz="11" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32909" centery="31597" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33114" centery="31597" centerz="11" radius="1">
 		<monster name="Phantasm" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
@@ -135508,6 +135902,9 @@
 	</monster>
 	<monster centerx="32881" centery="31604" centerz="11" radius="16">
 		<monster name="Knight familiar" x="-16" y="2" z="11" spawntime="60" weight="25" />
+		<monster name="Haunted Hunter" x="-3" y="3" z="11" spawntime="120" weight="25" />
+		<monster name="Crypt Construct" x="12" y="4" z="11" spawntime="120" weight="25" />
+		<monster name="Walking Dread" x="5" y="7" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33193" centery="31604" centerz="11" radius="1">
 		<monster name="Dark Apprentice" x="0" y="-1" z="11" spawntime="90" weight="25" />
@@ -135519,9 +135916,11 @@
 		<monster name="Betrayed Wraith" x="3" y="2" z="11" spawntime="90" weight="25" />
 		<monster name="Betrayed Wraith" x="-1" y="3" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32878" centery="31607" centerz="11" radius="2" />
 	<monster centerx="32679" centery="31608" centerz="11" radius="3">
 		<monster name="Troll" x="3" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32893" centery="31608" centerz="11" radius="2" />
 	<monster centerx="32973" centery="31608" centerz="11" radius="3">
 		<monster name="Vampire Viscount" x="-2" y="-3" z="11" spawntime="90" weight="25" />
 		<monster name="Vampire Viscount" x="-3" y="1" z="11" spawntime="90" weight="25" />
@@ -135549,6 +135948,9 @@
 	<monster centerx="33022" centery="31608" centerz="11" radius="3">
 		<monster name="Vampire Viscount" x="1" y="3" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32913" centery="31609" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33095" centery="31609" centerz="11" radius="3">
 		<monster name="Phantasm" x="0" y="-2" z="11" spawntime="90" weight="25" />
 		<monster name="Betrayed Wraith" x="-3" y="1" z="11" spawntime="90" weight="25" />
@@ -135562,6 +135964,7 @@
 		<monster name="Plaguesmith" x="2" y="-3" z="11" spawntime="90" weight="25" />
 		<monster name="Plaguesmith" x="-2" y="-2" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32886" centery="31611" centerz="11" radius="2" />
 	<monster centerx="32686" centery="31612" centerz="11" radius="2">
 		<monster name="Troll Champion" x="1" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -135589,6 +135992,12 @@
 		<monster name="Troll Champion" x="2" y="2" z="11" spawntime="90" weight="25" />
 		<monster name="Troll" x="3" y="2" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32858" centery="31615" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32901" centery="31615" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32973" centery="31615" centerz="11" radius="3">
 		<monster name="Vampire" x="-2" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -135613,6 +136022,9 @@
 	</monster>
 	<monster centerx="32507" centery="31616" centerz="11" radius="2">
 		<monster name="Slime" x="1" y="2" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32909" centery="31616" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32737" centery="31617" centerz="11" radius="4">
 		<monster name="Troll" x="1" y="-1" z="11" spawntime="90" weight="25" />
@@ -135679,8 +136091,17 @@
 	<monster centerx="32700" centery="31623" centerz="11" radius="2">
 		<monster name="Troll" x="1" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32860" centery="31623" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32899" centery="31623" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33235" centery="31624" centerz="11" radius="1">
 		<monster name="Hellhound" x="0" y="0" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32852" centery="31625" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33224" centery="31625" centerz="11" radius="1">
 		<monster name="Hellhound" x="0" y="0" z="11" spawntime="90" weight="25" />
@@ -135696,6 +136117,9 @@
 		<monster name="Lost Soul" x="1" y="-2" z="11" spawntime="90" weight="25" />
 		<monster name="Lost Soul" x="1" y="1" z="11" spawntime="90" weight="25" />
 		<monster name="Lost Soul" x="3" y="3" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32908" centery="31628" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33120" centery="31628" centerz="11" radius="3">
 		<monster name="Lost Soul" x="-1" y="-2" z="11" spawntime="90" weight="25" />
@@ -135778,6 +136202,9 @@
 		<monster name="Troll Champion" x="-1" y="-2" z="11" spawntime="90" weight="25" />
 		<monster name="Troll" x="1" y="2" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32897" centery="31634" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33221" centery="31634" centerz="11" radius="1">
 		<monster name="Hellhound" x="0" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -135791,6 +136218,9 @@
 	</monster>
 	<monster centerx="32677" centery="31636" centerz="11" radius="2">
 		<monster name="Troll" x="0" y="1" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32850" centery="31636" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32973" centery="31636" centerz="11" radius="3">
 		<monster name="Vampire Bride" x="-3" y="-1" z="11" spawntime="90" weight="25" />
@@ -135852,6 +136282,12 @@
 	<monster centerx="33249" centery="31640" centerz="11" radius="3">
 		<monster name="Hellhound" x="-1" y="0" z="11" spawntime="90" weight="25" />
 		<monster name="Hellhound" x="1" y="1" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32867" centery="31642" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32874" centery="31642" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32630" centery="31643" centerz="11" radius="3">
 		<monster name="Troll Champion" x="2" y="2" z="11" spawntime="90" weight="25" />
@@ -135958,11 +136394,20 @@
 		<monster name="Monk" x="-1" y="-1" z="11" spawntime="90" weight="25" />
 		<monster name="Orc Warrior" x="1" y="2" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32881" centery="31646" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33263" centery="31646" centerz="11" radius="1">
 		<monster name="Hellhound" x="0" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32469" centery="31647" centerz="11" radius="3">
 		<monster name="Giant Spider" x="0" y="0" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32897" centery="31647" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32904" centery="31647" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33158" centery="31647" centerz="11" radius="1">
 		<monster name="Giant Spider" x="1" y="0" z="11" spawntime="90" weight="25" />
@@ -136015,6 +136460,9 @@
 		<monster name="Crypt Shambler" x="0" y="0" z="11" spawntime="60" weight="25" />
 		<monster name="Demon Skeleton" x="-2" y="1" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32849" centery="31651" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33238" centery="31651" centerz="11" radius="1">
 		<monster name="Hellhound" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
@@ -136031,6 +136479,9 @@
 	<monster centerx="33226" centery="31652" centerz="11" radius="1">
 		<monster name="Hellhound" x="0" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32914" centery="31653" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33108" centery="31653" centerz="11" radius="3">
 		<monster name="Phantasm" x="-2" y="-3" z="11" spawntime="90" weight="25" />
 		<monster name="Demon" x="0" y="1" z="11" spawntime="90" weight="25" />
@@ -136044,8 +136495,17 @@
 	<monster centerx="33246" centery="31653" centerz="11" radius="1">
 		<monster name="Hellhound" x="0" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32880" centery="31654" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32907" centery="31654" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32718" centery="31655" centerz="11" radius="1">
 		<monster name="Troll" x="1" y="0" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32867" centery="31655" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33083" centery="31655" centerz="11" radius="1">
 		<monster name="Dragon Lord" x="1" y="1" z="11" spawntime="90" weight="25" />
@@ -136061,6 +136521,9 @@
 	</monster>
 	<monster centerx="32719" centery="31656" centerz="11" radius="1">
 		<monster name="Troll" x="1" y="0" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32840" centery="31656" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33256" centery="31656" centerz="11" radius="1">
 		<monster name="Hellhound" x="1" y="0" z="11" spawntime="90" weight="25" />
@@ -136087,6 +136550,9 @@
 	</monster>
 	<monster centerx="32686" centery="31657" centerz="11" radius="3">
 		<monster name="Troll" x="-1" y="3" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32921" centery="31657" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33191" centery="31657" centerz="11" radius="6">
 		<monster name="Hellhound" x="-2" y="-5" z="11" spawntime="60" weight="25" />
@@ -136142,6 +136608,9 @@
 	<monster centerx="33118" centery="31660" centerz="11" radius="3">
 		<monster name="Betrayed Wraith" x="0" y="-1" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32864" centery="31662" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32686" centery="31664" centerz="11" radius="3">
 		<monster name="Troll" x="1" y="3" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -136191,6 +136660,12 @@
 		<monster name="Cyclops Smith" x="0" y="-2" z="11" spawntime="90" weight="25" />
 		<monster name="Cyclops Smith" x="0" y="2" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32833" centery="31667" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32880" centery="31667" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33271" centery="31667" centerz="11" radius="1">
 		<monster name="Cyclops Drone" x="-1" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -136200,6 +136675,12 @@
 	</monster>
 	<monster centerx="32515" centery="31669" centerz="11" radius="2">
 		<monster name="Rotworm" x="1" y="-1" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32897" centery="31670" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32932" centery="31670" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32665" centery="31671" centerz="11" radius="3">
 		<monster name="Troll" x="2" y="-2" z="11" spawntime="90" weight="25" />
@@ -136235,6 +136716,18 @@
 	<monster centerx="33066" centery="31672" centerz="11" radius="1">
 		<monster name="Dark Magician" x="1" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32890" centery="31673" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32925" centery="31673" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32863" centery="31674" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32883" centery="31674" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33072" centery="31674" centerz="11" radius="1">
 		<monster name="Dark Magician" x="-1" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -136247,6 +136740,9 @@
 	</monster>
 	<monster centerx="33068" centery="31677" centerz="11" radius="1">
 		<monster name="Grim Reaper" x="1" y="-1" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32934" centery="31678" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33316" centery="31678" centerz="11" radius="3">
 		<monster name="Cyclops Drone" x="-2" y="-2" z="11" spawntime="90" weight="25" />
@@ -136275,6 +136771,18 @@
 	<monster centerx="33414" centery="31678" centerz="11" radius="3">
 		<monster name="Crypt Shambler" x="-3" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32900" centery="31679" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32907" centery="31679" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32942" centery="31679" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32835" centery="31681" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32473" centery="31682" centerz="11" radius="3">
 		<monster name="Wild Warrior" x="-2" y="-1" z="11" spawntime="90" weight="25" />
 		<monster name="Wolf" x="1" y="2" z="11" spawntime="90" weight="25" />
@@ -136292,6 +136800,9 @@
 	</monster>
 	<monster centerx="33321" centery="31683" centerz="11" radius="3">
 		<monster name="Cyclops" x="0" y="1" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32828" centery="31684" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33083" centery="31685" centerz="11" radius="1">
 		<monster name="Grim Reaper" x="-1" y="1" z="11" spawntime="90" weight="25" />
@@ -136329,6 +136840,24 @@
 	<monster centerx="33414" centery="31685" centerz="11" radius="3">
 		<monster name="Ghoul" x="-2" y="3" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32872" centery="31686" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32890" centery="31686" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32897" centery="31686" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32911" centery="31686" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32946" centery="31686" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32863" centery="31687" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33079" centery="31687" centerz="11" radius="1">
 		<monster name="Dark Apprentice" x="0" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -136336,11 +136865,23 @@
 		<monster name="Minotaur Archer" x="-1" y="-2" z="11" spawntime="90" weight="25" />
 		<monster name="Troll" x="3" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32836" centery="31688" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33094" centery="31688" centerz="11" radius="1">
 		<monster name="Grim Reaper" x="1" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32954" centery="31690" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33085" centery="31690" centerz="11" radius="1">
 		<monster name="Dark Magician" x="0" y="-1" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32828" centery="31691" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32920" centery="31691" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33313" centery="31692" centerz="11" radius="3">
 		<monster name="Cyclops" x="1" y="-2" z="11" spawntime="90" weight="25" />
@@ -136361,6 +136902,24 @@
 		<monster name="Mummy" x="1" y="1" z="11" spawntime="60" weight="25" />
 		<monster name="Ghoul" x="0" y="2" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32873" centery="31693" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32880" centery="31693" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32887" centery="31693" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32894" centery="31693" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32908" centery="31693" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32947" centery="31693" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33133" centery="31693" centerz="11" radius="10">
 		<monster name="Deaththrower" x="-2" y="-8" z="11" spawntime="90" weight="25" />
 		<monster name="Deaththrower" x="2" y="-8" z="11" spawntime="90" weight="25" />
@@ -136371,6 +136930,12 @@
 		<monster name="Deaththrower" x="7" y="6" z="11" spawntime="90" weight="25" />
 		<monster name="Deaththrower" x="-2" y="7" z="11" spawntime="90" weight="25" />
 		<monster name="Deaththrower" x="2" y="7" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32840" centery="31695" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32847" centery="31695" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33197" centery="31695" centerz="11" radius="10">
 		<monster name="Hell Hole" x="-4" y="-9" z="11" spawntime="90" weight="25" />
@@ -136393,6 +136958,12 @@
 	<monster centerx="33293" centery="31695" centerz="11" radius="1">
 		<monster name="Cyclops Drone" x="1" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32954" centery="31697" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32917" centery="31698" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33306" centery="31699" centerz="11" radius="1">
 		<monster name="Fire Elemental" x="0" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -136405,6 +136976,18 @@
 	<monster centerx="33400" centery="31699" centerz="11" radius="3">
 		<monster name="Demon Skeleton" x="2" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32856" centery="31700" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32872" centery="31700" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32961" centery="31700" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32934" centery="31701" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33294" centery="31702" centerz="11" radius="1">
 		<monster name="Cyclops Drone" x="-1" y="0" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -136415,8 +136998,17 @@
 		<monster name="Cyclops Smith" x="1" y="-1" z="11" spawntime="90" weight="25" />
 		<monster name="Fire Elemental" x="0" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32881" centery="31704" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32927" centery="31704" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33365" centery="31706" centerz="11" radius="3">
 		<monster name="Ghoul" x="-2" y="-3" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32874" centery="31707" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33293" centery="31707" centerz="11" radius="1">
 		<monster name="Cyclops Drone" x="0" y="-1" z="11" spawntime="90" weight="25" />
@@ -136424,11 +137016,56 @@
 	<monster centerx="33303" centery="31708" centerz="11" radius="1">
 		<monster name="Cyclops Smith" x="0" y="-1" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32964" centery="31709" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33307" centery="31709" centerz="11" radius="1">
 		<monster name="Fire Elemental" x="-1" y="-1" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32919" centery="31710" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32937" centery="31710" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32883" centery="31712" centerz="11" radius="2">
+		<monster name="Crypt Mage" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32911" centery="31712" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32856" centery="31713" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32901" centery="31716" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32961" centery="31716" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32920" centery="31717" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32968" centery="31717" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33104" centery="31717" centerz="11" radius="1">
 		<monster name="a carved stone tile" x="0" y="0" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32893" centery="31718" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32910" centery="31719" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32846" centery="31720" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32856" centery="31720" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32977" centery="31721" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32404" centery="31722" centerz="11" radius="2">
 		<monster name="Dwarf Guard" x="1" y="-1" z="11" spawntime="90" weight="25" />
@@ -136441,8 +137078,20 @@
 	<monster centerx="32643" centery="31723" centerz="11" radius="1">
 		<monster name="Afflicted Strider" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32958" centery="31723" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33104" centery="31723" centerz="11" radius="5">
 		<monster name="Hellgorak" x="0" y="-1" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32903" centery="31724" centerz="11" radius="2">
+		<monster name="Roaming Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32863" centery="31726" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32950" centery="31726" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33095" centery="31726" centerz="11" radius="1">
 		<monster name="a carved stone tile" x="0" y="0" z="11" spawntime="90" weight="25" />
@@ -136452,6 +137101,12 @@
 	</monster>
 	<monster centerx="32517" centery="31727" centerz="11" radius="2">
 		<monster name="Spider" x="1" y="0" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32853" centery="31727" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32871" centery="31727" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32632" centery="31728" centerz="11" radius="1">
 		<monster name="Afflicted Strider" x="0" y="0" z="11" spawntime="60" weight="25" />
@@ -136520,11 +137175,17 @@
 	<monster centerx="32617" centery="31731" centerz="11" radius="1">
 		<monster name="Blemished Spawn" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32878" centery="31731" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32423" centery="31732" centerz="11" radius="2">
 		<monster name="Poison Spider" x="-1" y="1" z="11" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32633" centery="31732" centerz="11" radius="1">
 		<monster name="Blemished Spawn" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32902" centery="31733" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32605" centery="31735" centerz="11" radius="1">
 		<monster name="Eyeless Devourer" x="0" y="0" z="11" spawntime="60" weight="25" />
@@ -136535,8 +137196,26 @@
 	<monster centerx="32651" centery="31735" centerz="11" radius="1">
 		<monster name="Blemished Spawn" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32862" centery="31735" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32950" centery="31735" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32660" centery="31736" centerz="11" radius="1">
 		<monster name="Blemished Spawn" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32937" centery="31736" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32910" centery="31737" centerz="11" radius="2">
+		<monster name="Cyclursus" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32869" centery="31738" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32876" centery="31738" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33366" centery="31739" centerz="11" radius="1">
 		<monster name="Bog Raider" x="1" y="1" z="11" spawntime="90" weight="25" />
@@ -136554,6 +137233,9 @@
 		<monster name="Giant Spider" x="-2" y="1" z="11" spawntime="90" weight="25" />
 		<monster name="Giant Spider" x="3" y="3" z="11" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32943" centery="31743" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33371" centery="31743" centerz="11" radius="1">
 		<monster name="Bog Raider" x="1" y="-1" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -136562,6 +137244,15 @@
 	</monster>
 	<monster centerx="32617" centery="31746" centerz="11" radius="1">
 		<monster name="Eyeless Devourer" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32931" centery="31747" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32950" centery="31748" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32923" centery="31749" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32614" centery="31750" centerz="11" radius="1">
 		<monster name="Blemished Spawn" x="0" y="0" z="11" spawntime="60" weight="25" />
@@ -136572,8 +137263,14 @@
 	<monster centerx="32608" centery="31751" centerz="11" radius="1">
 		<monster name="Blemished Spawn" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32876" centery="31751" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32630" centery="31752" centerz="11" radius="1">
 		<monster name="Blemished Spawn" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32885" centery="31753" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33054" centery="31753" centerz="11" radius="4">
 		<monster name="Phantasm" x="-3" y="-3" z="11" spawntime="60" weight="25" />
@@ -136602,6 +137299,12 @@
 	<monster centerx="32663" centery="31755" centerz="11" radius="1">
 		<monster name="Blemished Spawn" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32933" centery="31755" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32940" centery="31755" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33246" centery="31755" centerz="11" radius="3">
 		<monster name="Vampire" x="-2" y="2" z="11" spawntime="90" weight="25" />
 	</monster>
@@ -136614,10 +137317,16 @@
 	<monster centerx="32636" centery="31758" centerz="11" radius="1">
 		<monster name="Blemished Spawn" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32889" centery="31760" centerz="11" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33096" centery="31760" centerz="11" radius="3">
 		<monster name="Phantasm" x="1" y="-2" z="11" spawntime="90" weight="25" />
 		<monster name="Nightmare" x="2" y="1" z="11" spawntime="60" weight="25" />
 		<monster name="Phantasm" x="-2" y="2" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32925" centery="31761" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33086" centery="31761" centerz="11" radius="4">
 		<monster name="Phantasm" x="2" y="-3" z="11" spawntime="90" weight="25" />
@@ -136631,6 +137340,15 @@
 		<monster name="Pillar" x="0" y="0" z="11" spawntime="90" weight="25" />
 		<monster name="Pillar" x="-7" y="5" z="11" spawntime="90" weight="25" />
 		<monster name="Pillar" x="7" y="5" z="11" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32916" centery="31762" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32896" centery="31763" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32903" centery="31763" centerz="11" radius="2">
+		<monster name="Haunted Hunter" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33066" centery="31763" centerz="11" radius="4">
 		<monster name="Nightmare" x="1" y="-1" z="11" spawntime="90" weight="25" />
@@ -136661,6 +137379,9 @@
 	</monster>
 	<monster centerx="32609" centery="31769" centerz="11" radius="1">
 		<monster name="Afflicted Strider" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32912" centery="31769" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32624" centery="31770" centerz="11" radius="1">
 		<monster name="Blemished Spawn" x="0" y="0" z="11" spawntime="60" weight="25" />
@@ -136699,6 +137420,9 @@
 	</monster>
 	<monster centerx="32637" centery="31777" centerz="11" radius="1">
 		<monster name="Blemished Spawn" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32914" centery="31777" centerz="11" radius="2">
+		<monster name="Walking Dread" x="0" y="0" z="11" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33066" centery="31777" centerz="11" radius="4">
 		<monster name="Nightmare" x="-3" y="-3" z="11" spawntime="90" weight="25" />
@@ -164002,15 +164726,78 @@
 	<monster centerx="32588" centery="31545" centerz="13" radius="3">
 		<monster name="Wild Fury Magic" x="-1" y="-3" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32882" centery="31549" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32902" centery="31551" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32560" centery="31552" centerz="13" radius="3">
 		<monster name="Wild Nature Magic" x="-2" y="-1" z="13" spawntime="90" weight="25" />
 		<monster name="Wild Fury Magic" x="2" y="1" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32910" centery="31552" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32926" centery="31554" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32892" centery="31555" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32917" centery="31556" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32933" centery="31557" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32940" centery="31557" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32885" centery="31558" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32875" centery="31559" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32900" centery="31559" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32825" centery="31560" centerz="13" radius="3">
 		<monster name="Carrion Worm" x="1" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32950" centery="31561" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32908" centery="31563" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32915" centery="31563" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32922" centery="31563" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32882" centery="31565" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32892" centery="31565" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32763" centery="31566" centerz="13" radius="3">
 		<monster name="Rotworm" x="0" y="2" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32945" centery="31568" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32932" centery="31569" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32953" centery="31569" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32881" centery="31572" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32756" centery="31573" centerz="13" radius="3">
 		<monster name="Rotworm" x="2" y="0" z="13" spawntime="90" weight="25" />
@@ -164018,8 +164805,23 @@
 	<monster centerx="32770" centery="31573" centerz="13" radius="3">
 		<monster name="Rotworm" x="3" y="-2" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32925" centery="31573" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32960" centery="31573" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32408" centery="31575" centerz="13" radius="2">
 		<monster name="Monk" x="-1" y="0" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32874" centery="31577" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32888" centery="31577" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32898" centery="31577" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32672" centery="31580" centerz="13" radius="3">
 		<monster name="Skeleton" x="1" y="-2" z="13" spawntime="90" weight="25" />
@@ -164032,13 +164834,49 @@
 		<monster name="Poison Spider" x="2" y="-1" z="13" spawntime="90" weight="25" />
 		<monster name="Poison Spider" x="-1" y="1" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32972" centery="31580" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32952" centery="31581" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32959" centery="31581" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32925" centery="31582" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32908" centery="31583" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32881" centery="31584" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32888" centery="31584" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32966" centery="31588" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33146" centery="31588" centerz="13" radius="1">
 		<monster name="Wild Warrior" x="-1" y="0" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32915" centery="31589" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33139" centery="31589" centerz="13" radius="1">
 		<monster name="Stalker" x="1" y="-1" z="13" spawntime="90" weight="25" />
 		<monster name="Demon Skeleton" x="0" y="1" z="13" spawntime="90" weight="25" />
 		<monster name="Hunter" x="1" y="1" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32895" centery="31590" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32902" centery="31590" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32882" centery="31591" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33143" centery="31592" centerz="13" radius="1">
 		<monster name="Demon Skeleton" x="1" y="-1" z="13" spawntime="90" weight="25" />
@@ -164072,6 +164910,9 @@
 		<monster name="Slime" x="2" y="-1" z="13" spawntime="90" weight="25" />
 		<monster name="Slime" x="0" y="2" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32952" centery="31594" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33139" centery="31594" centerz="13" radius="1">
 		<monster name="Minotaur Mage" x="-1" y="-1" z="13" spawntime="90" weight="25" />
 		<monster name="Wild Warrior" x="1" y="-1" z="13" spawntime="90" weight="25" />
@@ -164088,6 +164929,9 @@
 		<monster name="Betrayed Wraith" x="-1" y="5" z="13" spawntime="90" weight="25" />
 		<monster name="Lost Soul" x="4" y="6" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32925" centery="31595" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33147" centery="31595" centerz="13" radius="1">
 		<monster name="Hunter" x="0" y="-1" z="13" spawntime="90" weight="25" />
 		<monster name="Dark Magician" x="-1" y="0" z="13" spawntime="90" weight="25" />
@@ -164102,6 +164946,12 @@
 		<monster name="Lost Soul" x="7" y="2" z="13" spawntime="90" weight="25" />
 		<monster name="Hand of Cursed Fate" x="0" y="3" z="13" spawntime="90" weight="25" />
 		<monster name="Dark Torturer" x="5" y="5" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32933" centery="31596" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32940" centery="31596" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33110" centery="31598" centerz="13" radius="1">
 		<monster name="Monk" x="1" y="0" z="13" spawntime="90" weight="25" />
@@ -164136,6 +164986,15 @@
 		<monster name="Poison Spider" x="2" y="-1" z="13" spawntime="90" weight="25" />
 		<monster name="Poison Spider" x="1" y="2" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32922" centery="31602" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32881" centery="31603" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32958" centery="31603" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33147" centery="31603" centerz="13" radius="1">
 		<monster name="Priestess" x="-1" y="-1" z="13" spawntime="90" weight="25" />
 		<monster name="Dark Apprentice" x="1" y="0" z="13" spawntime="90" weight="25" />
@@ -164145,6 +165004,9 @@
 	</monster>
 	<monster centerx="33162" centery="31603" centerz="13" radius="1">
 		<monster name="Dark Magician" x="0" y="-1" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32889" centery="31604" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33136" centery="31604" centerz="13" radius="1">
 		<monster name="Wild Warrior" x="1" y="-1" z="13" spawntime="90" weight="25" />
@@ -164157,6 +165019,9 @@
 		<monster name="Fire Elemental" x="1" y="-2" z="13" spawntime="90" weight="25" />
 		<monster name="Fire Elemental" x="-4" y="1" z="13" spawntime="90" weight="25" />
 		<monster name="Fire Elemental" x="-2" y="4" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32945" centery="31607" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33146" centery="31607" centerz="13" radius="1">
 		<monster name="Wild Warrior" x="0" y="-1" z="13" spawntime="90" weight="25" />
@@ -164181,6 +165046,9 @@
 	</monster>
 	<monster centerx="32798" centery="31608" centerz="13" radius="3">
 		<monster name="Ghoul" x="0" y="3" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32911" centery="31608" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33108" centery="31608" centerz="13" radius="1">
 		<monster name="Wild Warrior" x="1" y="0" z="13" spawntime="90" weight="25" />
@@ -164207,6 +165075,18 @@
 		<monster name="Betrayed Wraith" x="-2" y="0" z="13" spawntime="60" weight="25" />
 		<monster name="Dark Torturer" x="1" y="2" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32903" centery="31612" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32888" centery="31613" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32955" centery="31613" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32921" centery="31614" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33211" centery="31614" centerz="13" radius="2">
 		<monster name="Fire Elemental" x="1" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
@@ -164232,10 +165112,25 @@
 		<monster name="Skeleton" x="-3" y="0" z="13" spawntime="90" weight="25" />
 		<monster name="Demon Skeleton" x="-2" y="2" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32967" centery="31615" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32688" centery="31616" centerz="13" radius="5">
 		<monster name="Demon Skeleton" x="3" y="-2" z="13" spawntime="90" weight="25" />
 		<monster name="Demon Skeleton" x="1" y="1" z="13" spawntime="90" weight="25" />
 		<monster name="Ghoul" x="-3" y="4" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32874" centery="31616" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32881" centery="31616" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32911" centery="31618" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32948" centery="31619" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33146" centery="31619" centerz="13" radius="1">
 		<monster name="Wild Warrior" x="0" y="1" z="13" spawntime="90" weight="25" />
@@ -164244,6 +165139,15 @@
 		<monster name="Cyclops" x="1" y="-2" z="13" spawntime="90" weight="25" />
 		<monster name="Orc Shaman" x="-1" y="1" z="13" spawntime="90" weight="25" />
 		<monster name="Minotaur Guard" x="3" y="1" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32889" centery="31621" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32904" centery="31621" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32960" centery="31621" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33265" centery="31621" centerz="13" radius="1">
 		<monster name="Destroyer" x="0" y="0" z="13" spawntime="60" weight="25" />
@@ -164269,11 +165173,23 @@
 	<monster centerx="33278" centery="31622" centerz="13" radius="1">
 		<monster name="Destroyer" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32927" centery="31623" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32934" centery="31625" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32968" centery="31625" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33150" centery="31625" centerz="13" radius="1">
 		<monster name="Monk" x="-1" y="-1" z="13" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33287" centery="31625" centerz="13" radius="1">
 		<monster name="Blightwalker" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32948" centery="31626" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33140" centery="31626" centerz="13" radius="1">
 		<monster name="Monk" x="0" y="-1" z="13" spawntime="90" weight="25" />
@@ -164310,6 +165226,9 @@
 		<monster name="Demon Skeleton" x="2" y="-1" z="13" spawntime="90" weight="25" />
 		<monster name="Ghoul" x="2" y="1" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32894" centery="31628" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33281" centery="31628" centerz="13" radius="4">
 		<monster name="Fury" x="1" y="-4" z="13" spawntime="90" weight="25" />
 		<monster name="Fury" x="-3" y="-3" z="13" spawntime="90" weight="25" />
@@ -164330,11 +165249,17 @@
 		<monster name="Bonelord" x="-2" y="1" z="13" spawntime="90" weight="25" />
 		<monster name="Gazer" x="0" y="2" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32881" centery="31629" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33449" centery="31629" centerz="13" radius="3">
 		<monster name="Young Sea Serpent" x="2" y="-3" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32794" centery="31630" centerz="13" radius="1">
 		<monster name="Slime" x="1" y="0" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32941" centery="31630" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33187" centery="31630" centerz="13" radius="1">
 		<monster name="Priestess" x="0" y="1" z="13" spawntime="90" weight="25" />
@@ -164373,6 +165298,12 @@
 	</monster>
 	<monster centerx="33288" centery="31631" centerz="13" radius="1">
 		<monster name="Juggernaut" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32926" centery="31632" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32952" centery="31633" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33256" centery="31633" centerz="13" radius="5">
 		<monster name="Dark Torturer" x="1" y="-4" z="13" spawntime="90" weight="25" />
@@ -164424,6 +165355,9 @@
 	<monster centerx="33386" centery="31636" centerz="13" radius="3">
 		<monster name="Demon Skeleton" x="1" y="3" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32942" centery="31637" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33304" centery="31637" centerz="13" radius="4">
 		<monster name="Hellfire Fighter" x="0" y="-3" z="13" spawntime="90" weight="25" />
 		<monster name="Juggernaut" x="4" y="-3" z="13" spawntime="90" weight="25" />
@@ -164433,6 +165367,9 @@
 	</monster>
 	<monster centerx="33322" centery="31637" centerz="13" radius="1">
 		<monster name="Blightwalker" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32894" centery="31638" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33269" centery="31638" centerz="13" radius="1">
 		<monster name="Destroyer" x="0" y="0" z="13" spawntime="60" weight="25" />
@@ -164456,11 +165393,23 @@
 	<monster centerx="33453" centery="31638" centerz="13" radius="1">
 		<monster name="Deepsea Blood Crab" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32934" centery="31639" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33192" centery="31639" centerz="13" radius="1">
 		<monster name="Minotaur Guard" x="0" y="-1" z="13" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33274" centery="31639" centerz="13" radius="1">
 		<monster name="Dark Torturer" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32921" centery="31640" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32887" centery="31641" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32909" centery="31642" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33146" centery="31642" centerz="13" radius="1">
 		<monster name="Wild Warrior" x="0" y="-1" z="13" spawntime="90" weight="25" />
@@ -164510,11 +165459,20 @@
 		<monster name="Ghoul" x="1" y="0" z="13" spawntime="90" weight="25" />
 		<monster name="Ghoul" x="1" y="1" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32918" centery="31647" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="32891" centery="31648" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32713" centery="31649" centerz="13" radius="1">
 		<monster name="Ghoul" x="1" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32818" centery="31649" centerz="13" radius="1">
 		<monster name="Ghoul" x="1" y="0" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32899" centery="31649" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33192" centery="31650" centerz="13" radius="1">
 		<monster name="Monk" x="-1" y="-1" z="13" spawntime="90" weight="25" />
@@ -164541,11 +165499,17 @@
 	<monster centerx="32821" centery="31653" centerz="13" radius="1">
 		<monster name="Ghoul" x="1" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32907" centery="31653" centerz="13" radius="2">
+		<monster name="Crypt Fiend" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="32702" centery="31656" centerz="13" radius="3">
 		<monster name="Poison Spider" x="0" y="1" z="13" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32799" centery="31657" centerz="13" radius="1">
 		<monster name="Demon Skeleton" x="1" y="0" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32883" centery="31657" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33351" centery="31657" centerz="13" radius="3">
 		<monster name="Demon Skeleton" x="2" y="-3" z="13" spawntime="60" weight="25" />
@@ -164581,11 +165545,17 @@
 	<monster centerx="32799" centery="31660" centerz="13" radius="1">
 		<monster name="Slime" x="1" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32890" centery="31660" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
+	</monster>
 	<monster centerx="33109" centery="31660" centerz="13" radius="1">
 		<monster name="Monk" x="0" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32763" centery="31661" centerz="13" radius="1">
 		<monster name="Demon Skeleton" x="1" y="0" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32898" centery="31661" centerz="13" radius="2">
+		<monster name="Creepy Crawler" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="32711" centery="31663" centerz="13" radius="1">
 		<monster name="Demon Skeleton" x="1" y="0" z="13" spawntime="90" weight="25" />
@@ -164624,6 +165594,9 @@
 	</monster>
 	<monster centerx="32715" centery="31666" centerz="13" radius="1">
 		<monster name="Demon Skeleton" x="1" y="0" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32907" centery="31666" centerz="13" radius="2">
+		<monster name="Crypt Construct" x="0" y="0" z="13" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33108" centery="31666" centerz="13" radius="1">
 		<monster name="Monk" x="-1" y="-1" z="13" spawntime="90" weight="25" />

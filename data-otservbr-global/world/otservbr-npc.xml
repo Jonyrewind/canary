@@ -54,6 +54,27 @@
 	<npc centerx="32479" centery="31901" centerz="2" radius="1">
 		<npc name="Riddler" x="0" y="0" z="2" spawntime="60" />
 	</npc>
+	<npc centerx="33862" centery="32104" centerz="2" radius="1">
+		<npc name="Eldoran the Ambitious" x="0" y="0" z="2" spawntime="60" />
+	</npc>
+	<npc centerx="33859" centery="32107" centerz="2" radius="1">
+		<npc name="Raubritter Honour Guard" x="0" y="0" z="2" spawntime="60" />
+	</npc>
+	<npc centerx="33864" centery="32107" centerz="2" radius="1">
+		<npc name="Raubritter Honour Guard" x="0" y="0" z="2" spawntime="60" />
+	</npc>
+	<npc centerx="33865" centery="32110" centerz="2" radius="1">
+		<npc name="Raubritter Purifier" x="0" y="0" z="2" spawntime="60" />
+	</npc>
+	<npc centerx="33860" centery="32118" centerz="2" radius="1">
+		<npc name="Raubritter Guardsman" x="0" y="0" z="2" spawntime="60" />
+	</npc>
+	<npc centerx="33864" centery="32118" centerz="2" radius="1">
+		<npc name="Raubritter Chastigator" x="0" y="0" z="2" spawntime="60" />
+	</npc>
+	<npc centerx="32365" centery="32478" centerz="2" radius="1">
+		<npc name="Kesar the Younger" x="0" y="0" z="2" spawntime="60" />
+	</npc>
 	<npc centerx="33103" centery="32520" centerz="2" radius="1">
 		<npc name="Nah'Bob" x="0" y="0" z="2" spawntime="60" />
 	</npc>
@@ -179,11 +200,32 @@
 	<npc centerx="32953" centery="32039" centerz="4" radius="5">
 		<npc name="Uncle" x="0" y="0" z="4" spawntime="60" />
 	</npc>
+	<npc centerx="33885" centery="32107" centerz="4" radius="1">
+		<npc name="Raubritter Chastener" x="0" y="0" z="4" spawntime="60" />
+	</npc>
+	<npc centerx="33881" centery="32109" centerz="4" radius="1">
+		<npc name="Guard Captain Hartford" x="0" y="0" z="4" spawntime="60" />
+	</npc>
+	<npc centerx="33883" centery="32110" centerz="4" radius="1">
+		<npc name="Raubritter Patrol" x="0" y="0" z="4" spawntime="60" />
+	</npc>
 	<npc centerx="33710" centery="32113" centerz="4" radius="1">
 		<npc name="Undal" x="0" y="0" z="4" spawntime="60" />
 	</npc>
+	<npc centerx="33880" centery="32113" centerz="4" radius="1">
+		<npc name="Raubritter Battler" x="0" y="0" z="4" spawntime="60" />
+	</npc>
+	<npc centerx="33867" centery="32128" centerz="4" radius="1">
+		<npc name="Steward Volkmar" x="0" y="0" z="4" spawntime="60" />
+	</npc>
 	<npc centerx="32102" centery="32129" centerz="4" radius="1">
 		<npc name="Blind Orc" x="0" y="0" z="4" spawntime="60" />
+	</npc>
+	<npc centerx="33869" centery="32132" centerz="4" radius="1">
+		<npc name="Brewmaster Bhaan" x="0" y="0" z="4" spawntime="60" />
+	</npc>
+	<npc centerx="33837" centery="32137" centerz="4" radius="1">
+		<npc name="Captain Marie-Denise Banner" x="0" y="0" z="4" spawntime="60" />
 	</npc>
 	<npc centerx="33027" centery="32417" centerz="4" radius="1">
 		<npc name="Samir" x="0" y="0" z="4" spawntime="60" />
@@ -729,11 +771,32 @@
 	<npc centerx="32349" centery="32183" centerz="6" radius="1">
 		<npc name="Chester Kahs" x="0" y="0" z="6" spawntime="60" />
 	</npc>
+	<npc centerx="33845" centery="32185" centerz="6" radius="1">
+		<npc name="Guard Post" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="33856" centery="32188" centerz="6" radius="1">
+		<npc name="Raubritter Thug" x="0" y="0" z="6" spawntime="60" />
+	</npc>
 	<npc centerx="32104" centery="32190" centerz="6" radius="1">
 		<npc name="The Oracle" x="0" y="0" z="6" spawntime="60" />
 	</npc>
+	<npc centerx="33840" centery="32192" centerz="6" radius="1">
+		<npc name="Raubritter Post" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="33850" centery="32193" centerz="6" radius="1">
+		<npc name="Lieutenant Harlan" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="33842" centery="32197" centerz="6" radius="1">
+		<npc name="Raubritter Guard" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="33846" centery="32199" centerz="6" radius="1">
+		<npc name="Raubritter Sentinel" x="0" y="0" z="6" spawntime="60" />
+	</npc>
 	<npc centerx="32406" centery="32201" centerz="6" radius="1">
 		<npc name="Gregor" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="33851" centery="32201" centerz="6" radius="1">
+		<npc name="Raubritter Sentry" x="0" y="0" z="6" spawntime="60" />
 	</npc>
 	<npc centerx="32022" centery="32202" centerz="6" radius="1">
 		<npc name="Zerbrus" x="0" y="0" z="6" spawntime="60" />
@@ -756,11 +819,17 @@
 	<npc centerx="32425" centery="32223" centerz="6" radius="1">
 		<npc name="Tim, The Guard" x="0" y="0" z="6" spawntime="60" />
 	</npc>
+	<npc centerx="33855" centery="32235" centerz="6" radius="1">
+		<npc name="persevering lion archer" x="0" y="0" z="6" spawntime="60" />
+	</npc>
 	<npc centerx="32370" centery="32240" centerz="6" radius="1">
 		<npc name="Imbuement Assistant" x="0" y="1" z="6" spawntime="60" />
 	</npc>
 	<npc centerx="32343" centery="32245" centerz="6" radius="1">
 		<npc name="Galuna" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="33862" centery="32251" centerz="6" radius="1">
+		<npc name="swashbuckling lion archer" x="0" y="0" z="6" spawntime="60" />
 	</npc>
 	<npc centerx="32289" centery="32252" centerz="6" radius="1">
 		<npc name="Robin" x="0" y="0" z="6" spawntime="60" />
@@ -1228,6 +1297,9 @@
 		<npc name="Brasith" x="0" y="0" z="7" spawntime="60" />
 	</npc>
 	<npc centerx="32703" centery="31592" centerz="7" radius="1" />
+	<npc centerx="32771" centery="31597" centerz="7" radius="1">
+		<npc name="The Silent Oarsman" x="0" y="0" z="7" spawntime="60" />
+	</npc>
 	<npc centerx="32485" centery="31604" centerz="7" radius="1">
 		<npc name="Bruno" x="0" y="0" z="7" spawntime="60" />
 	</npc>
@@ -1592,6 +1664,9 @@
 	<npc centerx="33024" centery="32111" centerz="7" radius="1">
 		<npc name="Bill The Worker" x="0" y="0" z="7" spawntime="60" />
 	</npc>
+	<npc centerx="32218" centery="32118" centerz="7" radius="1">
+		<npc name="Oblivis" x="0" y="0" z="7" spawntime="60" />
+	</npc>
 	<npc centerx="32489" centery="32119" centerz="7" radius="1">
 		<npc name="Lubo" x="0" y="0" z="7" spawntime="60" />
 	</npc>
@@ -1742,11 +1817,26 @@
 	<npc centerx="33530" centery="32238" centerz="7" radius="1">
 		<npc name="Peaceful Pooka" x="0" y="0" z="7" spawntime="60" />
 	</npc>
+	<npc centerx="33867" centery="32239" centerz="7" radius="1">
+		<npc name="stranded lion knight" x="0" y="0" z="7" spawntime="60" />
+	</npc>
 	<npc centerx="32368" centery="32240" centerz="7" radius="1">
 		<npc name="Quentin" x="0" y="0" z="7" spawntime="60" />
 	</npc>
+	<npc centerx="33873" centery="32243" centerz="7" radius="1">
+		<npc name="Second in Command Demeron" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="33854" centery="32244" centerz="7" radius="1">
+		<npc name="hardened lion archer" x="0" y="0" z="7" spawntime="60" />
+	</npc>
 	<npc centerx="33450" centery="32246" centerz="7" radius="1">
 		<npc name="Gerimor" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="33856" centery="32246" centerz="7" radius="1">
+		<npc name="exhausted lion knight" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="33856" centery="32254" centerz="7" radius="1">
+		<npc name="weary lion knight" x="0" y="0" z="7" spawntime="60" />
 	</npc>
 	<npc centerx="32321" centery="32258" centerz="7" radius="1">
 		<npc name="Suzy" x="0" y="0" z="7" spawntime="60" />
@@ -2475,6 +2565,9 @@
 	<npc centerx="33037" centery="31543" centerz="10" radius="1">
 		<npc name="Pompan" x="0" y="0" z="10" spawntime="60" />
 	</npc>
+	<npc centerx="32813" centery="31545" centerz="10" radius="1">
+		<npc name="Dragon Ancestor Spirit" x="0" y="0" z="10" spawntime="60" />
+	</npc>
 	<npc centerx="33025" centery="31553" centerz="10" radius="1">
 		<npc name="Thorgrin" x="0" y="0" z="10" spawntime="60" />
 	</npc>
@@ -2938,6 +3031,9 @@
 	<npc centerx="33027" centery="31525" centerz="15" radius="1">
 		<npc name="Prezil" x="0" y="0" z="15" spawntime="60" />
 	</npc>
+	<npc centerx="32849" centery="31532" centerz="15" radius="1">
+		<npc name="Drunken Sailor" x="0" y="0" z="15" spawntime="60" />
+	</npc>
 	<npc centerx="32666" centery="31675" centerz="15" radius="1">
 		<npc name="Demon Skeleton" x="0" y="0" z="15" spawntime="60" />
 	</npc>
@@ -3000,5 +3096,8 @@
 	</npc>
 	<npc centerx="33587" centery="32966" centerz="15" radius="1">
 		<npc name="Gnomish Operative (Raiders)" x="0" y="0" z="15" spawntime="60" />
+	</npc>
+	<npc centerx="32703" centery="31592" centerz="7" radius="1">
+		<npc name="S'Zallar M'Andar" x="0" y="0" z="7" spawntime="60" />
 	</npc>
 </npcs>

@@ -61,6 +61,7 @@ npcConfig.shop = {
 	{ clientId = 36954, buy = 10000 },
 	{ clientId = 36955, buy = 10000 },
 	{ clientId = 36956, buy = 10000 },
+	{ clientId = 52589, buy = 10000 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)

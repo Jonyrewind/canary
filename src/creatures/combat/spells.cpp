@@ -805,6 +805,7 @@ void Spell::getCombatDataAugment(const std::shared_ptr<Player> &player, CombatDa
 					damage.lifeLeech += augment->type == Augment_t::LifeLeech ? augmentValue : 0;
 					damage.manaLeech += augment->type == Augment_t::ManaLeech ? augmentValue : 0;
 					damage.criticalDamage += augment->type == Augment_t::CriticalExtraDamage ? augmentValue : 0;
+					damage.criticalChance += augment->type == Augment_t::CriticalHitChance ? augmentValue : 0;
 				}
 			}
 		}

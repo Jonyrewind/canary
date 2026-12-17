@@ -2188,8 +2188,11 @@ test("default Hunting Task Shop previews and delivers registered rewards", funct
 	local items = readFile("data/items/items.xml"):lower()
 	local mounts = readFile("data/XML/mounts.xml")
 	local outfits = readFile("data/XML/outfits.xml")
-	local prices = { 100000, 35000, 35000, 145000, 135000, 75000, 80000, 80000, 80000, 50000, 15000, 15000, 3000, 3000, 37500, 37500, 35000, 20 }
-	local buyer = setmetatable({ taskPoints = 1500000, premium = true, outfits = {}, mounts = {} }, { __index = player })
+	local prices = { 100000, 35000, 35000, 145000, 135000, 75000, 80000, 80000, 80000, 50000, 15000, 15000, 3000, 3000, 37500, 37500, 35000, 100000, 35000, 35000, 145000, 145000, 145000, 20 }
+	local buyer = setmetatable({ taskPoints = 2500000, premium = true, outfits = {}, mounts = {} }, { __index = player })
+	function buyer:addAchievement(name)
+		self.earned = name
+	end
 	local inbox = { items = {} }
 	function inbox:getItems()
 		return self.items
@@ -2281,7 +2284,7 @@ test("default Hunting Task Shop previews and delivers registered rewards", funct
 				assert_equal(itemsBefore, #inbox.items)
 			elseif outfit then
 				for sex, id in pairs({ [0] = outfit.female, [1] = outfit.male }) do
-					assert_true(outfits:find('type="' .. sex .. '" looktype="' .. id .. '" name="Falconer"', 1, true))
+					assert_true(outfits:find('type="' .. sex .. '" looktype="' .. id .. '" name="' .. offer.name:match("^(.-) Outfit") .. '"', 1, true))
 					assert_equal(true, buyer:hasOutfit(id, outfit.addon))
 				end
 				checkField("byte", outfit.addon)
@@ -2299,6 +2302,7 @@ test("default Hunting Task Shop previews and delivers registered rewards", funct
 			checkField("byte", outfit and outfit.addon > 0 and api.offerState.requiresBaseOutfit or api.offerState.available)
 		end
 		checkField("byte", api.offerKind.wheelBonus)
+		assert_equal("Feral Trapper", buyer.earned)
 		assert_equal(14, #inbox.items)
 
 		-- Verify custom Soulseal purchases.
@@ -2341,7 +2345,7 @@ test("default Hunting Task Shop previews and delivers registered rewards", funct
 		assert_equal(60, state.weekly.soulsealPurchases)
 
 		local balance = buyer.taskPoints
-		for index = 1, 4 do
+		for _, index in ipairs({ 1, 2, 3, 4, 18, 19, 20 }) do
 			assert_equal(api.offerState.bought, api.rules.getShopOfferState(buyer, state, offers[index]))
 			buyer.premium = false
 			assert_equal(api.offerState.notAvailable, api.rules.getShopOfferState(buyer, state, offers[index]))

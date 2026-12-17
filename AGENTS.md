@@ -20,6 +20,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 
 ## Combat, Currency, and Catalog Validation
 
+- Apply equipped spell augments to the matching combat field. Verify critical chance and extra damage independently in basis points, including a spell with both bonuses.
 - Combat transformations must read and write the matching damage component; never use a primary amount to calculate a secondary result or overwrite an already computed primary result. Validate unequal components, secondary-only effects, and both components together.
 - In Lua health-change callbacks, convert signed hit values to positive damage before comparing against a phase threshold. Return zero damage for invulnerable phases, and validate both damage components and healing through the registered event.
 - Scripted phase immunity must cover originless combat, which skips health-change events. Validate reflected neutral damage during and after the protected phase.

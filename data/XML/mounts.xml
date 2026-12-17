@@ -236,4 +236,8 @@
 	<mount id="234" clientid="1834" name="Leaf Locust" speed="10" premium="no" type="store" />
 	<mount id="235" clientid="1835" name="Pearl Locust" speed="10" premium="no" type="store" />
 	<mount id="236" clientid="1866" name="Gloom Maw" speed="10" premium="yes" type="quest" />
+	<mount id="237" clientid="1882" name="Battlefrazzle" speed="10" premium="yes" type="quest" />
+	<mount id="238" clientid="1908" name="Tidal Seawater Predator" speed="10" premium="no" type="quest" />
+	<mount id="239" clientid="1909" name="Ashen Coast Predator" speed="10" premium="no" type="quest" />
+	<mount id="240" clientid="1910" name="Crimson Bay Predator" speed="10" premium="no" type="quest" />
 </mounts>

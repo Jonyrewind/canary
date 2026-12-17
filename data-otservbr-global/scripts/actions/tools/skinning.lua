@@ -1,6 +1,7 @@
 local CREATURE_SKINNING_CHANCE = 25000 -- 25% probability
 local config = {
 	[5908] = {
+		[52680] = { value = CREATURE_SKINNING_CHANCE, newItem = 52632, after = 52679 }, -- fresh night harpy
 
 		-- rabbits
 		[4173] = { value = CREATURE_SKINNING_CHANCE, newItem = 12172, after = 4302 },
@@ -208,6 +209,24 @@ function skinning.onUse(player, item, fromPosition, target, toPosition, isHotkey
 	end
 
 	local random, effect, transform = math.random(1, chanceRange), CONST_ME_MAGIC_GREEN, true
+	if skin.newItem == 52632 then
+		local corpse = topItem or target
+		local success = random <= skin.value
+		if success and not WinterQuests.give(player, skin.newItem) then
+			return true
+		end
+		corpse:transform(skin.after)
+		corpse:decay()
+		toPosition:sendMagicEffect(success and CONST_ME_MAGIC_GREEN or CONST_ME_BLOCKHIT)
+		if success then
+			player:addAchievementProgress("Skin-Deep", 500)
+			if player:getStorageValue(WinterQuests.stag) == 6 then
+				local data = WinterQuests.data(player)
+				data:set("beaks", math.min(20, (data:get("beaks") or 0) + 1))
+			end
+		end
+		return true
+	end
 	if type(skin[1]) == "table" then
 		local added = false
 		local _skin

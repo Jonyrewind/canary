@@ -6,5 +6,5 @@ function grinder.onUse(player, item, frompos, item2, topos)
 	end
 end
 
-grinder:id(16122)
+grinder:id(16122, 52632)
 grinder:register()
