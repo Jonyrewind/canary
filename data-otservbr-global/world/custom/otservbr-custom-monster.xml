@@ -36,6 +36,18 @@
 		<monster name="Broodrider Inferniarch" x="0" y="0" z="4" spawntime="60" weight="25" />
 		<monster name="Sineater Inferniarch" x="1" y="0" z="4" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="1125" centery="982" centerz="4" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="4" spawntime="60" weight="25" />
+		<monster name="Dark Carnisylvan" x="1" y="0" z="4" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="1128" centery="982" centerz="4" radius="1">
+		<monster name="Cinder Wyrmling" x="0" y="0" z="4" spawntime="60" weight="25" />
+		<monster name="Shell Drake" x="1" y="0" z="4" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="1131" centery="982" centerz="4" radius="1">
+		<monster name="Bramble Wyrmling" x="0" y="0" z="4" spawntime="60" weight="25" />
+		<monster name="Lion Hydra" x="1" y="0" z="4" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="1106" centery="969" centerz="5" radius="1">
 		<monster name="Frost Dragon" x="-1" y="0" z="5" spawntime="60" direction="2" weight="25" />
 		<monster name="Frost Dragon Hatchling" x="0" y="0" z="5" spawntime="60" direction="2" weight="25" />

@@ -28,7 +28,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Scripted phase immunity must cover originless combat, which skips health-change events. Validate reflected neutral damage during and after the protected phase.
 - When a scripted monster death replaces the body with a tile mechanic, disable the default corpse with `corpse = 0` and keep normal death events enabled. Validate that only the replacement appears and the intended creature can step onto it.
 - Keep loot processing enabled for unmastered monsters whose death events award progress. Use the loot table or loot callback for reward filtering and validate the event through the normal creature-death path.
-- When assigning a nonzero monster corpse ID, verify the corpse flag in the bundled appearances and the decay chain in the item definitions. Decorative items must never be used as corpses.
+- When assigning a nonzero monster corpse ID, verify the fresh corpse sprite, corpse and container flags in the bundled appearances, and the complete decay chain in the item definitions. Do not infer stage order from adjacent IDs. Decorative items and missing-sprite placeholders must never be assigned as corpses.
 - Verify the pickup flag for boss reward item IDs against the bundled appearances and XML overrides. Deliver only pickupable items and exercise a mixed reward with a map-only appearance.
 - Use a verified item ID for monster loot when multiple registered items share the same name. Check new name-based loot against both item definitions and bundled appearances.
 - Resolve numeric bestiary race IDs with `MonsterType(raceId)` before passing them to a binding that requires a registered bestiary entry. Exercise kills without a bestiary entry alongside valid kills.

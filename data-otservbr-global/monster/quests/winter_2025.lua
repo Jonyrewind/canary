@@ -1068,7 +1068,7 @@ register("Nigel Neverguess", {
 })
 
 register("Tamed Frazzlemaw", { outfit = { lookType = 594 }, health = 1000, speed = 80, power = 0, corpse = 20233 })
-register("Bone Bear", { outfit = { lookType = 1884 }, health = 5000, speed = 190, power = 420, element = COMBAT_ICEDAMAGE, effect = CONST_ME_ICEAREA, undead = true })
+register("Bone Bear", { outfit = { lookType = 1888 }, health = 5000, speed = 190, power = 420, corpse = 52567, element = COMBAT_ICEDAMAGE, effect = CONST_ME_ICEAREA, undead = true })
 
 -- Encounter actors have no independent loot or bestiary progress.
 local function actor(name, outfit, health, speed, power, element, effect)

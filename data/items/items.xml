@@ -86707,6 +86707,302 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="extra slot"/>
 		<attribute key="weight" value="75"/>
 	</item>
+	<!-- Book World floor transitions -->
+	<item id="50546" article="a" name="wooden stairway"/>
+	<item id="50547" article="a" name="wooden stairway">
+		<attribute key="floorchange" value="north"/>
+	</item>
+	<item fromid="50548" toid="50550" article="a" name="wooden stairway"/>
+	<item id="50551" article="a" name="wooden stairway">
+		<attribute key="floorchange" value="west"/>
+	</item>
+	<item id="50552" article="a" name="wooden stairway"/>
+	<item id="50553" article="a" name="wooden stairway">
+		<attribute key="floorchange" value="east"/>
+	</item>
+	<item id="50554" article="a" name="wooden stairway"/>
+	<item id="50555" article="a" name="wooden stairway">
+		<attribute key="floorchange" value="south"/>
+	</item>
+	<item fromid="50564" toid="50565" article="a" name="ladder">
+		<attribute key="type" value="ladder"/>
+	</item>
+	<item id="50611" article="a" name="trapdoor">
+		<attribute key="primarytype" value="dropdowns"/>
+		<attribute key="floorchange" value="down"/>
+	</item>
+	<!-- Summer 2025 hunting corpses -->
+	<item id="51494" article="a" name="dead crusader">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
+	<item id="51495" article="a" name="dead crusader">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51494"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51496" article="a" name="dead crusader">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51495"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51497" article="a" name="dead crusader">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51496"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51498" article="a" name="dead bramble wyrmling">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
+	<item id="51499" article="a" name="dead bramble wyrmling">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51498"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51500" article="a" name="dead bramble wyrmling">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51499"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51501" article="a" name="dead bramble wyrmling">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51500"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51502" article="a" name="dead bluebeak">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
+	<item id="51503" article="a" name="dead bluebeak">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51502"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51504" article="a" name="dead bluebeak">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51503"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51505" article="a" name="dead bluebeak">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51504"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51506" article="a" name="dead cinder wyrmling">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
+	<item id="51507" article="a" name="dead cinder wyrmling">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51506"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51508" article="a" name="dead cinder wyrmling">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51507"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51509" article="a" name="dead cinder wyrmling">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51508"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51529" article="a" name="dead norcferatu nightweaver">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51530"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51530" article="a" name="dead norcferatu nightweaver">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51531"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51531" article="a" name="dead norcferatu nightweaver">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51532"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51532" article="a" name="dead norcferatu nightweaver">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51533" article="a" name="dead norcferatu heartless">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51534"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51534" article="a" name="dead norcferatu heartless">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51535"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51535" article="a" name="dead norcferatu heartless">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51536"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51536" article="a" name="dead norcferatu heartless">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51537" article="a" name="dead dworc shadowstalker">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51540"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51538" article="a" name="dead orclops bloodbreaker">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51543"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51539" article="a" name="dead varg">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51546"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51540" article="a" name="dead dworc shadowstalker">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51541"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51541" article="a" name="dead dworc shadowstalker">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51542"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51542" article="a" name="dead dworc shadowstalker">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51543" article="a" name="dead orclops bloodbreaker">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51544"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51544" article="a" name="dead orclops bloodbreaker">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51545"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51545" article="a" name="dead orclops bloodbreaker">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51546" article="a" name="dead varg">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51547"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51547" article="a" name="dead varg">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51548"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51548" article="a" name="dead varg">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51549" article="a" name="dead headwalker">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
+	<item id="51550" article="a" name="dead headwalker">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51549"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51551" article="a" name="dead headwalker">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51550"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51552" article="a" name="dead headwalker">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51551"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51553" article="a" name="dead shell drake">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
+	<item id="51554" article="a" name="dead shell drake">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51553"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51555" article="a" name="dead shell drake">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51554"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51556" article="a" name="dead shell drake">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51555"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51557" article="a" name="dead hawk hopper">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
+	<item id="51558" article="a" name="dead hawk hopper">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51557"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51559" article="a" name="dead hawk hopper">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51558"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51560" article="a" name="dead hawk hopper">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51559"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51561" article="a" name="dead lion hydra">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
+	<item id="51562" article="a" name="dead lion hydra">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51561"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51563" article="a" name="dead lion hydra">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51562"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51564" article="a" name="dead lion hydra">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51563"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51584" article="a" name="dead gloom maw">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51585"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51585" article="a" name="dead gloom maw">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51586"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51586" article="a" name="dead gloom maw">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51587"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51587" article="a" name="dead gloom maw">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
 	<!-- Summer 2025 hunting loot -->
 	<item id="51275" article="a" name="greater garlic necklace">
 		<attribute key="primarytype" value="amulets and necklaces"/>

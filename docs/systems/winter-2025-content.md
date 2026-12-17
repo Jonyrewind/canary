@@ -166,3 +166,11 @@ Deploy the matching rebuilt server, shared data, global datapack and updated wor
 - `data/scripts/weapons/scripts/crypt_wands.lua`
 - `docs/systems/winter-2025-content.md`
 - `tests/lua/test_winter_2025.lua`
+
+### Corpse appearance follow-up
+
+The summer hunters and Book World hunters now use their dedicated corpse sprites. The corpse audit matched each fresh sprite to the creature art and verified the container and corpse flags. The XML records 14 four-stage decay chains with existing Canary timings. Dworc Shadowstalker, Orclops Bloodbreaker and Varg start at 51537, 51538 and 51539. Their first decay targets are 51540, 51543 and 51546 respectively. This sequence keeps each creature in its own chain.
+
+Bone Bear uses look 1888 and its existing corpse chain beginning at 52567. Night Harpy retains 52680 as the fresh corpse, which the knife action recognizes. Roaming Dread and Crypt Mage retain the corpse art of Walking Dread and Crypt Construct. Exact replacements were unconfirmed. The adjacent corpse ranges 52697?52704 and 52832?52835 show the missing-sprite marker in the supplied client, so these IDs are unsuitable for visible loot corpses. Bone Overlord, Eldritch Dragon Lord and Fatal Bug retain working fallback corpses until matching assets are verified. The staged adventurers and mechanical actors keep their existing scripted deaths. [Haunted Hunter and Bone Bear](https://tibia.gg/en/wiki/haunted-hunter) ? [Roost of the Graveborn encounters](https://www.tibiawiki.com.br/wiki/The_Roost_of_the_Graveborn_Quest)
+
+The Lua corpse catalog test checks the fresh IDs and every decay target. The appearance audit verifies that each stage has the corpse flag and only the container stages are declared as loot containers.

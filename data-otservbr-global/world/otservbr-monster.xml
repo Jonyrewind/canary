@@ -10269,11 +10269,6 @@
 		<monster name="Frost Dragon" x="-2" y="4" z="5" spawntime="60" weight="25" />
 		<monster name="Frost Dragon" x="1" y="4" z="5" spawntime="60" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32919" centery="31416" centerz="5" radius="5">
-		<monster name="crate" x="0" y="0" z="5" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="32950" centery="31416" centerz="5" radius="5">
 		<monster name="Varg" x="4" y="3" z="5" spawntime="60" weight="25" />
 	</monster>
@@ -10281,11 +10276,6 @@
 		<monster name="Cyclops" x="3" y="-3" z="5" spawntime="90" weight="25" />
 		<monster name="Cyclops" x="-1" y="3" z="5" spawntime="90" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32928" centery="31418" centerz="5" radius="5">
-		<monster name="Blood Totem" x="0" y="0" z="5" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="32935" centery="31418" centerz="5" radius="5">
 		<monster name="Norcferatu Heartless" x="0" y="4" z="5" spawntime="60" weight="25" />
 	</monster>
@@ -10298,7 +10288,6 @@
 		<monster name="Cyclops Drone" x="-2" y="1" z="5" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32912" centery="31420" centerz="5" radius="5">
-		<!-- Pending quest scripts. <monster name="Blind Monstrosity" x="0" y="0" z="5" spawntime="60" weight="25" /> -->
 		<monster name="Tarantula" x="5" y="5" z="5" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32976" centery="31420" centerz="5" radius="5">
@@ -60287,12 +60276,6 @@
 		<monster name="Bug" x="2" y="0" z="8" spawntime="90" weight="25" />
 		<monster name="Bug" x="1" y="2" z="8" spawntime="90" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32513" centery="31754" centerz="8" radius="5">
-		<monster name="Ink Splash" x="0" y="0" z="8" spawntime="60" weight="25" />
-		<monster name="Ink Splash" x="4" y="2" z="8" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="32947" centery="31754" centerz="8" radius="3">
 		<monster name="War Wolf" x="2" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Orc Shaman" x="-3" y="-1" z="8" spawntime="90" weight="25" />
@@ -87897,12 +87880,6 @@
 	<monster centerx="34071" centery="31754" centerz="9" radius="1">
 		<monster name="Cursed Ape" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32520" centery="31755" centerz="9" radius="5">
-		<monster name="Ink Splash" x="0" y="0" z="9" spawntime="60" weight="25" />
-		<monster name="Ink Splash" x="1" y="3" z="9" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="33238" centery="31755" centerz="9" radius="1">
 		<monster name="Cave Rat" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -88069,12 +88046,6 @@
 		<monster name="Wailing Widow" x="-2" y="-2" z="9" spawntime="90" weight="25" />
 		<monster name="Brimstone Bug" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32527" centery="31770" centerz="9" radius="5">
-		<monster name="Vicious Ink Splash" x="0" y="0" z="9" spawntime="60" weight="25" />
-		<monster name="Vicious Ink Splash" x="5" y="5" z="9" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="34031" centery="31770" centerz="9" radius="1">
 		<monster name="Iks Chuka" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
@@ -88110,13 +88081,6 @@
 		<monster name="Ghoul" x="-1" y="-1" z="9" spawntime="90" weight="25" />
 		<monster name="Skeleton" x="1" y="-1" z="9" spawntime="90" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32532" centery="31775" centerz="9" radius="5">
-		<monster name="Vicious Ink Splash" x="-3" y="2" z="9" spawntime="60" weight="25" />
-		<monster name="Vicious Ink Splash" x="4" y="3" z="9" spawntime="60" weight="25" />
-		<monster name="Inkwing" x="-4" y="4" z="9" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="33244" centery="31775" centerz="9" radius="1">
 		<monster name="Skeleton" x="1" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -88157,11 +88121,6 @@
 	<monster centerx="32178" centery="31777" centerz="9" radius="3">
 		<monster name="Ghoul" x="0" y="-1" z="9" spawntime="90" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32529" centery="31777" centerz="9" radius="5">
-		<monster name="Vicious Ink Splash" x="-4" y="3" z="9" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="32592" centery="31777" centerz="9" radius="1">
 		<monster name="Goblin" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -143471,6 +143430,9 @@
 	<monster centerx="32404" centery="32459" centerz="11" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32426" centery="32459" centerz="11" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32431" centery="32459" centerz="11" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
@@ -143483,6 +143445,9 @@
 	<monster centerx="32414" centery="32460" centerz="11" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32420" centery="32460" centerz="11" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32446" centery="32460" centerz="11" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
@@ -143491,6 +143456,15 @@
 	</monster>
 	<monster centerx="33795" centery="32460" centerz="11" radius="1">
 		<monster name="Carnivostrich" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32411" centery="32461" centerz="11" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32443" centery="32461" centerz="11" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32435" centery="32462" centerz="11" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32450" centery="32462" centerz="11" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
@@ -143544,6 +143518,9 @@
 	</monster>
 	<monster centerx="33782" centery="32464" centerz="11" radius="1">
 		<monster name="Carnivostrich" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32404" centery="32465" centerz="11" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32508" centery="32465" centerz="11" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
@@ -143659,6 +143636,9 @@
 	<monster centerx="32035" centery="32476" centerz="11" radius="3">
 		<monster name="Ice Dragon" x="-2" y="1" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32394" centery="32476" centerz="11" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32997" centery="32476" centerz="11" radius="3">
 		<monster name="Gravedigger" x="1" y="-1" z="11" spawntime="90" weight="25" />
 		<monster name="Demon Skeleton" x="-1" y="1" z="11" spawntime="90" weight="25" />
@@ -143673,11 +143653,20 @@
 	<monster centerx="33783" centery="32476" centerz="11" radius="1">
 		<monster name="Liodile" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32400" centery="32477" centerz="11" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32411" centery="32478" centerz="11" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33795" centery="32478" centerz="11" radius="1">
 		<monster name="Carnivostrich" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32423" centery="32479" centerz="11" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32427" centery="32479" centerz="11" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33742" centery="32480" centerz="11" radius="1">
 		<monster name="Liodile" x="0" y="0" z="11" spawntime="60" weight="25" />
@@ -144382,13 +144371,6 @@
 		<monster name="Crusader" x="-3" y="3" z="11" spawntime="60" weight="25" />
 		<monster name="Headwalker" x="4" y="4" z="11" spawntime="60" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32670" centery="32540" centerz="11" radius="3">
-		<monster name="Crusader Guardian" x="1" y="0" z="11" spawntime="60" weight="25" />
-		<monster name="Crusader Guardian" x="1" y="1" z="11" spawntime="60" weight="25" />
-		<monster name="Crusader Guardian" x="3" y="2" z="11" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="32842" centery="32540" centerz="11" radius="4">
 		<monster name="Bonebeast" x="-2" y="-4" z="11" spawntime="90" weight="25" />
 		<monster name="Bonebeast" x="2" y="-2" z="11" spawntime="90" weight="25" />
@@ -144533,16 +144515,6 @@
 		<monster name="Headwalker" x="3" y="4" z="11" spawntime="60" weight="25" />
 		<monster name="Headwalker" x="1" y="5" z="11" spawntime="60" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32670" centery="32548" centerz="11" radius="4">
-		<monster name="Crusader Guardian" x="1" y="-2" z="11" spawntime="60" weight="25" />
-		<monster name="Crusader Guardian" x="1" y="-1" z="11" spawntime="60" weight="25" />
-		<monster name="Crusader Guardian" x="1" y="0" z="11" spawntime="60" weight="25" />
-		<monster name="Crusader Guardian" x="4" y="0" z="11" spawntime="60" weight="25" />
-		<monster name="Crusader Guardian" x="4" y="2" z="11" spawntime="60" weight="25" />
-		<monster name="Crusader Guardian" x="-2" y="4" z="11" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="33755" centery="32548" centerz="11" radius="1">
 		<monster name="Harpy" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
@@ -156093,6 +156065,12 @@
 	<monster centerx="33745" centery="32460" centerz="12" radius="1">
 		<monster name="Liodile" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32424" centery="32461" centerz="12" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32430" centery="32461" centerz="12" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32420" centery="32462" centerz="12" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
@@ -156157,6 +156135,12 @@
 	<monster centerx="33753" centery="32465" centerz="12" radius="1">
 		<monster name="Carnivostrich" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32398" centery="32466" centerz="12" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32417" centery="32466" centerz="12" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32815" centery="32466" centerz="12" radius="1">
 		<monster name="Souleater" x="0" y="0" z="12" spawntime="90" weight="25" />
 	</monster>
@@ -156171,6 +156155,9 @@
 	</monster>
 	<monster centerx="33743" centery="32467" centerz="12" radius="1">
 		<monster name="Liodile" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32425" centery="32468" centerz="12" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32808" centery="32468" centerz="12" radius="1">
 		<monster name="Souleater" x="0" y="0" z="12" spawntime="90" weight="25" />
@@ -156187,6 +156174,9 @@
 	</monster>
 	<monster centerx="33764" centery="32469" centerz="12" radius="1">
 		<monster name="Liodile" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32402" centery="32470" centerz="12" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32465" centery="32470" centerz="12" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
@@ -156318,6 +156308,9 @@
 	<monster centerx="33761" centery="32478" centerz="12" radius="1">
 		<monster name="Liodile" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32399" centery="32479" centerz="12" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32466" centery="32479" centerz="12" radius="1">
 		<monster name="Hulking Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
@@ -156419,6 +156412,9 @@
 	<monster centerx="32403" centery="32485" centerz="12" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32406" centery="32485" centerz="12" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33726" centery="32485" centerz="12" radius="1">
 		<monster name="Liodile" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
@@ -156427,6 +156423,9 @@
 	</monster>
 	<monster centerx="32405" centery="32488" centerz="12" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32410" centery="32488" centerz="12" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33027" centery="32489" centerz="12" radius="3">
 		<monster name="Gravedigger" x="2" y="-2" z="12" spawntime="90" weight="25" />
@@ -169628,6 +169627,9 @@
 	<monster centerx="33300" centery="32410" centerz="13" radius="1">
 		<monster name="Grimeleech" x="1" y="1" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32585" centery="32412" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33306" centery="32412" centerz="13" radius="1">
 		<monster name="Demon" x="-1" y="0" z="13" spawntime="90" weight="25" />
 		<monster name="Vexclaw" x="1" y="1" z="13" spawntime="90" weight="25" />
@@ -169678,6 +169680,18 @@
 	<monster centerx="32958" centery="32418" centerz="13" radius="3">
 		<monster name="Gravedigger" x="2" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32552" centery="32419" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32567" centery="32419" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32590" centery="32419" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32605" centery="32419" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32544" centery="32420" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
@@ -169690,8 +169704,17 @@
 	<monster centerx="33103" centery="32421" centerz="13" radius="1">
 		<monster name="Wyrm" x="1" y="-1" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32540" centery="32422" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32577" centery="32422" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33388" centery="32422" centerz="13" radius="3">
 		<monster name="Juggernaut" x="1" y="3" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32553" centery="32423" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32936" centery="32423" centerz="13" radius="3">
 		<monster name="Vampire Viscount" x="2" y="3" z="13" spawntime="90" weight="25" />
@@ -169702,8 +169725,14 @@
 	<monster centerx="32526" centery="32424" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32535" centery="32425" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32570" centery="32425" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32584" centery="32425" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32609" centery="32425" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
@@ -169713,6 +169742,9 @@
 	</monster>
 	<monster centerx="33427" centery="32425" centerz="13" radius="1">
 		<monster name="Vexclaw" x="0" y="0" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32532" centery="32426" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32600" centery="32426" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
@@ -169781,6 +169813,9 @@
 	<monster centerx="33312" centery="32432" centerz="13" radius="1">
 		<monster name="Grimeleech" x="-1" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32570" centery="32433" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32574" centery="32433" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
@@ -169814,6 +169849,9 @@
 		<monster name="Skeleton" x="0" y="-1" z="13" spawntime="90" weight="25" />
 		<monster name="Shadow Pupil" x="1" y="2" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32526" centery="32436" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33307" centery="32436" centerz="13" radius="1">
 		<monster name="Vexclaw" x="-1" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
@@ -169830,15 +169868,33 @@
 	<monster centerx="32530" centery="32437" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32555" centery="32437" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32576" centery="32437" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32979" centery="32438" centerz="13" radius="3">
 		<monster name="Vampire Viscount" x="2" y="3" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32585" centery="32439" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33434" centery="32439" centerz="13" radius="1">
 		<monster name="Vexclaw" x="0" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32615" centery="32440" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33035" centery="32440" centerz="13" radius="3">
 		<monster name="Grim Reaper" x="2" y="1" z="13" spawntime="90" weight="25" />
 		<monster name="Gravedigger" x="1" y="2" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32500" centery="32441" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32551" centery="32441" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32574" centery="32441" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
@@ -169874,11 +169930,26 @@
 		<monster name="Juggernaut" x="1" y="-1" z="13" spawntime="90" weight="25" />
 		<monster name="Juggernaut" x="2" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32511" centery="32444" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32604" centery="32444" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32547" centery="32445" centerz="13" radius="1">
 		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32597" centery="32445" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32556" centery="32446" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32618" centery="32447" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32520" centery="32448" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32973" centery="32448" centerz="13" radius="3">
 		<monster name="Lich" x="3" y="-3" z="13" spawntime="90" weight="25" />
@@ -169893,6 +169964,9 @@
 	</monster>
 	<monster centerx="32501" centery="32449" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32515" centery="32449" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32594" centery="32450" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
@@ -169914,11 +169988,20 @@
 		<monster name="Juggernaut" x="-3" y="1" z="13" spawntime="90" weight="25" />
 		<monster name="Hellflayer" x="-3" y="2" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32491" centery="32451" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32620" centery="32451" centerz="13" radius="1">
 		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33414" centery="32451" centerz="13" radius="1">
 		<monster name="Juggernaut" x="0" y="0" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32527" centery="32452" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32605" centery="32452" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33006" centery="32452" centerz="13" radius="3">
 		<monster name="Banshee" x="3" y="3" z="13" spawntime="90" weight="25" />
@@ -169926,14 +170009,23 @@
 	<monster centerx="32508" centery="32453" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32535" centery="32453" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33024" centery="32453" centerz="13" radius="3">
 		<monster name="Banshee" x="1" y="-1" z="13" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32493" centery="32455" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32515" centery="32455" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32591" centery="32455" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32601" centery="32455" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32606" centery="32455" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
@@ -169962,11 +170054,23 @@
 	<monster centerx="33430" centery="32457" centerz="13" radius="3">
 		<monster name="Juggernaut" x="1" y="3" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32498" centery="32458" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32511" centery="32458" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32601" centery="32458" centerz="13" radius="1">
 		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33052" centery="32458" centerz="13" radius="3">
 		<monster name="Grim Reaper" x="2" y="1" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32561" centery="32459" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32576" centery="32459" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32515" centery="32460" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
@@ -169974,12 +170078,18 @@
 	<monster centerx="32586" centery="32460" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32591" centery="32460" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33005" centery="32460" centerz="13" radius="3">
 		<monster name="Gravedigger" x="2" y="0" z="13" spawntime="90" weight="25" />
 		<monster name="Banshee" x="-3" y="1" z="13" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32506" centery="32461" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32565" centery="32461" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32571" centery="32462" centerz="13" radius="1">
 		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
@@ -170006,6 +170116,15 @@
 	<monster centerx="33007" centery="32463" centerz="13" radius="3">
 		<monster name="Shadow Pupil" x="1" y="2" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32511" centery="32464" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32518" centery="32464" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32597" centery="32464" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33012" centery="32464" centerz="13" radius="3">
 		<monster name="Grim Reaper" x="2" y="1" z="13" spawntime="90" weight="25" />
 	</monster>
@@ -170019,7 +170138,16 @@
 	<monster centerx="33430" centery="32464" centerz="13" radius="3">
 		<monster name="Juggernaut" x="2" y="-1" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32496" centery="32465" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32553" centery="32465" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32537" centery="32466" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32584" centery="32466" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32592" centery="32466" centerz="13" radius="1">
@@ -170028,7 +170156,19 @@
 	<monster centerx="33398" centery="32466" centerz="13" radius="1">
 		<monster name="Juggernaut" x="0" y="0" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32507" centery="32467" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32526" centery="32467" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32531" centery="32467" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32547" centery="32467" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32565" centery="32469" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33006" centery="32469" centerz="13" radius="3">
@@ -170041,8 +170181,17 @@
 	<monster centerx="32527" centery="32470" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32578" centery="32470" centerz="13" radius="1">
+		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32518" centery="32471" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32548" centery="32471" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32586" centery="32471" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33019" centery="32471" centerz="13" radius="3">
 		<monster name="Grim Reaper" x="2" y="1" z="13" spawntime="90" weight="25" />
@@ -170072,6 +170221,9 @@
 	<monster centerx="32521" centery="32475" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32551" centery="32476" centerz="13" radius="1">
+		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32561" centery="32476" centerz="13" radius="1">
 		<monster name="Dark Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
@@ -170083,6 +170235,9 @@
 	</monster>
 	<monster centerx="33416" centery="32478" centerz="13" radius="3">
 		<monster name="Juggernaut" x="0" y="-2" z="13" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32524" centery="32480" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32189" centery="32483" centerz="13" radius="3">
 		<monster name="Massive Earth Elemental" x="3" y="2" z="13" spawntime="90" weight="25" />
@@ -170097,11 +170252,17 @@
 	<monster centerx="32259" centery="32483" centerz="13" radius="3">
 		<monster name="Dragon Lord" x="2" y="-1" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32588" centery="32483" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32980" centery="32483" centerz="13" radius="3">
 		<monster name="Grim Reaper" x="0" y="3" z="13" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32527" centery="32484" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32532" centery="32487" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32585" centery="32488" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
@@ -170141,6 +170302,9 @@
 	<monster centerx="32534" centery="32493" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32578" centery="32494" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32571" centery="32495" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
@@ -170164,6 +170328,12 @@
 	<monster centerx="32273" centery="32497" centerz="13" radius="3">
 		<monster name="Massive Earth Elemental" x="2" y="-3" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32539" centery="32497" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32564" centery="32497" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33596" centery="32497" centerz="13" radius="3">
 		<monster name="Arachnophobica" x="0" y="2" z="13" spawntime="60" weight="25" />
 		<monster name="Arachnophobica" x="1" y="3" z="13" spawntime="60" weight="25" />
@@ -170176,6 +170346,9 @@
 	</monster>
 	<monster centerx="32550" centery="32499" centerz="13" radius="1">
 		<monster name="Poisonous Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32557" centery="32500" centerz="13" radius="1">
+		<monster name="Hulking Carnisylvan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32175" centery="32504" centerz="13" radius="3">
 		<monster name="Massive Earth Elemental" x="1" y="-3" z="13" spawntime="90" weight="25" />
@@ -187719,11 +187892,6 @@
 		<monster name="Demon Skeleton" x="-2" y="2" z="14" spawntime="90" weight="25" />
 		<monster name="Mummy" x="2" y="2" z="14" spawntime="90" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32290" centery="32823" centerz="14" radius="5">
-		<monster name="Tropical Desolator" x="-2" y="3" z="14" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="33598" centery="32823" centerz="14" radius="1">
 		<monster name="Nighthunter" x="0" y="0" z="14" spawntime="60" weight="25" />
 	</monster>
@@ -187760,16 +187928,6 @@
 	<monster centerx="33736" centery="32826" centerz="14" radius="1">
 		<monster name="Nighthunter" x="0" y="0" z="14" spawntime="60" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32152" centery="32827" centerz="14" radius="5">
-		<monster name="Blight Mariner" x="0" y="0" z="14" spawntime="60" weight="25" />
-	</monster>
-	-->
-	<!-- Pending quest scripts.
-	<monster centerx="32230" centery="32829" centerz="14" radius="5">
-		<monster name="Wrathful Archivist" x="0" y="0" z="14" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="33297" centery="32829" centerz="14" radius="6">
 		<monster name="Fire Elemental" x="-1" y="-4" z="14" spawntime="90" weight="25" />
 		<monster name="Crypt Shambler" x="3" y="-3" z="14" spawntime="90" weight="25" />
@@ -190576,13 +190734,6 @@
 		<monster name="Deathling Scout" x="-2" y="2" z="15" spawntime="60" weight="25" />
 		<monster name="Deathling Spellsinger" x="0" y="3" z="15" spawntime="60" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32909" centery="31403" centerz="15" radius="5">
-		<monster name="Norcferatu Minion" x="0" y="0" z="15" spawntime="60" weight="25" />
-		<monster name="Norcferatu Minion" x="2" y="0" z="15" spawntime="60" weight="25" />
-		<monster name="Norcferatu Abomination" x="1" y="2" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="33589" centery="31405" centerz="15" radius="3">
 		<monster name="Deathling Spellsinger" x="-3" y="-1" z="15" spawntime="60" weight="25" />
 	</monster>
@@ -190782,11 +190933,6 @@
 	<monster centerx="33554" centery="31454" centerz="15" radius="3">
 		<monster name="Deathling Scout" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32912" centery="31455" centerz="15" radius="5">
-		<monster name="Vampiric Essence" x="0" y="0" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="32138" centery="31456" centerz="15" radius="1">
 		<monster name="Streaked Devourer" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
@@ -190808,14 +190954,6 @@
 	<monster centerx="32161" centery="31459" centerz="15" radius="1">
 		<monster name="Lavafungus" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32914" centery="31459" centerz="15" radius="5">
-		<monster name="Vampire Bat" x="-2" y="3" z="15" spawntime="60" weight="25" />
-		<monster name="Vampire Bat" x="-1" y="3" z="15" spawntime="60" weight="25" />
-		<monster name="Vladrukh" x="-2" y="4" z="15" spawntime="60" weight="25" />
-		<monster name="Vampire Bat" x="-1" y="4" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="32147" centery="31461" centerz="15" radius="1">
 		<monster name="Streaked Devourer" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
@@ -190842,16 +190980,6 @@
 		<monster name="Troll Legionnaire" x="1" y="0" z="15" spawntime="90" weight="25" />
 		<monster name="Furious Troll" x="0" y="1" z="15" spawntime="90" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32904" centery="31463" centerz="15" radius="5">
-		<monster name="Vampiric Essence" x="0" y="0" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
-	<!-- Pending quest scripts.
-	<monster centerx="32920" centery="31463" centerz="15" radius="5">
-		<monster name="Vampiric Essence" x="0" y="0" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="32749" centery="31465" centerz="15" radius="1">
 		<monster name="Troll Legionnaire" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
@@ -190898,11 +191026,6 @@
 	<monster centerx="32755" centery="31471" centerz="15" radius="1">
 		<monster name="Troll Legionnaire" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32912" centery="31471" centerz="15" radius="5">
-		<monster name="Vampiric Essence" x="0" y="0" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="32683" centery="31472" centerz="15" radius="1">
 		<monster name="Dwarf Guard" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
@@ -190950,28 +191073,6 @@
 		<monster name="Dwarf Guard" x="0" y="-1" z="15" spawntime="90" weight="25" />
 		<monster name="Dwarf Guard" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32911" centery="31499" centerz="15" radius="5">
-		<monster name="Digestive Ooze" x="0" y="0" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
-	<!-- Pending quest scripts.
-	<monster centerx="32929" centery="31500" centerz="15" radius="5">
-		<monster name="Digestive Ooze" x="0" y="0" z="15" spawntime="60" weight="25" />
-		<monster name="Digestive Ooze" x="0" y="3" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
-	<!-- Pending quest scripts.
-	<monster centerx="32940" centery="31501" centerz="15" radius="5">
-		<monster name="Vampiric Flesh" x="0" y="0" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
-	<!-- Pending quest scripts.
-	<monster centerx="32905" centery="31511" centerz="15" radius="5">
-		<monster name="Digestive Ooze" x="0" y="0" z="15" spawntime="60" weight="25" />
-		<monster name="Digestive Ooze" x="-2" y="3" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="32587" centery="31512" centerz="15" radius="1">
 		<monster name="Fire Devil" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
@@ -190992,26 +191093,6 @@
 	<monster centerx="32587" centery="31521" centerz="15" radius="1">
 		<monster name="Dwarf Soldier" x="1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<!-- Pending quest scripts.
-	<monster centerx="32928" centery="31521" centerz="15" radius="5">
-		<monster name="Digestive Ooze" x="0" y="0" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
-	<!-- Pending quest scripts.
-	<monster centerx="32939" centery="31522" centerz="15" radius="5">
-		<monster name="Digestive Ooze" x="0" y="0" z="15" spawntime="60" weight="25" />
-		<monster name="Digestive Ooze" x="2" y="0" z="15" spawntime="60" weight="25" />
-		<monster name="Digestive Ooze" x="0" y="1" z="15" spawntime="60" weight="25" />
-		<monster name="Digestive Ooze" x="-1" y="3" z="15" spawntime="60" weight="25" />
-		<monster name="Digestive Ooze" x="0" y="5" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
-	<!-- Pending quest scripts.
-	<monster centerx="32939" centery="31523" centerz="15" radius="5">
-		<monster name="Digestive Ooze" x="-1" y="5" z="15" spawntime="60" weight="25" />
-		<monster name="Digestive Ooze" x="3" y="5" z="15" spawntime="60" weight="25" />
-	</monster>
-	-->
 	<monster centerx="32665" centery="31524" centerz="15" radius="3">
 		<monster name="Dwarf Soldier" x="-1" y="2" z="15" spawntime="90" weight="25" />
 	</monster>

@@ -1,4 +1,3 @@
--- Use existing corpse chains until the matching Book World corpse appearances are identified.
 local hunters = {
 	{
 		name = "Crusader",
@@ -9,7 +8,7 @@ local hunters = {
 		speed = 120,
 		armor = 52,
 		mitigation = 1.56,
-		corpse = 6001,
+		corpse = 51497,
 		class = "Humanoid",
 		category = BESTY_RACE_HUMANOID,
 		elements = {
@@ -49,7 +48,7 @@ local hunters = {
 		speed = 165,
 		armor = 38,
 		mitigation = 1.52,
-		corpse = 5992,
+		corpse = 51552,
 		class = "Magical",
 		category = BESTY_RACE_MAGICAL,
 		elements = {
