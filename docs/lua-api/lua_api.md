@@ -6129,12 +6129,12 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/items/weapon_functions.cpp`
 
-#### `Weapon:element(combatType: string)`
+#### `Weapon:element(combatType: number|string)`
 
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/items/weapon_functions.cpp`
 
-#### `Weapon:extraElement(atk: number, combatType: string)`
+#### `Weapon:extraElement(atk: number, combatType: number|string)`
 
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/items/weapon_functions.cpp`

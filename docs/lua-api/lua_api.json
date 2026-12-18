@@ -9125,7 +9125,7 @@
       {
         "name": "element",
         "params": [
-          "combatType: string"
+          "combatType: number|string"
         ],
         "return": "boolean|nil",
         "source": "src/lua/functions/items/weapon_functions.cpp"
@@ -9134,7 +9134,7 @@
         "name": "extraElement",
         "params": [
           "atk: number",
-          "combatType: string"
+          "combatType: number|string"
         ],
         "return": "boolean|nil",
         "source": "src/lua/functions/items/weapon_functions.cpp"

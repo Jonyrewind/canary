@@ -1,5 +1,9 @@
 <?xml version="1.0"?>
 <monsters>
+	<monster centerx="1105" centery="969" centerz="3" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="3" spawntime="60" direction="2" weight="25" />
+		<monster name="Norcferatu Heartless" x="1" y="0" z="3" spawntime="60" direction="2" weight="25" />
+	</monster>
 	<monster centerx="1105" centery="969" centerz="4" radius="1">
 		<monster name="Lion Archer" x="0" y="0" z="4" spawntime="60" direction="2" weight="25" />
 		<monster name="Lion Knight" x="1" y="0" z="4" spawntime="60" direction="2" weight="25" />

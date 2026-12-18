@@ -4857,12 +4857,12 @@ function Weapon:defense(defense, extraDefense) end
 ---@return boolean|nil
 function Weapon:duration(duration, showDuration) end
 
----@param combatType string
+---@param combatType number|string
 ---@return boolean|nil
 function Weapon:element(combatType) end
 
 ---@param atk number
----@param combatType string
+---@param combatType number|string
 ---@return boolean|nil
 function Weapon:extraElement(atk, combatType) end
 
