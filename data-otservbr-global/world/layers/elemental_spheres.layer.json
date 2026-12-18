@@ -1,0 +1,83 @@
+{
+    "schemaVersion":  2,
+    "id":  "elemental_spheres",
+    "name":  "Elemental Spheres",
+    "objects":  [
+                    {
+                        "id":  "elemental_spheres.lord_lever.north_east",
+                        "kind":  "item",
+                        "source":  {
+                                       "mode":  "map",
+                                       "selector":  {
+                                                        "itemId":  2772,
+                                                        "part":  "item",
+                                                        "position":  {
+                                                                         "x":  33273,
+                                                                         "y":  31831,
+                                                                         "z":  12
+                                                                     }
+                                                    }
+                                   },
+                        "attributes":  {
+                                           "uid":  1011
+                                       }
+                    },
+                    {
+                        "id":  "elemental_spheres.lord_lever.north_west",
+                        "kind":  "item",
+                        "source":  {
+                                       "mode":  "map",
+                                       "selector":  {
+                                                        "itemId":  2772,
+                                                        "part":  "item",
+                                                        "position":  {
+                                                                         "x":  33262,
+                                                                         "y":  31831,
+                                                                         "z":  12
+                                                                     }
+                                                    }
+                                   },
+                        "attributes":  {
+                                           "uid":  1012
+                                       }
+                    },
+                    {
+                        "id":  "elemental_spheres.lord_lever.south_west",
+                        "kind":  "item",
+                        "source":  {
+                                       "mode":  "map",
+                                       "selector":  {
+                                                        "itemId":  2772,
+                                                        "part":  "item",
+                                                        "position":  {
+                                                                         "x":  33262,
+                                                                         "y":  31840,
+                                                                         "z":  12
+                                                                     }
+                                                    }
+                                   },
+                        "attributes":  {
+                                           "uid":  1013
+                                       }
+                    },
+                    {
+                        "id":  "elemental_spheres.lord_lever.south_east",
+                        "kind":  "item",
+                        "source":  {
+                                       "mode":  "map",
+                                       "selector":  {
+                                                        "itemId":  2772,
+                                                        "part":  "item",
+                                                        "position":  {
+                                                                         "x":  33273,
+                                                                         "y":  31840,
+                                                                         "z":  12
+                                                                     }
+                                                    }
+                                   },
+                        "attributes":  {
+                                           "uid":  1014
+                                       }
+                    }
+                ]
+}

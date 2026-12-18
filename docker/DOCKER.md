@@ -237,7 +237,7 @@ the Docker service name.
 ```env
 CANARY_TEST_ACCOUNTS=true
 CANARY_DATA_PACK=data-otservbr-global
-CANARY_MAP_URL=https://github.com/Jonyrewind/canary/releases/download/map-2026.12.13/otservbr.otbm
+CANARY_MAP_URL=https://github.com/Jonyrewind/canary/releases/download/map-2026.12.18/otservbr.otbm
 ```
 
 The Docker image intentionally does not embed the large `.otbm` map file. On the

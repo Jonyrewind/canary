@@ -15,14 +15,14 @@ CANARY_STATUS_PORT="${CANARY_STATUS_PORT:-7173}"
 CANARY_STATUS_TIMEOUT="${CANARY_STATUS_TIMEOUT:-5000}"
 CANARY_TEST_ACCOUNTS="${CANARY_TEST_ACCOUNTS:-false}"
 CANARY_DATA_PACK="${CANARY_DATA_PACK:-data-otservbr-global}"
-CANARY_MAP_URL="${CANARY_MAP_URL:-https://github.com/Jonyrewind/canary/releases/download/map-2026.12.13/otservbr.otbm}"
+CANARY_MAP_URL="${CANARY_MAP_URL:-https://github.com/Jonyrewind/canary/releases/download/map-2026.12.18/otservbr.otbm}"
 
 CANARY_MAP_SHA256="${CANARY_MAP_SHA256:-}"
 
 # Automatically verify the default map revision.
 # Custom map URLs may provide their own checksum.
-if [ "$CANARY_MAP_URL" = "https://github.com/Jonyrewind/canary/releases/download/map-2026.12.13/otservbr.otbm" ] && [ -z "$CANARY_MAP_SHA256" ]; then
-    CANARY_MAP_SHA256="216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7"
+if [ "$CANARY_MAP_URL" = "https://github.com/Jonyrewind/canary/releases/download/map-2026.12.18/otservbr.otbm" ] && [ -z "$CANARY_MAP_SHA256" ]; then
+    CANARY_MAP_SHA256="df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257"
 fi
 
 validate_identifier() {
