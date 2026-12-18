@@ -70,45 +70,83 @@ end
 
 local function expireOldOffers(cutoff)
 	local query = string.format("DELETE FROM `market_offers` WHERE `system_owned` = 1 AND `player_id` IS NULL AND `sale` = 1 AND `created` < %d", cutoff)
-	if db.query(query) then
-		log("Removed expired system offers older than {} days", config.offerLifetimeDays)
+	if not db.query(query) then
+		return false
 	end
+	log("Removed expired system offers older than {} days", config.offerLifetimeDays)
+	return true
 end
 
-local function countActiveOffers()
-	local resultId = db.storeQuery(string.format("SELECT COUNT(*) AS `count` FROM `market_offers` WHERE `system_owned` = 1 AND `player_id` IS NULL AND `sale` = 1"))
+local function getOfferCounts()
+	-- The item ID 0 row keeps an empty market distinguishable from a failed query.
+	local resultId = db.storeQuery([[
+		SELECT `itemtype`,
+			COUNT(CASE WHEN `system_owned` = 0 THEN 1 END) AS `player_offers`,
+			COUNT(CASE WHEN `system_owned` = 1 AND `player_id` IS NULL THEN 1 END) AS `system_offers`
+		FROM `market_offers`
+		WHERE `sale` = 1
+		GROUP BY `itemtype`
+		UNION ALL SELECT 0, 0, 0
+	]])
 	if not resultId then
 		return nil
 	end
-	local count = Result.getNumber(resultId, "count")
+	local counts = {}
+	local activeCount = 0
+	repeat
+		local itemId = Result.getNumber(resultId, "itemtype")
+		if itemId ~= 0 then
+			local systemOffers = Result.getNumber(resultId, "system_offers")
+			counts[itemId] = { player = Result.getNumber(resultId, "player_offers"), system = systemOffers }
+			activeCount = activeCount + systemOffers
+		end
+	until not Result.next(resultId)
 	Result.free(resultId)
-	return count
+	return counts, activeCount
 end
 
 local function getEligibleItems()
 	local eligible = {}
+	local seen = {}
 	for _, entry in ipairs(weeklyItems) do
 		local itemId = tonumber(entry.id)
-		if itemId and itemId > 0 and not contains(config.blacklistItemIds, itemId) and (#config.whitelistItemIds == 0 or contains(config.whitelistItemIds, itemId)) then
+		if itemId and itemId > 0 and not seen[itemId] and not contains(config.blacklistItemIds, itemId) and (#config.whitelistItemIds == 0 or contains(config.whitelistItemIds, itemId)) then
+			seen[itemId] = true
 			local itemType = ItemType(itemId)
 			local npcSellPrice = itemType and tonumber(itemType:getSellPrice())
 			local isSoldByNpc = itemType and itemType:getBuyPrice() > 0
 			if itemType and itemType:getId() == itemId and itemType:isMarketable() and itemType:isPickupable() and not isSoldByNpc and npcSellPrice and npcSellPrice > 0 then
-				table.insert(eligible, { id = itemId, npcSellPrice = npcSellPrice })
+				local amountLimit = itemType:isStackable() and 64000 or 2000
+				table.insert(eligible, { id = itemId, npcSellPrice = npcSellPrice, maximumAmount = math.min(config.maximumAmount, amountLimit) })
 			end
 		end
 	end
 	return eligible
 end
 
-local function getOtherOfferCount(itemId)
-	local resultId = db.storeQuery(string.format("SELECT COUNT(*) AS `count` FROM `market_offers` WHERE `sale` = 1 AND `itemtype` = %d AND `system_owned` = 0", itemId))
-	if not resultId then
-		return nil
+local function rankCandidates(eligible, offerCounts, history)
+	local candidates = {}
+	local noOffers = { player = 0, system = 0 }
+	for _, item in ipairs(eligible) do
+		local counts = offerCounts[item.id] or noOffers
+		if counts.system == 0 and counts.player < config.maximumOtherSellOffersPerItem then
+			item.hasPlayerOffers = counts.player > 0
+			item.lastStocked = history[tostring(item.id)] or 0
+			item.tieBreak = math.random()
+			table.insert(candidates, item)
+		end
 	end
-	local count = Result.getNumber(resultId, "count")
-	Result.free(resultId)
-	return count
+	-- Prefer unlisted items, then rotate through the least recently stocked items.
+	table.sort(candidates, function(left, right)
+		if left.hasPlayerOffers ~= right.hasPlayerOffers then
+			return not left.hasPlayerOffers
+		end
+		if left.lastStocked ~= right.lastStocked then
+			return left.lastStocked < right.lastStocked
+		end
+		return left.tieBreak < right.tieBreak
+	end)
+	return candidates
 end
 
 local function buildPrice(npcSellPrice)
@@ -150,10 +188,13 @@ local function refresh()
 		return false
 	end
 
-	expireOldOffers(os.time() - config.offerLifetimeDays * SECONDS_PER_DAY)
-	local activeCount = countActiveOffers()
-	if not activeCount then
-		logger.error("[WeeklyMarketPopulation] Could not count system offers; skipping refresh")
+	if not expireOldOffers(os.time() - config.offerLifetimeDays * SECONDS_PER_DAY) then
+		logger.error("[WeeklyMarketPopulation] Could not expire old system offers; skipping refresh")
+		return false
+	end
+	local offerCounts, activeCount = getOfferCounts()
+	if not offerCounts then
+		logger.error("[WeeklyMarketPopulation] Could not count market offers; skipping refresh")
 		return false
 	end
 	local capacity = config.maximumActiveOffers - activeCount
@@ -167,43 +208,28 @@ local function refresh()
 		return true
 	end
 
-	-- Shuffle so the configured cap does not always favor the first settings.lua entries.
-	for index = #eligible, 2, -1 do
-		local other = math.random(index)
-		eligible[index], eligible[other] = eligible[other], eligible[index]
-	end
-
+	local rotation = KV.scoped("weekly-market-population")
+	local history = rotation:get("rotation") or {}
+	local round = (history.round or 0) + 1
+	local minimumAmount = math.max(1, config.minimumAmount)
 	local created = 0
-	local index = 1
-	local blockedInRow = 0
-	while created < capacity and blockedInRow < #eligible do
-		local item = eligible[index]
-		local otherOfferCount = getOtherOfferCount(item.id)
-		if otherOfferCount and otherOfferCount < config.maximumOtherSellOffersPerItem then
-			local itemType = ItemType(item.id)
-			local amountLimit = itemType:isStackable() and 64000 or 2000
-			local minimum = math.max(1, config.minimumAmount)
-			local maximum = math.min(config.maximumAmount, amountLimit)
-			if minimum <= maximum then
-				local amount = math.random(minimum, maximum)
-				if createOffer(item, amount) then
-					created = created + 1
-					blockedInRow = 0
-				else
-					blockedInRow = blockedInRow + 1
-				end
-			else
-				blockedInRow = blockedInRow + 1
-			end
-		else
-			blockedInRow = blockedInRow + 1
+	for _, item in ipairs(rankCandidates(eligible, offerCounts, history)) do
+		if created >= capacity then
+			break
 		end
-		index = index + 1
-		if index > #eligible then
-			index = 1
+		if minimumAmount <= item.maximumAmount and createOffer(item, math.random(minimumAmount, item.maximumAmount)) then
+			history[tostring(item.id)] = round
+			created = created + 1
 		end
 	end
-	log("Refresh complete: active={} maximum={} created={}", countActiveOffers(), config.maximumActiveOffers, created)
+	if created > 0 then
+		history.round = round
+		if not rotation:setPersistent("rotation", history) then
+			rotation:set("rotation", history)
+			logger.warn("[WeeklyMarketPopulation] Could not save offer rotation immediately")
+		end
+	end
+	log("Refresh complete: active={} maximum={} created={}", activeCount + created, config.maximumActiveOffers, created)
 	return true
 end
 
