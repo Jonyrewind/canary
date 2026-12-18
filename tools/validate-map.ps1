@@ -1,10 +1,12 @@
-
 [CmdletBinding()]
 param(
     [string]$WorldTool,
     [string]$CustomMapDirectory,
     [string[]]$CustomMaps,
-    [string]$ReportDirectory
+    [string]$ReportDirectory,
+    [string]$BaselineTag,
+    [switch]$SkipComparison,
+    [switch]$StrictComparison
 )
 
 Set-StrictMode -Version Latest
@@ -145,6 +147,11 @@ try {
         Resolve-Path -LiteralPath $ReportDirectory
     ).Path
 
+    foreach ($Name in @("map-revision-comparison.json", "baseline-identifiers.json", "current-identifiers.json")) {
+        $OldReport = Join-Path $ReportDirectory $Name
+        if (Test-Path -LiteralPath $OldReport) { Remove-Item -LiteralPath $OldReport -Force }
+    }
+    $InitialMapHash = (Get-FileHash -LiteralPath $MainMap -Algorithm SHA256).Hash
     Write-Pass "Required files and world-tool available"
 
     # Validate the main map and resolve world-layer identifiers.
@@ -337,8 +344,30 @@ try {
         throw "$($Conflicts.Count) potential effective UID collision(s) detected."
     }
 
-    Write-Pass "No cross-map UID collisions detected"
+    if ($SkipComparison -and ($StrictComparison -or $BaselineTag)) {
+        throw "SkipComparison cannot be combined with BaselineTag or StrictComparison."
+    }
 
+    if ((Get-FileHash -LiteralPath $MainMap -Algorithm SHA256).Hash -ne $InitialMapHash) { throw "Main map changed during validation." }
+    Write-Pass "No cross-map UID collisions detected"
+    if (-not $SkipComparison) {
+        Import-Module `
+            (Join-Path $PSScriptRoot "map-comparison.psm1") `
+            -Force -ErrorAction Stop
+
+        Invoke-MapRevisionComparison `
+            -Root $Root `
+            -WorldTool $WorldTool `
+            -MainMap $MainMap `
+            -Items $Items `
+            -ReportDirectory $ReportDirectory `
+            -BaselineTag $BaselineTag `
+            -Validation $Validation `
+            -StrictComparison:$StrictComparison
+    }
+    else {
+        Write-Info "Map revision comparison skipped"
+    }
     Write-Host ""
     Write-Host "===== VALIDATION SUMMARY ====="
 

@@ -17,6 +17,10 @@
       "file": "layers/elemental_spheres.layer.json"
     },
     {
+        "enabled": true,
+        "file": "layers/map_identifier_restorations.layer.json"
+    },
+    {
       "file": "systems/writeable.layer.json",
       "enabled": true
     },

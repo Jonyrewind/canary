@@ -1,0 +1,84 @@
+
+{
+    "schemaVersion": 2,
+    "id": "map_identifier_restorations",
+    "name": "Map Identifier Restorations",
+    "objects": [
+        {
+            "id": "the_order_of_lion.bounac_entrance",
+            "kind": "item",
+            "source": {
+                "mode": "map",
+                "selector": {
+                    "itemId": 1764,
+                    "part": "item",
+                    "position": {
+                        "x": 33182,
+                        "y": 31757,
+                        "z": 7
+                    }
+                }
+            },
+            "attributes": {
+                "aid": 59602
+            }
+        },
+        {
+            "id": "what_a_foolish_quest.pie_confiscation.west",
+            "kind": "item",
+            "source": {
+                "mode": "map",
+                "selector": {
+                    "itemId": 7352,
+                    "part": "ground",
+                    "position": {
+                        "x": 33190,
+                        "y": 31787,
+                        "z": 7
+                    }
+                }
+            },
+            "attributes": {
+                "aid": 4201
+            }
+        },
+        {
+            "id": "what_a_foolish_quest.pie_confiscation.center",
+            "kind": "item",
+            "source": {
+                "mode": "map",
+                "selector": {
+                    "itemId": 7352,
+                    "part": "ground",
+                    "position": {
+                        "x": 33191,
+                        "y": 31787,
+                        "z": 7
+                    }
+                }
+            },
+            "attributes": {
+                "aid": 4201
+            }
+        },
+        {
+            "id": "what_a_foolish_quest.pie_confiscation.east",
+            "kind": "item",
+            "source": {
+                "mode": "map",
+                "selector": {
+                    "itemId": 7352,
+                    "part": "ground",
+                    "position": {
+                        "x": 33192,
+                        "y": 31787,
+                        "z": 7
+                    }
+                }
+            },
+            "attributes": {
+                "aid": 4201
+            }
+        }
+    ]
+}

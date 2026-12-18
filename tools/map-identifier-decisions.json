@@ -1,0 +1,170 @@
+{
+    "schemaVersion": 1,
+    "decisions": [
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "uid|1010|33269,31835,10|2772|depth:0|item",
+            "classification": "IntentionallyRetired",
+            "reason": "Previously reviewed map update; obsolete soil entrance or unused UID.",
+            "worldObject": null,
+            "expectedKind": null,
+            "expectedId": null,
+            "expectedLocation": null
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "uid|1062|33262,31835,10|1949|depth:0|item",
+            "classification": "IntentionallyRetired",
+            "reason": "Previously reviewed map update; obsolete soil entrance or unused UID.",
+            "worldObject": null,
+            "expectedKind": null,
+            "expectedId": null,
+            "expectedLocation": null
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "uid|1063|33274,31835,10|1949|depth:0|item",
+            "classification": "IntentionallyRetired",
+            "reason": "Previously reviewed map update; obsolete soil entrance or unused UID.",
+            "worldObject": null,
+            "expectedKind": null,
+            "expectedId": null,
+            "expectedLocation": null
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "uid|1064|33268,31841,10|1949|depth:0|item",
+            "classification": "IntentionallyRetired",
+            "reason": "Previously reviewed map update; obsolete soil entrance or unused UID.",
+            "worldObject": null,
+            "expectedKind": null,
+            "expectedId": null,
+            "expectedLocation": null
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "uid|1065|33265,31830,10|1949|depth:0|item",
+            "classification": "IntentionallyRetired",
+            "reason": "Previously reviewed map update; obsolete soil entrance or unused UID.",
+            "worldObject": null,
+            "expectedKind": null,
+            "expectedId": null,
+            "expectedLocation": null
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "uid|9058|32951,32035,7|1949|depth:0|item",
+            "classification": "IntentionallyRetired",
+            "reason": "Previously reviewed map update; obsolete soil entrance or unused UID.",
+            "worldObject": null,
+            "expectedKind": null,
+            "expectedId": null,
+            "expectedLocation": null
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "uid|9261|32796,31226,7|2469|depth:0|item",
+            "classification": "WorldMigrated",
+            "reason": "Existing chest declaration uses a different proven world UID; gameplay equivalence not tested.",
+            "worldObject": "legacy.chestunique.14037.bd10bfcfa01e",
+            "expectedKind": "uid",
+            "expectedId": 14037,
+            "expectedLocation": "32796,31226,7|2469|depth:0"
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "aid|2001|32796,31226,7|2469|depth:0|item",
+            "classification": "WorldMigrated",
+            "reason": "Existing chest declaration uses a different proven world UID; gameplay equivalence not tested.",
+            "worldObject": "legacy.chestunique.14037.bd10bfcfa01e",
+            "expectedKind": "uid",
+            "expectedId": 14037,
+            "expectedLocation": "32796,31226,7|2469|depth:0"
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "uid|9276|33271,31839,3|2433|depth:0|item",
+            "classification": "WorldMigrated",
+            "reason": "Existing chest declaration uses a different proven world UID; gameplay equivalence not tested.",
+            "worldObject": "legacy.chestunique.6245.27937554d8e8",
+            "expectedKind": "uid",
+            "expectedId": 6245,
+            "expectedLocation": "33271,31839,3|2433|depth:0"
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "aid|2000|33271,31839,3|2433|depth:0|item",
+            "classification": "WorldMigrated",
+            "reason": "Existing chest declaration uses a different proven world UID; gameplay equivalence not tested.",
+            "worldObject": "legacy.chestunique.6245.27937554d8e8",
+            "expectedKind": "uid",
+            "expectedId": 6245,
+            "expectedLocation": "33271,31839,3|2433|depth:0"
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "aid|4201|33190,31787,7|103|depth:0|ground",
+            "classification": "WorldRestored",
+            "reason": "Reviewed replacement ground at same position.",
+            "worldObject": "what_a_foolish_quest.pie_confiscation.west",
+            "expectedKind": "aid",
+            "expectedId": 4201,
+            "expectedLocation": "33190,31787,7|7352|depth:0"
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "aid|4201|33191,31787,7|103|depth:0|ground",
+            "classification": "WorldRestored",
+            "reason": "Reviewed replacement ground at same position.",
+            "worldObject": "what_a_foolish_quest.pie_confiscation.center",
+            "expectedKind": "aid",
+            "expectedId": 4201,
+            "expectedLocation": "33191,31787,7|7352|depth:0"
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "aid|4201|33192,31787,7|103|depth:0|ground",
+            "classification": "WorldRestored",
+            "reason": "Reviewed replacement ground at same position.",
+            "worldObject": "what_a_foolish_quest.pie_confiscation.east",
+            "expectedKind": "aid",
+            "expectedId": 4201,
+            "expectedLocation": "33192,31787,7|7352|depth:0"
+        },
+        {
+            "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+            "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+            "signature": "aid|59602|33182,31757,7|1764|depth:0|item",
+            "classification": "WorldRestored",
+            "reason": "Reviewed Bounac entrance restoration.",
+            "worldObject": "the_order_of_lion.bounac_entrance",
+            "expectedKind": "aid",
+            "expectedId": 59602,
+            "expectedLocation": "33182,31757,7|1764|depth:0"
+        },
+        {
+          "baselineSha256": "216a8c318153a111912b10760c1f5c82af387888e3e54df42cfa4cd4f28c49b7",
+          "currentSha256": "df3023865efc0fbc33cfaf3387f9b8bcd341dfb92beb5e0aa68029c58f3a5257",
+          "signature": "aid|5557|32391,31815,6|464|depth:0|ground",
+          "classification": "IntentionallyRetired",
+          "reason": "Reviewed wooden floor AID removal. No current tracked script references, historical Lua references or effective world assignments found.",
+          "worldObject": null,
+          "expectedKind": null,
+          "expectedId": null,
+          "expectedLocation": null
+      }
+    ]
+}
