@@ -8,6 +8,9 @@ local function register(name, spec)
 		outfit = spec.outfit,
 		experience = spec.experience or 0,
 		bosstiary = boss,
+		raceId = spec.raceId,
+		Bestiary = spec.bestiary,
+		summon = spec.summon,
 		health = spec.health,
 		maxHealth = spec.health,
 		speed = spec.speed or 210,
@@ -31,9 +34,10 @@ local function register(name, spec)
 			canWalkOnFire = true,
 			canWalkOnEnergy = true,
 		},
-		defenses = { defense = 30, armor = 30 },
+		defenses = { defense = spec.armor or 30, armor = spec.armor or 30, mitigation = spec.mitigation },
 		immunities = { { type = "paralyze", condition = true }, { type = "invisible", condition = true } },
 		loot = spec.loot or {},
+		elements = spec.elements,
 		attacks = {
 			{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -spec.damage },
 			{ name = "combat", interval = 2000, chance = 30, type = element, minDamage = -math.floor(spec.damage / 2), maxDamage = -spec.damage, range = 7, target = true, effect = effect },
@@ -41,6 +45,66 @@ local function register(name, spec)
 		},
 	})
 end
+
+local inkSplashElements = {
+	{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
+	{ type = COMBAT_EARTHDAMAGE, percent = 15 },
+	{ type = COMBAT_DEATHDAMAGE, percent = 15 },
+	{ type = COMBAT_FIREDAMAGE, percent = -5 },
+	{ type = COMBAT_ENERGYDAMAGE, percent = -10 },
+}
+
+register("Ink Splash", {
+	outfit = { lookType = 1064 },
+	health = 1950,
+	experience = 1450,
+	speed = 190,
+	armor = 36,
+	mitigation = 1.56,
+	corpse = 28601,
+	race = "ink",
+	raceId = 2639,
+	bestiary = {
+		class = "Elemental",
+		race = BESTY_RACE_ELEMENTAL,
+		toKill = 1000,
+		FirstUnlock = 50,
+		SecondUnlock = 500,
+		CharmsPoints = 25,
+		Stars = 3,
+		Occurrence = 0,
+		Locations = "Fields of Glory.",
+	},
+	damage = 250,
+	element = COMBAT_EARTHDAMAGE,
+	effect = CONST_ME_GREEN_RINGS,
+	elements = inkSplashElements,
+	loot = {
+		{ id = 3031, chance = 59000, maxCount = 100 },
+		{ id = 3035, chance = 64000, maxCount = 9 },
+		{ id = 51422, chance = 6000 },
+		{ id = 28568, chance = 3000 },
+	},
+})
+
+register("Vicious Ink Splash", {
+	outfit = { lookType = 1064 },
+	health = 1950,
+	speed = 190,
+	race = "ink",
+	damage = 250,
+	element = COMBAT_EARTHDAMAGE,
+	effect = CONST_ME_GREEN_RINGS,
+	elements = inkSplashElements,
+})
+
+register("Crusader Guardian", {
+	outfit = { lookType = 1847, lookHead = 58, lookBody = 58, lookLegs = 58, lookFeet = 58 },
+	health = 3400,
+	damage = 260,
+	element = COMBAT_PHYSICALDAMAGE,
+	effect = CONST_ME_HITAREA,
+})
 
 register("Inkwing", {
 	outfit = { lookType = 1850, lookHead = 19, lookBody = 95, lookLegs = 68, lookFeet = 86, lookAddons = 3 },
@@ -61,6 +125,7 @@ register("Sir Leonard", {
 	damage = 600,
 	corpse = 51497,
 	boss = { bossRaceId = 2680, bossRace = RARITY_BANE },
+	summon = { maxSummons = 5, summons = { { name = "Crusader Guardian", interval = 6000, chance = 50, count = 5 } } },
 	element = COMBAT_PHYSICALDAMAGE,
 	effect = CONST_ME_HITAREA,
 })
@@ -96,14 +161,14 @@ register("Wrathful Archivist", {
 })
 
 register("Blind Monstrosity", { outfit = { lookType = 1869 }, health = 24000, damage = 630 })
-register("Norcferatu Minion", { outfit = { lookType = 1863 }, health = 4800, damage = 425 })
-register("Norcferatu Abomination", { outfit = { lookType = 1864 }, health = 9000, damage = 575 })
+register("Norcferatu Minion", { outfit = { lookType = 1852 }, health = 4800, damage = 425 })
+register("Norcferatu Abomination", { outfit = { lookTypeEx = 50960 }, health = 9000, damage = 575 })
 register("Norcferatu Monstrosity", { outfit = { lookType = 1869 }, health = 26000, damage = 875 })
 register("Digestive Ooze", { outfit = { lookType = 314 }, health = 5500, damage = 500, element = COMBAT_EARTHDAMAGE, effect = CONST_ME_GREEN_RINGS })
 register("Vampiric Flesh", { outfit = { lookType = 1868 }, health = 16000, damage = 800, speed = 0, race = "undead" })
 register("Vampiric Heart", { outfit = { lookType = 1868 }, health = 35000, damage = 1000, speed = 0, element = COMBAT_EARTHDAMAGE, effect = CONST_ME_GREEN_RINGS })
-register("Vampiric Essence", { outfit = { lookType = 301 }, health = 12000, damage = 675, race = "undead" })
-register("Vampire Bat", { outfit = { lookType = 122 }, health = 2100, damage = 400, race = "undead" })
+register("Vampiric Essence", { outfit = { lookType = 1841 }, health = 12000, damage = 675, race = "undead" })
+register("Vampire Bat", { outfit = { lookType = 1868 }, health = 2100, damage = 400, race = "undead" })
 
 register("Vladrukh", {
 	outfit = { lookType = 1862 },

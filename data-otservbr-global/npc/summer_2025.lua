@@ -57,7 +57,7 @@ end)
 register("Anaztassja Moroia", { lookType = 288, lookHead = 79, lookBody = 94, lookLegs = 95, lookFeet = 114 }, "Tell me where you are in your {mission}.", function(player, pos, word)
 	return quest.anaztassja(player, pos, word)
 end)
-register("An Orchish Ancestor Spirit", { lookType = 182 }, "Do you seek the old {ritual}?", function(player)
+register("An Orchish Ancestor Spirit", { lookType = 1268, lookHead = 82, lookBody = 82, lookLegs = 82, lookFeet = 82 }, "Do you seek the old {ritual}?", function(player)
 	return quest.ancestor(player)
 end)
 

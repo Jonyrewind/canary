@@ -26,6 +26,14 @@ The totem starts a Blind Monstrosity fight. Anaztassja then accepts seventeen ta
 
 The party traverses the belly to destroy the Vampiric Heart and confronts Vladrukh in the lower chamber. Vladrukh's essence phase blocks damage to him, heals him, and ends when the four essences are destroyed. The blood pool hazards, stomach damage reflection, and temporary disappearance during the essence phase are incomplete. The last report gives the first-clear catalyst, Gloom Maw, Bat Person, and access to the NPC shortcut routes. The two mysterious-machine interactions are represented by the NPC and portal routes on this map. [Bloody Tusks guide](https://tibia.gg/en/wiki/bloody-tusks) and [Vladrukh data and loot](https://www.tibiawiki.com.br/wiki/Vladrukh)
 
+## Spawn placement
+
+The bundled map has 100 recurring hunters in Crumbling Caverns, 374 in Book World, 205 in the Norcferatu Fortress and 432 in the Norcferatu Dungeons. The audit checked the actual tile reached by each spawn center and its XML offset for walkability, protection-zone flags, and overlapping placements. These counts describe the local map export. [Summer hunting areas](https://tibiamaps.io/blog/summer-update-2025)
+
+- Carlin has four recurring Ink Splashes on their earlier map-export tiles. The Inkwing encounter owns five Vicious Ink Splashes on the archived arena tiles and removes them when the arena resets. [Ink Splash](https://tibia.gg/en/wiki/ink-splash) and [Vicious Ink Splash](https://tibia.gg/en/wiki/vicious-ink-splash)
+- Sir Leonard can summon up to five Crusader Guardians. The summon interval and roll are local estimates. [Sir Leonard](https://tibia.gg/en/wiki/sir-leonard)
+- The belly encounter owns all thirteen Digestive Ooze placements from the earlier export. The wizard-tower door opens for characters sent to the Crumbling Caverns by Wyrdin. [Bloody Tusks](https://tibia.gg/en/wiki/bloody-tusks) and [Crumbling Caverns](https://intibia.com/database/locations/crumbling-caverns)
+
 ## Assets and validation
 
 - Client data confirms Bosstiary IDs 2642, 2679 through 2683, and 2694. Inkwing and Vladrukh use appearance-verified corpse chains starting at 51374 and 51572. The two knights use the existing Crusader corpse. NPC looks, unnamed corpse art assignments, damage values, and drop rates are estimates unless explicitly supported by the client or public data.

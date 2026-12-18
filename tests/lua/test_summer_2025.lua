@@ -135,7 +135,7 @@ Game = {
 		}
 	end,
 	createMonster = function(name, pos)
-		if failSpawn or not definitions[name] then
+		if failSpawn == true or failSpawn == name or not definitions[name] then
 			return nil
 		end
 		serial = serial + 1
@@ -171,6 +171,16 @@ Game = {
 		return m
 	end,
 }
+local function countMonsters(name)
+	local count = 0
+	for _, monster in pairs(monsters) do
+		if monster.name == name then
+			count = count + 1
+		end
+	end
+	return count
+end
+
 local function getMonster(name)
 	for _, monster in pairs(monsters) do
 		if monster.name == name then
@@ -311,16 +321,27 @@ tile(ink, 50339, true)
 failSpawn = true
 step(ink, p)
 assert(p:getStorageValue(quest.book) == 1 and not p.data:get("next-inkwing"))
+failSpawn = "Vicious Ink Splash"
+step(ink, p)
+assert(not getMonster("Inkwing") and not p.data:get("next-inkwing"))
 failSpawn = false
 step(ink, p)
+assert(countMonsters("Vicious Ink Splash") == 5)
 local boss = assert(getMonster("Inkwing"))
 kill(boss)
 boss.event.onDeath(boss)
 assert(p:getStorageValue(quest.book) == 2)
 p.pos = Position(32522, 31761, 9)
 events.SummerQuestEncounters.onThink()
+assert(countMonsters("Vicious Ink Splash") == 0)
 quest.phillip(p)
+local cavernDoor = Position(33274, 31835, 9)
+p.pos = Position(33273, 31835, 9)
+tile(cavernDoor, 5113)
+assert(use(cavernDoor, p) and p.pos == Position(33273, 31835, 9))
 quest.wyrdin(p, "book")
+assert(use(cavernDoor, p) and p.pos == Position(33275, 31835, 9))
+assert(use(cavernDoor, p) and p.pos == Position(33273, 31835, 9))
 assert(p:getStorageValue(quest.book) == 4)
 local deadTree = Position(33364, 31811, 10)
 local stump = Position(33382, 31834, 10)
@@ -472,6 +493,7 @@ tile(trigger, 36973)
 p.pos = trigger
 step(trigger, p)
 local heart = assert(getMonster("Vampiric Heart"))
+assert(countMonsters("Digestive Ooze") == 13)
 time = time + 601
 kill(heart)
 events.SummerQuestEncounters.onThink()

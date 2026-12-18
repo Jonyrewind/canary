@@ -40,6 +40,16 @@ function quest.phillip(player)
 	return "Wyrdin is investigating the book in Edron."
 end
 
+quest.fixed(Position(33274, 31835, 9), 5113, function(player)
+	if player:getPosition().x > 33274 then
+		quest.travel(player, Position(33273, 31835, 9))
+	elseif player:getStorageValue(stage) >= 4 then
+		quest.travel(player, Position(33275, 31835, 9))
+	else
+		player:sendCancelMessage("Speak to Wyrdin about the missing pages before entering.")
+	end
+end)
+
 local cavePages = {
 	{ id = 50979, position = Position(33364, 31811, 10), container = 3634 },
 	{ id = 50980, position = Position(33382, 31834, 10), container = 25762 },
