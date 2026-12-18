@@ -20,6 +20,7 @@ end
 local mounts = dofile("data/modules/scripts/gamestore/catalog/cosmetics_mounts.lua")
 local correctedMounts = {
 	["Battle Badger"] = true,
+	["Battle Werewolf"] = true,
 	["Ether Badger"] = true,
 	["Zaoan Badger"] = true,
 	["Floating Sage"] = true,
@@ -47,12 +48,14 @@ for _, offer in ipairs(mounts.offers) do
 		checked = checked + 1
 	end
 end
-assert(checked == 6, "missing corrected mount offers")
+assert(checked == 7, "missing corrected mount offers")
 
 local outfitIds = {}
 for attributes in readFile("data/XML/outfits.xml"):gmatch("<outfit%s+([^>]+)>") do
-	if attributes:match('name="([^"]+)"') == "Trophy Hunter" then
-		outfitIds[tonumber(attributes:match('type="(%d+)"'))] = tonumber(attributes:match('looktype="(%d+)"'))
+	local name = attributes:match('name="([^"]+)"')
+	if name == "Trophy Hunter" or name == "Bat Knight" then
+		outfitIds[name] = outfitIds[name] or {}
+		outfitIds[name][tonumber(attributes:match('type="(%d+)"'))] = tonumber(attributes:match('looktype="(%d+)"'))
 	end
 end
 
@@ -60,9 +63,10 @@ PLAYERSEX_FEMALE, PLAYERSEX_MALE = 0, 1
 local outfits = dofile("data/modules/scripts/gamestore/catalog/cosmetics_outfits.lua")
 local checkedOutfits = 0
 for _, offer in ipairs(outfits.offers) do
-	if offer.name == "Full Trophy Hunter Outfit" then
-		assert(offer.sexId.female == outfitIds[PLAYERSEX_FEMALE], "wrong female Trophy Hunter")
-		assert(offer.sexId.male == outfitIds[PLAYERSEX_MALE], "wrong male Trophy Hunter")
+	local registered = outfitIds[offer.name:match("^Full (.+) Outfit$") or ""]
+	if registered then
+		assert(offer.sexId.female == registered[PLAYERSEX_FEMALE], offer.name .. " delivers the wrong female outfit")
+		assert(offer.sexId.male == registered[PLAYERSEX_MALE], offer.name .. " delivers the wrong male outfit")
 		for _, sex in ipairs({ PLAYERSEX_FEMALE, PLAYERSEX_MALE }) do
 			local granted = {}
 			local player = {
@@ -78,11 +82,11 @@ for _, offer in ipairs(outfits.offers) do
 				end,
 			}
 			purchases.processOutfitPurchase(player, offer.sexId, offer.addon)
-			assert(granted[outfitIds[PLAYERSEX_FEMALE]] == 3)
-			assert(granted[outfitIds[PLAYERSEX_MALE]] == 3)
+			assert(granted[registered[PLAYERSEX_FEMALE]] == 3)
+			assert(granted[registered[PLAYERSEX_MALE]] == 3)
 		end
 		checkedOutfits = checkedOutfits + 1
 	end
 end
-assert(checkedOutfits == 1, "missing full Trophy Hunter offer")
+assert(checkedOutfits == 2, "missing full outfit offers")
 print("cosmetic delivery regressions passed")

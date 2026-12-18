@@ -18,6 +18,9 @@ local raidSchedule = {
 		["15:00"] = { id = "tiquanda.midnight-panther" },
 		["13:00"] = { legacyName = "Orc Backpack" },
 	},
+	["23"] = {
+		["06:00"] = { id = "book-world.sir-leopold" },
+	},
 	-- The October 31 Halloween Hare slot requires a raid definition with a spawn location.
 }
 
@@ -56,6 +59,7 @@ function spawnRaidsEvent.onThink()
 	local currentMinute = localTime.hour * 60 + localTime.min
 	checkSchedule(os.date("%A", now), date, currentMinute)
 	checkSchedule(os.date("%d/%m", now), date, currentMinute)
+	checkSchedule(os.date("%d", now), date, currentMinute)
 	return true
 end
 

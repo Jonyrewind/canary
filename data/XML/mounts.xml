@@ -240,4 +240,5 @@
 	<mount id="238" clientid="1908" name="Tidal Seawater Predator" speed="10" premium="no" type="quest" />
 	<mount id="239" clientid="1909" name="Ashen Coast Predator" speed="10" premium="no" type="quest" />
 	<mount id="240" clientid="1910" name="Crimson Bay Predator" speed="10" premium="no" type="quest" />
+	<mount id="241" clientid="1873" name="Battle Werewolf" speed="10" premium="no" type="store" />
 </mounts>

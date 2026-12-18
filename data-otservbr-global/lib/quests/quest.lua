@@ -13,4 +13,5 @@ dofile(DATA_DIRECTORY .. "/lib/quests/soul_war.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/their_masters_voice.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/the_primal_ordeal.lua")
 
+dofile(DATA_DIRECTORY .. "/lib/quests/summer_2025.lua")
 dofile(DATA_DIRECTORY .. "/lib/quests/winter_2025.lua")

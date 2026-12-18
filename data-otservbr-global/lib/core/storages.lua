@@ -2984,6 +2984,10 @@ Storage = {
 				},
 			},
 		},
+		U15_10 = {
+			BetweenTheLines = 49153,
+			BloodyTusks = 49154,
+		},
 		U15_20 = {
 			OrderOfTheStag = 49151,
 			RoostOfTheGraveborn = 49152,

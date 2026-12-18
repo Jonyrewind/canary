@@ -88241,4 +88241,126 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="quest items"/>
 		<attribute key="weight" value="400"/>
 	</item>
+	<item id="50975" article="a" name="magic bookmark">
+		<attribute key="weight" value="10"/>
+	</item>
+	<item id="50979" article="an" name="illuminated book page">
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="50980" article="an" name="illuminated book page">
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="50981" article="an" name="illuminated book page">
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51078" article="a" name="jar of red colour">
+		<attribute key="weight" value="180"/>
+	</item>
+	<item id="51079" article="a" name="jar of blue colour">
+		<attribute key="weight" value="180"/>
+	</item>
+	<item id="51236" article="a" name="painted torch">
+		<attribute key="weight" value="500"/>
+	</item>
+	<item id="51376" article="a" name="dip pen">
+		<attribute key="weight" value="20"/>
+	</item>
+	<item id="51377" article="a" name="dip pen with ink">
+		<attribute key="weight" value="23"/>
+	</item>
+	<item id="51380" article="a" name="painted arrow">
+		<attribute key="weight" value="10"/>
+	</item>
+	<item id="51381" article="a" name="painted bow">
+		<attribute key="weight" value="3100"/>
+	</item>
+	<item id="51421" article="a" name="colourful quill">
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51439" article="a" name="phoenix feather quill">
+		<attribute key="weight" value="3100"/>
+	</item>
+	<item id="51440" article="an" name="ink-coated sword">
+		<attribute key="weight" value="1000"/>
+	</item>
+	<item id="51441" name="the sacred writings of Getema">
+		<attribute key="weight" value="1300"/>
+	</item>
+	<item id="51510" name="painted healing herbs">
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51511" name="painted bandages">
+		<attribute key="weight" value="50"/>
+	</item>
+	<item id="51512" name="saturated painted bandages">
+		<attribute key="weight" value="60"/>
+	</item>
+	<item id="51568" article="a" name="boat ticket">
+		<attribute key="weight" value="50"/>
+	</item>
+	<item id="51623" article="a" name="deer fur brush">
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51656" article="a" name="scallop shell">
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51657" article="a" name="sand-filled horn">
+		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51749" article="a" name="painting of Thais">
+		<attribute key="weight" value="1200"/>
+	</item>
+	<item id="51751" article="a" name="skullfrost figurine">
+		<attribute key="weight" value="1200"/>
+	</item>
+	<item id="51752" article="an" name="emberwing figurine">
+		<attribute key="weight" value="1200"/>
+	</item>
+	<item id="51753" article="a" name="thundergiant figurine">
+		<attribute key="weight" value="1200"/>
+	</item>
+	<item id="51754" article="a" name="grovebeast figurine">
+		<attribute key="weight" value="1200"/>
+	</item>
+	<item id="51755" article="an" name="omniphant figurine">
+		<attribute key="weight" value="1200"/>
+	</item>
+	<item id="51371" name="dead Inkwing">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
+	<item id="51372" name="dead Inkwing">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51371"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51373" name="dead Inkwing">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51372"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51374" name="dead Inkwing">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51373"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51569" name="dead Vladrukh">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="0"/>
+	</item>
+	<item id="51570" name="dead Vladrukh">
+		<attribute key="duration" value="60"/>
+		<attribute key="decayTo" value="51569"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51571" name="dead Vladrukh">
+		<attribute key="duration" value="30"/>
+		<attribute key="decayTo" value="51570"/>
+		<attribute key="containersize" value="30"/>
+	</item>
+	<item id="51572" name="dead Vladrukh">
+		<attribute key="duration" value="10"/>
+		<attribute key="decayTo" value="51571"/>
+		<attribute key="containersize" value="30"/>
+	</item>
 </items>

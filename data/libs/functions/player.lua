@@ -256,6 +256,14 @@ function Player:CreateFamiliarSpell(spellId)
 		return false
 	end
 
+	if SummerQuests then
+		local progress = self:getStorageValue(SummerQuests.book)
+		if progress >= 6 and progress < 9 and not SummerQuests.data(self):get("familiar-freed") then
+			self:sendCancelMessage("Your familiar is trapped in the Book World.")
+			return false
+		end
+	end
+
 	-- Divide by 2 to get half the time (the default total time is 30 / 2 = 15)
 	local summonDuration = 60 * configManager.getNumber(configKeys.FAMILIAR_TIME) / 2
 	local condition = Condition(CONDITION_SPELLCOOLDOWN, CONDITIONID_DEFAULT, spellId)

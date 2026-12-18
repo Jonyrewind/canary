@@ -38,6 +38,14 @@ return {
 			type = GameStore.OfferTypes.OFFER_TYPE_MOUNT,
 		},
 		{
+			icons = { "Battle_Werewolf.png" },
+			name = "Battle Werewolf",
+			price = 870,
+			id = 241,
+			description = "{character}\n{speedboost}\n\nRide a battle-trained werewolf.",
+			type = GameStore.OfferTypes.OFFER_TYPE_MOUNT,
+		},
+		{
 			icons = { "Black_Stag.png" },
 			name = "Black Stag",
 			price = 660,

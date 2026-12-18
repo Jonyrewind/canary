@@ -78,6 +78,12 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	local word = message:lower()
+	if word == "book" or word == "pages" or word == "bookmark" or word == "paintings" or word == "accessories" then
+		npcHandler:say(SummerQuests.wyrdin(player, word), npc, creature)
+		return true
+	end
+
 	if MsgContains(message, "mission") then
 		if player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.TheWayToYalahar) < 1 and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine) >= 5 and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.JoiningTheExplorers) >= 5 then
 			npcHandler:say({

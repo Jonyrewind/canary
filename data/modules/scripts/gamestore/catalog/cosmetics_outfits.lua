@@ -35,6 +35,15 @@ return {
 			home = true,
 		},
 		{
+			icons = { "Outfit_Bat_Knight_Male_Addon_3.png", "Outfit_Bat_Knight_Female_Addon_3.png" },
+			name = "Full Bat Knight Outfit",
+			price = 870,
+			sexId = { female = 1875, male = 1874 },
+			addon = 3,
+			description = "{character}\n{info} includes the basic outfit and both addons",
+			type = GameStore.OfferTypes.OFFER_TYPE_OUTFIT,
+		},
+		{
 			icons = { "Outfit_Beastmaster_Male_Addon_3.png", "Outfit_Beastmaster_Female_Addon_3.png" },
 			name = "Full Beastmaster Outfit",
 			price = 870,

@@ -3067,4 +3067,43 @@
 	<npc centerx="33587" centery="32966" centerz="15" radius="1">
 		<npc name="Gnomish Operative (Raiders)" x="0" y="0" z="15" spawntime="60" />
 	</npc>
+	<npc centerx="32369" centery="31764" centerz="7" radius="1">
+		<npc name="Phillip" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="33268" centery="31838" centerz="6" radius="1">
+		<npc name="Wyrdin" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="32541" centery="32519" centerz="8" radius="1">
+		<npc name="Quill" x="0" y="0" z="8" spawntime="60" />
+	</npc>
+	<npc centerx="32539" centery="32574" centerz="11" radius="1">
+		<npc name="Quill" x="0" y="0" z="11" spawntime="60" />
+	</npc>
+	<npc centerx="33265" centery="31786" centerz="7" radius="1">
+		<npc name="An Ominous Bat" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="32915" centery="31445" centerz="6" radius="1">
+		<npc name="Anaztassja Moroia" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="32879" centery="31436" centerz="10" radius="1">
+		<npc name="Anaztassja Moroia" x="0" y="0" z="10" spawntime="60" />
+	</npc>
+	<npc centerx="32897" centery="31422" centerz="12" radius="1">
+		<npc name="Anaztassja Moroia" x="0" y="0" z="12" spawntime="60" />
+	</npc>
+	<npc centerx="32943" centery="31503" centerz="14" radius="1">
+		<npc name="Anaztassja Moroia" x="0" y="0" z="14" spawntime="60" />
+	</npc>
+	<npc centerx="32948" centery="31462" centerz="15" radius="1">
+		<npc name="Anaztassja Moroia" x="0" y="0" z="15" spawntime="60" />
+	</npc>
+	<npc centerx="32956" centery="31420" centerz="6" radius="1">
+		<npc name="An Orchish Ancestor Spirit" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="32570" centery="32574" centerz="11" radius="1">
+		<npc name="Death" x="0" y="0" z="11" spawntime="60" />
+	</npc>
+	<npc centerx="32549" centery="32622" centerz="11" radius="1">
+		<npc name="Painted Familiar" x="0" y="0" z="11" spawntime="60" />
+	</npc>
 </npcs>

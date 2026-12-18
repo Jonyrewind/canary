@@ -216,6 +216,19 @@ keywordHandler:addKeyword({ "sam" }, StdModule.say, { npcHandler = npcHandler, t
 keywordHandler:addKeyword({ "rat" }, StdModule.say, { npcHandler = npcHandler, text = "There are sewers underneath the city. They say these sewers are brimming with rats." })
 keywordHandler:addKeyword({ "eat" }, StdModule.say, { npcHandler = npcHandler, text = "If you would like to heal your wounds you should eat some food. Frodo sells excellent meals. But if you are very weak you can also come to me. I will heal you." })
 
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, kind, message)
+	local player = Player(creature)
+	if not player or not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+	local word = message:lower()
+	if word ~= "holy text" and word ~= "getema" then
+		return false
+	end
+	npcHandler:say(SummerQuests.quentin(player), npc, creature)
+	return true
+end)
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

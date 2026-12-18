@@ -78,6 +78,19 @@ keywordHandler:addKeyword({ "lugri" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "ferumbras" }, StdModule.say, { npcHandler = npcHandler, text = "He is a follower of evil. His powers were boosted by a sinister force and he is beyond human restrictions now." })
 keywordHandler:addKeyword({ "excalibug" }, StdModule.say, { npcHandler = npcHandler, text = "This weapon is said to be very powerful and unique. It was hidden in ancient times and now is thought to be lost." })
 
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, kind, message)
+	local player = Player(creature)
+	if not player or not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+	local word = message:lower()
+	if word ~= "book" and word ~= "inkwing" then
+		return false
+	end
+	npcHandler:say(SummerQuests.phillip(player), npc, creature)
+	return true
+end)
+
 npcHandler:setMessage(MESSAGE_GREET, "Hello, mighty adventurer |PLAYERNAME|. Can I teach you something you don't know?")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Go and be careful. Remember what you have learned!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Did the bell ring?")

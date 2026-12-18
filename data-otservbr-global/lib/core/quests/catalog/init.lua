@@ -54,6 +54,8 @@ local questModules = {
 	"053_feaster_of_souls",
 	"054_order_of_the_stag",
 	"055_roost_of_the_graveborn",
+	"056_between_the_lines",
+	"057_bloody_tusks",
 }
 
 local catalog = dofile(CORE_DIRECTORY .. "/lib/core/quests/catalog.lua")
