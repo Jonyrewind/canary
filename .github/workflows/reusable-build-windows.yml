@@ -98,47 +98,22 @@ jobs:
           persist-credentials: false
           ref: ${{ inputs.checkout_ref }}
 
-      # Expose unzip without adding Git's entire usr/bin directory to PATH,
-      # which could shadow MSVC tools such as link.exe.
-      - name: Expose unzip for mise
+      # mise-action calls unzip ARCHIVE -d DIR. Git for Windows no longer
+      # always includes unzip, and exposing usr/bin can shadow MSVC link.exe.
+      - name: Provide unzip for mise
         if: matrix.type == 'CMake'
         shell: pwsh
         run: |
-          $existing = Get-Command unzip -ErrorAction SilentlyContinue
-          if ($existing) {
-            unzip -v
-            exit $LASTEXITCODE
-          }
-
-          $gitUnzip = Join-Path $env:ProgramFiles 'Git\usr\bin\unzip.exe'
-
-          if (Test-Path $gitUnzip) {
-            $shimDir = Join-Path $env:RUNNER_TEMP 'unzip-shim'
-            New-Item -ItemType Directory -Force -Path $shimDir | Out-Null
-            Set-Content -Path (Join-Path $shimDir 'unzip.cmd') -Value "@`"$gitUnzip`" %*" -Encoding ascii
-            $shimDir | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-            & $gitUnzip -v
-          } else {
-            choco install unzip --yes --no-progress
-            if ($LASTEXITCODE -ne 0) {
-              throw "Failed to install unzip"
-            }
-
-            $chocoBin = Join-Path $env:ChocolateyInstall 'bin'
-            $env:PATH = "$chocoBin;$env:PATH"
-            $chocoBin | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-
-            $unzip = Get-Command unzip.exe -ErrorAction SilentlyContinue
-            if (-not $unzip) {
-              throw "unzip.exe not found after installation"
-            }
-
-            & $unzip.Source -v
-          }
-
-          if ($LASTEXITCODE -ne 0) {
-            throw "unzip verification failed"
-          }
+          if (Get-Command unzip -ErrorAction SilentlyContinue) { exit 0 }
+          $shimDir = Join-Path $env:RUNNER_TEMP 'unzip-shim'
+          New-Item -ItemType Directory -Force -Path $shimDir | Out-Null
+          @'
+          @echo off
+          if not "%~2"=="-d" exit /b 2
+          if not exist "%~3" mkdir "%~3" || exit /b 1
+          "%SystemRoot%\System32\tar.exe" -xf "%~1" -C "%~3"
+          '@ | Set-Content -Path (Join-Path $shimDir 'unzip.cmd') -Encoding ascii
+          $shimDir | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
       - name: Set up pinned build tools
         if: matrix.type == 'CMake'
