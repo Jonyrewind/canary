@@ -35,6 +35,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Resolve numeric bestiary race IDs with `MonsterType(raceId)` before passing them to a binding that requires a registered bestiary entry. Exercise kills without a bestiary entry alongside valid kills.
 - Validate player-entered money as finite, positive, integral, and within the accepted range before monetary bindings or mutations. Exercise rejected values and successful operations; preserve explicitly supported nonnumeric commands such as `all`.
 - Game Store offer IDs must match the advertised registered item, mount, or outfit, and quantity fields must match the purchase handler's `count` or `charges` contract. Validate the real catalog through delivery helpers against the relevant registrations; XML absence alone does not prove an asset-backed item invalid.
+- When tuning concoction bonuses, verify numeric item and Game Store descriptions against the effect applied by the gameplay path. Test configurable callback effects against the registered amount.
 - NPC shop dialogue must match the registered item currency. Verify the advertised item ID and validate a purchase with sufficient inventory currency and a refusal with insufficient funds.
 - Hunting Task Point shops must check premium eligibility before charging for premium cosmetics when ownership APIs hide them after premium expires. Validate previously owned rewards after premium lapse and a successful purchase with premium.
 

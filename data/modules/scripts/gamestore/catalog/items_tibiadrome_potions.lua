@@ -20,7 +20,7 @@ return {
 			price = 500,
 			itemtype = 36726,
 			movable = false,
-			description = "<i>Increases offensive charm trigger chances by 5% (except Cripple) for one hour.</i>",
+			description = "<i>Increases offensive charm trigger chances by 10 percentage points (except Cripple) for one hour.</i>",
 			type = GameStore.OfferTypes.OFFER_TYPE_ITEM,
 		},
 		{
@@ -164,7 +164,7 @@ return {
 			price = 800,
 			itemtype = 36725,
 			movable = false,
-			description = "<i>Drinking this potion will refill one hour of Stamina, but not above the maximum.</i>",
+			description = "<i>Drinking this potion restores two hours of stamina, up to the maximum.</i>",
 			type = GameStore.OfferTypes.OFFER_TYPE_ITEM,
 		},
 		{
@@ -173,7 +173,7 @@ return {
 			price = 500,
 			itemtype = 36724,
 			movable = false,
-			description = "<i>Drinking this potion will increase the Critical Hit chance by 5% for one hour.</i>",
+			description = "<i>Drinking this potion increases critical hit chance by 10 percentage points for one hour.</i>",
 			type = GameStore.OfferTypes.OFFER_TYPE_ITEM,
 		},
 		{

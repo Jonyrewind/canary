@@ -772,12 +772,13 @@ for name, id in definitions:read("*a"):gmatch("(%w+) = (367%d%d),") do
 end
 definitions:close()
 dofile("data/scripts/systems/concoctions.lua")
+local startingStamina = 500
 a.getStamina = function()
-	return 500
+	return startingStamina
 end
 a.setStamina = function(self, value)
 	self.stamina = value
 end
 staminaPotion.callback(a, staminaPotion)
-assert(a.stamina == 560)
+assert(a.stamina == startingStamina + staminaPotion.amount, "Stamina Extension must restore its configured amount")
 print("Tibiadrome tests passed")

@@ -68927,7 +68927,7 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 	<item id="36725" name="stamina extension">
 		<attribute key="primarytype" value="liquids"/>
 		<attribute key="stacksize" value="250"/>
-		<attribute key="description" value="Drinking this potion fills up stamina by one hour"/>
+		<attribute key="description" value="Drinking this potion restores up to two hours of stamina"/>
 		<attribute key="weight" value="210"/>
 	</item>
 	<item id="36726" article="a" name="charm upgrade">
