@@ -58,11 +58,30 @@ local expected = {
 }
 
 local file = assert(io.open("data/items/items.xml", "r"))
-local xml = file:read("*a")
+local xml = file:read("*a"):gsub("<!%-%-.-%-%->", "")
 file:close()
+
+local function itemIdAttribute(tag, name)
+	local _, id = tag:match("%s" .. name .. "%s*=%s*(['\"])(%d+)%1")
+	return tonumber(id)
+end
+
 local items = {}
-for id, body in xml:gmatch('<item id="(%d+)"[^\n]*>\n(.-)</item>') do
-	items[tonumber(id)] = body
+for tag, bodyStart in xml:gmatch("(<item%s+[^>]*>)()") do
+	local id = itemIdAttribute(tag, "id")
+	local firstId = id or itemIdAttribute(tag, "fromid")
+	local lastId = id or itemIdAttribute(tag, "toid")
+	assert(firstId and lastId and firstId <= lastId and lastId <= 65535, "invalid item ID or range: " .. tag)
+
+	local body = ""
+	if tag:sub(-2) ~= "/>" then
+		local bodyEnd = assert(xml:find("</item>", bodyStart, true))
+		body = xml:sub(bodyStart, bodyEnd - 1)
+	end
+	for coveredId = firstId, lastId do
+		assert(items[coveredId] == nil, "duplicate items.xml override for item ID " .. coveredId)
+		items[coveredId] = body
+	end
 end
 
 for name, chain in pairs(expected) do

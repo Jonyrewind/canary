@@ -133,7 +133,16 @@ jobs:
           NUGET_AUTH_TOKEN: ${{ secrets.VCPKG_PACKAGES_TOKEN || github.token }}
         run: |
           unset VCPKG_FORCE_SYSTEM_BINARIES
-          NUGET_PATH=$("$VCPKG_ROOT/vcpkg" fetch nuget | tail -n 1)
+          NUGET_PATH=
+          if nuget_output=$("$VCPKG_ROOT/vcpkg" fetch nuget); then
+            NUGET_PATH=${nuget_output##*$'\n'}
+          fi
+          if [[ ! -f "$NUGET_PATH" ]]; then
+            printf '%s\n' "$nuget_output" >&2
+            echo "::error::vcpkg did not provide a NuGet executable." >&2
+            exit 1
+          fi
+
           mono "$NUGET_PATH" sources add \
             -source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" \
             -storepasswordincleartext \

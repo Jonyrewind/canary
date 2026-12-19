@@ -103,11 +103,13 @@ jobs:
           set -euo pipefail
 
           unset VCPKG_FORCE_SYSTEM_BINARIES
-
-          NUGET_PATH="$(vcpkg fetch nuget 2>&1 | grep -E '^/' | tail -n 1)"
-          if [[ -z "${NUGET_PATH}" || ! -f "${NUGET_PATH}" ]]; then
-            echo "Failed to locate NuGet fetched by vcpkg."
-            vcpkg fetch nuget 2>&1 || true
+          NUGET_PATH=
+          if nuget_output=$("$VCPKG_ROOT/vcpkg" fetch nuget); then
+            NUGET_PATH=${nuget_output##*$'\n'}
+          fi
+          if [[ ! -f "$NUGET_PATH" ]]; then
+            printf '%s\n' "$nuget_output" >&2
+            echo "::error::vcpkg did not provide a NuGet executable." >&2
             exit 1
           fi
 

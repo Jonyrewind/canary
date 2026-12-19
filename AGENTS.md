@@ -32,6 +32,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - When assigning a nonzero monster corpse ID, verify the fresh corpse sprite, corpse and container flags in the bundled appearances, and the complete decay chain in the item definitions. Do not infer stage order from adjacent IDs. Decorative items and missing-sprite placeholders must never be assigned as corpses.
 - Verify the pickup flag for boss reward item IDs against the bundled appearances and XML overrides. Deliver only pickupable items and exercise a mixed reward with a map-only appearance.
 - Use a verified item ID for monster loot when multiple registered items share the same name. Check new name-based loot against both item definitions and bundled appearances.
+- Keep one `items.xml` override per server item ID, including IDs covered by ranges. Reconcile attributes into the surviving node and validate catalog uniqueness and the affected item behavior.
 - Resolve numeric bestiary race IDs with `MonsterType(raceId)` before passing them to a binding that requires a registered bestiary entry. Exercise kills without a bestiary entry alongside valid kills.
 - Validate player-entered money as finite, positive, integral, and within the accepted range before monetary bindings or mutations. Exercise rejected values and successful operations; preserve explicitly supported nonnumeric commands such as `all`.
 - Game Store offer IDs must match the advertised registered item, mount, or outfit, and quantity fields must match the purchase handler's `count` or `charges` contract. Validate the real catalog through delivery helpers against the relevant registrations; XML absence alone does not prove an asset-backed item invalid.
@@ -64,6 +65,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 ## Canary build discipline
 
 - Before an authorized local build, read `docs/building/local-validation.md`; its maintained entry-point, environment, preset, cache, and MSVC Ninja workflow is mandatory.
+- Fetch NuGet from the bootstrapped vcpkg checkout and check both the fetch status and the reported file before passing it to Mono. Validate a failed fetch and any file-cache fallback.
 - C++ source/header additions, removals, and renames must update every maintained entry: the relevant CMake list, server `vcproj/canary.vcxproj`, and test CMake list when applicable.
 - Keep backports for in-tree vcpkg ports beside the portfile so builds can apply them from disk. Verify each SHA-512 against the pinned upstream recipe, apply the backports in order to the pinned release, and check package resolution for affected triplets.
 

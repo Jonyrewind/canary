@@ -82,21 +82,6 @@ jobs:
       - name: Install mono for NuGet
         run: sudo apt-get update && sudo apt-get install -y mono-complete
 
-      - name: Setup NuGet for vcpkg
-        env:
-          NUGET_AUTH_TOKEN: ${{ secrets.VCPKG_PACKAGES_TOKEN || github.token }}
-        run: |
-          unset VCPKG_FORCE_SYSTEM_BINARIES
-          NUGET_PATH=$(vcpkg fetch nuget | tail -n 1)
-          mono "$NUGET_PATH" sources add \
-            -source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" \
-            -storepasswordincleartext \
-            -name "GitHubPackages" \
-            -username "${{ github.repository_owner }}" \
-            -password "${NUGET_AUTH_TOKEN}"
-          mono "$NUGET_PATH" setapikey "${NUGET_AUTH_TOKEN}" \
-            -source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
-
       - name: Ensure stable vcpkg binary cache directory exists
         shell: bash
         run: mkdir -p "${{ github.workspace }}/vcpkg_cache"
@@ -107,6 +92,32 @@ jobs:
           vcpkgGitURL: "https://github.com/microsoft/vcpkg.git"
           vcpkgGitCommitId: ${{ env.VCPKG_GIT_COMMIT_ID }}
           binaryCachePath: '${{ github.workspace }}/vcpkg_cache'
+
+      - name: Setup NuGet for vcpkg
+        shell: bash
+        env:
+          NUGET_AUTH_TOKEN: ${{ secrets.VCPKG_PACKAGES_TOKEN || github.token }}
+        run: |
+          unset VCPKG_FORCE_SYSTEM_BINARIES
+          NUGET_PATH=
+          if nuget_output=$("$VCPKG_ROOT/vcpkg" fetch nuget); then
+            NUGET_PATH=${nuget_output##*$'\n'}
+          fi
+          if [[ ! -f "$NUGET_PATH" ]]; then
+            printf '%s\n' "$nuget_output" >&2
+            echo "::warning::vcpkg did not provide a NuGet executable. Using the local vcpkg binary cache."
+            printf 'VCPKG_BINARY_SOURCES=clear;files,%s/vcpkg_cache,readwrite\n' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+            exit 0
+          fi
+
+          mono "$NUGET_PATH" sources add \
+            -source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" \
+            -storepasswordincleartext \
+            -name "GitHubPackages" \
+            -username "${{ github.repository_owner }}" \
+            -password "${NUGET_AUTH_TOKEN}"
+          mono "$NUGET_PATH" setapikey "${NUGET_AUTH_TOKEN}" \
+            -source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
 
       - name: Cache vcpkg binary cache + installed packages
         uses: actions/cache@v4
