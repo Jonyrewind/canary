@@ -9534,6 +9534,14 @@
         "source": "src/lua/functions/core/game/zone_functions.cpp"
       },
       {
+        "name": "setSpawnReplacements",
+        "params": [
+          "replacements: table<string, string[]>"
+        ],
+        "return": "boolean",
+        "source": "src/lua/functions/core/game/zone_functions.cpp"
+      },
+      {
         "name": "subtractArea",
         "params": [
           "fromPos: Position",

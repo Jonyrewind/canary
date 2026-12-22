@@ -321,8 +321,15 @@ int ZoneFunctions::luaZoneSetMonsterVariant(lua_State* L) {
 	return 1;
 }
 
+/***
+ * Sets the replacement lists for future monster spawns in the zone.
+ * Keys are case-insensitive base monster names. Each list must contain at least one replacement name.
+ * Pass an empty table to clear the replacements. Returns false if the input is invalid.
+ * @function Zone:setSpawnReplacements
+ * @param replacements table<string, string[]>
+ * @return boolean
+ */
 int ZoneFunctions::luaZoneSetSpawnReplacements(lua_State* L) {
-	// Zone:setSpawnReplacements({ [baseMonsterName] = { replacementName, ... } })
 	const auto &zone = Lua::getUserdataShared<Zone>(L, 1, "Zone");
 	if (!zone || !lua_istable(L, 2)) {
 		Lua::pushBoolean(L, false);

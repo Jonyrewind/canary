@@ -5087,6 +5087,10 @@ function Zone:setMonsterVariant(variant) end
 ---@return nil
 function Zone:setRemoveDestination(pos) end
 
+---@param replacements table<string, string[]>
+---@return boolean
+function Zone:setSpawnReplacements(replacements) end
+
 ---@param fromPos Position
 ---@param toPos Position
 ---@return boolean

@@ -6423,6 +6423,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `nil`
 - Source: `src/lua/functions/core/game/zone_functions.cpp`
 
+#### `Zone:setSpawnReplacements(replacements: table<string, string[]>)`
+
+- Returns: `boolean`
+- Source: `src/lua/functions/core/game/zone_functions.cpp`
+
 #### `Zone:subtractArea(fromPos: Position, toPos: Position)`
 
 - Returns: `boolean`
