@@ -21,9 +21,9 @@ npcConfig.outfit = {
 
 npcConfig.flags = {
 	floorchange = false,
-	profession = "banker",
+	profession = "sailor",
 }
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
+npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
 
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
@@ -74,7 +74,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	if player:getStorageValue(Storage.Quest.U8_0.BarbarianTest.Questline) < 8 then
 		return true
 	end
-	if MsgContains(message, "passage") then
+	if MsgContains(message, "passage") or MsgContains(message, "sail") then
 		if player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline) >= 3 then
 			npcHandler:say("So, do you want a passage to Nibelor my friend?", npc, creature)
 		else

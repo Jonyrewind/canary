@@ -150,6 +150,17 @@ return function(api)
 		return raceIds
 	end
 
+	function catalog.getMasteredRaceIds(player)
+		local raceIds = {}
+		for _, raceId in ipairs(Game.getBestiaryList()) do
+			local monsterType = MonsterType(raceId)
+			if monsterType and player:hasAnimusMastery(monsterType:name()) then
+				raceIds[#raceIds + 1] = raceId
+			end
+		end
+		return raceIds
+	end
+
 	local function isRegisteredWeeklyItem(itemTypeFactory, itemId)
 		if not itemId or itemId ~= math.floor(itemId) or itemId <= 0 or itemId > 0xFFFF then
 			return false

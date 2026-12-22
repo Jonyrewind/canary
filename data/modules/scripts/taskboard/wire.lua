@@ -213,14 +213,16 @@ return function(api)
 		return wire.sendBounty(player, state)
 	end
 
-	function wire.sendSoulpit(player, raceIds)
+	function wire.sendSoulpit(player, masteredRaceIds, eligibleRaceIds)
+		if type(player.sendExtendedOpcode) == "function" then
+			player:sendExtendedOpcode(api.packet.soulpitEligibility, table.concat(eligibleRaceIds, ","))
+		end
 		local msg = NetworkMessage()
 		msg:addByte(api.packet.serverSoulpit)
-		local raceCount = recordCount(raceIds, 0xFFFF)
+		local raceCount = recordCount(masteredRaceIds, 0xFFFF)
 		msg:addU16(raceCount)
 		for index = 1, raceCount do
-			local raceId = raceIds[index]
-			msg:addU16(api.clampU16(raceId))
+			msg:addU16(api.clampU16(masteredRaceIds[index]))
 		end
 		msg:sendToPlayer(player)
 	end

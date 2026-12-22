@@ -80,11 +80,11 @@ return function(api)
 			return false
 		end
 		pruneAuthorizations(now)
-		api.wire.sendSoulpit(player, raceIds)
 		soulpit.authorizations[key] = {
 			expiresAt = now + math.max(1, tonumber(api.config.soulpit.authorizationSeconds) or 0),
 			session = session,
 		}
+		api.wire.sendSoulpit(player, api.catalog.getMasteredRaceIds(player), raceIds)
 		return true
 	end
 
@@ -145,6 +145,10 @@ return function(api)
 		local cost = soulsealCost(entry)
 		if not cost then
 			notify(player, "That creature has no valid Soulpit difficulty.")
+			return
+		end
+		if player:hasAnimusMastery(entry.name) then
+			notify(player, "Animus Mastery is already unlocked for this creature.")
 			return
 		end
 		local state = api.state.ensure(player)

@@ -137,6 +137,9 @@ local function monster(name, raceId, stars, experience)
 end
 
 Game = {
+	getBestiaryList = function()
+		return { 100, 101, 102, 103, 104, 105, 106, 107 }
+	end,
 	getMonsterTypes = function()
 		return {
 			alpha = monster("Alpha", 100, 1),
@@ -185,6 +188,9 @@ function player:getLevel()
 end
 function player:getLastLoginSaved()
 	return self.loginSession
+end
+function player:hasAnimusMastery(name)
+	return self.masteries and self.masteries[name] == true
 end
 function player:getClient()
 	return self.client
@@ -937,6 +943,82 @@ test("Soulpit catalog filters and deduplicates configured races", function()
 	assert_equal(100, raceIds[1])
 	assert_equal(101, raceIds[2])
 	api.config.soulpit.raceIds = originalRaceIds
+end)
+
+test("Soulpit sends mastery and eligibility separately and allows time to choose", function()
+	local originalRaceIds = api.config.soulpit.raceIds
+	local originalAdapter = rawget(_G, "SoulPit")
+	local originalTime = os.time
+	local now = originalTime()
+	local starts = 0
+	local sentBefore = #sentMessages
+	local eligibility
+	api.config.soulpit.raceIds = { 100, 101 }
+	SoulPit = {
+		startSoloFight = function(_, name)
+			assert_equal("Alpha", name)
+			starts = starts + 1
+			return true
+		end,
+	}
+	os.time = function()
+		return now
+	end
+	player.sendExtendedOpcode = function(_, opcode, payload)
+		assert_equal(203, opcode)
+		assert_equal(sentBefore, #sentMessages, "eligibility must precede the native window")
+		eligibility = payload
+	end
+
+	local succeeded, failure = pcall(function()
+		local state = api.state.load(player)
+		state.general.soulseals = 100
+		api.state.save(player, state)
+
+		assert_equal(true, api.soulpit.openWindow(player))
+		assert_equal("100,101", eligibility)
+		local events = sentMessages[#sentMessages].events
+		assert_equal(0xBA, events[1].value)
+		assert_equal("u16", events[2].operation)
+		assert_equal(0, events[2].value)
+		assert_equal(2, #events)
+
+		player.masteries = { Bravo = true, Charlie = true }
+		sentBefore = #sentMessages
+		assert_equal(true, api.soulpit.openWindow(player))
+		events = sentMessages[#sentMessages].events
+		assert_equal(4, #events)
+		assert_equal(2, events[2].value)
+		assert_equal("u16", events[3].operation)
+		assert_equal(101, events[3].value)
+		assert_equal("u16", events[4].operation)
+		assert_equal(102, events[4].value)
+
+		api.soulpit.handleSelection(player, makeReader({ 101 }, { 2 }))
+		assert_equal(0, starts)
+		assert_equal(100, api.state.load(player).general.soulseals)
+
+		sentBefore = #sentMessages
+		assert_equal(true, api.soulpit.openWindow(player))
+		now = now + api.config.soulpit.authorizationSeconds
+		api.soulpit.handleSelection(player, makeReader({ 100 }, { 2 }))
+		assert_equal(0, starts)
+		assert_equal(100, api.state.load(player).general.soulseals)
+
+		sentBefore = #sentMessages
+		assert_equal(true, api.soulpit.openWindow(player))
+		now = now + 30
+		api.soulpit.handleSelection(player, makeReader({ 100 }, { 2 }))
+		assert_equal(1, starts)
+		assert_equal(80, api.state.load(player).general.soulseals)
+	end)
+
+	player.masteries = nil
+	player.sendExtendedOpcode = nil
+	os.time = originalTime
+	api.config.soulpit.raceIds = originalRaceIds
+	SoulPit = originalAdapter
+	assert_true(succeeded, failure)
 end)
 
 test("Soulpit authorization permits one exact selection", function()

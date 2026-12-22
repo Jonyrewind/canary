@@ -21,9 +21,9 @@ npcConfig.outfit = {
 
 npcConfig.flags = {
 	floorchange = false,
-	profession = "banker",
+	profession = "sailor",
 }
-npcConfig.speechBubble = SPEECHBUBBLE_BANKER
+npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
 
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
@@ -60,7 +60,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if MsgContains(message, "svargrond") or MsgContains(message, "passage") then
+	if MsgContains(message, "svargrond") or MsgContains(message, "passage") or MsgContains(message, "sail") then
 		npcHandler:say("Do you want to travel to Svargrond?", npc, creature)
 		npcHandler:setTopic(playerId, 10)
 	elseif MsgContains(message, "yes") then

@@ -4,6 +4,7 @@ return function(api)
 		serverTaskboard = 0x5B,
 		clientSoulpit = 0xBA,
 		serverSoulpit = 0xBA,
+		soulpitEligibility = 203, -- OTClient extended opcode
 		resourceBalance = 0xEE,
 		serverClientEvent = 0x75,
 	}
@@ -931,7 +932,7 @@ return function(api)
 			},
 		},
 		soulpit = {
-			authorizationSeconds = 10,
+			authorizationSeconds = 120,
 			-- Leave empty to use the datapack's eligible creatures.
 			raceIds = {},
 		},

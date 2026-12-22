@@ -82,8 +82,9 @@ and integrates kill/talisman effects through Lua callbacks.
 
 The side dialog traffic uses `0xBA`.
 
-The Task Board module consumes the request shape and sends the configured
-Soulpit race list. Soulpit selection is authorized for a short window and
+The Task Board module reads the selected race ID and sends the player's
+completed Animus Mastery race IDs in the window packet. The OTClient eligibility
+list uses extended opcode 203. Soulpit selection is authorized for a short window and
 requires a server-provided `SoulPit.startSoloFight` adapter; without that
 adapter the request is rejected without deducting Soulseals. This keeps map and
 arena ownership outside the generic packet module.

@@ -21,6 +21,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Send gameplay skill advances through `sendSkillAdvance`. Verify the event-specific IDs against the client decoder and cover the emitted packet bytes when changing the mapping.
 - In Lua bindings that accept both numeric enums and names, check the Lua argument before conversion. Treat zero as a valid enum value where defined. Test zero, a nonzero enum, and a named value.
 - In Lua request parsers, check unread bytes before consuming required fields and leave unused packet suffixes unread. Validate the shortest supported request, a truncated required field, and a request with the suffix present.
+- For the Soulseals window, send completed Animus Mastery race IDs in opcode 0xBA and keep encounter eligibility separate. Validate the emitted list with mastered, eligible unmastered, and ineligible creatures, then exercise admission through the selection request.
 
 ## Combat, Currency, and Catalog Validation
 

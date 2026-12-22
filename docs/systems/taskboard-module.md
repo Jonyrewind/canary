@@ -76,9 +76,11 @@ All four talisman levels are persisted and exposed in the official four-line bou
 
 The bounty talisman is available from the regular jewellery NPC shops for 5,000 gold. It remains an ordinary tradable datapack item; only its equipped state and the module-owned upgrade levels control the Task Board bonuses.
 
-In `data-otservbr-global`, using the idle Hrodmir obelisk on your own character from a staging tile opens the Soulpit window. The datapack supplies the eligible Common and Uncommon creatures with registered Soul Cores. The optional `raceIds` setting narrows that list. The Task Board deduplicates and sorts the selection by race ID, limits it to supported clients, and grants a short-lived, single-use authorization bound to the current login session.
+In `data-otservbr-global`, using the idle Hrodmir obelisk on your own character from a staging tile opens the Soulpit window. The datapack supplies the eligible Common and Uncommon creatures with registered Soul Cores. The optional `raceIds` setting narrows that list. The Task Board deduplicates and sorts the selection by race ID and grants supported clients a single-use authorization bound to the current login session. The default authorization lasts two minutes.
 
-The adapter checks staging position and arena availability again when the client selects a creature. The six Bestiary difficulties cost 10–60 Soulseals. Admission uses the same arena as Soul Core fights and moves only the payer. The module commits just the Soulseal balance through the scoped KV store. If the debit fails, the module aborts the encounter and the previous balance stays available. A missing adapter or empty eligible list prevents admission and charging.
+The window packet (0xBA) carries only the player's completed Animus Mastery race IDs. OTClient receives the eligible race IDs separately in extended opcode 203 immediately before the window, so its Task Board module can filter the creature list.
+
+The adapter checks staging position and arena availability again when the client selects a creature. The server rejects ineligible creatures and creatures whose Animus Mastery is already complete. The six Bestiary difficulties cost 10–60 Soulseals. Admission uses the same arena as Soul Core fights and moves only the payer. The module commits just the Soulseal balance through the scoped KV store. If the debit fails, the module aborts the encounter and the previous balance stays available. A missing adapter or empty eligible list prevents admission and charging.
 
 ## Reward profiles
 
