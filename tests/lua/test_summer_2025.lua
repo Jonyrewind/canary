@@ -436,6 +436,23 @@ quest.wyrdin(p, "book")
 quest.wyrdin(p, "book")
 assert(p:getItemCount(51749) == 1 and p.achievements["Power of Words"])
 
+local machine = Position(32921, 31413, 1)
+local machineApproach = Position(32921, 31414, 1)
+local layeredDecoration = {
+	getId = function()
+		return 50816
+	end,
+}
+p.pos = machineApproach
+tile(machine, 50816, true)
+assert(not actions[key(machine)].onUse(p, layeredDecoration, machine) and p.pos == machineApproach)
+tile(machine, 842)
+tiles[key(machine)].getGround = function()
+	return layeredDecoration
+end
+assert(not actions[key(machine)].onUse(p, layeredDecoration, machineApproach) and p.pos == machineApproach)
+assert(actions[key(machine)].onUse(p, layeredDecoration, machine) and p.pos == Position(32914, 31439, 6))
+
 local blood = Storage.Quest.U8_4.BloodBrothers.VengothAccess
 quest.bat(p)
 assert(p:getStorageValue(quest.tusks) == -1)

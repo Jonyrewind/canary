@@ -95,6 +95,10 @@ function quest.anaztassja(player, pos, word)
 	return "Seek the ominous bat by the Edron cemetery."
 end
 
+quest.fixed(Position(32921, 31413, 1), 842, function(player)
+	quest.travel(player, Position(32914, 31439, 6))
+end)
+
 quest.step(Position(32912, 31431, 7), 36973, function(player)
 	local progress = player:getStorageValue(stage)
 	local data = quest.data(player)
