@@ -580,41 +580,58 @@
 	<monster centerx="32910" centery="31413" centerz="1" radius="5">
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="1" spawntime="60" weight="25" />
 		<monster name="Varg" x="4" y="0" z="1" spawntime="60" weight="25" />
+		<monster name="Norcferatu Heartless" x="-2" y="2" z="1" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="-1" y="5" z="1" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32914" centery="31413" centerz="1" radius="5">
 		<monster name="Norcferatu Heartless" x="5" y="5" z="1" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32928" centery="31415" centerz="1" radius="5">
+		<monster name="Norcferatu Heartless" x="3" y="-1" z="1" spawntime="60" weight="25" />
 		<monster name="Gloom Maw" x="0" y="0" z="1" spawntime="60" weight="25" />
 		<monster name="Orclops Bloodbreaker" x="2" y="3" z="1" spawntime="60" weight="25" />
 		<monster name="Varg" x="0" y="4" z="1" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32919" centery="31418" centerz="1" radius="5">
+		<monster name="Gloom Maw" x="3" y="2" z="1" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="-2" y="3" z="1" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32930" centery="31418" centerz="1" radius="5">
+		<monster name="Norcferatu Nightweaver" x="5" y="-3" z="1" spawntime="60" weight="25" />
+		<monster name="Gloom Maw" x="5" y="0" z="1" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="-4" y="5" z="1" spawntime="60" weight="25" />
 		<monster name="Varg" x="-1" y="5" z="1" spawntime="60" weight="25" />
+		<monster name="Norcferatu Nightweaver" x="4" y="5" z="1" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32917" centery="31421" centerz="1" radius="5">
+		<monster name="Gloom Maw" x="-4" y="0" z="1" spawntime="60" weight="25" />
 		<monster name="Bonebeast" x="-2" y="3" z="1" spawntime="60" weight="25" />
+		<monster name="Gloom Maw" x="5" y="4" z="1" spawntime="60" weight="25" />
+		<monster name="Norcferatu Heartless" x="-4" y="5" z="1" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32926" centery="31423" centerz="1" radius="5">
 		<monster name="Orclops Bloodbreaker" x="0" y="4" z="1" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32908" centery="31424" centerz="1" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="1" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32926" centery="31427" centerz="1" radius="5">
 		<monster name="Gloom Maw" x="0" y="2" z="1" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="3" y="4" z="1" spawntime="60" weight="25" />
+		<monster name="Norcferatu Heartless" x="-2" y="5" z="1" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32919" centery="31430" centerz="1" radius="5">
+		<monster name="Norcferatu Nightweaver" x="-1" y="-3" z="1" spawntime="60" weight="25" />
 		<monster name="Varg" x="0" y="0" z="1" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="-1" y="1" z="1" spawntime="60" weight="25" />
+		<monster name="Gloom Maw" x="-4" y="2" z="1" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32929" centery="31431" centerz="1" radius="5">
+		<monster name="Gloom Maw" x="5" y="-2" z="1" spawntime="60" weight="25" />
 		<monster name="Varg" x="3" y="1" z="1" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32908" centery="31432" centerz="1" radius="5">
+		<monster name="Gloom Maw" x="0" y="-3" z="1" spawntime="60" weight="25" />
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="1" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32023" centery="31443" centerz="1" radius="3">
@@ -16358,8 +16375,8 @@
 		<monster name="Norcferatu Heartless" x="-1" y="4" z="6" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32911" centery="31436" centerz="6" radius="5">
+		<monster name="Norcferatu Heartless" x="5" y="-4" z="6" spawntime="60" weight="25" />
 		<monster name="Norcferatu Nightweaver" x="4" y="-1" z="6" spawntime="60" weight="25" />
-		<monster name="Norcferatu Heartless" x="3" y="2" z="6" spawntime="60" weight="25" />
 		<monster name="Gloom Maw" x="4" y="5" z="6" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32915" centery="31436" centerz="6" radius="5">
@@ -191514,10 +191531,12 @@
 	</monster>
 	<monster centerx="33526" centery="31650" centerz="15" radius="3">
 		<monster name="Quara Mantassin" x="0" y="-1" z="15" spawntime="60" weight="25" />
+		<monster name="Quara Constrictor" x="1" y="2" z="15" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33539" centery="31651" centerz="15" radius="1">
 		<monster name="Seacrest Serpent" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33527" centery="31652" centerz="15" radius="1" />
 	<monster centerx="33301" centery="31653" centerz="15" radius="2">
 		<monster name="Behemoth" x="-1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
@@ -193382,6 +193401,7 @@
 	</monster>
 	<monster centerx="33407" centery="31825" centerz="15" radius="3">
 		<monster name="Shark" x="-1" y="-1" z="15" spawntime="60" weight="25" />
+		<monster name="Quara Constrictor" x="0" y="2" z="15" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33449" centery="31825" centerz="15" radius="3">
 		<monster name="Quara Hydromancer" x="3" y="1" z="15" spawntime="60" weight="25" />
@@ -193416,6 +193436,7 @@
 	<monster centerx="34007" centery="31826" centerz="15" radius="1">
 		<monster name="Darklight Source" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33407" centery="31827" centerz="15" radius="1" />
 	<monster centerx="33457" centery="31827" centerz="15" radius="1">
 		<monster name="Deepsea Blood Crab" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
@@ -200666,11 +200687,5 @@
 		<monster name="Flamethrower" x="-3" y="4" z="15" spawntime="90" weight="25" />
 		<monster name="Mahrdis" x="1" y="4" z="15" spawntime="90" weight="25" />
 		<monster name="Flamethrower" x="4" y="4" z="15" spawntime="90" weight="25" />
-	</monster>
-	<monster centerx="33527" centery="31652" centerz="15" radius="1">
-		<monster name="Quara Constrictor" x="0" y="0" z="15" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="33407" centery="31827" centerz="15" radius="1">
-		<monster name="Quara Constrictor" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
 </monsters>
