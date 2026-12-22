@@ -28,6 +28,7 @@ private:
 	static int luaZoneRemoveNpcs(lua_State* L);
 
 	static int luaZoneSetMonsterVariant(lua_State* L);
+	static int luaZoneSetSpawnReplacements(lua_State* L);
 
 	static int luaZoneGetByPosition(lua_State* L);
 	static int luaZoneGetByName(lua_State* L);

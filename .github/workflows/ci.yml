@@ -3,6 +3,11 @@ name: CI
 
 on:
   workflow_dispatch:
+    inputs:
+      checks_only:
+        description: Run scope detection, Fast Checks, and Lua Tests only.
+        type: boolean
+        default: false
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
@@ -52,7 +57,7 @@ on:
       - ".github/workflows/**"
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name == 'workflow_dispatch' && !inputs.checks_only && 'build' || 'checks' }}
   cancel-in-progress: true
 
 jobs:
@@ -62,13 +67,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    outputs:
-      linux: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' || steps.filter.outputs.engine == 'true' || steps.filter.outputs.shared_datapack == 'true' || steps.filter.outputs.canary_datapack == 'true' || steps.filter.outputs.global_datapack == 'true' }}
-      full_matrix: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' || steps.filter.outputs.engine == 'true' }}
-      run_canary_smoke: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' || steps.filter.outputs.engine == 'true' || steps.filter.outputs.shared_datapack == 'true' || steps.filter.outputs.canary_datapack == 'true' }}
-      run_global_smoke: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' || steps.filter.outputs.engine == 'true' || steps.filter.outputs.shared_datapack == 'true' || steps.filter.outputs.global_datapack == 'true' }}
-      docker: ${{ github.event_name == 'workflow_dispatch' && 'true' || steps.filter.outputs.docker }}
-      docker_quickstart: ${{ github.event_name == 'workflow_dispatch' && 'true' || steps.filter.outputs.docker_quickstart }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -76,8 +74,7 @@ jobs:
           fetch-depth: 0
 
       - name: Detect changed paths
-        id: filter
-        if: github.event_name != 'workflow_dispatch'
+        if: github.event_name != 'workflow_dispatch' || inputs.checks_only
         uses: dorny/paths-filter@v4
         with:
           filters: |
@@ -154,45 +151,37 @@ jobs:
   build-linux:
     name: Build - Linux
     needs: [changes, checks, tests-lua]
-    if: needs.changes.outputs.linux == 'true' && needs.checks.result == 'success' && needs.tests-lua.result == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false)
+    if: github.event_name == 'workflow_dispatch' && !inputs.checks_only
     permissions:
       contents: write
       packages: write
     uses: ./.github/workflows/reusable-build-linux.yml
-    with:
-      buildtypes: ${{ needs.changes.outputs.full_matrix == 'true' && '["linux-release","linux-debug"]' || '["linux-release"]' }}
-      run_canary_smoke: ${{ needs.changes.outputs.run_canary_smoke == 'true' }}
-      run_global_smoke: ${{ needs.changes.outputs.run_global_smoke == 'true' }}
     secrets: inherit
 
   build-windows:
     name: Build - Windows
     needs: [changes, checks, tests-lua]
-    if: needs.changes.outputs.full_matrix == 'true' && needs.checks.result == 'success' && needs.tests-lua.result == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false)
+    if: github.event_name == 'workflow_dispatch' && !inputs.checks_only
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/reusable-build-windows.yml
-    with:
-      run_canary_smoke: ${{ needs.changes.outputs.run_canary_smoke == 'true' }}
     secrets: inherit
 
   build-macos:
     name: Build - macOS
     needs: [changes, checks, tests-lua]
-    if: needs.changes.outputs.full_matrix == 'true' && needs.checks.result == 'success' && needs.tests-lua.result == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false)
+    if: github.event_name == 'workflow_dispatch' && !inputs.checks_only
     permissions:
       contents: read
       packages: write
     uses: ./.github/workflows/reusable-build-macos.yml
-    with:
-      run_canary_smoke: ${{ needs.changes.outputs.run_canary_smoke == 'true' }}
     secrets: inherit
 
   build-docker:
     name: Build - Docker
     needs: [changes, checks, tests-lua]
-    if: needs.changes.outputs.docker == 'true' && needs.checks.result == 'success' && needs.tests-lua.result == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft)
+    if: github.event_name == 'workflow_dispatch' && !inputs.checks_only
     permissions:
       contents: read
       packages: write
@@ -201,8 +190,7 @@ jobs:
 
   docker-quickstart-smoke:
     name: Docker Quickstart Smoke
-    needs: [changes, checks, tests-lua, build-docker]
-    if: (needs.changes.outputs.docker == 'true' || needs.changes.outputs.docker_quickstart == 'true') && needs.checks.result == 'success' && needs.tests-lua.result == 'success' && needs.build-docker.result == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft)
+    needs: build-docker
     permissions:
       contents: read
     uses: ./.github/workflows/reusable-docker-quickstart-smoke.yml

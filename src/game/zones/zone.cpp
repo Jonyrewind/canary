@@ -15,9 +15,11 @@
 
 #include "game/game.hpp"
 #include "creatures/monsters/monster.hpp"
+#include "creatures/monsters/monsters.hpp"
 #include "creatures/npcs/npc.hpp"
 #include "creatures/players/player.hpp"
 #include "utils/pugicast.hpp"
+#include "utils/tools.hpp"
 #include "kv/kv.hpp"
 
 phmap::parallel_flat_hash_map<std::string, std::shared_ptr<Zone>> Zone::zones = {};
@@ -348,6 +350,31 @@ void Zone::setMonsterVariant(const std::string &variant) {
 	}
 
 	removeMonsters();
+}
+
+void Zone::setSpawnReplacements(SpawnReplacements replacements) {
+	spawnReplacements = std::move(replacements);
+}
+
+std::shared_ptr<MonsterType> Zone::getSpawnType(const Position &position, const std::shared_ptr<MonsterType> &baseType) {
+	const auto zonesAtPosition = zonesByPosition.find(position);
+	if (!baseType || zonesAtPosition == zonesByPosition.end()) {
+		return baseType;
+	}
+	for (const auto &zone : zonesAtPosition->second) {
+		if (zone->spawnReplacements.empty()) {
+			continue;
+		}
+		const auto entry = zone->spawnReplacements.find(asLowerCaseString(baseType->typeName));
+		if (entry != zone->spawnReplacements.end() && !entry->second.empty()) {
+			const auto &choices = entry->second;
+			const auto replacement = g_monsters().getMonsterType(choices[std::hash<Position> {}(position) % choices.size()], true);
+			if (replacement) {
+				return replacement;
+			}
+		}
+	}
+	return baseType;
 }
 
 bool Zone::loadFromXML(const std::string &fileName, uint16_t shiftID /* = 0 */) {

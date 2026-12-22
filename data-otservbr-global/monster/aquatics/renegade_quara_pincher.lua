@@ -106,7 +106,7 @@ monster.attacks = {
 monster.defenses = {
 	defense = 50,
 	armor = 85,
-	mitigation = 1.26,
+	mitigation = 2,
 }
 
 monster.elements = {
@@ -123,7 +123,7 @@ monster.elements = {
 }
 
 monster.immunities = {
-	{ type = "paralyze", condition = true },
+	{ type = "paralyze", condition = false },
 	{ type = "outfit", condition = false },
 	{ type = "invisible", condition = true },
 	{ type = "bleed", condition = false },

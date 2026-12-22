@@ -56,6 +56,7 @@ local questModules = {
 	"055_roost_of_the_graveborn",
 	"056_between_the_lines",
 	"057_bloody_tusks",
+	"058_twenty_miles_beneath_the_sea",
 }
 
 local catalog = dofile(CORE_DIRECTORY .. "/lib/core/quests/catalog.lua")

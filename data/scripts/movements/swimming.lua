@@ -1,5 +1,6 @@
-local condition = Condition(CONDITION_OUTFIT)
-condition:setOutfit({ lookType = 267 })
+local swimmingLookType = 267
+local condition = Condition(CONDITION_OUTFIT, CONDITIONID_DEFAULT)
+condition:setOutfit({ lookType = swimmingLookType })
 condition:setTicks(-1)
 
 local conditions = {
@@ -22,6 +23,9 @@ function swimming.onStepIn(creature, item, position, fromPosition)
 	if not player then
 		return false
 	end
+	if player:getPosition() ~= position then
+		return true
+	end
 
 	for i = 1, #conditions do
 		player:removeCondition(conditions[i])
@@ -43,7 +47,10 @@ function swimming.onStepOut(creature, item, position, fromPosition)
 		return false
 	end
 
-	player:removeCondition(CONDITION_OUTFIT)
+	-- A player already swimming during a script reload can still have the old condition ID.
+	if not player:removeCondition(CONDITION_OUTFIT, CONDITIONID_DEFAULT) and player:getOutfit().lookType == swimmingLookType then
+		player:removeCondition(CONDITION_OUTFIT)
+	end
 	return true
 end
 

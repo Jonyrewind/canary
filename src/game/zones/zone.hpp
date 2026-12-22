@@ -13,6 +13,9 @@
 	#include <memory>
 	#include <mutex>
 	#include <set>
+	#include <string>
+	#include <unordered_map>
+	#include <vector>
 #endif
 
 #include "game/movement/position.hpp"
@@ -22,6 +25,7 @@
 class Tile;
 class Creature;
 class Monster;
+class MonsterType;
 class Player;
 class Npc;
 class Item;
@@ -155,6 +159,9 @@ public:
 	const std::string &getMonsterVariant() const {
 		return monsterVariant;
 	}
+	using SpawnReplacements = std::unordered_map<std::string, std::vector<std::string>>;
+	void setSpawnReplacements(SpawnReplacements replacements);
+	static std::shared_ptr<MonsterType> getSpawnType(const Position &position, const std::shared_ptr<MonsterType> &baseType);
 
 	bool isStatic() const {
 		return id != 0;
@@ -184,6 +191,7 @@ protected:
 	Position removeDestination = Position();
 	std::string name;
 	std::string monsterVariant;
+	SpawnReplacements spawnReplacements;
 	phmap::flat_hash_set<Position> positions;
 	uint32_t id = 0; // ID 0 is used in zones created dynamically from lua. The map editor uses IDs starting from 1 (automatically generated).
 

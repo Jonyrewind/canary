@@ -2093,7 +2093,13 @@ Storage = {
 				SmallCrystalBell = 44818,
 			},
 			TheFireFeatheredSerpentWorldChange = {},
-			TwentyMilesBeneathTheSea = {},
+			TwentyMilesBeneathTheSea = {
+				Questline = 44819,
+				Soundings = 44820,
+				Anchors = 44821,
+				RingTracing = 44822,
+				Current = 44823,
+			},
 		},
 		U10_80 = { -- update 10.80 - Reserved Storages 44951 - 45200
 			AsuraPalace = {},

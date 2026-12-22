@@ -281,11 +281,12 @@ void SpawnMonster::checkSpawnMonster() {
 			continue;
 		}
 
-		const auto &mType = sb.getMonsterType();
-		if (!mType) {
+		const auto baseType = sb.getMonsterType();
+		const auto spawnType = Zone::getSpawnType(sb.pos, baseType);
+		if (!spawnType) {
 			continue;
 		}
-		if (!mType->canSpawn(sb.pos) || (mType->info.isBlockable && findPlayer(sb.pos))) {
+		if (!spawnType->canSpawn(sb.pos) || (spawnType->info.isBlockable && findPlayer(sb.pos))) {
 			sb.lastSpawn = OTSYS_TIME();
 			continue;
 		}
@@ -293,10 +294,10 @@ void SpawnMonster::checkSpawnMonster() {
 			continue;
 		}
 
-		if (mType->info.isBlockable) {
-			spawnMonster(spawnMonsterId, sb, mType);
+		if (spawnType->info.isBlockable) {
+			spawnMonster(spawnMonsterId, sb, spawnType);
 		} else {
-			scheduleSpawn(spawnMonsterId, mType, 3 * NONBLOCKABLE_SPAWN_MONSTER_INTERVAL, false, spawnGeneration);
+			scheduleSpawn(spawnMonsterId, baseType, 3 * NONBLOCKABLE_SPAWN_MONSTER_INTERVAL, false, spawnGeneration);
 		}
 	}
 
@@ -326,7 +327,12 @@ void SpawnMonster::scheduleSpawn(uint32_t spawnMonsterId, const std::shared_ptr<
 	spawnBlock_t &sb = spawnIt->second;
 
 	if (interval <= 0) {
-		spawnMonster(spawnMonsterId, sb, mType, startup);
+		// Resolve the zone again because a rotation can change during the spawn delay.
+		const auto spawnType = Zone::getSpawnType(sb.pos, mType);
+		if (!startup && spawnType != mType && (!spawnType->canSpawn(sb.pos) || (spawnType->info.isBlockable && findPlayer(sb.pos)))) {
+			return;
+		}
+		spawnMonster(spawnMonsterId, sb, spawnType, startup);
 	} else {
 		g_game().addMagicEffect(sb.pos, CONST_ME_TELEPORT);
 		const std::weak_ptr<SpawnMonster> weakSelf = static_self_cast<SpawnMonster>();

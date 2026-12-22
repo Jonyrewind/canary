@@ -12,6 +12,7 @@
 #include "game/zones/zone.hpp"
 #include "game/game.hpp"
 #include "lua/functions/lua_functions_loader.hpp"
+#include "utils/tools.hpp"
 
 void ZoneFunctions::init(lua_State* L) {
 	Lua::registerSharedClass<Zone>(L, "", ZoneFunctions::luaZoneCreate);
@@ -35,6 +36,7 @@ void ZoneFunctions::init(lua_State* L) {
 	Lua::registerMethod(L, "Zone", "refresh", ZoneFunctions::luaZoneRefresh);
 
 	Lua::registerMethod(L, "Zone", "setMonsterVariant", ZoneFunctions::luaZoneSetMonsterVariant);
+	Lua::registerMethod(L, "Zone", "setSpawnReplacements", ZoneFunctions::luaZoneSetSpawnReplacements);
 
 	// static methods
 	Lua::registerMethod(L, "Zone", "getByPosition", ZoneFunctions::luaZoneGetByPosition);
@@ -315,6 +317,44 @@ int ZoneFunctions::luaZoneSetMonsterVariant(lua_State* L) {
 		return 1;
 	}
 	zone->setMonsterVariant(variant);
+	Lua::pushBoolean(L, true);
+	return 1;
+}
+
+int ZoneFunctions::luaZoneSetSpawnReplacements(lua_State* L) {
+	// Zone:setSpawnReplacements({ [baseMonsterName] = { replacementName, ... } })
+	const auto &zone = Lua::getUserdataShared<Zone>(L, 1, "Zone");
+	if (!zone || !lua_istable(L, 2)) {
+		Lua::pushBoolean(L, false);
+		return 1;
+	}
+
+	Zone::SpawnReplacements replacements;
+	lua_pushnil(L);
+	while (lua_next(L, 2) != 0) {
+		if (lua_type(L, -2) != LUA_TSTRING || !lua_istable(L, -1) || lua_objlen(L, -1) == 0) {
+			Lua::pushBoolean(L, false);
+			return 1;
+		}
+		const auto source = asLowerCaseString(Lua::getString(L, -2));
+		auto [entry, inserted] = replacements.try_emplace(source);
+		if (source.empty() || !inserted) {
+			Lua::pushBoolean(L, false);
+			return 1;
+		}
+		const auto count = static_cast<int>(lua_objlen(L, -1));
+		for (int index = 1; index <= count; ++index) {
+			lua_rawgeti(L, -1, index);
+			if (lua_type(L, -1) != LUA_TSTRING || lua_objlen(L, -1) == 0) {
+				Lua::pushBoolean(L, false);
+				return 1;
+			}
+			entry->second.push_back(Lua::getString(L, -1));
+			lua_pop(L, 1);
+		}
+		lua_pop(L, 1);
+	}
+	zone->setSpawnReplacements(std::move(replacements));
 	Lua::pushBoolean(L, true);
 	return 1;
 }

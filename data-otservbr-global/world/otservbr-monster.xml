@@ -191352,7 +191352,7 @@
 	</monster>
 	<monster centerx="33461" centery="31630" centerz="15" radius="1">
 		<monster name="Seacrest Serpent" x="0" y="0" z="15" spawntime="60" weight="25" />
-		<monster name="Seacrest Serpent" x="1" y="0" z="15" spawntime="60928" weight="25" />
+		<monster name="Seacrest Serpent" x="1" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33503" centery="31630" centerz="15" radius="1">
 		<monster name="Seacrest Serpent" x="0" y="0" z="15" spawntime="60" weight="25" />
@@ -192957,7 +192957,7 @@
 	</monster>
 	<monster centerx="33423" centery="31785" centerz="15" radius="1">
 		<monster name="Seacrest Serpent" x="0" y="0" z="15" spawntime="60" weight="25" />
-		<monster name="Seacrest Serpent" x="1" y="0" z="15" spawntime="60928" weight="25" />
+		<monster name="Seacrest Serpent" x="1" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33414" centery="31787" centerz="15" radius="1">
 		<monster name="Seacrest Serpent" x="0" y="0" z="15" spawntime="60" weight="25" />
@@ -200666,5 +200666,11 @@
 		<monster name="Flamethrower" x="-3" y="4" z="15" spawntime="90" weight="25" />
 		<monster name="Mahrdis" x="1" y="4" z="15" spawntime="90" weight="25" />
 		<monster name="Flamethrower" x="4" y="4" z="15" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33527" centery="31652" centerz="15" radius="1">
+		<monster name="Quara Constrictor" x="0" y="0" z="15" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33407" centery="31827" centerz="15" radius="1">
+		<monster name="Quara Constrictor" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
 </monsters>

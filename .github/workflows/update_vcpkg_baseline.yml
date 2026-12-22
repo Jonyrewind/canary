@@ -76,8 +76,8 @@ jobs:
           BRANCH_NAME="chore/update-vcpkg-baseline"
 
           trigger_ci() {
-            echo "Dispatching CI workflow for ${BRANCH_NAME}"
-            gh workflow run ci.yml --ref "${BRANCH_NAME}"
+            echo "Dispatching CI checks for ${BRANCH_NAME}"
+            gh workflow run ci.yml --ref "${BRANCH_NAME}" -f checks_only=true
           }
 
           queue_auto_merge() {

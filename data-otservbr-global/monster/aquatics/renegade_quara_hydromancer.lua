@@ -95,6 +95,10 @@ monster.loot = {
 	{ name = "wand of cosmic energy", chance = 1150 },
 	{ name = "green gem", chance = 460 },
 	{ name = "knight armor", chance = 460 },
+	-- Reported as very rare. These weights are estimates.
+	{ id = 3026, chance = 50 }, -- white pearl
+	{ id = 3027, chance = 50 }, -- black pearl
+	{ id = 3098, chance = 50 }, -- ring of healing
 }
 
 monster.attacks = {
@@ -105,7 +109,7 @@ monster.attacks = {
 monster.defenses = {
 	defense = 15,
 	armor = 30,
-	mitigation = 1.04,
+	mitigation = 1.65,
 	{ name = "combat", interval = 2000, chance = 15, type = COMBAT_HEALING, minDamage = 100, maxDamage = 120, effect = CONST_ME_MAGIC_BLUE, target = false },
 }
 

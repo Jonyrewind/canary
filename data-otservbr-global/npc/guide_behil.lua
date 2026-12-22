@@ -36,6 +36,7 @@ npcConfig.voices = {
 
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
+SeacrestGrounds.addGuideKeyword(keywordHandler, npcHandler)
 
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)

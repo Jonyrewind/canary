@@ -1,0 +1,67 @@
+local storage = Storage.Quest.U10_70.TwentyMilesBeneathTheSea.Questline
+return {
+	name = "Twenty Miles Beneath the Sea",
+	startStorageId = storage,
+	startStorageValue = 1,
+	endStorageId = storage,
+	endStorageValue = 14,
+	missions = {
+		{
+			name = "The salvage line",
+			missionId = 11206,
+			storageId = storage,
+			startValue = 1,
+			endValue = 4,
+			ignoreendvalue = true,
+			states = {
+				[1] = "Enter the vortex near Mr Brandon. Find the Guardian on the landing below.",
+				[2] = "Head southwest through the main grounds to the marked vault portal. Search the gold in the vault for Brandon's wedding band.",
+				[3] = "Return the ring to Brandon. If it slips away, take a tracing from the salvage records on the stone shelf north of the Guardian.",
+				[4] = "Brandon has opened the western passage to the Lost Mountains.",
+			},
+		},
+		{
+			name = "The wreck sounding",
+			missionId = 11207,
+			storageId = storage,
+			startValue = 4,
+			endValue = 6,
+			ignoreendvalue = true,
+			states = {
+				[4] = "Take the west portal and test the marked cabin wall east of the landing.",
+				[5] = "Tell the Guardian what you heard at the wreck.",
+				[6] = "The eastern passage to the Sunken City is open.",
+			},
+		},
+		{
+			name = "The statue sounding",
+			missionId = 11208,
+			storageId = storage,
+			startValue = 6,
+			endValue = 8,
+			ignoreendvalue = true,
+			states = {
+				[6] = "Use the statue just southwest of the eastern landing to check the return current.",
+				[7] = "Report the statue's response to the Guardian.",
+				[8] = "The northern passage to the Birthing Grounds is open.",
+			},
+		},
+		{
+			name = "The chamber below",
+			missionId = 11209,
+			storageId = storage,
+			startValue = 8,
+			endValue = 14,
+			ignoreendvalue = true,
+			states = {
+				[8] = "Ask the Guardian for a mission when renegade quaras occupy the grounds.",
+				[9] = "Take soundings at the western wreck, eastern statue and northern coral during the occupation. Use your sea ear for the remaining map marks.",
+				[10] = "Enter the marked deep current during the occupation. At the three ledges follow the eastern, northern and southern streams, in that order. Each successful crossing is recorded.",
+				[11] = "Tune the dark, light and life anchors in the chamber. The sea ear marks the ones you still need.",
+				[12] = "Use the earth anchor on the west side of the chamber to settle the current.",
+				[13] = "The anchors are in balance. Report to the Guardian for your reward, even if the occupation has ended.",
+				[14] = "You collected your salvage and charted a route through the grounds.",
+			},
+		},
+	},
+}
