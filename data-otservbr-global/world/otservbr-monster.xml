@@ -581,6 +581,7 @@
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="1" spawntime="60" weight="25" />
 		<monster name="Varg" x="4" y="0" z="1" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="-2" y="2" z="1" spawntime="60" weight="25" />
+		<monster name="Norcferatu Nightweaver" x="3" y="4" z="1" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="-1" y="5" z="1" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32914" centery="31413" centerz="1" radius="5">
@@ -1861,6 +1862,7 @@
 	</monster>
 	<monster centerx="32932" centery="31415" centerz="2" radius="5">
 		<monster name="Norcferatu Heartless" x="0" y="0" z="2" spawntime="60" weight="25" />
+		<monster name="Norcferatu Heartless" x="-4" y="1" z="2" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="0" y="1" z="2" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32912" centery="31416" centerz="2" radius="5">
@@ -1869,6 +1871,9 @@
 	</monster>
 	<monster centerx="32916" centery="31417" centerz="2" radius="5">
 		<monster name="Norcferatu Heartless" x="3" y="2" z="2" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32909" centery="31422" centerz="2" radius="1">
+		<monster name="Varg" x="0" y="0" z="2" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32933" centery="31422" centerz="2" radius="5">
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="2" spawntime="60" weight="25" />
@@ -1896,9 +1901,13 @@
 	</monster>
 	<monster centerx="32933" centery="31427" centerz="2" radius="5">
 		<monster name="Orclops Bloodbreaker" x="-4" y="5" z="2" spawntime="60" weight="25" />
+		<monster name="Orclops Bloodbreaker" x="0" y="5" z="2" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32597" centery="31430" centerz="2" radius="2">
 		<monster name="Cyclops Drone" x="1" y="0" z="2" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32915" centery="31432" centerz="2" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="2" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32920" centery="31435" centerz="2" radius="5">
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="2" spawntime="60" weight="25" />
@@ -3528,8 +3537,15 @@
 	<monster centerx="32622" centery="31422" centerz="3" radius="2">
 		<monster name="Cyclops" x="1" y="2" z="3" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32918" centery="31422" centerz="3" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="3" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32925" centery="31424" centerz="3" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="3" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32914" centery="31425" centerz="3" radius="5">
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="3" spawntime="60" weight="25" />
+		<monster name="Norcferatu Heartless" x="-1" y="2" z="3" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32592" centery="31426" centerz="3" radius="2">
 		<monster name="Cyclops" x="1" y="-1" z="3" spawntime="90" weight="25" />
@@ -3542,6 +3558,7 @@
 	</monster>
 	<monster centerx="32912" centery="31431" centerz="3" radius="5">
 		<monster name="Dworc Shadowstalker" x="0" y="0" z="3" spawntime="60" weight="25" />
+		<monster name="Dworc Shadowstalker" x="3" y="5" z="3" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32981" centery="31433" centerz="3" radius="2">
 		<monster name="Demon Skeleton" x="0" y="-2" z="3" spawntime="90" weight="25" />
@@ -6052,6 +6069,9 @@
 	<monster centerx="32577" centery="31411" centerz="4" radius="3">
 		<monster name="Cyclops" x="-1" y="1" z="4" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32924" centery="31416" centerz="4" radius="1">
+		<monster name="Norcferatu Heartless" x="0" y="0" z="4" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32565" centery="31419" centerz="4" radius="3">
 		<monster name="Cyclops" x="-2" y="1" z="4" spawntime="90" weight="25" />
 	</monster>
@@ -6071,10 +6091,14 @@
 	<monster centerx="32920" centery="31421" centerz="4" radius="5">
 		<monster name="Norcferatu Heartless" x="3" y="5" z="4" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32911" centery="31424" centerz="4" radius="1">
+		<monster name="Varg" x="0" y="0" z="4" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32925" centery="31424" centerz="4" radius="5">
 		<monster name="Orclops Bloodbreaker" x="1" y="2" z="4" spawntime="60" weight="25" />
 		<monster name="Norcferatu Nightweaver" x="-4" y="4" z="4" spawntime="60" weight="25" />
 		<monster name="Gloom Maw" x="-5" y="5" z="4" spawntime="60" weight="25" />
+		<monster name="Norcferatu Heartless" x="1" y="5" z="4" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32935" centery="31424" centerz="4" radius="5">
 		<monster name="Norcferatu Heartless" x="0" y="0" z="4" spawntime="60" weight="25" />
@@ -6105,6 +6129,9 @@
 	</monster>
 	<monster centerx="32587" centery="31435" centerz="4" radius="2">
 		<monster name="Cyclops" x="-2" y="2" z="4" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32917" centery="31436" centerz="4" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="4" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32610" centery="31440" centerz="4" radius="3">
 		<monster name="Cyclops" x="-3" y="-3" z="4" spawntime="90" weight="25" />
@@ -10279,6 +10306,7 @@
 	</monster>
 	<monster centerx="32947" centery="31415" centerz="5" radius="5">
 		<monster name="Gloom Maw" x="3" y="1" z="5" spawntime="60" weight="25" />
+		<monster name="Gloom Maw" x="0" y="5" z="5" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32196" centery="31416" centerz="5" radius="5">
 		<monster name="Frost Dragon" x="0" y="0" z="5" spawntime="60" weight="25" />
@@ -10305,6 +10333,7 @@
 		<monster name="Cyclops Drone" x="-2" y="1" z="5" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32912" centery="31420" centerz="5" radius="5">
+		<monster name="Varg" x="-1" y="5" z="5" spawntime="60" weight="25" />
 		<monster name="Tarantula" x="5" y="5" z="5" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32976" centery="31420" centerz="5" radius="5">
@@ -10318,6 +10347,9 @@
 	</monster>
 	<monster centerx="32608" centery="31421" centerz="5" radius="3">
 		<monster name="Cyclops Smith" x="-1" y="1" z="5" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32922" centery="31422" centerz="5" radius="1">
+		<monster name="Norcferatu Heartless" x="0" y="0" z="5" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32935" centery="31422" centerz="5" radius="5">
 		<monster name="Varg" x="2" y="3" z="5" spawntime="60" weight="25" />
@@ -10393,6 +10425,9 @@
 	<monster centerx="32557" centery="31438" centerz="5" radius="3">
 		<monster name="Cyclops Drone" x="3" y="-1" z="5" spawntime="90" weight="25" />
 		<monster name="Cyclops Drone" x="-2" y="3" z="5" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32913" centery="31440" centerz="5" radius="1">
+		<monster name="Varg" x="0" y="0" z="5" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32023" centery="31443" centerz="5" radius="2">
 		<monster name="Barbarian Bloodwalker" x="2" y="2" z="5" spawntime="90" weight="25" />
@@ -16238,9 +16273,15 @@
 	<monster centerx="32239" centery="31411" centerz="6" radius="1">
 		<monster name="Frost Dragon" x="1" y="-1" z="6" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32947" centery="31411" centerz="6" radius="1">
+		<monster name="Varg" x="0" y="0" z="6" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32600" centery="31412" centerz="6" radius="2">
 		<monster name="Cyclops" x="1" y="-2" z="6" spawntime="90" weight="25" />
 		<monster name="Cyclops" x="-1" y="2" z="6" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32910" centery="31413" centerz="6" radius="1">
+		<monster name="Dworc Shadowstalker" x="0" y="0" z="6" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32943" centery="31413" centerz="6" radius="5">
 		<monster name="Varg" x="0" y="0" z="6" spawntime="60" weight="25" />
@@ -16256,6 +16297,7 @@
 	</monster>
 	<monster centerx="32928" centery="31414" centerz="6" radius="5">
 		<monster name="Norcferatu Heartless" x="-4" y="2" z="6" spawntime="60" weight="25" />
+		<monster name="Norcferatu Nightweaver" x="0" y="4" z="6" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32920" centery="31415" centerz="6" radius="5">
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="6" spawntime="60" weight="25" />
@@ -16343,6 +16385,7 @@
 	</monster>
 	<monster centerx="32905" centery="31429" centerz="6" radius="5">
 		<monster name="Varg" x="-1" y="1" z="6" spawntime="60" weight="25" />
+		<monster name="Norcferatu Heartless" x="3" y="4" z="6" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32568" centery="31430" centerz="6" radius="2">
 		<monster name="Cyclops Drone" x="0" y="0" z="6" spawntime="90" weight="25" />
@@ -55442,6 +55485,7 @@
 	</monster>
 	<monster centerx="32837" centery="31365" centerz="8" radius="5">
 		<monster name="Dworc Shadowstalker" x="0" y="0" z="8" spawntime="60" weight="25" />
+		<monster name="Dworc Shadowstalker" x="2" y="4" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32897" centery="31366" centerz="8" radius="5">
 		<monster name="Orclops Bloodbreaker" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -55452,6 +55496,7 @@
 	<monster centerx="32884" centery="31367" centerz="8" radius="5">
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="8" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="4" y="0" z="8" spawntime="60" weight="25" />
+		<monster name="Norcferatu Heartless" x="5" y="4" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32902" centery="31367" centerz="8" radius="5">
 		<monster name="Norcferatu Heartless" x="1" y="2" z="8" spawntime="60" weight="25" />
@@ -55539,6 +55584,7 @@
 	</monster>
 	<monster centerx="32866" centery="31371" centerz="8" radius="5">
 		<monster name="Gloom Maw" x="0" y="0" z="8" spawntime="60" weight="25" />
+		<monster name="Gloom Maw" x="-4" y="1" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32836" centery="31375" centerz="8" radius="5">
 		<monster name="Dworc Shadowstalker" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -55607,6 +55653,7 @@
 	</monster>
 	<monster centerx="32922" centery="31379" centerz="8" radius="5">
 		<monster name="Varg" x="0" y="0" z="8" spawntime="60" weight="25" />
+		<monster name="Varg" x="-5" y="4" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33833" centery="31379" centerz="8" radius="1">
 		<monster name="Exotic Bat" x="0" y="0" z="8" spawntime="30" weight="25" />
@@ -55704,6 +55751,9 @@
 		<monster name="Exotic Bat" x="-3" y="0" z="8" spawntime="30" weight="25" />
 		<monster name="Exotic Bat" x="-1" y="1" z="8" spawntime="30" weight="25" />
 		<monster name="Exotic Bat" x="1" y="1" z="8" spawntime="30" weight="25" />
+	</monster>
+	<monster centerx="32837" centery="31387" centerz="8" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32865" centery="31387" centerz="8" radius="5">
 		<monster name="Dworc Shadowstalker" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -55824,6 +55874,9 @@
 	<monster centerx="33843" centery="31395" centerz="8" radius="1">
 		<monster name="Exotic Cave Spider" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32863" centery="31396" centerz="8" radius="1">
+		<monster name="Orclops Bloodbreaker" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33500" centery="31396" centerz="8" radius="1">
 		<monster name="Flimsy Lost Soul" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
@@ -55847,6 +55900,7 @@
 	</monster>
 	<monster centerx="32904" centery="31397" centerz="8" radius="5">
 		<monster name="Orclops Bloodbreaker" x="0" y="0" z="8" spawntime="60" weight="25" />
+		<monster name="Orclops Bloodbreaker" x="-1" y="4" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33868" centery="31397" centerz="8" radius="1">
 		<monster name="Exotic Bat" x="0" y="0" z="8" spawntime="30" weight="25" />
@@ -55991,6 +56045,9 @@
 		<monster name="Norcferatu Heartless" x="0" y="0" z="8" spawntime="60" weight="25" />
 		<monster name="Norcferatu Nightweaver" x="1" y="3" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32934" centery="31406" centerz="8" radius="1">
+		<monster name="Orclops Bloodbreaker" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33494" centery="31406" centerz="8" radius="1">
 		<monster name="Flimsy Lost Soul" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
@@ -56034,6 +56091,7 @@
 	</monster>
 	<monster centerx="32823" centery="31409" centerz="8" radius="5">
 		<monster name="Orclops Bloodbreaker" x="0" y="0" z="8" spawntime="60" weight="25" />
+		<monster name="Norcferatu Heartless" x="0" y="5" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33600" centery="31409" centerz="8" radius="1">
 		<monster name="Flimsy Lost Soul" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -56166,6 +56224,9 @@
 	<monster centerx="32604" centery="31416" centerz="8" radius="1">
 		<monster name="Dwarf" x="1" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32859" centery="31416" centerz="8" radius="1">
+		<monster name="Gloom Maw" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33587" centery="31416" centerz="8" radius="1">
 		<monster name="Mean Lost Soul" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
@@ -56225,6 +56286,7 @@
 		<monster name="Varg" x="0" y="1" z="8" spawntime="60" weight="25" />
 		<monster name="Dworc Shadowstalker" x="-3" y="3" z="8" spawntime="60" weight="25" />
 		<monster name="Norcferatu Nightweaver" x="0" y="3" z="8" spawntime="60" weight="25" />
+		<monster name="Varg" x="5" y="3" z="8" spawntime="60" weight="25" />
 		<monster name="Orclops Bloodbreaker" x="-3" y="5" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32925" centery="31419" centerz="8" radius="5">
@@ -56468,6 +56530,9 @@
 		<monster name="Varg" x="-4" y="2" z="8" spawntime="60" weight="25" />
 		<monster name="Varg" x="-5" y="3" z="8" spawntime="60" weight="25" />
 		<monster name="Varg" x="1" y="3" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32921" centery="31429" centerz="8" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33506" centery="31429" centerz="8" radius="1">
 		<monster name="Mean Lost Soul" x="0" y="0" z="8" spawntime="60" weight="25" />
@@ -83437,6 +83502,9 @@
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="9" spawntime="60" weight="25" />
 		<monster name="Gloom Maw" x="3" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32897" centery="31365" centerz="9" radius="1">
+		<monster name="Norcferatu Heartless" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33828" centery="31365" centerz="9" radius="1">
 		<monster name="Exotic Bat" x="0" y="0" z="9" spawntime="30" weight="25" />
 		<monster name="Exotic Bat" x="1" y="1" z="9" spawntime="30" weight="25" />
@@ -83511,6 +83579,7 @@
 	</monster>
 	<monster centerx="32837" centery="31370" centerz="9" radius="5">
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Norcferatu Nightweaver" x="4" y="3" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33120" centery="31370" centerz="9" radius="3">
 		<monster name="Lancer Beetle" x="0" y="2" z="9" spawntime="90" weight="25" />
@@ -83573,6 +83642,7 @@
 	<monster centerx="32875" centery="31373" centerz="9" radius="5">
 		<monster name="Orclops Bloodbreaker" x="-5" y="1" z="9" spawntime="60" weight="25" />
 		<monster name="Varg" x="-4" y="1" z="9" spawntime="60" weight="25" />
+		<monster name="Varg" x="4" y="3" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33836" centery="31373" centerz="9" radius="1">
 		<monster name="Exotic Bat" x="0" y="0" z="9" spawntime="30" weight="25" />
@@ -83593,11 +83663,13 @@
 	<monster centerx="32826" centery="31375" centerz="9" radius="5">
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="9" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="2" y="1" z="9" spawntime="60" weight="25" />
+		<monster name="Norcferatu Nightweaver" x="-2" y="4" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33915" centery="31375" centerz="9" radius="1">
 		<monster name="Exotic Cave Spider" x="0" y="0" z="9" spawntime="30" weight="25" />
 	</monster>
 	<monster centerx="32866" centery="31376" centerz="9" radius="5">
+		<monster name="Orclops Bloodbreaker" x="-5" y="1" z="9" spawntime="60" weight="25" />
 		<monster name="Varg" x="0" y="4" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31909" centery="31377" centerz="9" radius="3">
@@ -83786,6 +83858,9 @@
 	<monster centerx="33906" centery="31394" centerz="9" radius="1">
 		<monster name="Exotic Cave Spider" x="0" y="0" z="9" spawntime="30" weight="25" />
 	</monster>
+	<monster centerx="32902" centery="31395" centerz="9" radius="1">
+		<monster name="Varg" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33839" centery="31395" centerz="9" radius="1">
 		<monster name="Exotic Cave Spider" x="0" y="0" z="9" spawntime="30" weight="25" />
 	</monster>
@@ -83866,6 +83941,9 @@
 		<monster name="Orclops Bloodbreaker" x="-5" y="-1" z="9" spawntime="60" weight="25" />
 		<monster name="Orclops Bloodbreaker" x="0" y="1" z="9" spawntime="60" weight="25" />
 		<monster name="Varg" x="3" y="4" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32931" centery="31403" centerz="9" radius="1">
+		<monster name="Dworc Shadowstalker" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33502" centery="31403" centerz="9" radius="1">
 		<monster name="Freakish Lost Soul" x="0" y="0" z="9" spawntime="60" weight="25" />
@@ -84025,6 +84103,9 @@
 	<monster centerx="33580" centery="31414" centerz="9" radius="1">
 		<monster name="Mean Lost Soul" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32890" centery="31415" centerz="9" radius="1">
+		<monster name="Gloom Maw" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32894" centery="31415" centerz="9" radius="5">
 		<monster name="Gloom Maw" x="-1" y="-4" z="9" spawntime="60" weight="25" />
 		<monster name="Orclops Bloodbreaker" x="0" y="1" z="9" spawntime="60" weight="25" />
@@ -84038,6 +84119,9 @@
 	</monster>
 	<monster centerx="33144" centery="31416" centerz="9" radius="3">
 		<monster name="Killer Caiman" x="1" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32862" centery="31417" centerz="9" radius="1">
+		<monster name="Gloom Maw" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33578" centery="31417" centerz="9" radius="1">
 		<monster name="Flimsy Lost Soul" x="0" y="0" z="9" spawntime="60" weight="25" />
@@ -84100,6 +84184,7 @@
 	<monster centerx="32932" centery="31425" centerz="9" radius="5">
 		<monster name="Norcferatu Heartless" x="5" y="-4" z="9" spawntime="60" weight="25" />
 		<monster name="Varg" x="-5" y="-1" z="9" spawntime="60" weight="25" />
+		<monster name="Norcferatu Heartless" x="5" y="0" z="9" spawntime="60" weight="25" />
 		<monster name="Gloom Maw" x="3" y="4" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31937" centery="31426" centerz="9" radius="3">
@@ -84244,6 +84329,9 @@
 	<monster centerx="32515" centery="31435" centerz="9" radius="1">
 		<monster name="Dwarf Geomancer" x="1" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32900" centery="31435" centerz="9" radius="1">
+		<monster name="Dworc Shadowstalker" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33501" centery="31435" centerz="9" radius="1">
 		<monster name="Mean Lost Soul" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
@@ -84261,6 +84349,7 @@
 	</monster>
 	<monster centerx="32875" centery="31440" centerz="9" radius="5">
 		<monster name="Orclops Bloodbreaker" x="0" y="0" z="9" spawntime="60" weight="25" />
+		<monster name="Orclops Bloodbreaker" x="-2" y="4" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33064" centery="31440" centerz="9" radius="3">
 		<monster name="Gnarlhound" x="0" y="-3" z="9" spawntime="90" weight="25" />
@@ -110039,6 +110128,7 @@
 	<monster centerx="32919" centery="31371" centerz="10" radius="5">
 		<monster name="Dworc Shadowstalker" x="0" y="0" z="10" spawntime="60" weight="25" />
 		<monster name="Dworc Shadowstalker" x="-2" y="1" z="10" spawntime="60" weight="25" />
+		<monster name="Dworc Shadowstalker" x="5" y="2" z="10" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="-2" y="5" z="10" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32862" centery="31372" centerz="10" radius="5">
@@ -110048,6 +110138,7 @@
 	</monster>
 	<monster centerx="32878" centery="31372" centerz="10" radius="5">
 		<monster name="Dworc Shadowstalker" x="0" y="0" z="10" spawntime="60" weight="25" />
+		<monster name="Dworc Shadowstalker" x="-4" y="2" z="10" spawntime="60" weight="25" />
 		<monster name="Dworc Shadowstalker" x="5" y="3" z="10" spawntime="60" weight="25" />
 		<monster name="Gloom Maw" x="4" y="5" z="10" spawntime="60" weight="25" />
 	</monster>
@@ -110064,6 +110155,7 @@
 		<monster name="Dworc Shadowstalker" x="0" y="0" z="10" spawntime="60" weight="25" />
 		<monster name="Norcferatu Nightweaver" x="2" y="2" z="10" spawntime="60" weight="25" />
 		<monster name="Orclops Bloodbreaker" x="0" y="4" z="10" spawntime="60" weight="25" />
+		<monster name="Orclops Bloodbreaker" x="-4" y="5" z="10" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32854" centery="31375" centerz="10" radius="5">
 		<monster name="Dworc Shadowstalker" x="-1" y="5" z="10" spawntime="60" weight="25" />
@@ -110073,6 +110165,12 @@
 	</monster>
 	<monster centerx="32926" centery="31377" centerz="10" radius="5">
 		<monster name="Dworc Shadowstalker" x="0" y="0" z="10" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32904" centery="31378" centerz="10" radius="1">
+		<monster name="Norcferatu Heartless" x="0" y="0" z="10" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32828" centery="31379" centerz="10" radius="1">
+		<monster name="Gloom Maw" x="0" y="0" z="10" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32832" centery="31380" centerz="10" radius="5">
 		<monster name="Orclops Bloodbreaker" x="0" y="0" z="10" spawntime="60" weight="25" />
@@ -110118,6 +110216,10 @@
 	</monster>
 	<monster centerx="32917" centery="31395" centerz="10" radius="5">
 		<monster name="Dworc Shadowstalker" x="0" y="0" z="10" spawntime="60" weight="25" />
+		<monster name="Dworc Shadowstalker" x="4" y="3" z="10" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32866" centery="31397" centerz="10" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="10" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31916" centery="31398" centerz="10" radius="3">
 		<monster name="Frost Dragon Hatchling" x="2" y="0" z="10" spawntime="90" weight="25" />
@@ -110190,6 +110292,7 @@
 	</monster>
 	<monster centerx="32881" centery="31413" centerz="10" radius="5">
 		<monster name="Gloom Maw" x="0" y="0" z="10" spawntime="60" weight="25" />
+		<monster name="Gloom Maw" x="-3" y="4" z="10" spawntime="60" weight="25" />
 		<monster name="Gloom Maw" x="5" y="5" z="10" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32891" centery="31413" centerz="10" radius="5">
@@ -110246,6 +110349,7 @@
 	</monster>
 	<monster centerx="32846" centery="31426" centerz="10" radius="5">
 		<monster name="Gloom Maw" x="-4" y="1" z="10" spawntime="60" weight="25" />
+		<monster name="Gloom Maw" x="-3" y="5" z="10" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32908" centery="31426" centerz="10" radius="5">
 		<monster name="Gloom Maw" x="-1" y="5" z="10" spawntime="60" weight="25" />
@@ -110293,6 +110397,9 @@
 	<monster centerx="32912" centery="31435" centerz="10" radius="5">
 		<monster name="Dworc Shadowstalker" x="5" y="4" z="10" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32918" centery="31435" centerz="10" radius="1">
+		<monster name="Varg" x="0" y="0" z="10" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32845" centery="31436" centerz="10" radius="5">
 		<monster name="Norcferatu Heartless" x="0" y="0" z="10" spawntime="60" weight="25" />
 		<monster name="Orclops Bloodbreaker" x="1" y="1" z="10" spawntime="60" weight="25" />
@@ -110309,6 +110416,9 @@
 	</monster>
 	<monster centerx="32850" centery="31438" centerz="10" radius="5">
 		<monster name="Gloom Maw" x="2" y="5" z="10" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32861" centery="31439" centerz="10" radius="1">
+		<monster name="Dworc Shadowstalker" x="0" y="0" z="10" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32852" centery="31443" centerz="10" radius="5">
 		<monster name="Gloom Maw" x="-2" y="1" z="10" spawntime="60" weight="25" />
@@ -110329,6 +110439,9 @@
 		<monster name="Mean Lost Soul" x="-2" y="7" z="10" spawntime="60" weight="25" />
 		<monster name="Flimsy Lost Soul" x="-5" y="8" z="10" spawntime="60" weight="25" />
 		<monster name="Mean Lost Soul" x="-4" y="8" z="10" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32827" centery="31445" centerz="10" radius="1">
+		<monster name="Norcferatu Heartless" x="0" y="0" z="10" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32835" centery="31445" centerz="10" radius="5">
 		<monster name="Dworc Shadowstalker" x="0" y="0" z="10" spawntime="60" weight="25" />
@@ -134339,6 +134452,10 @@
 	</monster>
 	<monster centerx="32837" centery="31380" centerz="11" radius="5">
 		<monster name="Gloom Maw" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Gloom Maw" x="4" y="1" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32891" centery="31383" centerz="11" radius="1">
+		<monster name="Dworc Shadowstalker" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32000" centery="31384" centerz="11" radius="3">
 		<monster name="Stabilizing Reality Reaver" x="1" y="2" z="11" spawntime="60" weight="25" />
@@ -134403,6 +134520,7 @@
 	</monster>
 	<monster centerx="32871" centery="31387" centerz="11" radius="5">
 		<monster name="Orclops Bloodbreaker" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Orclops Bloodbreaker" x="-4" y="3" z="11" spawntime="60" weight="25" />
 		<monster name="Dworc Shadowstalker" x="3" y="3" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32821" centery="31388" centerz="11" radius="5">
@@ -134451,6 +134569,9 @@
 	</monster>
 	<monster centerx="32886" centery="31391" centerz="11" radius="5">
 		<monster name="Dworc Shadowstalker" x="2" y="4" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32914" centery="31391" centerz="11" radius="1">
+		<monster name="Orclops Bloodbreaker" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32885" centery="31392" centerz="11" radius="5">
 		<monster name="Norcferatu Nightweaver" x="3" y="5" z="11" spawntime="60" weight="25" />
@@ -134502,6 +134623,7 @@
 		<monster name="Gloom Maw" x="0" y="0" z="11" spawntime="60" weight="25" />
 		<monster name="Dworc Shadowstalker" x="0" y="1" z="11" spawntime="60" weight="25" />
 		<monster name="Gloom Maw" x="-2" y="4" z="11" spawntime="60" weight="25" />
+		<monster name="Dworc Shadowstalker" x="2" y="5" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32855" centery="31405" centerz="11" radius="5">
 		<monster name="Orclops Bloodbreaker" x="0" y="0" z="11" spawntime="60" weight="25" />
@@ -134552,6 +134674,7 @@
 	<monster centerx="32831" centery="31417" centerz="11" radius="5">
 		<monster name="Gloom Maw" x="0" y="0" z="11" spawntime="60" weight="25" />
 		<monster name="Gloom Maw" x="2" y="1" z="11" spawntime="60" weight="25" />
+		<monster name="Norcferatu Heartless" x="-5" y="2" z="11" spawntime="60" weight="25" />
 		<monster name="Orclops Bloodbreaker" x="1" y="5" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32833" centery="31418" centerz="11" radius="5">
@@ -134569,12 +134692,16 @@
 		<monster name="Norcferatu Heartless" x="-4" y="1" z="11" spawntime="60" weight="25" />
 		<monster name="Orclops Bloodbreaker" x="2" y="2" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32844" centery="31421" centerz="11" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32873" centery="31421" centerz="11" radius="5">
 		<monster name="Dworc Shadowstalker" x="0" y="0" z="11" spawntime="60" weight="25" />
 		<monster name="Dworc Shadowstalker" x="-1" y="3" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32895" centery="31421" centerz="11" radius="5">
 		<monster name="Orclops Bloodbreaker" x="-2" y="2" z="11" spawntime="60" weight="25" />
+		<monster name="Orclops Bloodbreaker" x="4" y="5" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32832" centery="31422" centerz="11" radius="5">
 		<monster name="Norcferatu Heartless" x="-5" y="1" z="11" spawntime="60" weight="25" />
@@ -134583,6 +134710,9 @@
 	<monster centerx="32837" centery="31422" centerz="11" radius="5">
 		<monster name="Norcferatu Nightweaver" x="2" y="2" z="11" spawntime="60" weight="25" />
 		<monster name="Dworc Shadowstalker" x="4" y="4" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32880" centery="31422" centerz="11" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32901" centery="31422" centerz="11" radius="5">
 		<monster name="Orclops Bloodbreaker" x="3" y="5" z="11" spawntime="60" weight="25" />
@@ -134705,8 +134835,14 @@
 	<monster centerx="33229" centery="31435" centerz="11" radius="1">
 		<monster name="Defiler" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32845" centery="31439" centerz="11" radius="1">
+		<monster name="Norcferatu Nightweaver" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32849" centery="31439" centerz="11" radius="5">
 		<monster name="Norcferatu Nightweaver" x="0" y="0" z="11" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32873" centery="31439" centerz="11" radius="1">
+		<monster name="Gloom Maw" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33061" centery="31439" centerz="11" radius="1">
 		<monster name="Gargoyle" x="0" y="0" z="11" spawntime="90" weight="25" />
@@ -134758,6 +134894,7 @@
 	</monster>
 	<monster centerx="32912" centery="31445" centerz="11" radius="5">
 		<monster name="Gloom Maw" x="0" y="0" z="11" spawntime="60" weight="25" />
+		<monster name="Gloom Maw" x="1" y="4" z="11" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32058" centery="31446" centerz="11" radius="1">
 		<monster name="Cave Chimera" x="0" y="0" z="11" spawntime="60" weight="25" />
@@ -191536,7 +191673,6 @@
 	<monster centerx="33539" centery="31651" centerz="15" radius="1">
 		<monster name="Seacrest Serpent" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33527" centery="31652" centerz="15" radius="1" />
 	<monster centerx="33301" centery="31653" centerz="15" radius="2">
 		<monster name="Behemoth" x="-1" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
@@ -193436,7 +193572,6 @@
 	<monster centerx="34007" centery="31826" centerz="15" radius="1">
 		<monster name="Darklight Source" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33407" centery="31827" centerz="15" radius="1" />
 	<monster centerx="33457" centery="31827" centerz="15" radius="1">
 		<monster name="Deepsea Blood Crab" x="0" y="0" z="15" spawntime="60" weight="25" />
 	</monster>
@@ -200687,214 +200822,5 @@
 		<monster name="Flamethrower" x="-3" y="4" z="15" spawntime="90" weight="25" />
 		<monster name="Mahrdis" x="1" y="4" z="15" spawntime="90" weight="25" />
 		<monster name="Flamethrower" x="4" y="4" z="15" spawntime="90" weight="25" />
-	</monster>
-	<!-- Norcferatu Fortress hunting spawns -->
-	<monster centerx="32913" centery="31417" centerz="1" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="1" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32928" centery="31416" centerz="2" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="2" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32909" centery="31422" centerz="2" radius="1">
-		<monster name="Varg" x="0" y="0" z="2" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32915" centery="31432" centerz="2" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="2" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32933" centery="31432" centerz="2" radius="1">
-		<monster name="Orclops Bloodbreaker" x="0" y="0" z="2" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32918" centery="31422" centerz="3" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="3" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32925" centery="31424" centerz="3" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="3" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32932" centery="31424" centerz="3" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="3" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32915" centery="31436" centerz="3" radius="1">
-		<monster name="Dworc Shadowstalker" x="0" y="0" z="3" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32924" centery="31416" centerz="4" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="4" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32911" centery="31424" centerz="4" radius="1">
-		<monster name="Varg" x="0" y="0" z="4" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32926" centery="31429" centerz="4" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="4" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32917" centery="31436" centerz="4" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="4" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32947" centery="31420" centerz="5" radius="1">
-		<monster name="Gloom Maw" x="0" y="0" z="5" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32922" centery="31422" centerz="5" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="5" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32911" centery="31425" centerz="5" radius="1">
-		<monster name="Varg" x="0" y="0" z="5" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32913" centery="31440" centerz="5" radius="1">
-		<monster name="Varg" x="0" y="0" z="5" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32947" centery="31411" centerz="6" radius="1">
-		<monster name="Varg" x="0" y="0" z="6" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32910" centery="31413" centerz="6" radius="1">
-		<monster name="Dworc Shadowstalker" x="0" y="0" z="6" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32928" centery="31418" centerz="6" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="6" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32908" centery="31433" centerz="6" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="6" spawntime="60" weight="25" />
-	</monster>
-	<!-- Norcferatu Dungeons hunting spawns -->
-	<monster centerx="32839" centery="31369" centerz="8" radius="1">
-		<monster name="Dworc Shadowstalker" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32889" centery="31371" centerz="8" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32862" centery="31372" centerz="8" radius="1">
-		<monster name="Gloom Maw" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32917" centery="31383" centerz="8" radius="1">
-		<monster name="Varg" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32837" centery="31387" centerz="8" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32863" centery="31396" centerz="8" radius="1">
-		<monster name="Orclops Bloodbreaker" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32903" centery="31401" centerz="8" radius="1">
-		<monster name="Orclops Bloodbreaker" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32934" centery="31406" centerz="8" radius="1">
-		<monster name="Orclops Bloodbreaker" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32823" centery="31414" centerz="8" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32859" centery="31416" centerz="8" radius="1">
-		<monster name="Gloom Maw" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32895" centery="31422" centerz="8" radius="1">
-		<monster name="Varg" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32921" centery="31429" centerz="8" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="8" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32897" centery="31365" centerz="9" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32841" centery="31373" centerz="9" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32879" centery="31376" centerz="9" radius="1">
-		<monster name="Varg" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32861" centery="31377" centerz="9" radius="1">
-		<monster name="Orclops Bloodbreaker" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32824" centery="31379" centerz="9" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32902" centery="31395" centerz="9" radius="1">
-		<monster name="Varg" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32931" centery="31403" centerz="9" radius="1">
-		<monster name="Dworc Shadowstalker" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32890" centery="31415" centerz="9" radius="1">
-		<monster name="Gloom Maw" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32862" centery="31417" centerz="9" radius="1">
-		<monster name="Gloom Maw" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32937" centery="31425" centerz="9" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32900" centery="31435" centerz="9" radius="1">
-		<monster name="Dworc Shadowstalker" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32873" centery="31444" centerz="9" radius="1">
-		<monster name="Orclops Bloodbreaker" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32924" centery="31373" centerz="10" radius="1">
-		<monster name="Dworc Shadowstalker" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32874" centery="31374" centerz="10" radius="1">
-		<monster name="Dworc Shadowstalker" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32848" centery="31378" centerz="10" radius="1">
-		<monster name="Orclops Bloodbreaker" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32904" centery="31378" centerz="10" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32828" centery="31379" centerz="10" radius="1">
-		<monster name="Gloom Maw" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32866" centery="31397" centerz="10" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32921" centery="31398" centerz="10" radius="1">
-		<monster name="Dworc Shadowstalker" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32878" centery="31417" centerz="10" radius="1">
-		<monster name="Gloom Maw" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32843" centery="31431" centerz="10" radius="1">
-		<monster name="Gloom Maw" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32918" centery="31435" centerz="10" radius="1">
-		<monster name="Varg" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32861" centery="31439" centerz="10" radius="1">
-		<monster name="Dworc Shadowstalker" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32827" centery="31445" centerz="10" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="10" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32841" centery="31381" centerz="11" radius="1">
-		<monster name="Gloom Maw" x="0" y="0" z="11" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32891" centery="31383" centerz="11" radius="1">
-		<monster name="Dworc Shadowstalker" x="0" y="0" z="11" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32867" centery="31390" centerz="11" radius="1">
-		<monster name="Orclops Bloodbreaker" x="0" y="0" z="11" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32914" centery="31391" centerz="11" radius="1">
-		<monster name="Orclops Bloodbreaker" x="0" y="0" z="11" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32919" centery="31409" centerz="11" radius="1">
-		<monster name="Dworc Shadowstalker" x="0" y="0" z="11" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32826" centery="31419" centerz="11" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="11" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32844" centery="31421" centerz="11" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="11" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32880" centery="31422" centerz="11" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="11" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32899" centery="31426" centerz="11" radius="1">
-		<monster name="Orclops Bloodbreaker" x="0" y="0" z="11" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32845" centery="31439" centerz="11" radius="1">
-		<monster name="Norcferatu Nightweaver" x="0" y="0" z="11" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32873" centery="31439" centerz="11" radius="1">
-		<monster name="Gloom Maw" x="0" y="0" z="11" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32913" centery="31449" centerz="11" radius="1">
-		<monster name="Gloom Maw" x="0" y="0" z="11" spawntime="60" weight="25" />
 	</monster>
 </monsters>
