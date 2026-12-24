@@ -9,8 +9,13 @@ function dangerousDepthWooden.onUse(creature, item)
 
 	if creature:getStorageValue(Storage.Quest.U11_50.DangerousDepths.Dwarves.Home) == 1 and stgValueP < 3 then
 		if r <= 25 then
-			creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You started an escort, get your prisoner to the dwarf outpost!")
 			local prisoner = Game.createMonster("Captured Dwarf", item:getPosition())
+			if not prisoner then
+				creature:sendCancelMessage(RETURNVALUE_NOTENOUGHROOM)
+				return true
+			end
+			prisoner:setFollowCreature(creature)
+			creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have five minutes to escort your prisoner to the dwarf outpost!")
 			item:getPosition():sendMagicEffect(CONST_ME_POFF)
 			item:remove()
 			addEvent(function(pid)
@@ -19,7 +24,7 @@ function dangerousDepthWooden.onUse(creature, item)
 					prisoner:getPosition():sendMagicEffect(CONST_ME_POFF)
 					prisoner:remove()
 				end
-			end, 5 * 60 * 1000, creatureid)
+			end, 5 * 60 * 1000, prisoner:getId())
 		else
 			creature:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You find nothing of interest beneath the rubble.")
 			item:getPosition():sendMagicEffect(CONST_ME_POFF)

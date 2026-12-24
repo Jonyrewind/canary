@@ -317,6 +317,11 @@ dofile(root .. "lib/core/storages.lua")
 dofile("data/libs/functions/lever.lua")
 dofile("data/libs/functions/boss_lever.lua")
 dofile(root .. "lib/quests/feaster_of_souls.lua")
+KV = {}
+function KV.scoped()
+	return KV
+end
+dofile(root .. "lib/quests/seacrest_grounds.lua")
 dofile(root .. "lib/quests/ferumbras_ascension.lua")
 dofile(root .. "scripts/quests/ferumbras_ascension/actions_sacrifice.lua")
 dofile(root .. "scripts/creaturescripts/customs/freequests.lua")
@@ -365,12 +370,17 @@ local function step(who, pos)
 end
 local entrance = Position(32962, 31497, 7)
 assert(login(p) and quest.stage(p) == -1)
+assert(SeacrestGrounds.progress(p) == -1)
 assert(not step(p, entrance))
 enabled = true
 p:setStorageValue(Storage.FreeQuests, 1)
 assert(login(p) and quest.stage(p) == 17 and #timers == 0)
+assert(SeacrestGrounds.progress(p) == SeacrestGrounds.stage.north)
+SeacrestGrounds.advance(p, SeacrestGrounds.stage.complete)
+assert(login(p) and SeacrestGrounds.progress(p) == SeacrestGrounds.stage.complete)
 assert(p:getStorageValue(Storage.Quest.U8_4.BloodBrothers.VengothAccess) == 1)
 assert(login(second) and quest.stage(second) == 17)
+assert(SeacrestGrounds.progress(second) == SeacrestGrounds.stage.north)
 local staleGrant = nextTimer(500)
 login(second)
 second.session = 2

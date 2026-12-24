@@ -219,8 +219,13 @@ local function diver(id)
 	return setmetatable({ id = id, storages = {}, inventory = {}, awards = {}, marks = {}, focused = true, premium = true }, Player)
 end
 CORE_DIRECTORY, DATA_DIRECTORY = "data", "data-otservbr-global"
-configKeys = { MONK_QUEST_TOTAL_SHRINES = 1 }
+local freeQuests = false
+configKeys = { MONK_QUEST_TOTAL_SHRINES = 1, TOGGLE_FREE_QUEST = 2 }
 configManager = {
+	getBoolean = function(key)
+		assert(key == configKeys.TOGGLE_FREE_QUEST)
+		return freeQuests
+	end,
 	getNumber = function(key)
 		assert(key == configKeys.MONK_QUEST_TOTAL_SHRINES)
 		return 1
@@ -275,6 +280,20 @@ assert(enter(diverA, Position(33548, 31869, 7)) and diverA.pos == Position(33543
 assert(enter(diverA, Position(33543, 31869, 7)) and diverA.pos == Position(33549, 31869, 7))
 diverA.premium = false
 assert(not enter(diverA, dive))
+freeQuests = true
+local freeDiver = diver(3)
+freeDiver.premium = false
+q.advance(freeDiver, s.north)
+for id = 1, 3 do
+	assert(freeDiver:missionIsCompleted(questId, id))
+end
+assert(not freeDiver:missionIsCompleted(questId, 4))
+for _, route in ipairs({ dive, q.vaultEntrance, west, east, north }) do
+	assert(enter(freeDiver, route))
+end
+assert(not enter(freeDiver, q.crossing))
+freeQuests = false
+assert(not enter(freeDiver, north))
 say(brandon, diverA, "assist")
 say(brandon, diverA, "yes")
 assert(q.progress(diverA) == -1)

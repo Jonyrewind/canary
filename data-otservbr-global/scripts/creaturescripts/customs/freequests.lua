@@ -418,6 +418,9 @@ function freeQuests.onLogin(player)
 		player:setStorageValue(access, 1)
 	end
 	FeasterOfSouls.advance(player, FeasterOfSouls.zarganash)
+	if SeacrestGrounds.progress(player) < SeacrestGrounds.stage.north then
+		SeacrestGrounds.advance(player, SeacrestGrounds.stage.north)
+	end
 	if player:getStorageValue(Storage.FreeQuests) == stage then
 		return true
 	end

@@ -60,7 +60,8 @@ function oramondSeacrestPosition.onStepIn(creature, item, position, fromPosition
 
 	for _, teleport in ipairs(teleports) do
 		if position == teleport.position and position:hasItem(teleport.itemId or 1949) then
-			if (teleport.premium or teleport.requires) and not player:isPremium() then
+			local freeRoute = not teleport.chamber and configManager.getBoolean(configKeys.TOGGLE_FREE_QUEST)
+			if (teleport.premium or teleport.requires) and not freeRoute and not player:isPremium() then
 				player:sendCancelMessage("A premium account is required to dive here.")
 				return true
 			end
