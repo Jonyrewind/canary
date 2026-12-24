@@ -76,3 +76,18 @@ if not warzoneConfig then
 		end
 	end
 end
+
+function warzoneConfig.requiredPoints(player)
+	local status = player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.WarzoneStatus)
+	-- The ordered quest reaches 4 at Abyssador and 5 after collecting the reward.
+	if status >= 4 then
+		return 10
+	end
+	if status >= 2 then
+		local kills = player:kv():scoped("bigfoot-warzone-kills")
+		if (status >= 3 or kills:get("gnomevil")) and kills:get("abyssador") then
+			return 10
+		end
+	end
+	return 15
+end

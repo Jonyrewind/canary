@@ -52,6 +52,13 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+local burden = Storage.Quest.U9_60.BigfootsBurden
+local trophies = {
+	{ keyword = "snippet", item = 16136, name = "Deathstrike's snippet", zone = 1, access = burden.Warzone1Access },
+	{ keyword = "hat", item = 16205, name = "Gnomevil's hat", zone = 2, access = burden.Warzone2Access },
+	{ keyword = "lash", item = 16206, name = "Abyssador's lash", zone = 3, access = burden.Warzone3Access },
+}
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -79,68 +86,6 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		end
-	elseif MsgContains(message, "snippet") then
-		if npcHandler:getTopic(playerId) == 3 then
-			if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank) < 1440 then
-				npcHandler:say("It seems you did not even set one big foot into the warzone, I am sorry.")
-			else
-				if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone1Access) < 1 then
-					if player:removeItem(16136, 1) then
-						player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone1Access, 1)
-						npcHandler:say("As a war hero you are allowed to use the warzone teleporter one for free!", npc, creature)
-						npcHandler:setTopic(playerId, 0)
-					else
-						npcHandler:say("I can't let you enter the warzone teleporter one for free, unless you handle me a Deathstrike's snippet. But can still always use a red teleport crystal.", npc, creature)
-					end
-				else
-					npcHandler:say("We've already talked about that.", npc, creature)
-				end
-			end
-		end
-	elseif MsgContains(message, "lash") then
-		if npcHandler:getTopic(playerId) == 3 then
-			if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank) < 1440 then
-				npcHandler:say("It seems you did not even set one big foot into the warzone, I am sorry.")
-			else
-				if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone3Access) < 1 then
-					if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.WarzoneStatus) >= 3 then
-						if player:removeItem(16206, 1) then
-							player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone3Access, 1)
-							npcHandler:say("As a war hero you are allowed to use the warzone teleporter three for free!", npc, creature)
-							npcHandler:setTopic(playerId, 0)
-						else
-							npcHandler:say("I can't let you enter the warzone teleporter two for free, unless you handle me an Abyssador's lash. But can still always use a red teleport crystal.", npc, creature)
-						end
-					else
-						npcHandler:say("You need to defeat the first warzone boss to be able to get free access to the second warzone.", npc, creature)
-					end
-				else
-					npcHandler:say("We've already talked about that.", npc, creature)
-				end
-			end
-		end
-	elseif MsgContains(message, "hat") then
-		if npcHandler:getTopic(playerId) == 3 then
-			if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank) < 1440 then
-				npcHandler:say("It seems you did not even set one big foot into the warzone, I am sorry.")
-			else
-				if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone2Access) < 1 then
-					if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.WarzoneStatus) >= 2 then
-						if player:removeItem(16205, 1) then
-							player:setStorageValue(Storage.Quest.U9_60.BigfootsBurden.Warzone2Access, 1)
-							npcHandler:say("As a war hero you are allowed to use the warzone teleporter second for free!", npc, creature)
-							npcHandler:setTopic(playerId, 0)
-						else
-							npcHandler:say("I can't let you enter the warzone teleporter three for free, unless you handle me a Gnomevil's hat. But can still always use a red teleport crystal.", npc, creature)
-						end
-					else
-						npcHandler:say("You need to defeat the second warzone boss to be able to get free access to the third warzone.", npc, creature)
-					end
-				else
-					npcHandler:say("We've already talked about that.", npc, creature)
-				end
-			end
-		end
 	elseif MsgContains(message, "mission") then
 		if npcHandler:getTopic(playerId) == 1 then
 			if player:getStorageValue(Storage.Quest.U9_60.BigfootsBurden.Rank) >= 1440 then
@@ -154,6 +99,25 @@ local function creatureSayCallback(npc, creature, type, message)
 			else
 				npcHandler:say("Sorry, you have not yet earned enough renown that we would risk your life in such a dangerous mission.", npc, creature)
 				npcHandler:setTopic(playerId, 0)
+			end
+		end
+	elseif npcHandler:getTopic(playerId) == 3 then
+		for _, trophy in ipairs(trophies) do
+			if MsgContains(message, trophy.keyword) then
+				if player:getStorageValue(trophy.access) >= 2 then
+					npcHandler:say("You already have free access to warzone " .. trophy.zone .. ".", npc, creature)
+				elseif player:getStorageValue(burden.Rank) < 1440 then
+					npcHandler:say("You need rank 4 to enter the warzones.", npc, creature)
+				elseif trophy.zone > 1 and player:getStorageValue(burden.WarzoneStatus) < trophy.zone then
+					npcHandler:say("You need to defeat the boss of warzone " .. (trophy.zone - 1) .. " first.", npc, creature)
+				elseif player:removeItem(trophy.item, 1) then
+					player:setStorageValue(trophy.access, 2)
+					npcHandler:say("You may now enter warzone " .. trophy.zone .. " without a mission crystal!", npc, creature)
+					npcHandler:setTopic(playerId, 0)
+				else
+					npcHandler:say("Bring me " .. trophy.name .. " for free access to warzone " .. trophy.zone .. ".", npc, creature)
+				end
+				return true
 			end
 		end
 	end

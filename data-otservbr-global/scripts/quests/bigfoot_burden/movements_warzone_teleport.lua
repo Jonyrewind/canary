@@ -1,7 +1,7 @@
 local teleports = {
-	{ teleportPosition = { x = 33013, y = 31880, z = 9 }, teleportDestination = Position(32996, 31922, 10), storage = Storage.Quest.U9_60.BigfootsBurden.Warzone1Access, value = 1 },
-	{ teleportPosition = { x = 33019, y = 31886, z = 9 }, teleportDestination = Position(33011, 31943, 11), storage = Storage.Quest.U9_60.BigfootsBurden.Warzone2Access, value = 2 },
-	{ teleportPosition = { x = 33022, y = 31902, z = 9 }, teleportDestination = Position(32989, 31909, 12), storage = Storage.Quest.U9_60.BigfootsBurden.Warzone3Access, value = 3 },
+	{ teleportPosition = { x = 33013, y = 31880, z = 9 }, teleportDestination = Position(32996, 31922, 10), storage = Storage.Quest.U9_60.BigfootsBurden.Warzone1Access },
+	{ teleportPosition = { x = 33019, y = 31886, z = 9 }, teleportDestination = Position(33011, 31943, 11), storage = Storage.Quest.U9_60.BigfootsBurden.Warzone2Access },
+	{ teleportPosition = { x = 33022, y = 31902, z = 9 }, teleportDestination = Position(32989, 31909, 12), storage = Storage.Quest.U9_60.BigfootsBurden.Warzone3Access },
 }
 
 local warzoneTeleport = MoveEvent()
@@ -27,7 +27,7 @@ function warzoneTeleport.onStepIn(creature, item, position, fromPosition)
 				return true
 			end
 
-			if player:getStorageValue(teleports[a].storage) < 1 and not player:removeItem(16242, 1) then
+			if player:getStorageValue(teleports[a].storage) < 2 and not player:removeItem(16242, 1) then
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You need a mission crystal or a job done with Gnomission to enter.")
 				player:teleportTo(fromPosition)
 				position:sendMagicEffect(CONST_ME_TELEPORT)
