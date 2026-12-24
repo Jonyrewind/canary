@@ -173735,6 +173735,15 @@
 		<monster name="Bonelord" x="0" y="3" z="13" spawntime="90" weight="25" />
 		<monster name="Stalker" x="0" y="4" z="13" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32459" centery="32775" centerz="13" radius="3">
+		<monster name="Brain Squid" x="-2" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32476" centery="32775" centerz="13" radius="3">
+		<monster name="Brain Squid" x="3" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32483" centery="32775" centerz="13" radius="3">
+		<monster name="Energetic Book" x="0" y="0" z="13" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33316" centery="32776" centerz="13" radius="3">
 		<monster name="Mummy" x="2" y="-3" z="13" spawntime="90" weight="25" />
 		<monster name="Mummy" x="-2" y="1" z="13" spawntime="90" weight="25" />
@@ -173761,15 +173770,6 @@
 	</monster>
 	<monster centerx="32448" centery="32777" centerz="13" radius="3">
 		<monster name="Knowledge Elemental" x="-3" y="-2" z="13" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32455" centery="32777" centerz="13" radius="3">
-		<monster name="Brain Squid" x="2" y="-2" z="13" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32476" centery="32777" centerz="13" radius="3">
-		<monster name="Brain Squid" x="3" y="-2" z="13" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32483" centery="32777" centerz="13" radius="3">
-		<monster name="Energetic Book" x="0" y="-2" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33282" centery="32777" centerz="13" radius="4">
 		<monster name="Slime" x="0" y="-3" z="13" spawntime="90" weight="25" />
@@ -173866,6 +173866,7 @@
 		<monster name="Energetic Book" x="2" y="1" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32406" centery="32791" centerz="13" radius="3">
+		<monster name="Energuardian of Tales" x="2" y="-2" z="13" spawntime="60" weight="25" />
 		<monster name="Brain Squid" x="-1" y="1" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32413" centery="32791" centerz="13" radius="3">
@@ -173874,6 +173875,7 @@
 	</monster>
 	<monster centerx="32420" centery="32791" centerz="13" radius="3">
 		<monster name="Knowledge Elemental" x="-3" y="-1" z="13" spawntime="60" weight="25" />
+		<monster name="Biting Book" x="2" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33365" centery="32792" centerz="13" radius="3">
 		<monster name="Larva" x="-2" y="0" z="13" spawntime="90" weight="25" />
@@ -173912,12 +173914,10 @@
 		<monster name="Corym Charlatan" x="0" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32413" centery="32798" centerz="13" radius="3">
-		<monster name="Biting Book" x="3" y="-3" z="13" spawntime="60" weight="25" />
-		<monster name="Flying Book" x="3" y="-1" z="13" spawntime="60" weight="25" />
+		<monster name="Flying Book" x="3" y="1" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32420" centery="32798" centerz="13" radius="3">
 		<monster name="Biting Book" x="-3" y="-2" z="13" spawntime="60" weight="25" />
-		<monster name="Energuardian of Tales" x="-3" y="0" z="13" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32082" centery="32800" centerz="13" radius="2">
 		<monster name="Quara Constrictor" x="-2" y="-1" z="13" spawntime="90" weight="25" />
@@ -187671,6 +187671,13 @@
 	</monster>
 	<monster centerx="32441" centery="32770" centerz="14" radius="3">
 		<monster name="Brain Squid" x="3" y="0" z="14" spawntime="60" weight="25" />
+		<monster name="Energetic Book" x="-3" y="1" z="14" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32428" centery="32771" centerz="14" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="14" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32448" centery="32771" centerz="14" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="14" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32840" centery="32773" centerz="14" radius="1">
 		<monster name="Broken Shaper" x="0" y="0" z="14" spawntime="60" weight="25" />
@@ -187715,6 +187722,7 @@
 	</monster>
 	<monster centerx="32427" centery="32777" centerz="14" radius="3">
 		<monster name="Energetic Book" x="0" y="-2" z="14" spawntime="60" weight="25" />
+		<monster name="Knowledge Elemental" x="1" y="2" z="14" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32434" centery="32777" centerz="14" radius="3">
 		<monster name="Energetic Book" x="0" y="-3" z="14" spawntime="60" weight="25" />
@@ -187734,6 +187742,9 @@
 	<monster centerx="32867" centery="32777" centerz="14" radius="1">
 		<monster name="Twisted Shaper" x="0" y="0" z="14" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32449" centery="32778" centerz="14" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="14" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32869" centery="32778" centerz="14" radius="1">
 		<monster name="Broken Shaper" x="0" y="0" z="14" spawntime="60" weight="25" />
 	</monster>
@@ -187744,6 +187755,9 @@
 		<monster name="Rahemos" x="-4" y="-1" z="14" spawntime="90" weight="25" />
 		<monster name="Magicthrower" x="-1" y="0" z="14" spawntime="90" weight="25" />
 		<monster name="Warlock" x="1" y="0" z="14" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32429" centery="32783" centerz="14" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="14" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32434" centery="32784" centerz="14" radius="3">
 		<monster name="Knowledge Elemental" x="1" y="-2" z="14" spawntime="60" weight="25" />

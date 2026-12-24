@@ -181,6 +181,7 @@ bosses = {
 
 hunts = {
 	{ name = "Abandoned Sewers", teleport = Position(33526, 32023, 10) },
+	{ name = "Amazon Camp (8+)", teleport = Position(32822, 31895, 7) },
 	{ name = "Asura Palace", teleport = Position(32950, 32689, 7) },
 	{ name = "Asura Vaults", teleport = Position(32810, 32752, 9) },
 	{ name = "Barren Drift", teleport = Position(33887, 31785, 8) },
@@ -191,9 +192,13 @@ hunts = {
 	{ name = "Buried Cathedral", teleport = Position(32723, 32267, 8) },
 	{ name = "Claustrophobic Inferno", teleport = Position(34012, 31013, 9) },
 	{ name = "Cobra Bastion", teleport = Position(33393, 32676, 6) },
+	{ name = "Coryms - Venore (30+)", teleport = Position(33000, 32008, 10) },
+	{ name = "Cyclops - Mt. Sternum (20+)", teleport = Position(32456, 32055, 8) },
 	{ name = "Deep Desert", teleport = Position(33111, 32386, 7) },
 	{ name = "Ebb and Flow", teleport = Position(33893, 31019, 8) },
+	{ name = "Edron Hero Cave (100+)", teleport = Position(33298, 31539, 9) },
 	{ name = "Falcon Bastion", teleport = Position(33346, 31347, 7) },
+	{ name = "Flimsy Lost Souls (600+)", teleport = Position(33571, 31400, 8) },
 	{ name = "Forest of Life", teleport = Position(32401, 32495, 10) },
 	{ name = "Furious Crater", teleport = Position(33858, 31831, 3) },
 	{ name = "Great Pearl Fan Reef", teleport = Position(33746, 32780, 7) },
@@ -208,6 +213,14 @@ hunts = {
 	{ name = "Grounds of Undeath", teleport = Position(33384, 32347, 11) },
 	{ name = "Halls of Ascension", teleport = Position(33294, 31454, 12) },
 	{ name = "Iksupan", teleport = Position(32727, 32879, 7) },
+	{ name = "Roshamuul West (250+)", teleport = Position(33569, 32445, 7) },
+	{ name = "Secret Library - Energy (600+)", teleport = Position(32532, 32629, 12) },
+	{ name = "Secret Library - Fire (600+)", teleport = Position(32634, 32589, 12) },
+	{ name = "Secret Library - Ice (600+)", teleport = Position(32460, 32579, 12) },
+	{ name = "Stonerefiners (45+)", teleport = Position(33053, 32006, 13) },
+	{ name = "Summer Court (250+)", teleport = Position(32020, 31949, 13) },
+	{ name = "Werelions (250+)", teleport = Position(33152, 32259, 11) },
+	{ name = "Wyrms - Liberty Bay (80+)", teleport = Position(32396, 32767, 2) },
 }
 
 -- ================== FUNCTIONS ==================
