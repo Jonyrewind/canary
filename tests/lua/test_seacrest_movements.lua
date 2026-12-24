@@ -4,6 +4,14 @@ end
 
 local function noop() end
 
+configKeys = { TOGGLE_FREE_QUEST = 1 }
+configManager = {
+	getBoolean = function(configKey)
+		assert(configKey == configKeys.TOGGLE_FREE_QUEST)
+		return false
+	end,
+}
+
 setmetatable(_G, {
 	__index = function(_, name)
 		if name:match("^[A-Z][A-Z_0-9]+$") then
