@@ -49,6 +49,121 @@ end
 
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
 local AnUneasyAlliance = Storage.Quest.U8_54.AnUneasyAlliance
+local tasks = {
+	{
+		request = {
+			"Sometimes even a Mooh'Tah master gets sentimental. We rarely have the opportunity to drink some milk here in this strange land. ...",
+			"As you travel a lot, you might have the opportunity to get some. So bring me a bucket full of milk!",
+		},
+		question = "Do you have a bucket of milk for me?",
+		reward = "Hmm, milk. The source of all life! Here is your reward.",
+		item = 2873,
+		subtype = 9,
+		experience = 800,
+		gold = 650,
+	},
+	{
+		request = {
+			"We are breeding more and more wolves for our elite cavalry. Unfortunately the orcs have killed nearly all giant caimans that lived here with the lizards. ...",
+			"Those vile predators delivered the finest meat to raise the most fierce war wolves. These days such food has become rare. At least the leader of the wolf pack needs some caiman steaks now and then. ...",
+			"In the lizard territory you'll find some remaining caimans. Take an obsidian knife and slice a caiman steak from one of their corpses.",
+		},
+		question = "Did you bring me a caiman steak?",
+		reward = "Excellent. This will serve well to satisfy the hunger of the pack leader at least for now. Here is your reward.",
+		item = 10219,
+		experience = 1800,
+		gold = 2250,
+	},
+	{
+		request = {
+			"Some time ago, we pursued the lizards through the mountains. Sadly, one of our youngest members led his troop into an ambush and was slain. ...",
+			"The survivors buried him, but only rarely someone of us manages to visit his grave to honour him. ...",
+			"You'll find his grave in the mountains north of here. His grave is in the western part of the mountains at the shore. Meditate on his grave about his failure to honour him.",
+		},
+		reward = "Though I don't feel the contemplation of true meditation in you, I guess it's the best I can expect of a human. Here is a small reward for your efforts.",
+		experience = 1100,
+		gold = 1000,
+	},
+	{
+		request = {
+			"While we have driven the lizards back behind the mountains, there are still things that simply can't be fought. When the lizards fled, they left some evil spirits behind. ...",
+			"These spirits haunt our orcs and drive them mad. It will be your task to appease one of these spirits. ...",
+			"You will need a flute. Travel to the haunted trees in the east, close to the shore as well as close to the mountain. ...",
+			"Play the flute until you appeased the spirit. You'll have to fight its minions whenever you fail. You can't appease the spirit while it has its visible form, so you might have to wait a bit between your tries.",
+		},
+		reward = "So the spirits have found some peace for a while. And you have earned yourself a reward.",
+		experience = 1400,
+		gold = 750,
+	},
+}
+
+local function dailyTask(npc, creature, player, message)
+	local id = player:getId()
+	local topic = npcHandler:getTopic(id) or 0
+	npcHandler:setTopic(id, 0)
+	local kv = player:kv()
+	if player:getStorageValue(AnUneasyAlliance.Questline) < 5 then
+		npcHandler:say("Finish your {mission} first.", npc, creature)
+		return
+	end
+	if not player:isPremium() then
+		npcHandler:say("These tasks require a premium account.", npc, creature)
+		return
+	end
+	if (kv:get("curos-ready-at") or kv:get("curos-milk-ready-at") or 0) > os.time() then
+		npcHandler:say("Come back later. I have no work for you yet.", npc, creature)
+		return
+	end
+
+	local taskId = kv:get("curos-task")
+	if not taskId and kv:get("curos-milk-assigned") then
+		taskId = 1
+		kv:set("curos-task", taskId)
+		kv:remove("curos-milk-assigned")
+	end
+	if not taskId then
+		if topic == 2 and MsgContains(message, "yes") then
+			taskId = math.random(#tasks)
+			kv:set("curos-task", taskId)
+			npcHandler:say(tasks[taskId].request, npc, creature)
+		else
+			npcHandler:say("There is nothing of urgency to be done right now. But you may improve your status buy doing some minor tasks to show your courage and dedication. Are you ready for that?", npc, creature)
+			npcHandler:setTopic(id, 2)
+		end
+		return
+	end
+
+	local task = tasks[taskId]
+	if MsgContains(message, "mission") then
+		npcHandler:say(task.request, npc, creature)
+		return
+	end
+	if task.item then
+		if topic ~= 3 or not MsgContains(message, "yes") then
+			npcHandler:say(task.question, npc, creature)
+			npcHandler:setTopic(id, 3)
+			return
+		end
+		if not player:removeItem(task.item, 1, task.subtype or -1) then
+			npcHandler:say(task.request, npc, creature)
+			return
+		end
+	elseif not kv:get("curos-complete") then
+		npcHandler:say(task.request, npc, creature)
+		return
+	end
+
+	kv:set("curos-ready-at", os.time() + 20 * 60 * 60)
+	kv:remove("curos-task")
+	kv:remove("curos-complete")
+	player:addExperience(task.experience, true)
+	player:addMoney(task.gold)
+	if taskId == 1 and not player:hasAchievement("The Milkman") then
+		player:addAchievement("The Milkman")
+	end
+	npcHandler:say(task.reward, npc, creature)
+end
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -57,7 +172,12 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if MsgContains(message, "mission") then
+	local topic = npcHandler:getTopic(playerId) or 0
+	if MsgContains(message, "task") or (MsgContains(message, "mission") and player:getStorageValue(AnUneasyAlliance.Questline) >= 5) or (topic >= 2 and MsgContains(message, "yes")) then
+		dailyTask(npc, creature, player, message)
+	elseif topic >= 2 then
+		npcHandler:setTopic(playerId, 0)
+	elseif MsgContains(message, "mission") then
 		if player:getStorageValue(TheNewFrontier.Questline) == 16 then
 			npcHandler:say("You come here to ask us to spare your people? This land has no tolerance for the weak, we have it neither. If you want us to consider you as useful for us, you'll have to prove it in a {test} of strength and courage. ", npc, creature)
 			npcHandler:setTopic(playerId, 1)

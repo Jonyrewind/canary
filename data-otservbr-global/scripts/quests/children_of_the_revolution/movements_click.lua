@@ -1,3 +1,4 @@
+local activeRun
 local config = {
 	positions = {
 		{ x = 33258, y = 31080, z = 8 },
@@ -21,14 +22,26 @@ local config = {
 	},
 }
 
-function doClearMissionArea()
+local function doClearMissionArea(run)
+	if activeRun ~= run then
+		return
+	end
+	activeRun = nil
 	Game.setStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Mission05, -1)
 
 	local spectators, spectator = Game.getSpectators(config.areaCenter, false, true, 26, 26, 20, 20)
 	for i = 1, #spectators do
 		spectator = spectators[i]
 		if spectator:isPlayer() then
-			spectator:teleportTo(config.zalamonPosition)
+			local kv = spectator:kv()
+			local member = run.members[spectator:getGuid()] == spectator:getId()
+			if member and run.waves == #config.waves and spectator:getHealth() > 0 and kv:get("zao-strike") then
+				kv:remove("zao-strike")
+				kv:set("zao-strike-done", true)
+			end
+			local emperor = Storage.Quest.U8_6.WrathOfTheEmperor
+			local destination = spectator:getStorageValue(emperor.Questline) >= 31 and Position(33214, 31059, 9) or config.zalamonPosition
+			spectator:teleportTo(destination)
 			spectator:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 			if spectator:getStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Questline) == 19 then
 				spectator:setStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Questline, 20)
@@ -40,21 +53,33 @@ function doClearMissionArea()
 	return true
 end
 
-local function removeStairs()
+local function removeStairs(run)
+	if activeRun ~= run then
+		return
+	end
 	local stair = Tile(config.stairPosition):getItemById(1977)
 	if stair then
 		stair:transform(1897)
 	end
 end
 
-local function summonWave(i)
+local function summonWave(i, run)
+	if activeRun ~= run then
+		return
+	end
+	local spawned = false
 	local wave = config.waves[i]
 	if wave then
 		for i = 1, wave.size do
 			local summonPosition = Position(math.random(config.summonArea.from.x, config.summonArea.to.x), math.random(config.summonArea.from.y, config.summonArea.to.y), 7)
-			Game.createMonster(wave.monster, summonPosition)
-			summonPosition:sendMagicEffect(CONST_ME_TELEPORT)
+			if Game.createMonster(wave.monster, summonPosition) then
+				spawned = true
+				summonPosition:sendMagicEffect(CONST_ME_TELEPORT)
+			end
 		end
+	end
+	if spawned then
+		run.waves = run.waves + 1
 	end
 end
 
@@ -66,14 +91,17 @@ function click.onStepIn(creature, item, position, fromPosition)
 		return true
 	end
 
-	if player:getStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Questline) ~= 19 or Game.getStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Mission05) == 1 then
+	if player:getPosition() ~= position or activeRun or Game.getStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Mission05) == 1 then
 		return true
 	end
 
 	local players = {}
 	for i = 1, #config.positions do
 		local creature = Tile(Position(config.positions[i])):getTopCreature()
-		if creature and creature:isPlayer() then
+		if creature and creature:isPlayer() and creature:getPosition() == Position(config.positions[i]) then
+			if creature:getStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Questline) ~= 19 and not creature:kv():get("zao-strike") then
+				return true
+			end
 			players[#players + 1] = creature
 		end
 	end
@@ -89,16 +117,22 @@ function click.onStepIn(creature, item, position, fromPosition)
 	player:say("The army is complete again. You hear a hatch opening elsewhere, followed by a grinding sound.", TALKTYPE_MONSTER_SAY, false, 0, Position(33261, 31081, 8))
 
 	local stair = Tile(config.stairPosition):getItemById(1897)
-	if stair then
-		stair:transform(1977)
+	if not stair or not stair:transform(1977) then
+		return true
+	end
+	activeRun = { members = {}, waves = 0 }
+	for _, participant in ipairs(players) do
+		if participant:kv():get("zao-strike") then
+			activeRun.members[participant:getGuid()] = participant:getId()
+		end
 	end
 	Game.setStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Mission05, 1)
 
 	for wave = 1, #config.waves do
-		addEvent(summonWave, wave * 30 * 1000, wave)
+		addEvent(summonWave, wave * 30 * 1000, wave, activeRun)
 	end
-	addEvent(removeStairs, 30 * 1000)
-	addEvent(doClearMissionArea, 5 * 30 * 1000)
+	addEvent(removeStairs, 30 * 1000, activeRun)
+	addEvent(doClearMissionArea, 5 * 30 * 1000, activeRun)
 	return true
 end
 

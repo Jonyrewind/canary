@@ -55,6 +55,10 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	if RevolutionSupplies.talk(npcHandler, npc, creature, player, message, true) then
+		return true
+	end
+
 	if MsgContains(message, "mission") then
 		if player:getStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Questline) == 2 then
 			npcHandler:say("Mhm, what are you doing here. Who zent you? ", npc, creature)
@@ -107,6 +111,14 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "Great Znake forgive me to converze wiz ziz unworzy blankzkin.")
+
+npcHandler:setCallback(CALLBACK_GREET, function(npc, player)
+	if RevolutionSupplies.useSuppliesGreeting(player) then
+		npcHandler:say("Not many travellerzz zzezze dayzz. I hope you bring good newzz.", npc, player)
+		return false
+	end
+	return true
+end)
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

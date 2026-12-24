@@ -68,6 +68,10 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	if RevolutionSupplies.talk(npcHandler, npc, creature, player, message, false) then
+		return true
+	end
+
 	if MsgContains(message, "mission") then
 		-- CHILDREN OF REVOLUTION QUEST
 		if player:getStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Questline) < 1 then

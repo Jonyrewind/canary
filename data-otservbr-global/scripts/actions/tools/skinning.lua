@@ -130,7 +130,16 @@ function skinning.onUse(player, item, fromPosition, target, toPosition, isHotkey
 	end
 
 	if item.itemid == 5908 then
-		if target.itemid == CONST_FIREWORK_ITEMID_DISASSEMBLE then
+		if target.itemid == 10221 and player:kv():get("curos-task") == 2 then
+			target:transform(10222)
+			target:decay()
+			if math.random(4) == 1 then
+				player:addItem(10219, 1)
+			else
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You failed to cut a steak from this caiman.")
+			end
+			return true
+		elseif target.itemid == CONST_FIREWORK_ITEMID_DISASSEMBLE then
 			stopEvent(target:getCustomAttribute("event"))
 			player:addItem(target:getCustomAttribute("id"), 1)
 			target:remove()

@@ -5,6 +5,19 @@ local config = {
 	[6090] = { storage = Storage.Quest.U7_8.HunterOutfits.HunterMusicSheet04, text = "fourth" },
 }
 
+local function awardChorister(player)
+	if player:hasAchievement("Chorister") then
+		return
+	end
+
+	for _, sheet in pairs(config) do
+		if player:getStorageValue(sheet.storage) ~= 1 then
+			return
+		end
+	end
+	player:addAchievement("Chorister")
+end
+
 local hunterMusic = Action()
 function hunterMusic.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local useItem = config[item.itemid]
@@ -21,6 +34,7 @@ function hunterMusic.onUse(player, item, fromPosition, target, toPosition, isHot
 	else
 		player:sendTextMessage(MESSAGE_GAME_HIGHLIGHT, "You already know the " .. useItem.text .. " verse of the hymn.")
 	end
+	awardChorister(player)
 	return true
 end
 

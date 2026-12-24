@@ -1,4 +1,5 @@
 local MusicEffect = {
+	[3262] = CONST_ME_SOUND_GREEN,
 	[2948] = CONST_ME_SOUND_GREEN, --Wooden Flute
 	[2949] = CONST_ME_SOUND_GREEN, --Lyre
 	[2950] = CONST_ME_SOUND_GREEN, --Lute
@@ -33,8 +34,72 @@ local MusicEffect = {
 }
 
 local music = Action()
+local grove = Position(33298, 31388, 7)
+local calmAt = 0
+local minions = {}
+
+local function playForSpirit(player)
+	if player:getPosition() ~= grove or player:kv():get("curos-task") ~= 4 or player:kv():get("curos-complete") then
+		return
+	end
+
+	local tree = Tile(Position(33298, 31387, 7))
+	if not Tile(grove):getItemById(9996) or not tree or not tree:getItemById(2696) then
+		return
+	end
+	if os.time() < calmAt then
+		player:sendCancelMessage("Wait for the tree spirit to calm down.")
+		return
+	end
+	for _, id in ipairs(minions) do
+		local monster = Monster(id)
+		if monster and monster:getHealth() > 0 then
+			player:sendCancelMessage("Defeat the spirit's minions first.")
+			return
+		end
+	end
+
+	minions = {}
+	local roll = math.random(4)
+	if roll == 1 then
+		player:kv():set("curos-complete", true)
+		player:sendTextMessage(MESSAGE_GAME_HIGHLIGHT, "You have appeased the tree spirit. Report back to Curos.")
+		return
+	end
+
+	calmAt = os.time() + 30
+	tree:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
+	if roll == 2 then
+		local curse = Condition(CONDITION_CURSED)
+		curse:addDamage(20, 4000, -15)
+		player:addCondition(curse)
+		return
+	end
+
+	local name = roll == 3 and "Haunted Treeling" or "Carniphila"
+	for i = 1, 2 do
+		local position = player:getClosestFreePosition(grove, 3)
+		local monster = position.x ~= 0 and Game.createMonster(name, position)
+		if not monster then
+			for _, id in ipairs(minions) do
+				local spawned = Monster(id)
+				if spawned then
+					spawned:remove()
+				end
+			end
+			minions = {}
+			calmAt = 0
+			player:sendCancelMessage("There is no room for the spirits. Try again.")
+			return
+		end
+		table.insert(minions, monster:getId())
+	end
+end
+
 function music.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if item.itemid == 2949 then
+	if item.itemid == 2948 or item.itemid == 3262 then
+		playForSpirit(player)
+	elseif item.itemid == 2949 then
 		if player:getPosition():isInRange(Position(32695, 31717, 2), Position(32699, 31719, 2)) then
 			local lyreProgress = player:getStorageValue(Storage.Diapason.Lyre)
 			if lyreProgress < 7 and player:getStorageValue(Storage.Diapason.Edala) ~= 1 and player:getStorageValue(Storage.Diapason.LyreTimer) < os.time() then
