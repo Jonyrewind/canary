@@ -115,10 +115,16 @@ register("Inkwing", {
 	boss = { bossRaceId = 2679, bossRace = RARITY_BANE },
 	areaElement = COMBAT_ICEDAMAGE,
 	areaEffect = CONST_ME_ICEAREA,
-	loot = { { id = 3035, chance = 100000, maxCount = 18 }, { id = 236, chance = 8500 }, { id = 237, chance = 8500 } },
+	loot = {
+		{ id = 51588, chance = 12000 },
+		{ id = 3035, chance = 100000, maxCount = 18 },
+		{ id = 236, chance = 8500 },
+		{ id = 237, chance = 8500 },
+	},
 })
 
 register("Sir Leonard", {
+	loot = { { id = 51588, chance = 12000 } },
 	outfit = { lookType = 1847, lookHead = 0, lookBody = 19, lookLegs = 100, lookFeet = 95, lookAddons = 3 },
 	health = 22000,
 	experience = 26000,
@@ -131,6 +137,7 @@ register("Sir Leonard", {
 })
 
 register("Tropical Desolator", {
+	loot = { { id = 51588, chance = 12000 } },
 	outfit = { lookType = 1589, lookAddons = 3 },
 	health = 20500,
 	experience = 23000,
@@ -141,6 +148,7 @@ register("Tropical Desolator", {
 })
 
 register("Blight Mariner", {
+	loot = { { id = 51588, chance = 12000 } },
 	outfit = { lookType = 1221, lookHead = 57, lookBody = 9, lookLegs = 90, lookFeet = 57, lookAddons = 3 },
 	health = 20500,
 	experience = 25500,
@@ -151,6 +159,7 @@ register("Blight Mariner", {
 })
 
 register("Wrathful Archivist", {
+	loot = { { id = 51588, chance = 12000 } },
 	outfit = { lookType = 194, lookHead = 90, lookBody = 116, lookLegs = 90, lookFeet = 57, lookAddons = 3 },
 	health = 15000,
 	experience = 24000,
@@ -184,6 +193,7 @@ register("Vladrukh", {
 	areaElement = COMBAT_EARTHDAMAGE,
 	areaEffect = CONST_ME_GREEN_RINGS,
 	loot = {
+		{ id = 51588, chance = 12000 },
 		{ id = 3035, chance = 100000, maxCount = 168 },
 		{ id = 3043, chance = 76000, maxCount = 3 },
 		{ id = 51275, chance = 15000 },

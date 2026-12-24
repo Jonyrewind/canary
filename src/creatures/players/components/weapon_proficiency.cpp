@@ -735,54 +735,74 @@ uint32_t WeaponProficiency::getMaxExperience(uint16_t weaponId) const {
 	return 0;
 }
 
-void WeaponProficiency::addExperience(uint32_t experience, uint16_t weaponId /* = 0 */) {
+bool WeaponProficiency::addExperience(uint32_t experience, uint16_t weaponId /* = 0 */, bool scaleGain /* = true */) {
 	weaponId = weaponId > 0 ? weaponId : m_player.getWeaponId(true);
 
 	if (weaponId == 0) {
-		return;
+		return false;
 	}
 
-	experience = scaleWeaponProficiencyExperienceGain(experience);
+	if (scaleGain) {
+		experience = scaleWeaponProficiencyExperienceGain(experience);
+	}
 	if (experience == 0) {
-		return;
+		return false;
 	}
 
 	// Validate that the item has a valid proficiency
 	if (!isValidWeaponId(weaponId) || Item::items[weaponId].proficiencyId == 0) {
 		g_logger().debug("{} - Weapon ID '{}' has no proficiency assigned", __FUNCTION__, weaponId);
-		return;
+		return false;
 	}
 
 	if (nextLevelExperience(weaponId) <= 0) {
-		return;
+		return false;
 	}
 
-	uint32_t maxExperience = getMaxExperience(weaponId);
-
-	if (!proficiency.contains(weaponId)) {
-		const auto [_, inserted] = proficiency.try_emplace(weaponId, std::min(experience, maxExperience));
-		if (!inserted) {
-			g_logger().warn("{} - Failed to create proficiency state for weapon ID '{}'", __FUNCTION__, weaponId);
-			return;
-		}
-		m_player.sendWeaponProficiency(weaponId);
-
-		return;
+	const auto maximum = getMaxExperience(weaponId);
+	if (maximum == 0 || getExperience(weaponId) >= maximum) {
+		return false;
 	}
 
-	const uint64_t newExperience = static_cast<uint64_t>(proficiency[weaponId].experience) + experience;
-
-	if (newExperience >= maxExperience) {
-		proficiency[weaponId].mastered = true;
-		proficiency[weaponId].experience = maxExperience;
-		m_player.sendWeaponProficiency(weaponId);
-
-		return;
-	}
-
-	proficiency[weaponId].experience = static_cast<uint32_t>(newExperience);
-
+	auto &state = proficiency[weaponId];
+	state.experience += std::min(experience, maximum - state.experience);
+	state.mastered = state.experience == maximum;
 	m_player.sendWeaponProficiency(weaponId);
+	if (state.mastered) {
+		auto &achievements = m_player.achiev();
+		switch (weaponId) {
+			case 1781:
+			case 2992:
+			case 3284:
+			case 9373:
+			case 9375:
+			case 9378:
+			case 9385:
+			case 9396:
+			case 21178:
+			case 21179:
+			case 26009:
+			case 26073:
+				achievements.add(567);
+				break;
+			default:
+				break;
+		}
+
+		const auto mastered = std::count_if(proficiency.begin(), proficiency.end(), [](const auto &entry) {
+			return entry.second.mastered;
+		});
+		if (mastered >= 1 && !achievements.isUnlocked(564)) {
+			achievements.add(564);
+		}
+		if (mastered >= 10 && !achievements.isUnlocked(565)) {
+			achievements.add(565);
+		}
+		if (mastered >= 50 && !achievements.isUnlocked(566)) {
+			achievements.add(566);
+		}
+	}
+	return true;
 }
 
 uint32_t WeaponProficiency::getBosstiaryExperience(BosstiaryRarity_t rarity) const {

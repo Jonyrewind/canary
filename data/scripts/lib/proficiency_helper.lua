@@ -1,4 +1,4 @@
-function createProficiencyCatalyst(itemId, experience)
+function createProficiencyCatalyst(itemId, experience, effect)
 	local catalyst = Action()
 
 	function catalyst.onUse(player, item, fromPosition, target, toPosition, isHotkey)
@@ -17,10 +17,10 @@ function createProficiencyCatalyst(itemId, experience)
 			return true
 		end
 
-		local success = player:addWeaponExperience(experience, weaponId)
+		local success = player:addWeaponExperience(experience, weaponId, false)
 		if success then
 			item:remove(1)
-			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+			player:getPosition():sendMagicEffect(effect)
 		else
 			player:sendCancelMessage("Failed to apply proficiency experience.")
 		end

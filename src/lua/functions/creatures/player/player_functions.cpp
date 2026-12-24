@@ -5650,9 +5650,8 @@ int PlayerFunctions::luaPlayerAddWeaponExperience(lua_State* L) {
 		return 1;
 	}
 
-	player->weaponProficiency().addExperience(experience, itemId);
-
-	Lua::pushBoolean(L, true);
+	const bool scaleGain = Lua::getBoolean(L, 4, true);
+	Lua::pushBoolean(L, player->weaponProficiency().addExperience(experience, itemId, scaleGain));
 	return 1;
 }
 
