@@ -116,15 +116,25 @@ register("Inkwing", {
 	areaElement = COMBAT_ICEDAMAGE,
 	areaEffect = CONST_ME_ICEAREA,
 	loot = {
-		{ id = 51588, chance = 12000 },
-		{ id = 3035, chance = 100000, maxCount = 18 },
-		{ id = 236, chance = 8500 },
-		{ id = 237, chance = 8500 },
+		{ id = 51423, chance = 100000 }, -- book with a dragon
+		{ id = 3583, chance = 100000 }, -- dragon ham
+		{ id = 3035, chance = 100000, minCount = 3, maxCount = 3 }, -- platinum coin
+		{ id = 51588, chance = 12000 }, -- proficiency catalyst
+		{ id = 237, chance = 8500 }, -- strong mana potion
+		{ id = 3041, chance = 1000 }, -- blue gem
+		{ id = 3085, chance = 1000 }, -- dragon necklace
+		{ id = 3039, chance = 1000 }, -- red gem
+		{ id = 236, chance = 8500 }, -- strong health potion
+		{ id = 3075, chance = 1000 }, -- wand of dragonbreath
+		{ id = 3037, chance = 1000 }, -- yellow gem
+		{ id = 3416, chance = 1000 }, -- dragon shield
+		{ id = 51442, chance = 730 }, -- blank imbuement scroll
+		{ id = 7402, chance = 1000 }, -- dragon slayer
+		{ id = 8093, chance = 1000 }, -- wand of draconia
 	},
 })
 
 register("Sir Leonard", {
-	loot = { { id = 51588, chance = 12000 } },
 	outfit = { lookType = 1847, lookHead = 0, lookBody = 19, lookLegs = 100, lookFeet = 95, lookAddons = 3 },
 	health = 22000,
 	experience = 26000,
@@ -134,10 +144,36 @@ register("Sir Leonard", {
 	summon = { maxSummons = 5, summons = { { name = "Crusader Guardian", interval = 6000, chance = 50, count = 5 } } },
 	element = COMBAT_PHYSICALDAMAGE,
 	effect = CONST_ME_HITAREA,
+	loot = {
+		{ id = 3035, chance = 100000, minCount = 5, maxCount = 20 }, -- platinum coin
+		{ id = 3054, chance = 21000 }, -- silver amulet
+		{ id = 3084, chance = 20000 }, -- protection amulet
+		{ id = 3056, chance = 17700 }, -- bronze amulet
+		{ id = 3038, chance = 13100 }, -- green gem
+		{ id = 3369, chance = 11400 }, -- warrior helmet
+		{ id = 3053, chance = 11400 }, -- time ring
+		{ id = 6299, chance = 11200 }, -- death ring
+		{ id = 3371, chance = 9700, maxCount = 2 }, -- knight legs
+		{ id = 3092, chance = 9200 }, -- axe ring
+		{ id = 3370, chance = 6800 }, -- knight armor
+		{ id = 3318, chance = 6100 }, -- knight axe
+		{ id = 51588, chance = 5100 }, -- proficiency catalyst
+		{ id = 51430, chance = 4900 }, -- helmet of sir leonard
+		{ id = 32769, chance = 4600 }, -- white gem
+		{ id = 3432, chance = 4400 }, -- ancient shield
+		{ id = 3081, chance = 2900 }, -- stone skin amulet
+		{ id = 51429, chance = 2700 }, -- axe of sir leonard
+		{ id = 21170, chance = 1900 }, -- gearwheel chain
+		{ id = 51442, chance = 730 }, -- blank imbuement scroll
+		{ id = 51273, chance = 490 }, -- ink vine
+		{ id = 51272, chance = 490 }, -- ink claw
+		{ id = 51270, chance = 240 }, -- ink blade
+		{ id = 51271, chance = 240 }, -- ink quill
+		{ id = 51274, chance = 240 }, -- ink brush
+	},
 })
 
 register("Tropical Desolator", {
-	loot = { { id = 51588, chance = 12000 } },
 	outfit = { lookType = 1589, lookAddons = 3 },
 	health = 20500,
 	experience = 23000,
@@ -145,10 +181,33 @@ register("Tropical Desolator", {
 	boss = { bossRaceId = 2683, bossRace = RARITY_ARCHFOE },
 	element = COMBAT_EARTHDAMAGE,
 	effect = CONST_ME_GREEN_RINGS,
+	loot = {
+		{ id = 3035, chance = 100000, minCount = 15, maxCount = 94 }, -- platinum coin
+		{ id = 3026, chance = 52000, maxCount = 6 }, -- white pearl
+		{ id = 3027, chance = 49000, maxCount = 6 }, -- black pearl
+		{ id = 5096, chance = 40000, maxCount = 6 }, -- mango
+		{ id = 3589, chance = 38000, maxCount = 6 }, -- coconut
+		{ id = 3593, chance = 37000, maxCount = 6 }, -- melon
+		{ id = 11459, chance = 34000, maxCount = 5 }, -- pineapple
+		{ id = 3587, chance = 34000, maxCount = 5 }, -- banana
+		{ id = 22194, chance = 30000, maxCount = 6 }, -- opal
+		{ id = 9058, chance = 28000, maxCount = 2 }, -- gold ingot
+		{ id = 25737, chance = 26000, maxCount = 5 }, -- rainbow quartz
+		{ id = 16121, chance = 24000, maxCount = 4 }, -- green crystal shard
+		{ id = 3039, chance = 22000, maxCount = 2 }, -- red gem
+		{ id = 3038, chance = 15600, maxCount = 2 }, -- green gem
+		{ id = 281, chance = 13100, maxCount = 2 }, -- giant shimmering pearl
+		{ id = 51588, chance = 9100 }, -- proficiency catalyst
+		{ id = 51443, chance = 8000 }, -- etcher
+		{ id = 51656, chance = 3400 }, -- scallop shell
+		{ id = 23543, chance = 2000 }, -- collar of green plasma
+		{ id = 23544, chance = 2000 }, -- collar of red plasma
+		{ id = 50152, chance = 850 }, -- collar of orange plasma
+		{ id = 23542, chance = 570 }, -- collar of blue plasma
+	},
 })
 
 register("Blight Mariner", {
-	loot = { { id = 51588, chance = 12000 } },
 	outfit = { lookType = 1221, lookHead = 57, lookBody = 9, lookLegs = 90, lookFeet = 57, lookAddons = 3 },
 	health = 20500,
 	experience = 25500,
@@ -156,10 +215,32 @@ register("Blight Mariner", {
 	boss = { bossRaceId = 2682, bossRace = RARITY_ARCHFOE },
 	element = COMBAT_LIFEDRAIN,
 	effect = CONST_ME_DRAWBLOOD,
+	loot = {
+		{ id = 3035, chance = 100000, minCount = 10, maxCount = 69 }, -- platinum coin
+		{ id = 3026, chance = 37000, maxCount = 2 }, -- white pearl
+		{ id = 3027, chance = 35000, maxCount = 2 }, -- black pearl
+		{ id = 3091, chance = 32000, maxCount = 2 }, -- sword ring
+		{ id = 9057, chance = 28000, maxCount = 9 }, -- small topaz
+		{ id = 6299, chance = 28000, maxCount = 2 }, -- death ring
+		{ id = 3050, chance = 28000, maxCount = 2 }, -- power ring
+		{ id = 22193, chance = 26000, maxCount = 4 }, -- onyx chip
+		{ id = 16125, chance = 25000, maxCount = 2 }, -- cyan crystal fragment
+		{ id = 3265, chance = 20000, maxCount = 2 }, -- two handed sword
+		{ id = 3373, chance = 18300, maxCount = 2 }, -- strange helmet
+		{ id = 3383, chance = 18000, maxCount = 2 }, -- dark armor
+		{ id = 813, chance = 16500, maxCount = 2 }, -- terra boots
+		{ id = 32771, chance = 15900, maxCount = 2 }, -- moonstone
+		{ id = 9058, chance = 13600, maxCount = 2 }, -- gold ingot
+		{ id = 812, chance = 8400 }, -- terra legs
+		{ id = 7386, chance = 7000 }, -- mercenary sword
+		{ id = 51588, chance = 7000 }, -- proficiency catalyst
+		{ id = 3081, chance = 6100 }, -- stone skin amulet
+		{ id = 8050, chance = 5800, maxCount = 2 }, -- crystalline armor
+		{ id = 51443, chance = 5800 }, -- etcher
+	},
 })
 
 register("Wrathful Archivist", {
-	loot = { { id = 51588, chance = 12000 } },
 	outfit = { lookType = 194, lookHead = 90, lookBody = 116, lookLegs = 90, lookFeet = 57, lookAddons = 3 },
 	health = 15000,
 	experience = 24000,
@@ -167,6 +248,37 @@ register("Wrathful Archivist", {
 	boss = { bossRaceId = 2681, bossRace = RARITY_ARCHFOE },
 	element = COMBAT_ENERGYDAMAGE,
 	effect = CONST_ME_ENERGYAREA,
+	loot = {
+		{ id = 3035, chance = 100000, minCount = 10, maxCount = 69 }, -- platinum coin
+		{ id = 3041, chance = 37000, maxCount = 2 }, -- blue gem
+		{ id = 3031, chance = 37000, maxCount = 2 }, -- gold coin
+		{ id = 6299, chance = 36000, maxCount = 2 }, -- death ring
+		{ id = 3053, chance = 35000, maxCount = 2 }, -- time ring
+		{ id = 268, chance = 33000, maxCount = 15 }, -- mana potion
+		{ id = 3052, chance = 32000, maxCount = 2 }, -- life ring
+		{ id = 237, chance = 28000, maxCount = 10 }, -- strong mana potion
+		{ id = 238, chance = 28000, maxCount = 5 }, -- great mana potion
+		{ id = 3032, chance = 21000, maxCount = 5 }, -- small emerald
+		{ id = 3036, chance = 21000, maxCount = 2 }, -- violet gem
+		{ id = 16120, chance = 20000, maxCount = 2 }, -- violet crystal shard
+		{ id = 16124, chance = 19800, maxCount = 2 }, -- blue crystal splinter
+		{ id = 3030, chance = 18700, maxCount = 4 }, -- small ruby
+		{ id = 3029, chance = 18200, maxCount = 5 }, -- small sapphire
+		{ id = 3033, chance = 18200, maxCount = 4 }, -- small amethyst
+		{ id = 16119, chance = 16200, maxCount = 2 }, -- blue crystal shard
+		{ id = 23373, chance = 11500 }, -- ultimate mana potion
+		{ id = 51588, chance = 7800 }, -- proficiency catalyst
+		{ id = 51442, chance = 7300 }, -- blank imbuement scroll
+		{ id = 3071, chance = 7000, maxCount = 2 }, -- wand of inferno
+		{ id = 10438, chance = 6700 }, -- spellweaver's robe
+		{ id = 3073, chance = 5300, maxCount = 2 }, -- wand of cosmic energy
+		{ id = 8074, chance = 5300 }, -- spellbook of mind control
+		{ id = 816, chance = 4200 }, -- lightning pendant
+		{ id = 817, chance = 3900 }, -- magma amulet
+		{ id = 814, chance = 3900, maxCount = 2 }, -- terra amulet
+		{ id = 815, chance = 2800 }, -- glacier amulet
+		{ id = 51657, chance = 2000 }, -- sand-filled horn
+	},
 })
 
 register("Blind Monstrosity", { outfit = { lookType = 1869 }, health = 24000, damage = 630 })
@@ -193,20 +305,47 @@ register("Vladrukh", {
 	areaElement = COMBAT_EARTHDAMAGE,
 	areaEffect = CONST_ME_GREEN_RINGS,
 	loot = {
-		{ id = 51588, chance = 12000 },
-		{ id = 3035, chance = 100000, maxCount = 168 },
-		{ id = 3043, chance = 76000, maxCount = 3 },
-		{ id = 51275, chance = 15000 },
-		{ id = 51260, chance = 100 },
-		{ id = 51261, chance = 100 },
-		{ id = 51262, chance = 100 },
-		{ id = 51263, chance = 100 },
-		{ id = 51264, chance = 100 },
-		{ id = 51265, chance = 100 },
-		{ id = 51266, chance = 100 },
-		{ id = 51267, chance = 100 },
-		{ id = 51268, chance = 100 },
-		{ id = 51269, chance = 100 },
+		{ id = 3043, chance = 100000, minCount = 2, maxCount = 3 }, -- crystal coin
+		{ id = 3035, chance = 100000, minCount = 74, maxCount = 171 }, -- platinum coin
+		{ id = 23373, chance = 47000, minCount = 22, maxCount = 39 }, -- ultimate mana potion
+		{ id = 238, chance = 47000, minCount = 3, maxCount = 15 }, -- great mana potion
+		{ id = 237, chance = 42000, minCount = 10, maxCount = 20 }, -- strong mana potion
+		{ id = 3037, chance = 42000, maxCount = 2 }, -- yellow gem
+		{ id = 23374, chance = 37000, maxCount = 15 }, -- ultimate spirit potion
+		{ id = 23375, chance = 32000, minCount = 4, maxCount = 8 }, -- supreme health potion
+		{ id = 7643, chance = 26000, minCount = 10, maxCount = 19 }, -- ultimate health potion
+		{ id = 3041, chance = 26000, maxCount = 2 }, -- blue gem
+		{ id = 3039, chance = 21000, minCount = 2, maxCount = 2 }, -- red gem
+		{ id = 5911, chance = 21000 }, -- red piece of cloth
+		{ id = 11449, chance = 21000 }, -- blood preservation
+		{ id = 7642, chance = 15800, minCount = 11, maxCount = 15 }, -- great spirit potion
+		{ id = 11480, chance = 15800 }, -- skull belt
+		{ id = 9685, chance = 10500 }, -- vampire teeth
+		{ id = 51275, chance = 10500 }, -- greater garlic necklace
+		{ id = 3383, chance = 10500 }, -- dark armor
+		{ id = 51481, chance = 10500 }, -- blood sceptre
+		{ id = 30059, chance = 5300 }, -- giant ruby
+		{ id = 3316, chance = 5300 }, -- orcish axe
+		{ id = 30060, chance = 5300 }, -- giant emerald
+		{ id = 3324, chance = 5300 }, -- skull staff
+		{ id = 51483, chance = 5300 }, -- blood crown
+		{ id = 6299, chance = 5300 }, -- death ring
+		{ id = 3434, chance = 5300 }, -- vampire shield
+		{ id = 51589, chance = 1000 }, -- greater proficiency catalyst
+		{ id = 51588, chance = 12000 }, -- proficiency catalyst
+		{ id = 3081, chance = 1000 }, -- stone skin amulet
+		{ id = 5741, chance = 1000 }, -- skull helmet
+		{ id = 3326, chance = 1000 }, -- epee
+		{ id = 51260, chance = 100 }, -- norcferatu skullguard
+		{ id = 51261, chance = 100 }, -- norcferatu bonehood
+		{ id = 51262, chance = 100 }, -- norcferatu tuskplate
+		{ id = 51263, chance = 100 }, -- norcferatu bloodhide
+		{ id = 51264, chance = 100 }, -- norcferatu bonecloak
+		{ id = 51265, chance = 100 }, -- norcferatu thornwraps
+		{ id = 51266, chance = 100 }, -- norcferatu bloodstrider
+		{ id = 51267, chance = 100 }, -- norcferatu fleshguards
+		{ id = 51268, chance = 100 }, -- norcferatu goretrampers
+		{ id = 51269, chance = 100 }, -- norcferatu fangstompers
 	},
 })
 
@@ -221,10 +360,24 @@ register("Sir Leopold", {
 	areaElement = COMBAT_FIREDAMAGE,
 	areaEffect = CONST_ME_FIREAREA,
 	loot = {
-		{ id = 3035, chance = 100000, maxCount = 100 },
-		{ id = 51442, chance = 12000 },
-		{ id = 51443, chance = 12000 },
-		{ id = 51588, chance = 12000 },
-		{ id = 51421, chance = 6000 },
+		{ id = 51442, chance = 100000 }, -- blank imbuement scroll
+		{ id = 3035, chance = 100000, minCount = 20, maxCount = 69 }, -- platinum coin
+		{ id = 51588, chance = 100000 }, -- proficiency catalyst
+		{ id = 51443, chance = 100000 }, -- etcher
+		{ id = 3041, chance = 73000, maxCount = 2 }, -- blue gem
+		{ id = 32769, chance = 38000, maxCount = 2 }, -- white gem
+		{ id = 51421, chance = 36000 }, -- colourful quill
+		{ id = 3084, chance = 29000 }, -- protection amulet
+		{ id = 3054, chance = 29000 }, -- silver amulet
+		{ id = 3056, chance = 20000 }, -- bronze amulet
+		{ id = 3371, chance = 11100 }, -- knight legs
+		{ id = 3318, chance = 11100 }, -- knight axe
+		{ id = 3053, chance = 8900 }, -- time ring
+		{ id = 6299, chance = 6700 }, -- death ring
+		{ id = 3092, chance = 4400 }, -- axe ring
+		{ id = 3369, chance = 4400 }, -- warrior helmet
+		{ id = 3432, chance = 2200 }, -- ancient shield
+		{ id = 3081, chance = 2200 }, -- stone skin amulet
+		{ id = 3370, chance = 1000 }, -- knight armor
 	},
 })
