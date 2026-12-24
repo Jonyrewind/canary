@@ -88127,16 +88127,19 @@ Granted by TibiaGoals.com"/>
 	</item>
 	<item id="53162" article="an" name="superior mana potion">
 		<attribute key="primarytype" value="liquids" />
+		<attribute key="stacksize" value="250" />
 		<attribute key="description" value="This potion can only be consumed by paladins, monks, sorcerers and druids of level 100 or higher." />
 		<attribute key="weight" value="310" />
 	</item>
 	<item id="53163" article="an" name="distilled superior mana potion">
 		<attribute key="primarytype" value="liquids" />
+		<attribute key="stacksize" value="250" />
 		<attribute key="description" value="This potion can only be consumed by players of level 130 or higher." />
 		<attribute key="weight" value="310" />
 	</item>
 	<item id="53164" article="an" name="distilled ultimate mana potion">
 		<attribute key="primarytype" value="liquids" />
+		<attribute key="stacksize" value="250" />
 		<attribute key="description" value="This potion can only be consumed by players of level 200 or higher." />
 		<attribute key="weight" value="310" />
 	</item>

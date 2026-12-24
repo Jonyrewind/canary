@@ -71,6 +71,9 @@ local itemsTable = {
 		{ itemName = "supreme health potion", clientId = 23375, buy = 650 },
 		{ itemName = "strong health potion", clientId = 236, buy = 115 },
 		{ itemName = "strong mana potion", clientId = 237, buy = 108 },
+		{ itemName = "superior mana potion", clientId = 53162, buy = 254 },
+		{ itemName = "distilled superior mana potion", clientId = 53163, buy = 381 },
+		{ itemName = "distilled ultimate mana potion", clientId = 53164, buy = 732 },
 		{ itemName = "vial", clientId = 2874, sell = 5 },
 	},
 	["runes"] = {

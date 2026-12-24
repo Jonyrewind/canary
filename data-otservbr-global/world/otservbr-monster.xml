@@ -157511,6 +157511,12 @@
 	<monster centerx="33712" centery="32563" centerz="12" radius="1">
 		<monster name="Boar Man" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32478" centery="32564" centerz="12" radius="3">
+		<monster name="Icecold Book" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32495" centery="32564" centerz="12" radius="3">
+		<monster name="Squid Warden" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32546" centery="32564" centerz="12" radius="3">
 		<monster name="Squid Warden" x="0" y="2" z="12" spawntime="60" weight="25" />
 	</monster>
@@ -157682,6 +157688,9 @@
 		<monster name="Larva" x="-1" y="-4" z="12" spawntime="90" weight="25" />
 		<monster name="Larva" x="2" y="1" z="12" spawntime="90" weight="25" />
 		<monster name="Larva" x="-2" y="2" z="12" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32461" centery="32571" centerz="12" radius="3">
+		<monster name="Animated Feather" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32721" centery="32572" centerz="12" radius="1">
 		<monster name="Serpent Spawn" x="1" y="0" z="12" spawntime="90" weight="25" />
@@ -158188,6 +158197,9 @@
 	<monster centerx="33754" centery="32596" centerz="12" radius="1">
 		<monster name="Carnivostrich" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32627" centery="32597" centerz="12" radius="3">
+		<monster name="Rage Squid" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33759" centery="32597" centerz="12" radius="1">
 		<monster name="Boar Man" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
@@ -158203,6 +158215,9 @@
 	<monster centerx="31942" centery="32599" centerz="12" radius="4">
 		<monster name="Serpent Spawn" x="0" y="-2" z="12" spawntime="90" weight="25" />
 		<monster name="Medusa" x="3" y="4" z="12" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32639" centery="32599" centerz="12" radius="3">
+		<monster name="Burning Book" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32740" centery="32600" centerz="12" radius="1">
 		<monster name="Medusa" x="1" y="0" z="12" spawntime="90" weight="25" />
@@ -158251,6 +158266,9 @@
 	<monster centerx="32609" centery="32602" centerz="12" radius="3">
 		<monster name="Burning Book" x="3" y="2" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32625" centery="32602" centerz="12" radius="3">
+		<monster name="Burning Book" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32630" centery="32602" centerz="12" radius="3">
 		<monster name="Rage Squid" x="-1" y="1" z="12" spawntime="60" weight="25" />
 	</monster>
@@ -158283,6 +158301,9 @@
 	</monster>
 	<monster centerx="32809" centery="32605" centerz="12" radius="1">
 		<monster name="Acid Blob" x="1" y="0" z="12" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32482" centery="32606" centerz="12" radius="3">
+		<monster name="Icecold Book" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32526" centery="32607" centerz="12" radius="3">
 		<monster name="Animated Feather" x="1" y="3" z="12" spawntime="60" weight="25" />
@@ -158377,6 +158398,9 @@
 	</monster>
 	<monster centerx="32623" centery="32609" centerz="12" radius="3">
 		<monster name="Rage Squid" x="-2" y="2" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32629" centery="32609" centerz="12" radius="3">
+		<monster name="Rage Squid" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32819" centery="32609" centerz="12" radius="1">
 		<monster name="Medusa" x="1" y="0" z="12" spawntime="90" weight="25" />
@@ -158753,6 +158777,9 @@
 	<monster centerx="32790" centery="32631" centerz="12" radius="1">
 		<monster name="Centipede" x="1" y="0" z="12" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32522" centery="32632" centerz="12" radius="3">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32806" centery="32632" centerz="12" radius="1">
 		<monster name="Centipede" x="1" y="0" z="12" spawntime="90" weight="25" />
 	</monster>
@@ -158849,6 +158876,9 @@
 	</monster>
 	<monster centerx="32755" centery="32639" centerz="12" radius="1">
 		<monster name="Hydra" x="1" y="0" z="12" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32523" centery="32640" centerz="12" radius="3">
+		<monster name="Energetic Book" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32767" centery="32640" centerz="12" radius="1">
 		<monster name="Serpent Spawn" x="0" y="0" z="12" spawntime="90" weight="25" />
@@ -159073,6 +159103,9 @@
 	</monster>
 	<monster centerx="32497" centery="32651" centerz="12" radius="3">
 		<monster name="Energetic Book" x="-1" y="2" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32499" centery="32651" centerz="12" radius="3">
+		<monster name="Knowledge Elemental" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32588" centery="32651" centerz="12" radius="3">
 		<monster name="Rage Squid" x="-1" y="3" z="12" spawntime="60" weight="25" />
