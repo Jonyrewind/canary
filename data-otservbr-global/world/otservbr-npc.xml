@@ -132,6 +132,9 @@
 	<npc centerx="32138" centery="32172" centerz="3" radius="1">
 		<npc name="Hyacinth" x="0" y="0" z="3" spawntime="60" />
 	</npc>
+	<npc centerx="32428" centery="32488" centerz="5" radius="1">
+		<npc name="Onfroi" x="0" y="0" z="5" spawntime="60" />
+	</npc>
 	<npc centerx="32443" centery="32487" centerz="3" radius="1">
 		<npc name="John (Bounac)" x="0" y="0" z="3" spawntime="60" />
 	</npc>

@@ -174,7 +174,7 @@ local function register(name, look, respond, greeting)
 		maxHealth = 100,
 		walkInterval = 0,
 		walkRadius = 0,
-		outfit = { lookType = look, lookHead = 57, lookBody = 94, lookLegs = 19, lookFeet = 38 },
+		outfit = type(look) == "table" and look or { lookType = look, lookHead = 57, lookBody = 94, lookLegs = 19, lookFeet = 38 },
 		flags = { floorchange = false },
 	}
 	local handler = NpcHandler:new(KeywordHandler:new())
@@ -222,24 +222,24 @@ local function register(name, look, respond, greeting)
 	npcType:register(config)
 end
 
-register("Kesar the Younger", 1436, kesar, "Bounac needs your {help}.")
-register("Second in Command Demeron", 1317, demeron, "Tell me about your {mission}, {parts} or your {return}.")
-register("Lieutenant Harlan", 1317, harlan)
-register("Guard Captain Hartford", 1900, hartford, "State your {business}.")
-register("Eldoran the Ambitious", 1900, eldoran, "What {news} do you bring?")
-register("Captain Marie-Denise Banner", 1437, banner)
+register("Kesar the Younger", { lookType = 1371, lookHead = 76, lookBody = 79, lookLegs = 95, lookFeet = 97, lookAddons = 2 }, kesar, "Bounac needs your {help}.")
+register("Second in Command Demeron", { lookType = 1317, lookHead = 0, lookBody = 78, lookLegs = 101, lookFeet = 101, lookAddons = 2 }, demeron, "Tell me about your {mission}, {parts} or your {return}.")
+register("Lieutenant Harlan", { lookType = 1371, lookHead = 95, lookBody = 97, lookLegs = 95, lookFeet = 97, lookAddons = 3 }, harlan)
+register("Guard Captain Hartford", { lookType = 1900, lookHead = 114, lookBody = 76, lookLegs = 94, lookFeet = 19, lookAddons = 2 }, hartford, "State your {business}.")
+register("Eldoran the Ambitious", { lookType = 1900, lookHead = 114, lookBody = 76, lookLegs = 94, lookFeet = 19, lookAddons = 2 }, eldoran, "What {news} do you bring?")
+register("Captain Marie-Denise Banner", { lookType = 1723, lookHead = 114, lookBody = 100, lookLegs = 94, lookFeet = 114, lookAddons = 2 }, banner)
 register("S'Zallar M'Andar", 130, zallar, "The dead stir. Ask about the {unrest}, your {mission}, {passage} or a {reward}.")
-register("Dragon Ancestor Spirit", 1879, ancestor, "Speak of your {mission} or {trade} the five runes.")
-register("The Silent Oarsman", 129, function(player, _, _, word)
+register("Dragon Ancestor Spirit", { lookType = 1883 }, ancestor, "Speak of your {mission} or {trade} the five runes.")
+register("The Silent Oarsman", { lookType = 18 }, function(player, _, _, word)
 	if word == "return" or word == "passage" then
 		quest.travel(player, Position(32702, 31593, 7))
 	end
 	return "..."
 end, "He gestures towards the {return} passage.")
-register("Oblivis", 130, nil, "The graveyard lies inland. Listen closely when the ground grows still.")
-register("Drunken Sailor", 129, nil, "Mind the marks on the ice! Stand by a blockade when the cannons fire.")
-register("Brewmaster Bhaan", 128, nil, "Grind a night harpy beak and stir the meal into our lager.")
-register("Steward Volkmar", 132, nil, "The key to the forge could be in one of the chests on Ada.")
+register("Oblivis", { lookType = 153, lookHead = 0, lookBody = 95, lookLegs = 114, lookFeet = 114, lookAddons = 2 }, nil, "The graveyard lies inland. Listen closely when the ground grows still.")
+register("Drunken Sailor", { lookType = 129, lookHead = 114, lookBody = 114, lookLegs = 0, lookFeet = 114, lookAddons = 2 }, nil, "Mind the marks on the ice! Stand by a blockade when the cannons fire.")
+register("Brewmaster Bhaan", { lookType = 1816, lookHead = 19, lookBody = 78, lookLegs = 97, lookFeet = 97, lookAddons = 1 }, nil, "Grind a night harpy beak and stir the meal into our lager.")
+register("Steward Volkmar", { lookType = 1900, lookHead = 114, lookBody = 114, lookLegs = 95, lookFeet = 95 }, nil, "The key to the forge could be in one of the chests on Ada.")
 
 for _, name in ipairs({ "stranded lion knight", "exhausted lion knight", "weary lion knight", "hardened lion archer", "persevering lion archer", "swashbuckling lion archer" }) do
 	register(name, name:find("archer") and 1316 or 1317, nil, "Demeron is leading the expedition. The path through the mines is dangerous.")
