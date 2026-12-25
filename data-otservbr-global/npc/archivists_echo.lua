@@ -65,8 +65,7 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, _, mess
 		elseif quest.hasAucarAddon(player) then
 			npcHandler:say("Your first adornment is already bound to the outfit.", npc, creature)
 		elseif player:getItemCount(40531) > 0 and player:getItemCount(40532) > 0 and player:getItemCount(40535) > 0 then
-			player:addOutfitAddon(1597, 1)
-			player:addOutfitAddon(1598, 1)
+			quest.grantAucarAddon(player, 1)
 			npcHandler:say("Your faulds, headpiece, and spear bear the old marks. I have bound the first adornment to your Ancient Aucar outfit.", npc, creature)
 		else
 			npcHandler:say("Show me a pair of broken Iks faulds, a broken Iks headpiece, and a broken Iks spear so I can read their marks.", npc, creature)

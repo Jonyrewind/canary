@@ -12,6 +12,10 @@ function thePrimalMenaceDeath.onDeath(creature)
 			player:setStorageValue(Storage.Quest.U12_90.PrimalOrdeal.Bosses.ThePrimalMenaceKilled, 1)
 		end
 
+		if hazardPoints == 11 and not player:hasAchievement(538) then
+			player:addAchievement(538)
+		end
+
 		if hazard:getPlayerMaxLevel(player) == hazardPoints then
 			hazard:levelUp(player)
 		end

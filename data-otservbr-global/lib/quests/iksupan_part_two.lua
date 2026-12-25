@@ -13,9 +13,20 @@ function IksupanPartTwo.hasDefeatedAhau(player)
 	return IksupanPartTwo.progress(player):get("ahau-defeated") or (player:getBosstiaryKills("Ahau") or 0) > 0
 end
 
+local function aucarLookType(player)
+	return player:getSex() == PLAYERSEX_FEMALE and 1598 or 1597
+end
+
 function IksupanPartTwo.hasAucarAddon(player)
-	local lookType = player:getSex() == PLAYERSEX_FEMALE and 1598 or 1597
-	return player:hasOutfit(lookType, 1)
+	return player:hasOutfit(aucarLookType(player), 1)
+end
+
+function IksupanPartTwo.grantAucarAddon(player, addon)
+	player:addOutfitAddon(1597, addon)
+	player:addOutfitAddon(1598, addon)
+	if player:hasOutfit(aucarLookType(player), 3) and not player:hasAchievement(541) then
+		player:addAchievement(541)
+	end
 end
 
 function IksupanPartTwo.resetTrapCounter(player)

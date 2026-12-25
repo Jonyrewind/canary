@@ -101,8 +101,7 @@ function defeated.onDeath(creature)
 	for _, player in ipairs(zone:getPlayers()) do
 		if participants[player:getGuid()] then
 			player:addAchievement("Museum Goer")
-			player:addOutfitAddon(1597, 2)
-			player:addOutfitAddon(1598, 2)
+			IksupanPartTwo.grantAucarAddon(player, 2)
 		end
 	end
 	for _, monster in ipairs(zone:getMonsters()) do
