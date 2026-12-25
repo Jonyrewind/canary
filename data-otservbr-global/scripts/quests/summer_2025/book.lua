@@ -58,10 +58,14 @@ local cavePages = {
 for _, source in ipairs(cavePages) do
 	quest.fixed(source.position, source.container, function(player)
 		local progress = player:getStorageValue(stage)
-		if (progress == 4 or progress == 5) and not quest.data(player):get("placed-page-" .. source.id) and player:getItemCount(source.id) == 0 then
-			if not player:addItem(source.id, 1, false) then
-				player:sendCancelMessage("Make room in your backpack for the page.")
-			end
+		if progress < 4 then
+			player:sendCancelMessage("Speak to Wyrdin about the missing pages first.")
+		elseif progress > 5 or quest.data(player):get("placed-page-" .. source.id) then
+			player:sendCancelMessage("You have already returned this page.")
+		elseif player:getItemCount(source.id) > 0 then
+			player:sendCancelMessage("You already carry this page.")
+		elseif not player:addItem(source.id, 1, false) then
+			player:sendCancelMessage("Make room in your backpack for the page.")
 		end
 	end)
 end
@@ -231,11 +235,22 @@ quest.fixed(Position(32630, 31884, 11), 7062, function(player)
 	end
 end)
 
+local chapterReturns = {
+	Position(32526, 32512, 9),
+	Position(32552, 32595, 10),
+	Position(32585, 32558, 11),
+}
+for _, pos in ipairs(chapterReturns) do
+	quest.fixed(pos, 51756, function(player)
+		quest.travel(player, bookWorldEntry)
+	end)
+end
+
 local function inBook(pos)
 	return pos.z >= 8 and pos.z <= 11 and pos.x >= 32514 and pos.x <= 32688 and pos.y >= 32507 and pos.y <= 32644
 end
 
-local ink = { [50689] = true, [50691] = true }
+local ink = { [50356] = true, [50344] = true, [51489] = true }
 local pen = Action()
 function pen.onUse(player, item, fromPosition, target, toPosition)
 	if not inBook(toPosition) or player:getStorageValue(stage) < 7 or not quest.data(player):get("met-quill") then
@@ -428,18 +443,13 @@ registerPortal(32630, 32560, function(player)
 	if progress == 8 and not data:get("familiar-freed") then
 		quest.travel(player, Position(32549, 32626, 11))
 	elseif progress == 7 and data:get("chapter-four") and bookTrial(player, data) then
-		quest.travel(player, Position(32667, 32554, 11))
+		quest.start(player, "leonard")
 	else
 		player:sendCancelMessage("Complete Quill's trial for your vocation before entering.")
 	end
 end)
 registerPortal(32667, 32555, function(player)
-	local data = quest.data(player)
-	if player:getStorageValue(stage) == 7 and data:get("chapter-four") and bookTrial(player, data) then
-		quest.start(player, "leonard")
-	else
-		quest.travel(player, Position(32630, 32558, 11))
-	end
+	quest.leave(player, "leonard")
 end)
 registerPortal(32547, 32631, function(player)
 	if player:getStorageValue(stage) >= 8 then

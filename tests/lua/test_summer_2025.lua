@@ -193,6 +193,8 @@ local function kill(monster)
 	monster.event.onDeath(monster)
 	monster:remove()
 end
+ACCOUNT_TYPE_GAMEMASTER = 4
+GROUP_TYPE_GOD = 6
 local function player()
 	local p = { id = 1, guid = 7, login = 1, pos = Position(32522, 31761, 9), items = {}, mounts = {}, achievements = {}, values = {}, data = {}, voc = 4 }
 	p.data.get = function(self, k)
@@ -251,7 +253,17 @@ local function player()
 		return true
 	end
 	function p:isPzLocked()
-		return false
+		return self.locked or false
+	end
+	function p:getAccountType()
+		return self.accountType or 1
+	end
+	function p:getGroup()
+		return {
+			getId = function()
+				return self.groupId or 1
+			end,
+		}
 	end
 	function p:getLevel()
 		return 650
@@ -313,7 +325,28 @@ dofile(scripts .. "encounters.lua")
 
 local quest = SummerQuests
 local p = player()
+assert(not quest.start(p, "inkwing"))
+p.accountType = ACCOUNT_TYPE_GAMEMASTER
+p.data:set("next-inkwing", os.time() + 7200)
+p.locked = true
+assert(not quest.start(p, "inkwing"))
+p.locked = false
+assert(quest.start(p, "inkwing"))
+assert(not quest.start(p, "inkwing"))
+p.pos = Position(32522, 31761, 9)
+events.SummerQuestEncounters.onThink()
+p.accountType = 1
+p.groupId = GROUP_TYPE_GOD
+assert(not quest.start(p, "inkwing"))
+p.groupId = 1
 quest.phillip(p)
+assert(not quest.start(p, "inkwing"))
+p.groupId = GROUP_TYPE_GOD
+assert(quest.start(p, "inkwing"))
+p.pos = Position(32522, 31761, 9)
+events.SummerQuestEncounters.onThink()
+p.groupId = 1
+p.data:remove("next-inkwing")
 local ink = Position(32523, 31761, 9)
 step(ink, p)
 assert(not getMonster("Inkwing"))
@@ -369,8 +402,8 @@ p:addItem(51440, 1)
 quest.wyrdin(p, "book")
 assert(use(books[3], p) and p:getItemCount(50975) == 1 and p:getStorageValue(quest.book) == 7)
 quest.quill(p, "mission")
-local inkStain = Position(32531, 32513, 8)
-tile(inkStain, 50689)
+local parchment = Position(32541, 32520, 8)
+tile(parchment, 50356, true)
 local function target(id)
 	return {
 		isItem = function()
@@ -386,9 +419,7 @@ pen.transform = function(_, id)
 	assert(p:removeItem(51376, 1))
 	p:addItem(id, 1)
 end
-assert(actions[51376].onUse(p, pen, nil, target(50689), inkStain))
-local parchment = Position(32541, 32520, 8)
-tile(parchment, 50356, true)
+assert(actions[51376].onUse(p, pen, nil, target(50356), parchment))
 assert(actions[51377].onUse(p, item(p, 51377), nil, target(50356), parchment))
 assert(p:getItemCount(51236) == 1)
 local flowers = { Position(32518, 32516, 8), Position(32544, 32609, 9) }
@@ -419,12 +450,13 @@ tile(gate, 50672)
 tile(innerGate, 50672)
 step(gate, p)
 assert(p.pos == Position(32667, 32554, 11))
+assert(getMonster("Sir Leonard"):getPosition() == Position(32670, 32544, 11))
+p.pos = innerGate
 step(innerGate, p)
+assert(p.pos == innerGate and p:getStorageValue(quest.book) == 7)
 kill(getMonster("Sir Leonard"))
-local exit = Position(32616, 32529, 13)
-tile(exit, 1949)
-p.pos = exit
-step(exit, p)
+assert(p:getStorageValue(quest.book) == 8)
+step(innerGate, p)
 assert(p.pos == Position(32549, 32626, 11))
 local seal = Position(32549, 32625, 11)
 tile(seal, 51621)

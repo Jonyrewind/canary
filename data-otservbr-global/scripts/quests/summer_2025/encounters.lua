@@ -22,11 +22,11 @@ local rooms = {
 		cooldown = 7200,
 	},
 	leonard = {
-		bounds = { Position(32607, 32529, 13), Position(32622, 32548, 13) },
-		entry = Position(32616, 32533, 13),
+		bounds = { Position(32664, 32537, 11), Position(32678, 32558, 11) },
+		entry = Position(32667, 32554, 11),
 		exit = Position(32630, 32558, 11),
 		victoryExit = Position(32549, 32626, 11),
-		objective = { "Sir Leonard", Position(32616, 32543, 13) },
+		objective = { "Sir Leonard", Position(32670, 32544, 11) },
 		storage = quest.book,
 		minimum = 7,
 		advance = 8,
@@ -215,7 +215,16 @@ local function spawnNext(run)
 end
 
 local function eligible(player, key, room)
-	return not player:isPzLocked() and player:getStorageValue(room.storage) >= room.minimum and (quest.data(player):get("next-" .. key) or 0) <= os.time()
+	if player:isPzLocked() then
+		return false
+	end
+	if player:getAccountType() >= ACCOUNT_TYPE_GAMEMASTER then
+		return true
+	end
+	if player:getStorageValue(room.storage) < room.minimum then
+		return false
+	end
+	return player:getGroup():getId() >= GROUP_TYPE_GOD or (quest.data(player):get("next-" .. key) or 0) <= os.time()
 end
 
 function quest.start(player, key, party)
@@ -434,9 +443,6 @@ quest.step(Position(32523, 31761, 9), 50339, function(player)
 end)
 quest.step(Position(32530, 31766, 9), 50339, function(player)
 	quest.leave(player, "inkwing")
-end)
-quest.step(Position(32616, 32529, 13), 1949, function(player)
-	quest.leave(player, "leonard")
 end)
 quest.step(Position(32287, 32843, 14), 1949, function(player)
 	quest.leave(player, "tropical")

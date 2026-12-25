@@ -16,11 +16,14 @@ Game = {
 		}
 	end,
 }
-for _, script in ipairs({ "book_world_hunters", "summer_hunters", "winter_2025" }) do
+for _, script in ipairs({ "book_world_hunters", "summer_hunters", "summer_2025_encounters", "winter_2025" }) do
 	dofile("data-otservbr-global/monster/quests/" .. script .. ".lua")
 end
 
 local expected = {
+	["Tropical Desolator"] = { 42061, 42060, 42059, 42058 },
+	["Blight Mariner"] = { 31599, 31598, 31597, 31596 },
+	["Wrathful Archivist"] = { 18041, 18038, 18039, 18040 },
 	["Crusader"] = { 51497, 51496, 51495, 51494 },
 	["Headwalker"] = { 51552, 51551, 51550, 51549 },
 	["Bluebeak"] = { 51505, 51504, 51503, 51502 },
@@ -93,7 +96,7 @@ for name, chain in pairs(expected) do
 		assert(duration and duration > 0, "missing corpse decay duration: " .. id)
 		assert(tonumber(item:match('key="decayTo" value="(%d+)"')) == (chain[stage + 1] or 0), "wrong corpse decay target: " .. id)
 		if stage == 1 then
-			assert(item:find('key="containersize"', 1, true), "corpse cannot hold loot: " .. id)
+			assert(item:lower():find('key="containersize"', 1, true), "corpse cannot hold loot: " .. id)
 		end
 	end
 end

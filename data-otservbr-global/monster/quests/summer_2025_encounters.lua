@@ -174,6 +174,7 @@ register("Sir Leonard", {
 })
 
 register("Tropical Desolator", {
+	corpse = 42061,
 	outfit = { lookType = 1589, lookAddons = 3 },
 	health = 20500,
 	experience = 23000,
@@ -208,6 +209,7 @@ register("Tropical Desolator", {
 })
 
 register("Blight Mariner", {
+	corpse = 31599,
 	outfit = { lookType = 1221, lookHead = 57, lookBody = 9, lookLegs = 90, lookFeet = 57, lookAddons = 3 },
 	health = 20500,
 	experience = 25500,
@@ -241,6 +243,7 @@ register("Blight Mariner", {
 })
 
 register("Wrathful Archivist", {
+	corpse = 18041,
 	outfit = { lookType = 194, lookHead = 90, lookBody = 116, lookLegs = 90, lookFeet = 57, lookAddons = 3 },
 	health = 15000,
 	experience = 24000,

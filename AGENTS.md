@@ -4,6 +4,8 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 
 ## Recurring Defect Prevention
 
+- Quest catalogs load before vocation constants. Resolve `VOCATION` inside mission callbacks and validate catalog loading with the global unset before checking vocation-specific text.
+
 - For a reusable defect, inspect analogous paths by behavior and ownership, fix confirmed siblings atomically, and keep the audit proportional; do not turn a one-off into a speculative refactor.
 - Decide whether tooling makes recurrence impossible. If not, add a narrow rule to the nearest `AGENTS.md` that states the unsafe pattern, required alternative, and validation rather than incident history.
 - Prefer enforceable safeguards—types, helpers, static checks, architecture docs, or focused tests—especially for lifetime, arithmetic, identity, ownership, bounds, and cancellation escapes.
@@ -24,6 +26,8 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - For the Soulseals window, send completed Animus Mastery race IDs in opcode 0xBA and keep encounter eligibility separate. Validate the emitted list with mastered, eligible unmastered, and ineligible creatures, then exercise admission through the selection request.
 
 ## Combat, Currency, and Catalog Validation
+
+- For monsters that push creatures and must block each other, set `pushable = false` explicitly. Verify that two of the same type and a mixed pair cannot enter each other's tiles.
 
 - Apply equipped spell augments to the matching combat field. Verify critical chance and extra damage independently in basis points, including a spell with both bonuses.
 - Combat transformations must read and write the matching damage component; never use a primary amount to calculate a secondary result or overwrite an already computed primary result. Validate unequal components, secondary-only effects, and both components together.

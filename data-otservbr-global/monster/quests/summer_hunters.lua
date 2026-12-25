@@ -412,6 +412,7 @@ for _, hunter in ipairs(hunters) do
 		flags = {
 			attackable = true,
 			hostile = true,
+			pushable = false,
 			canPushItems = true,
 			canPushCreatures = true,
 			canWalkOnEnergy = true,
