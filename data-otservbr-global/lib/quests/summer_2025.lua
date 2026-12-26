@@ -2,14 +2,53 @@ SummerQuests = {}
 local quest = SummerQuests
 quest.book = Storage.Quest.U15_10.BetweenTheLines
 quest.tusks = Storage.Quest.U15_10.BloodyTusks
+quest.tusksJournal = Storage.Quest.U15_10.BloodyTusksJournal
 
 function quest.data(player)
 	return player:kv():scoped("summer-2025")
 end
 
+-- Keep the original stages used by doors and levers. The journal also records
+-- conversations that occur between two stages.
+local journalByStage = { 1, 4, 5, 7, 9, 9, 10, 11, 13, 15, 16 }
+local conversations = {
+	[1] = { { "into-the-grave", 2 }, { "sent-to-spirit", 3 } },
+	[3] = { { "bloodbath", 6 } },
+	[4] = { { "breaking-in", 8 } },
+	[8] = { { "shaman", 12 } },
+	[9] = { { "father-of-vampires", 14 } },
+}
+
+function quest.syncTusksJournal(player)
+	local stage = player:getStorageValue(quest.tusks)
+	local entry = journalByStage[stage]
+	if not entry then
+		return
+	end
+	if conversations[stage] then
+		local data = quest.data(player)
+		for _, milestone in ipairs(conversations[stage]) do
+			if data:get(milestone[1]) then
+				entry = milestone[2]
+			end
+		end
+	end
+	if player:getStorageValue(quest.tusksJournal) < entry then
+		player:setStorageValue(quest.tusksJournal, entry)
+	end
+end
+
+function quest.tusksConversation(player, key)
+	quest.data(player):set(key, true)
+	quest.syncTusksJournal(player)
+end
+
 function quest.advance(player, storage, stage)
 	if player:getStorageValue(storage) < stage then
 		player:setStorageValue(storage, stage)
+	end
+	if storage == quest.tusks then
+		quest.syncTusksJournal(player)
 	end
 end
 
@@ -68,27 +107,4 @@ function quest.step(pos, id, callback)
 	movement:type("stepin")
 	movement:position(pos)
 	movement:register()
-end
-
-function quest.onTurn(player)
-	if player:getStorageValue(quest.tusks) ~= 2 then
-		return
-	end
-	local pos = player:getPosition()
-	if pos.z ~= 6 or pos.x < 32960 or pos.x > 32974 or pos.y < 31415 or pos.y > 31424 or not quest.at(pos, 51655) then
-		return
-	end
-	local data = quest.data(player)
-	local now = os.mtime()
-	if now < (data:get("next-dance") or 0) then
-		return
-	end
-	data:set("next-dance", now + 500)
-	local turns = (data:get("dance") or 0) + 1
-	data:set("dance", turns)
-	pos:sendMagicEffect(CONST_ME_MAGIC_RED)
-	if turns >= 50 then
-		quest.advance(player, quest.tusks, 3)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The ancestor recognises your dance.")
-	end
 end

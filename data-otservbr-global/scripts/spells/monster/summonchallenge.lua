@@ -3,6 +3,9 @@ combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_MAGIC_BLUE)
 combat:setArea(createCombatArea(AREA_CIRCLE2X2))
 
 function onTargetCreature(creature, target)
+	if target:isMonster() and target:ignoresChallenge() then
+		return false
+	end
 	return doChallengeCreature(creature, target, 8000)
 end
 

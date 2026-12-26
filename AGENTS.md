@@ -12,6 +12,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - In Lua tile-item scans, treat a missing `Tile:getItems()` result as empty and pass item IDs to `ItemType`. Validate ground-only tiles and tiles with blocking items.
 - For a fixed map interaction authorized by its coordinates, verify the expected object on that server tile when clients can select layered decorations. Validate a decoration on the correct tile and the absence of the object.
 - Give each action position and each movement event type and position one registration across the loaded scripts, including registrations through helpers such as `SimpleTeleport`. Scope encounter routes to their map positions and validate registration plus active and inactive portals.
+- For player drops on fixed positions, check the engine's event dispatch before using a position-based AddItem handler. In `playerOnItemMoved`, verify the moved item itself reached the intended server tile before consuming it. Exercise rejected moves with a matching item already on the tile.
 - In step-in callbacks that apply tile effects or move a player, check that the player is still on the event tile before acting. Validate a layered teleport on success and failure.
 - Give terrain conditions a distinct source ID and sub-ID. Preserve their timers across adjacent affected tiles and remove only the terrain effect on exit. Test equipment changes while stationary and concurrent spell conditions.
 - Register each source item ID in one Lua `Action` per datapack profile. Route shared items by target in that handler and validate registration and each use through the shared action.
@@ -46,6 +47,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - Game Store offer IDs must match the advertised registered item, mount, or outfit, and quantity fields must match the purchase handler's `count` or `charges` contract. Validate the real catalog through delivery helpers against the relevant registrations; XML absence alone does not prove an asset-backed item invalid.
 - When tuning concoction bonuses, verify numeric item and Game Store descriptions against the effect applied by the gameplay path. Test configurable callback effects against the registered amount.
 - NPC shop dialogue must match the registered item currency. Verify the advertised item ID and validate a purchase with sufficient inventory currency and a refusal with insufficient funds.
+- When custom NPC dialogue handles `trade`, disable the FocusModule trade callback so its keyword cannot consume the request. Validate the response through NPC speech dispatch.
 - Hunting Task Point shops must check premium eligibility before charging for premium cosmetics when ownership APIs hide them after premium expires. Validate previously owned rewards after premium lapse and a successful purchase with premium.
 
 ## House Ownership and Item Transfer

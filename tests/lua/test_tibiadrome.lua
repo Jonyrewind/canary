@@ -151,7 +151,7 @@ function Tile(p)
 	return tiles[key(p)]
 end
 function Player(id)
-	return players[id]
+	return type(id) == "table" and players[id.id] or players[id]
 end
 function Monster(id)
 	return monsters[id]
@@ -621,39 +621,31 @@ assert(D.settle(D.current) and D.settle(D.current) and writes == 2)
 db.storeQuery, db.query = store, query
 
 -- Drive Lorenzo's real dialogue callbacks. Confirming twice and failed delivery cost nothing extra.
-local handler = {
-	topic = 0,
-	onAppear = noop,
-	onDisappear = noop,
-	onMove = noop,
-	onThink = noop,
-	onCloseChannel = noop,
-	checkInteraction = yes,
-	setMessage = noop,
-	addModule = noop,
-	say = noop,
-	getTopic = function(self)
-		return self.topic
-	end,
-	setTopic = function(self, _, topic)
-		self.topic = topic
-	end,
-	setCallback = function(self, _, f)
-		self.talk = f
-	end,
-}
-NpcHandler = {
-	new = function()
-		return handler
-	end,
-}
-KeywordHandler, FocusModule = { new = noop }, { new = noop }
+dofile("data/npclib/npc_system/keyword_handler.lua")
+dofile("data/npclib/npc_system/npc_handler.lua")
+dofile("data/npclib/npc_system/modules.lua")
+NpcHandler.checkInteraction = yes
+NpcHandler.isInRange = yes
+local reply
+NpcHandler.say = function(_, message)
+	reply = message
+end
+TALKTYPE_PRIVATE_PN = 1
+MsgContains = function(message, keyword)
+	return message == keyword
+end
+local lorenzo = { register = noop }
 Game.createNpcType = function()
-	return { register = noop }
+	return lorenzo
 end
 dofile("data-otservbr-global/npc/lorenzo.lua")
 local function say(word)
-	handler.talk(nil, a.id, nil, word)
+	lorenzo.onSay(lorenzo, a, TALKTYPE_PRIVATE_PN, word)
+end
+for _, keyword in ipairs({ "trade", "offers", "rewards", "shop" }) do
+	a.dialog = nil
+	say(keyword)
+	assert(a.dialog and a.dialog:find("7. drome cube - 2500", 1, true))
 end
 a.storage[k.points] = 25000
 a.addItem = function(self, id)
@@ -690,6 +682,95 @@ assert(a.storage[k.points] == 14500 and a.mount == 182)
 say("lower")
 say("yes")
 assert(a.storage[k.start] == 80)
+do
+	local badges, delivered = 0, nil
+	local hasRoom, takePayment = true, true
+	local originalCreateItem = Game.createItem
+	Game.createItem = function(itemId, count)
+		return {
+			id = itemId,
+			count = count,
+			remove = function()
+				delivered = nil
+			end,
+		}
+	end
+	a.getItemCount = function(_, itemId)
+		assert(itemId == 23487)
+		return badges
+	end
+	a.removeItem = function(_, itemId, count)
+		assert(itemId == 23487 and badges >= count)
+		if takePayment then
+			badges = badges - count
+		end
+		return takePayment
+	end
+	FLAG_IGNOREAUTOSTACK, RETURNVALUE_NOERROR = 128, 0
+	a.addItemEx = function(_, item, drop, index, flags)
+		assert(not drop and index == INDEX_WHEREEVER and flags == FLAG_IGNOREAUTOSTACK)
+		if hasRoom then
+			delivered = item
+			return RETURNVALUE_NOERROR
+		end
+		return 1
+	end
+	for _, offer in ipairs({
+		{ "health", "regular", 266, 1 },
+		{ "health", "strong", 236, 2 },
+		{ "health", "great", 239, 4 },
+		{ "health", "ultimate", 7643, 7 },
+		{ "health", "supreme", 23375, 10 },
+		{ "mana", "regular", 268, 1 },
+		{ "mana", "strong", 237, 2 },
+		{ "mana", "great", 238, 3 },
+		{ "mana", "ultimate", 23373, 7 },
+		{ "spirit", "great", 7642, 4 },
+		{ "spirit", "ultimate", 23374, 8 },
+	}) do
+		badges, delivered = offer[4], nil
+		say("exchange")
+		say(offer[1])
+		say(offer[2])
+		assert(reply:find(offer[4] .. " arena badge") and reply:find("100 " .. offer[2] .. " " .. offer[1]))
+		say("yes")
+		assert(badges == 0 and delivered.id == offer[3] and delivered.count == 100)
+	end
+	local function buyGreatMana()
+		delivered = nil
+		say("mana")
+		say("great")
+		say("yes")
+		assert(delivered == nil)
+	end
+	badges = 2
+	buyGreatMana()
+	assert(badges == 2)
+	badges, hasRoom = 3, false
+	buyGreatMana()
+	assert(badges == 3)
+	hasRoom, takePayment = true, false
+	buyGreatMana()
+	assert(badges == 3 and a.storage[k.points] == 14500)
+	lorenzo.isMerchant = function()
+		return false
+	end
+	lorenzo.getId = function()
+		return 1
+	end
+	local ended = false
+	lorenzo.removePlayerInteraction = function(_, player)
+		ended = player == a
+	end
+	say("mana")
+	say("great")
+	say("no")
+	assert(ended and reply == "No problem, take your time!")
+	takePayment = true
+	say("yes")
+	assert(badges == 3 and delivered == nil)
+	Game.createItem = originalCreateItem
+end
 local cube = {
 	getId = function()
 		return 36827
@@ -701,6 +782,56 @@ local cube = {
 }
 assert(actions[36827].onUse(a, cube))
 assert(cube.item >= 36723 and cube.item <= 36742 and cube.count == 1)
+do
+	local expected = {
+		[3586] = 20,
+		[3035] = 5,
+		[3097] = 1,
+		[3051] = 1,
+		[3049] = 1,
+		[3053] = 1,
+		[3098] = 1,
+		[16119] = 1,
+		[16120] = 1,
+		[16121] = 1,
+		[16125] = 1,
+		[16126] = 1,
+		[16127] = 1,
+		[7439] = 1,
+		[7440] = 1,
+		[7443] = 1,
+		[23489] = 1,
+		[23490] = 1,
+		[23491] = 1,
+		[23492] = 1,
+		[23493] = 1,
+	}
+	local originalRandom = math.random
+	local effects = 0
+	CONST_ME_CRAPS = 27
+	local position = {
+		sendMagicEffect = function(_, effect)
+			assert(effect == CONST_ME_CRAPS)
+			effects = effects + 1
+		end,
+	}
+	local opener = {
+		getPosition = function()
+			return position
+		end,
+	}
+	for roll = 1, 21 do
+		math.random = function(limit)
+			assert(limit == 21)
+			return roll
+		end
+		assert(actions[23488].onUse(opener, cube))
+		assert(expected[cube.item] == cube.count and effects == roll)
+		expected[cube.item] = nil
+	end
+	assert(next(expected) == nil)
+	math.random = originalRandom
+end
 
 -- Use the same potion action inside and outside the arena.
 local potionAction

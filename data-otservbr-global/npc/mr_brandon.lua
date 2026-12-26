@@ -119,7 +119,7 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, talkTyp
 	end
 	return true
 end)
-npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, false)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

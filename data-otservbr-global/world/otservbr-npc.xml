@@ -132,9 +132,6 @@
 	<npc centerx="32138" centery="32172" centerz="3" radius="1">
 		<npc name="Hyacinth" x="0" y="0" z="3" spawntime="60" />
 	</npc>
-	<npc centerx="32428" centery="32488" centerz="5" radius="1">
-		<npc name="Onfroi" x="0" y="0" z="5" spawntime="60" />
-	</npc>
 	<npc centerx="32443" centery="32487" centerz="3" radius="1">
 		<npc name="John (Bounac)" x="0" y="0" z="3" spawntime="60" />
 	</npc>
@@ -399,6 +396,9 @@
 	<npc centerx="33618" centery="32372" centerz="5" radius="1">
 		<npc name="Eruaran" x="0" y="0" z="5" spawntime="60" />
 	</npc>
+	<npc centerx="32428" centery="32488" centerz="5" radius="1">
+		<npc name="Onfroi" x="0" y="0" z="5" spawntime="60" />
+	</npc>
 	<npc centerx="33536" centery="32503" centerz="5" radius="1">
 		<npc name="Mortis" x="0" y="0" z="5" spawntime="60" />
 	</npc>
@@ -570,16 +570,22 @@
 	<npc centerx="33681" centery="31793" centerz="6" radius="1">
 		<npc name="Grubokk" x="0" y="0" z="6" spawntime="60" />
 	</npc>
+	<npc centerx="33213" centery="31795" centerz="6" radius="1">
+		<npc name="Willard" x="0" y="-1" z="6" spawntime="60" direction="2" />
+	</npc>
 	<npc centerx="33276" centery="31800" centerz="6" radius="1">
 		<npc name="Telas" x="0" y="0" z="6" spawntime="60" />
 	</npc>
 	<npc centerx="33172" centery="31801" centerz="6" radius="1">
 		<npc name="Mirabell" x="0" y="0" z="6" spawntime="60" />
 	</npc>
+	<npc centerx="33214" centery="31804" centerz="6" radius="1">
+		<npc name="Beatrice" x="0" y="-1" z="6" spawntime="60" direction="2" />
+	</npc>
 	<npc centerx="33170" centery="31807" centerz="6" radius="1">
 		<npc name="Tereban" x="0" y="0" z="6" spawntime="60" />
 	</npc>
-	<npc centerx="33213" centery="31811" centerz="6" radius="5">
+	<npc centerx="33213" centery="31812" centerz="6" radius="1">
 		<npc name="Rudolph" x="0" y="0" z="6" spawntime="60" />
 	</npc>
 	<npc centerx="32301" centery="31815" centerz="6" radius="1">
@@ -1103,6 +1109,9 @@
 	</npc>
 	<npc centerx="32202" centery="31153" centerz="7" radius="1">
 		<npc name="Sven" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="33261" centery="31159" centerz="7" radius="1">
+		<npc name="Lizard Prisoners" x="0" y="0" z="7" spawntime="60" />
 	</npc>
 	<npc centerx="32884" centery="31160" centerz="7" radius="1">
 		<npc name="Barry" x="0" y="0" z="7" spawntime="60" />
@@ -3114,8 +3123,5 @@
 	</npc>
 	<npc centerx="33587" centery="32966" centerz="15" radius="1">
 		<npc name="Gnomish Operative (Raiders)" x="0" y="0" z="15" spawntime="60" />
-	</npc>
-	<npc centerx="33261" centery="31159" centerz="7" radius="1">
-		<npc name="Lizard Prisoners" x="0" y="0" z="7" spawntime="60" />
 	</npc>
 </npcs>

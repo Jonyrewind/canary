@@ -3,7 +3,7 @@ combat:setParameter(COMBAT_PARAM_CHAIN_EFFECT, CONST_ME_CHIVALRIOUS_CHALLENGE)
 
 function canChain(creature, target)
 	if target:isMonster() then
-		if target:getType():isRewardBoss() then
+		if target:ignoresChallenge() or target:getType():isRewardBoss() then
 			return false
 		elseif target:getMaster() == nil and target:getType():getTargetDistance() >= 1 then
 			return true
@@ -31,7 +31,7 @@ function onChain(creature, target)
 	if creature and player then
 		duration = duration + (player:getWheelSpellAdditionalDuration("Chivalrous Challenge") * 1000)
 	end
-	if target and target:isMonster() then
+	if target and target:isMonster() and not target:ignoresChallenge() then
 		doChallengeCreature(player, target:getMonster(), 12000)
 		target:changeTargetDistance(1, duration)
 	end

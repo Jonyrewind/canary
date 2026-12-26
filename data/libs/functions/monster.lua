@@ -2,6 +2,10 @@ if not monsterStorage then
 	monsterStorage = { [0] = { [0] = 0 } }
 end
 
+function Monster.ignoresChallenge(self)
+	return self:getStorageValue("ignore-challenge") == 1
+end
+
 function Monster.getStorageValue(self, key)
 	if not self:isMonster() then
 		return -1

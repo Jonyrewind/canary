@@ -33,6 +33,8 @@ local hunters = {
 	},
 	{
 		name = "Dworc Shadowstalker",
+		vanishes = true,
+		drain = 625,
 		raceId = 2667,
 		outfit = { lookType = 1853 },
 		health = 8900,
@@ -105,7 +107,8 @@ local hunters = {
 		corpse = 51538,
 		class = "Humanoid",
 		element = COMBAT_DEATHDAMAGE,
-		damage = 750,
+		damage = 700,
+		drain = 1200,
 		area = "Vengoth and the Norcferatu Dungeons.",
 		damageTaken = { 95, 100, 110, 70, 100, 100, 105 },
 		loot = {
@@ -138,7 +141,7 @@ local hunters = {
 		element = COMBAT_DEATHDAMAGE,
 		damage = 650,
 		area = "Vengoth and the Norcferatu Dungeons.",
-		damageTaken = { 100, 110, 105, 75, 110, 105, 100 },
+		damageTaken = { 100, 110, 100, 75, 110, 100, 100 },
 		loot = {
 			{ id = 3035, chance = 74000, maxCount = 26 }, -- platinum coin
 			{ id = 51472, chance = 5000 }, -- chain leash
@@ -386,6 +389,18 @@ for _, hunter in ipairs(hunters) do
 	end
 	local rangedChance = hunter.distance and 35 or 15
 	local damage = hunter.damage
+	local attacks = {
+		{ name = "melee", interval = 2000, chance = 100, minDamage = -math.floor(damage / 4), maxDamage = -damage },
+	}
+	if hunter.drain then
+		table.insert(attacks, { name = "combat", interval = 2000, chance = 35, type = COMBAT_LIFEDRAIN, minDamage = -math.floor(hunter.drain / 2), maxDamage = -hunter.drain, range = 6, target = true, effect = CONST_ME_DRAWBLOOD })
+	else
+		table.insert(attacks, { name = "combat", interval = 2000, chance = rangedChance, type = hunter.element, minDamage = -math.floor(damage / 2), maxDamage = -damage, range = 6, target = true, effect = effects[hunter.element] })
+		table.insert(attacks, { name = "combat", interval = 3000, chance = 15, type = hunter.element, minDamage = -math.floor(damage / 2), maxDamage = -damage, radius = 2, effect = effects[hunter.element] })
+	end
+	if hunter.vanishes then
+		table.insert(attacks, { name = "invisible", interval = 4000, chance = 20, target = false, duration = 3000, effect = CONST_ME_MAGIC_BLUE })
+	end
 	Game.createMonsterType(hunter.name):register({
 		description = (hunter.name == "Orclops Bloodbreaker" and "an " or "a ") .. hunter.name:lower(),
 		outfit = hunter.outfit,
@@ -424,11 +439,7 @@ for _, hunter in ipairs(hunters) do
 		defenses = { defense = hunter.armor, armor = hunter.armor, mitigation = hunter.mitigation },
 		elements = resistances,
 		immunities = { { type = "paralyze", condition = true }, { type = "invisible", condition = true } },
-		attacks = {
-			{ name = "melee", interval = 2000, chance = 100, minDamage = -math.floor(damage / 4), maxDamage = -damage },
-			{ name = "combat", interval = 2000, chance = rangedChance, type = hunter.element, minDamage = -math.floor(damage / 2), maxDamage = -damage, range = 6, target = true, effect = effects[hunter.element] },
-			{ name = "combat", interval = 3000, chance = 15, type = hunter.element, minDamage = -math.floor(damage / 2), maxDamage = -damage, radius = 2, effect = effects[hunter.element] },
-		},
+		attacks = attacks,
 		loot = hunter.loot,
 	})
 end

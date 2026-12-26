@@ -218,7 +218,7 @@ local function register(name, look, respond, greeting)
 		end
 		return true
 	end)
-	handler:addModule(FocusModule:new(), name, true, true, true)
+	handler:addModule(FocusModule:new(), name, true, true, respond ~= ancestor)
 	npcType:register(config)
 end
 

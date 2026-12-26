@@ -82,3 +82,39 @@ function cube.onUse(player, item)
 end
 cube:id(36827)
 cube:register()
+
+-- The old arena no longer awards these cubes. Existing cubes can still be opened.
+local surpriseRewards = {
+	{ 3586, 20 }, -- oranges
+	{ 3035, 5 }, -- platinum coins
+	{ 3097 }, -- dwarven ring
+	{ 3051 }, -- energy ring
+	{ 3049 }, -- stealth ring
+	{ 3053 }, -- time ring
+	{ 3098 }, -- ring of healing
+	{ 16121 }, -- green crystal shard
+	{ 16120 }, -- violet crystal shard
+	{ 16119 }, -- blue crystal shard
+	{ 16125 }, -- cyan crystal fragment
+	{ 16126 }, -- red crystal fragment
+	{ 16127 }, -- green crystal fragment
+	{ 7439 }, -- berserk potion
+	{ 7443 }, -- bullseye potion
+	{ 7440 }, -- mastermind potion
+	{ 23489 }, -- brown pit demon
+	{ 23490 }, -- green pit demon
+	{ 23491 }, -- blue pit demon
+	{ 23492 }, -- black pit demon
+	{ 23493 }, -- red pit demon
+}
+
+local surpriseCube = Action()
+function surpriseCube.onUse(player, item)
+	local reward = surpriseRewards[math.random(#surpriseRewards)]
+	if item:transform(reward[1], reward[2] or 1) then
+		player:getPosition():sendMagicEffect(CONST_ME_CRAPS)
+	end
+	return true
+end
+surpriseCube:id(23488)
+surpriseCube:register()

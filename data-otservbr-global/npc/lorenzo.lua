@@ -9,7 +9,49 @@ local npcConfig = {
 	outfit = { lookType = 130, lookHead = 57, lookBody = 95, lookLegs = 87, lookFeet = 76 },
 	flags = { floorchange = false, profession = "trader" },
 	speechBubble = SPEECHBUBBLE_TRADE,
+	voices = {
+		interval = 15000,
+		chance = 10,
+		{ text = "Drome fighters! You can trade your hard earned drome points here! Fighters from the old arena still visit me to exchange their hard earned badges! Earned in blood that is... mostly." },
+	},
 }
+
+local arenaBadge = 23487
+local potionOffers = {
+	health = {
+		{ size = "regular", item = 266, badges = 1 },
+		{ size = "strong", item = 236, badges = 2 },
+		{ size = "great", item = 239, badges = 4 },
+		{ size = "ultimate", item = 7643, badges = 7 },
+		{ size = "supreme", item = 23375, badges = 10 },
+	},
+	mana = {
+		{ size = "regular", item = 268, badges = 1 },
+		{ size = "strong", item = 237, badges = 2 },
+		{ size = "great", item = 238, badges = 3 },
+		{ size = "ultimate", item = 23373, badges = 7 },
+	},
+	spirit = {
+		{ size = "great", item = 7642, badges = 4 },
+		{ size = "ultimate", item = 23374, badges = 8 },
+	},
+}
+
+local function exchangeBadges(player, offer)
+	if player:getItemCount(arenaBadge) < offer.badges then
+		return string.format("You need %d arena badge%s for that exchange.", offer.badges, offer.badges == 1 and "" or "s")
+	end
+	-- Keep the new stack intact so a failed payment can undo this exact delivery.
+	local potions = Game.createItem(offer.item, 100)
+	if not potions or player:addItemEx(potions, false, INDEX_WHEREEVER, FLAG_IGNOREAUTOSTACK) ~= RETURNVALUE_NOERROR then
+		return "Please make room for a stack of 100 potions and check your capacity."
+	end
+	if not player:removeItem(arenaBadge, offer.badges) then
+		potions:remove()
+		return "I couldn't collect your arena badges."
+	end
+	return "Here are your 100 potions. Take care out there!"
+end
 
 local offers = {
 	{ "arena badge replica", 250, 36833 },
@@ -96,18 +138,58 @@ local function talk(npc, creature, kind, message)
 		answer = "Your starting level is now " .. start .. ". Ask me to {lower} it again if you wish."
 	elseif word == "yes" and offers[topic] then
 		answer = purchase(player, offers[topic])
-	elseif word == "lower" or word == "reduce" or word == "level" then
+	elseif word == "yes" and type(topic) == "table" then
+		answer = exchangeBadges(player, topic)
+	elseif word == "no" then
+		handler:say("No problem, take your time!", npc, creature)
+		handler:resetNpc(npc, player)
+		handler:removeInteraction(npc, player)
+		return true
+	elseif word == "information" then
+		answer = "I offer rewards for Drome {points} and {exchange} old {arena badges} for potions. Ask for a {trade} to see my Drome rewards, or about the old arena's {surprise cube}."
+	elseif word == "badge" or word == "badges" or word == "arena badge" or word == "arena badges" then
+		answer = "Old arena fighters earned badges for surviving ten waves. The number depended on the difficulty {level}. You have " .. player:getItemCount(arenaBadge) .. " arena badges with you. Ask for an {exchange} to see my potions."
+	elseif word == "level" then
+		answer = "The old arena had five difficulty levels. Finishing ten waves earned one badge per difficulty level, from one to five. Here in the Drome, you can ask me to {lower} your starting level."
+	elseif word == "exchange" then
+		answer = "I exchange old arena badges for potions in batches of 100. Would you like {health}, {mana} or {spirit} potions?"
+	elseif potionOffers[word] then
+		local sizes = {}
+		for _, offer in ipairs(potionOffers[word]) do
+			sizes[#sizes + 1] = string.format("{%s} (%d)", offer.size, offer.badges)
+		end
+		handler:setTopic(id, word)
+		answer = "Which size of " .. word .. " potion? Badge prices for 100 are " .. table.concat(sizes, ", ") .. "."
+	elseif word == "talk" then
+		answer = "Well, I guess you'd like to know what I'm {doing} here."
+	elseif word == "doing" or word == "job" then
+		answer = "I specialised in trading potions in exchange for {arena badges}. My brothers and sisters used to do the same at the other arenas."
+	elseif word == "surprise cube" then
+		answer = "I used to give those out for badge exchanges. If you still have one, open it for a surprise! These days I offer a {drome cube} for 2500 Drome Points. Each one holds a Drome potion."
+	elseif word == "lower" or word == "reduce" then
 		handler:setTopic(id, 100)
 		answer = "Your starting level is " .. D.value(player, D.keys.start) .. ". Lower it by five for free? {yes}"
 	elseif word == "points" or word == "balance" then
 		answer = "You have " .. D.value(player, D.keys.points) .. " Drome Points. Ask for a {trade} to see my rewards."
-	elseif word == "trade" or word == "rewards" or word == "shop" then
+	elseif word == "trade" or word == "offers" or word == "rewards" or word == "shop" then
 		local lines = { "Say the reward name or its number, then confirm with yes.\n" }
 		for i, offer in ipairs(offers) do
 			lines[#lines + 1] = string.format("%d. %s - %d", i, offer[1], offer[2])
 		end
 		player:showTextDialog(36827, table.concat(lines, "\n"))
 		answer = "Tell me the name or number of your choice."
+	elseif potionOffers[topic] then
+		for _, offer in ipairs(potionOffers[topic]) do
+			if word == offer.size then
+				handler:setTopic(id, offer)
+				answer = string.format("Exchange %d arena badge%s for 100 %s %s potions? {yes} or {no}?", offer.badges, offer.badges == 1 and "" or "s", word, topic)
+				break
+			end
+		end
+		if not answer then
+			handler:setTopic(id, topic)
+			answer = "Which size of {" .. topic .. "} potion would you like?"
+		end
 	else
 		for i, offer in ipairs(offers) do
 			if word == offer[1] or word == tostring(i) then
@@ -123,7 +205,8 @@ local function talk(npc, creature, kind, message)
 	return true
 end
 
-handler:setMessage(MESSAGE_GREET, "Welcome to the Tibiadrome, |PLAYERNAME|. Ask for a {trade}, check your {points}, or {lower} your starting level.")
+handler:setMessage(MESSAGE_GREET, "Hello, brave fighter! What can I do for you? Do you want {information}, to {exchange} something or to simply {talk}? Ask for a {trade} to spend Drome Points.")
+handler:setMessage(MESSAGE_FAREWELL, "Take care and come back soon!")
 handler:setCallback(CALLBACK_MESSAGE_DEFAULT, talk)
-handler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+handler:addModule(FocusModule:new(), npcConfig.name, true, true, false)
 npcType:register(npcConfig)

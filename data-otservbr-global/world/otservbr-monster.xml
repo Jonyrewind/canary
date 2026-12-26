@@ -10332,10 +10332,6 @@
 		<monster name="Cyclops" x="3" y="0" z="5" spawntime="90" weight="25" />
 		<monster name="Cyclops Drone" x="-2" y="1" z="5" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="32912" centery="31420" centerz="5" radius="5">
-		<monster name="Varg" x="-1" y="5" z="5" spawntime="60" weight="25" />
-		<monster name="Tarantula" x="5" y="5" z="5" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="32976" centery="31420" centerz="5" radius="5">
 		<monster name="Skeleton" x="0" y="0" z="5" spawntime="60" weight="25" />
 		<monster name="Skeleton" x="1" y="0" z="5" spawntime="60" weight="25" />
@@ -10348,9 +10344,6 @@
 	<monster centerx="32608" centery="31421" centerz="5" radius="3">
 		<monster name="Cyclops Smith" x="-1" y="1" z="5" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="32922" centery="31422" centerz="5" radius="1">
-		<monster name="Norcferatu Heartless" x="0" y="0" z="5" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="32935" centery="31422" centerz="5" radius="5">
 		<monster name="Varg" x="2" y="3" z="5" spawntime="60" weight="25" />
 	</monster>
@@ -10360,6 +10353,7 @@
 		<monster name="Ghoul" x="4" y="3" z="5" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32917" centery="31425" centerz="5" radius="5">
+		<monster name="Tarantula" x="0" y="0" z="5" spawntime="60" weight="25" />
 		<monster name="Norcferatu Heartless" x="3" y="1" z="5" spawntime="60" weight="25" />
 		<monster name="Tarantula" x="-3" y="3" z="5" spawntime="60" weight="25" />
 		<monster name="Varg" x="-2" y="5" z="5" spawntime="60" weight="25" />
@@ -157516,6 +157510,8 @@
 	</monster>
 	<monster centerx="32495" centery="32564" centerz="12" radius="3">
 		<monster name="Squid Warden" x="0" y="0" z="12" spawntime="60" weight="25" />
+		<monster name="Animated Feather" x="-3" y="2" z="12" spawntime="60" weight="25" />
+		<monster name="Squid Warden" x="3" y="3" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32546" centery="32564" centerz="12" radius="3">
 		<monster name="Squid Warden" x="0" y="2" z="12" spawntime="60" weight="25" />
@@ -157614,11 +157610,8 @@
 	</monster>
 	<monster centerx="32490" centery="32567" centerz="12" radius="3">
 		<monster name="Icecold Book" x="-1" y="-2" z="12" spawntime="60" weight="25" />
-		<monster name="Animated Feather" x="2" y="-1" z="12" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="32498" centery="32567" centerz="12" radius="1">
-		<monster name="Squid Warden" x="0" y="0" z="12" spawntime="60" weight="25" />
-	</monster>
+	<monster centerx="32498" centery="32567" centerz="12" radius="1" />
 	<monster centerx="32623" centery="32567" centerz="12" radius="3">
 		<monster name="Icecold Book" x="2" y="-2" z="12" spawntime="60" weight="25" />
 	</monster>
@@ -158746,6 +158739,7 @@
 	</monster>
 	<monster centerx="32525" centery="32630" centerz="12" radius="3">
 		<monster name="Energetic Book" x="0" y="0" z="12" spawntime="60" weight="25" />
+		<monster name="Energuardian of Tales" x="-3" y="2" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32539" centery="32630" centerz="12" radius="3">
 		<monster name="Energuardian of Tales" x="0" y="-1" z="12" spawntime="60" weight="25" />
@@ -158777,9 +158771,7 @@
 	<monster centerx="32790" centery="32631" centerz="12" radius="1">
 		<monster name="Centipede" x="1" y="0" z="12" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="32522" centery="32632" centerz="12" radius="3">
-		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
-	</monster>
+	<monster centerx="32522" centery="32632" centerz="12" radius="3" />
 	<monster centerx="32806" centery="32632" centerz="12" radius="1">
 		<monster name="Centipede" x="1" y="0" z="12" spawntime="90" weight="25" />
 	</monster>
@@ -159102,11 +159094,10 @@
 		<monster name="Energetic Book" x="-1" y="3" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32497" centery="32651" centerz="12" radius="3">
+		<monster name="Knowledge Elemental" x="2" y="0" z="12" spawntime="60" weight="25" />
 		<monster name="Energetic Book" x="-1" y="2" z="12" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="32499" centery="32651" centerz="12" radius="3">
-		<monster name="Knowledge Elemental" x="0" y="0" z="12" spawntime="60" weight="25" />
-	</monster>
+	<monster centerx="32499" centery="32651" centerz="12" radius="3" />
 	<monster centerx="32588" centery="32651" centerz="12" radius="3">
 		<monster name="Rage Squid" x="-1" y="3" z="12" spawntime="60" weight="25" />
 	</monster>

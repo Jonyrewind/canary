@@ -509,10 +509,6 @@ function Player:onReportBug(message, position, category)
 end
 
 function Player:onTurn(direction)
-	if SummerQuests and self:getDirection() ~= direction then
-		SummerQuests.onTurn(self)
-	end
-
 	if self:getGroup():getAccess() and self:getDirection() == direction then
 		local nextPosition = self:getPosition()
 		nextPosition:getNextPosition(direction)

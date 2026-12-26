@@ -47024,7 +47024,6 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	</item>
 	<item id="23488" article="a" name="surprise cube">
 		<attribute key="primarytype" value="valuables"/>
-		<attribute key="stacksize" value="250"/>
 		<attribute key="description" value="There might be something valuable inside"/>
 		<attribute key="weight" value="8500"/>
 	</item>
@@ -69360,7 +69359,6 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 	<item fromid="36824" toid="36826" article="a" name="glass tile"/>
 	<item id="36827" article="a" name="drome cube">
 		<attribute key="primarytype" value="valuables"/>
-		<attribute key="stacksize" value="250"/>
 		<attribute key="description" value="There is something valuable inside"/>
 		<attribute key="weight" value="4500"/>
 	</item>
@@ -88664,6 +88662,16 @@ Granted by TibiaGoals.com"/>
 	</item>
 	<item id="50981" article="an" name="illuminated book page">
 		<attribute key="weight" value="100"/>
+	</item>
+	<item id="51031" article="an" name="empowered stake"/>
+	<item id="51032" article="a" name="vial of corrosive blood"/>
+	<item id="51034" article="an" name="empowered stake">
+		<attribute key="duration" value="3"/>
+		<attribute key="decayTo" value="51031"/>
+	</item>
+	<item id="51035" article="a" name="vial of corrosive blood">
+		<attribute key="duration" value="3"/>
+		<attribute key="decayTo" value="51032"/>
 	</item>
 	<item id="51078" article="a" name="jar of red colour">
 		<attribute key="weight" value="180"/>

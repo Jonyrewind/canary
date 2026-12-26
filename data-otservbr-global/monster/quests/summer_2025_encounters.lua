@@ -19,7 +19,7 @@ local function register(name, spec)
 		changeTarget = { interval = 4000, chance = 10 },
 		strategiesTarget = { nearest = 80, damage = 20 },
 		flags = {
-			attackable = true,
+			attackable = spec.attackable ~= false,
 			hostile = true,
 			illusionable = false,
 			convinceable = false,
@@ -35,10 +35,10 @@ local function register(name, spec)
 			canWalkOnEnergy = true,
 		},
 		defenses = { defense = spec.armor or 30, armor = spec.armor or 30, mitigation = spec.mitigation },
-		immunities = { { type = "paralyze", condition = true }, { type = "invisible", condition = true } },
+		immunities = spec.immunities or { { type = "paralyze", condition = true }, { type = "invisible", condition = true } },
 		loot = spec.loot or {},
 		elements = spec.elements,
-		attacks = {
+		attacks = spec.attacks or {
 			{ name = "melee", interval = 2000, chance = 100, minDamage = 0, maxDamage = -spec.damage },
 			{ name = "combat", interval = 2000, chance = 30, type = element, minDamage = -math.floor(spec.damage / 2), maxDamage = -spec.damage, range = 7, target = true, effect = effect },
 			{ name = "combat", interval = 3500, chance = 25, type = spec.areaElement or element, minDamage = -math.floor(spec.damage / 3), maxDamage = -spec.damage, radius = stationary and 4 or 3, target = false, effect = spec.areaEffect or effect },
@@ -284,15 +284,87 @@ register("Wrathful Archivist", {
 	},
 })
 
-register("Blind Monstrosity", { outfit = { lookType = 1869 }, health = 24000, damage = 630 })
-register("Norcferatu Minion", { outfit = { lookType = 1852 }, health = 4800, damage = 425 })
-register("Norcferatu Abomination", { outfit = { lookTypeEx = 50960 }, health = 9000, damage = 575 })
-register("Norcferatu Monstrosity", { outfit = { lookType = 1869 }, health = 26000, damage = 875 })
-register("Digestive Ooze", { outfit = { lookType = 314 }, health = 5500, damage = 500, element = COMBAT_EARTHDAMAGE, effect = CONST_ME_GREEN_RINGS })
-register("Vampiric Flesh", { outfit = { lookType = 1868 }, health = 16000, damage = 800, speed = 0, race = "undead" })
-register("Vampiric Heart", { outfit = { lookType = 1868 }, health = 35000, damage = 1000, speed = 0, element = COMBAT_EARTHDAMAGE, effect = CONST_ME_GREEN_RINGS })
-register("Vampiric Essence", { outfit = { lookType = 1841 }, health = 12000, damage = 675, race = "undead" })
-register("Vampire Bat", { outfit = { lookType = 1868 }, health = 2100, damage = 400, race = "undead" })
+local function registerGateActor(name, lookType)
+	Game.createMonsterType(name):register({
+		description = "a " .. name:lower(),
+		outfit = { lookType = lookType },
+		health = 10000,
+		maxHealth = 10000,
+		speed = 0,
+		race = "blood",
+		flags = { hostile = false, attackable = false, pushable = false, healthHidden = true },
+	})
+end
+
+registerGateActor("Ancestral Behemoth", 55)
+registerGateActor("Blood Guardian", 602)
+
+Game.createMonsterType("Blind Monstrosity"):register({
+	description = "a blind monstrosity",
+	outfit = { lookType = 1869 },
+	health = 24000,
+	maxHealth = 24000,
+	speed = 0,
+	race = "blood",
+	flags = { hostile = false, attackable = false, pushable = false, healthHidden = true },
+})
+-- The ritual clock directs these actors. Native targeting must not divert them.
+local function ritualActor(name, outfit, health, corpse)
+	Game.createMonsterType(name):register({
+		description = name,
+		outfit = outfit,
+		health = health,
+		maxHealth = health,
+		corpse = corpse or 0,
+		race = "blood",
+		speed = 0,
+		experience = 0,
+		flags = { hostile = false, attackable = true, pushable = false, summonable = false, convinceable = false },
+	})
+end
+
+ritualActor("Anaztassja Moroia", { lookType = 312 }, 12000)
+ritualActor("Ritual Bat", { lookType = 122 }, 2000)
+ritualActor("Norcferatu Minion", { lookType = 1851 }, 4800)
+ritualActor("Norcferatu Abomination", { lookType = 1852 }, 9000, 51533)
+ritualActor("Norcferatu Monstrosity", { lookType = 1869 }, 26000)
+register("Digestive Ooze", {
+	outfit = { lookType = 314 },
+	health = 5500,
+	attacks = { { name = "melee", interval = 2000, chance = 100, minDamage = -250, maxDamage = -500 } },
+})
+register("Vampiric Flesh", { outfit = { lookType = 1868 }, health = 16000, attacks = {}, speed = 0, race = "undead" })
+-- The room clock applies the four-square pulse, even without a selected target.
+register("Vampiric Heart", { outfit = { lookType = 1868 }, health = 35000, speed = 0, attacks = {} })
+register("Vampiric Essence", {
+	outfit = { lookType = 1841 },
+	health = 20000,
+	speed = 0,
+	race = "undead",
+	attacks = {
+		{ name = "combat", interval = 2000, chance = 100, type = COMBAT_LIFEDRAIN, minDamage = -350, maxDamage = -675, range = 7, target = true, effect = CONST_ME_DRAWBLOOD },
+	},
+})
+register("Blood Pool", {
+	outfit = { lookTypeEx = 50753 },
+	health = 10000,
+	speed = 155,
+	attackable = false,
+	attacks = {
+		{ name = "combat", interval = 2000, chance = 100, type = COMBAT_PHYSICALDAMAGE, minDamage = -350, maxDamage = -650, range = 1, target = true, effect = CONST_ME_DRAWBLOOD },
+	},
+})
+register("Vampire Bat", {
+	outfit = { lookType = 122 },
+	health = 2100,
+	race = "undead",
+	immunities = { { type = "paralyze", condition = true }, { type = "invisible", condition = false } },
+	attacks = {
+		{ name = "melee", interval = 2000, chance = 100, minDamage = -150, maxDamage = -400 },
+		{ name = "fear", interval = 3000, chance = 30, target = true, range = 4, duration = 2000 },
+		{ name = "drunk", interval = 2000, chance = 40, target = true, range = 4, duration = 4000, effect = CONST_ME_SMALLCLOUDS },
+	},
+})
 
 register("Vladrukh", {
 	outfit = { lookType = 1862 },
@@ -303,10 +375,17 @@ register("Vladrukh", {
 	corpse = 51572,
 	boss = { bossRaceId = 2642, bossRace = RARITY_ARCHFOE },
 	rewardBoss = true,
-	element = COMBAT_LIFEDRAIN,
-	effect = CONST_ME_DRAWBLOOD,
-	areaElement = COMBAT_EARTHDAMAGE,
-	areaEffect = CONST_ME_GREEN_RINGS,
+	elements = {
+		{ type = COMBAT_FIREDAMAGE, percent = -5 },
+		{ type = COMBAT_DEATHDAMAGE, percent = 20 },
+		{ type = COMBAT_ICEDAMAGE, percent = 10 },
+		{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
+	},
+	attacks = {
+		{ name = "melee", interval = 2000, chance = 100, minDamage = -650, maxDamage = -1900 },
+		{ name = "combat", interval = 2000, chance = 35, type = COMBAT_DEATHDAMAGE, minDamage = -500, maxDamage = -1100, range = 7, target = true, effect = CONST_ME_MORTAREA },
+		{ name = "combat", interval = 3000, chance = 35, type = COMBAT_EARTHDAMAGE, minDamage = -500, maxDamage = -950, radius = 2, target = false, effect = CONST_ME_GREEN_RINGS },
+	},
 	loot = {
 		{ id = 3043, chance = 100000, minCount = 2, maxCount = 3 }, -- crystal coin
 		{ id = 3035, chance = 100000, minCount = 74, maxCount = 171 }, -- platinum coin
