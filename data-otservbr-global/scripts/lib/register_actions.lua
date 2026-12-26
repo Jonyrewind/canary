@@ -318,6 +318,9 @@ function onDestroyItem(player, item, fromPosition, target, toPosition, isHotkey)
 end
 
 function onUseRope(player, item, fromPosition, target, toPosition, isHotkey)
+	if SummerQuests.bridgeRope(player, toPosition) then
+		return true
+	end
 	if toPosition.x == CONTAINER_POSITION then
 		return false
 	end

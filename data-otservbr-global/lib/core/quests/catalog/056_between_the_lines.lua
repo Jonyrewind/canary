@@ -14,6 +14,18 @@ local function preparation(player)
 	return "Wyrdin told you that it is possible to enter the book and save your familiar. But before you do so, you have to be prepared. " .. (tasks[player:getVocation():getBaseId()] or "Speak to Wyrdin.")
 end
 
+local function prepared(player)
+	local voc = VOCATION.BASE_ID
+	local results = {
+		[voc.KNIGHT] = "You have successfully coated a sword in ink.",
+		[voc.PALADIN] = "You got a copy of the sacred writings of Getema.",
+		[voc.MONK] = "You have gained insight about reality, imagination and their interdependency.",
+		[voc.SORCERER] = "You have found a phoenix feather quill.",
+		[voc.DRUID] = "You have created red and blue pigment.",
+	}
+	return (results[player:getVocation():getBaseId()] or "You are prepared.") .. " You should return to Wyrdin and tell him about it."
+end
+
 return {
 	name = "Between the Lines",
 	startStorageId = storage,
@@ -24,7 +36,7 @@ return {
 			missionId = 11204,
 			storageId = storage,
 			startValue = 1,
-			endValue = 9,
+			endValue = 10,
 			ignoreendvalue = true,
 			states = {
 				[1] = accepted,
@@ -35,6 +47,7 @@ return {
 				[6] = "Wyrdin was able to neutralise the spell on the third page. Put this page back into the book from which it was torn. You will find the book in Edron Castle, in Daniel Steelsoul's library.",
 				[7] = "Something went wrong. When you put back the third page, large claws suddenly emerged from the pages. They pulled your familiar into the book and apparently kidnapped them. You should tell Wyrdin about it.",
 				[8] = preparation,
+				[9] = prepared,
 			},
 		},
 	},

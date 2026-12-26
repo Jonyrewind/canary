@@ -95,6 +95,15 @@ keywordHandler:addKeyword({ "pilgrimage" }, StdModule.say, { npcHandler = npcHan
 keywordHandler:addKeyword({ "blessing" }, StdModule.say, { npcHandler = npcHandler, text = "There are five different blessings available in five sacred places. These blessings are: the {spiritual} shielding, the spark of the {phoenix}, the {embrace} of Tibia, the fire of the {suns} and the wisdom of {solitude}." })
 keywordHandler:addKeyword({ "pyromancer" }, StdModule.say, { npcHandler = npcHandler, text = "We are the keepers and shepherds of the elemental force of {fire}." })
 
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, kind, message)
+	local player = Player(creature)
+	if not player or not npcHandler:checkInteraction(npc, creature) or message:lower() ~= "feather" then
+		return false
+	end
+	npcHandler:say(SummerQuests.pydar(player), npc, creature)
+	return true
+end)
+
 npcHandler:setMessage(MESSAGE_GREET, "Be greeted |PLAYERNAME|! I can smell the scent of a phoenix on you!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "May the fire in your heart never die, |PLAYERNAME|!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "May the fire in your heart never die.")

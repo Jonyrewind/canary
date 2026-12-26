@@ -6,6 +6,9 @@ local config = {
 local starHerb = Action()
 
 function starHerb.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if SummerQuests.extractPigment(player, item, toPosition) then
+		return true
+	end
 	if target.itemid == config.antlers then
 		target:transform(config.antler_talisman)
 		item:remove(1)

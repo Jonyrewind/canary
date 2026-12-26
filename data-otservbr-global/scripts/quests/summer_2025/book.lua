@@ -58,6 +58,9 @@ function trail.onThink()
 	local present = {}
 	for _, player in ipairs(Game.getPlayers()) do
 		local pos = player:getPosition()
+		if pos.z == 4 or pos.z == 11 then
+			quest.checkBookPosition(player, pos)
+		end
 		if pos.z == 7 and pos.x >= 32369 and pos.x <= 32513 and pos.y >= 31742 and pos.y <= 31787 and huntingInkwing(player) then
 			local id = player:getId()
 			local last = nearby[id] or {}
@@ -278,6 +281,9 @@ function quest.wyrdin(player, word)
 			quest.syncBookJournal(player)
 			return report[vocation]
 		end
+		if not data:get("book-prepared") then
+			return report[vocation]
+		end
 		if vocation == voc.KNIGHT and player:getItemCount(item) == 0 then
 			return "Coat a sword with an inkwell and bring it back to me."
 		elseif vocation == voc.PALADIN and player:getItemCount(item) == 0 then
@@ -382,38 +388,6 @@ function page.onUse(player, item, fromPosition, target, toPosition)
 end
 page:id(50979, 50980, 50981)
 page:register()
-
-function quest.quentin(player)
-	local progress = player:getStorageValue(stage)
-	if player:getVocation():getBaseId() ~= voc.PALADIN or not restoredCastlePage(player) then
-		return "Quentin shares the writings with paladins who are preparing to enter the book."
-	end
-	if player:getItemCount(51441) == 0 and not player:addItem(51441, 1, false) then
-		return "Make room to carry the writings."
-	end
-	return "Take the writings of Getema to Wyrdin. Keep them with you inside the book."
-end
-
-local inkwell = Action()
-function inkwell.onUse(player, item, fromPosition, target)
-	if not restoredCastlePage(player) or player:getVocation():getBaseId() ~= voc.KNIGHT or not target or not target:isItem() or target:getId() ~= 3264 or target:getTopParent() ~= player then
-		return false
-	end
-	if item:remove(1) then
-		target:transform(51440)
-	end
-	return true
-end
-inkwell:id(3509)
-inkwell:register()
-
-quest.fixed(Position(32630, 31884, 11), 7062, function(player)
-	if restoredCastlePage(player) and player:getVocation():getBaseId() == voc.SORCERER and player:getItemCount(51439) == 0 then
-		if not player:addItem(51439, 1, false) then
-			quest.warn(player, "Make room for the phoenix feather quill.")
-		end
-	end
-end)
 
 local chapterReturns = {
 	Position(32526, 32512, 9),
