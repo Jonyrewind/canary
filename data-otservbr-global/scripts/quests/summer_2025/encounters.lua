@@ -233,6 +233,7 @@ local function spawn(run, name, pos, role)
 	monster:registerEvent("SummerQuestObjective")
 	run.actors[id] = { name = name, role = role, home = pos }
 	if run.ritual then
+		monster:setMoveLocked(true)
 		monster:registerEvent("RitualHealth")
 	end
 	if run.belly and (role == "wall" or role == "objective") then

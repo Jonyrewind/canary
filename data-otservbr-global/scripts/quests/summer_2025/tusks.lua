@@ -250,6 +250,7 @@ quest.step(Position(32956, 31465, 15), 36973, function(player)
 end)
 
 local doors = {
+	{ pos = Position(32894, 31416, 11), id = 51285, minimum = 8, dx = 0, dy = -1 },
 	{ pos = Position(32892, 31424, 12), id = 51287, canEnter = quest.canEnterLair, dx = -1, dy = 0 },
 	{ pos = Position(32913, 31442, 6), id = 51285, minimum = 1, dx = 0, dy = 1 },
 	{ pos = Position(32952, 31417, 6), id = 51287, canEnter = quest.hasSpiritAccess, dx = 1, dy = 0 },

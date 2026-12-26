@@ -331,7 +331,7 @@ Game.createMonsterType("Blood Totem"):register({
 	flags = { hostile = false, attackable = false, pushable = false },
 })
 -- The ritual clock directs these actors. Native targeting must not divert them.
-local function ritualActor(name, outfit, health, corpse)
+local function ritualActor(name, outfit, health, speed, corpse)
 	Game.createMonsterType(name):register({
 		description = name,
 		outfit = outfit,
@@ -339,17 +339,17 @@ local function ritualActor(name, outfit, health, corpse)
 		maxHealth = health,
 		corpse = corpse or 0,
 		race = "blood",
-		speed = 0,
+		speed = speed,
 		experience = 0,
 		flags = { hostile = false, attackable = true, pushable = false, summonable = false, convinceable = false },
 	})
 end
 
-ritualActor("Anaztassja Moroia", { lookType = 312 }, 12000)
-ritualActor("Ritual Bat", { lookType = 122 }, 2000)
-ritualActor("Norcferatu Minion", { lookType = 1851 }, 4800)
-ritualActor("Norcferatu Abomination", { lookType = 1852 }, 9000, 51533)
-ritualActor("Norcferatu Monstrosity", { lookType = 1869 }, 26000)
+ritualActor("Anaztassja Moroia", { lookType = 312 }, 12000, 0)
+ritualActor("Ritual Bat", { lookType = 122 }, 2000, 0)
+ritualActor("Norcferatu Minion", { lookType = 1852 }, 4800, 210)
+ritualActor("Norcferatu Abomination", { lookType = 1869 }, 9000, 160, 51533)
+ritualActor("Norcferatu Monstrosity", { lookType = 12, lookHead = 77, lookBody = 94, lookLegs = 78, lookFeet = 113 }, 26000, 190)
 register("Digestive Ooze", {
 	outfit = { lookType = 314 },
 	health = 5500,

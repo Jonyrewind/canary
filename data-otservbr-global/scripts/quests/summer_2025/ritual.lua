@@ -39,7 +39,7 @@ function ritual.prepare(run, owned, member, spawn)
 	run.member = member
 	run.spawn = spawn
 	run.bodies = {}
-	run.identity = os.mtime() .. "-" .. run.token
+	run.identity = systemTime() .. "-" .. run.token
 	run.batAt = os.time() + 20
 	run.protector = spawn(run, "Anaztassja Moroia", altar, "protector")
 	if not run.protector then
@@ -280,15 +280,18 @@ local function advanceEnemy(run, monster, role, now)
 	if role == "leader" and now % 2 == 1 then
 		return
 	end
+	monster:setMoveLocked(false)
 	local path = monster:getPathTo(altar, 0, 1, true, true, 50)
-	if path and path[1] then
+	if path and #path > 0 then
+		-- Canary consumes the path from the back, starting at the monster.
 		-- Moving by direction uses FLAG_NOLIMIT. Respect defenders blocking this tile.
-		pos:getNextPosition(path[1])
+		pos:getNextPosition(path[#path])
 		local tile = Tile(pos)
 		if tile and not tile:getTopCreature() then
 			monster:move(tile)
 		end
 	end
+	monster:setMoveLocked(true)
 end
 
 function ritual.tick(run, now)

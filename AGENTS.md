@@ -4,6 +4,8 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 
 ## Recurring Defect Prevention
 
+- For Lua encounter timestamps in milliseconds, use Canary's registered `systemTime()`. Exercise the encounter entry point without adding nonstandard functions such as `os.mtime` to the test runtime.
+
 - Quest catalogs load before vocation constants. Resolve `VOCATION` inside mission callbacks and validate catalog loading with the global unset before checking vocation-specific text.
 
 - For a reusable defect, inspect analogous paths by behavior and ownership, fix confirmed siblings atomically, and keep the audit proportional; do not turn a one-off into a speculative refactor.
