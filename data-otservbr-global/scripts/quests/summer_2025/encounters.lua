@@ -6,20 +6,14 @@ local nextToken = 0
 local rooms = {
 	inkwing = {
 		bounds = { Position(32524, 31765, 9), Position(32539, 31783, 9) },
-		entry = Position(32530, 31765, 9),
+		entry = Position(32530, 31767, 9),
 		exit = Position(32522, 31761, 9),
-		objective = { "Inkwing", Position(32528, 31779, 9) },
-		adds = {
-			{ "Vicious Ink Splash", Position(32527, 31770, 9) },
-			{ "Vicious Ink Splash", Position(32532, 31775, 9) },
-			{ "Vicious Ink Splash", Position(32529, 31777, 9) },
-			{ "Vicious Ink Splash", Position(32536, 31778, 9) },
-			{ "Vicious Ink Splash", Position(32525, 31780, 9) },
-		},
+		objective = { "Inkwing", Position(32529, 31779, 9) },
+		effect = CONST_ME_INK_EXPLOSION,
 		storage = quest.book,
 		minimum = 1,
-		advance = 2,
 		cooldown = 7200,
+		duration = 600,
 	},
 	leonard = {
 		bounds = { Position(32664, 32537, 11), Position(32678, 32558, 11) },
@@ -176,7 +170,7 @@ local function exitDestination(room, victory)
 end
 
 local function exitPlayer(player, room, victory)
-	if not quest.travel(player, exitDestination(room, victory)) then
+	if not quest.travel(player, exitDestination(room, victory), room.effect) then
 		return false
 	end
 	quest.data(player):remove("arena")
@@ -374,10 +368,12 @@ function quest.start(player, key, party)
 	end
 	local teamSize = 0
 	local function admit(candidate)
-		if quest.travel(candidate, room.entry) then
+		if quest.travel(candidate, room.entry, room.effect) then
 			teamSize = teamSize + 1
 			run.team[candidate:getId()] = { guid = candidate:getGuid(), login = candidate:getLastLoginSaved() }
-			if run.belly then
+			if room == rooms.inkwing then
+				candidate:sendTextMessage(MESSAGE_POTION, "You have ten minutes to kill and loot this boss, else you will lose that chance and will be kicked out.")
+			elseif run.belly then
 				candidate:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Ten minutes to destroy the Vampiric Heart! The Flesh and Heart reflect your damage. Avoid area attacks and stay five squares from the Heart.")
 			elseif run.ritual then
 				candidate:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Protect Anaztassja! Take both tools from the eastern boxes. Step on one magic sign, then walk over each fallen Abomination to upgrade your spell.")
@@ -433,7 +429,7 @@ end
 
 function quest.leave(player, key)
 	local run = active[key]
-	if run and (run.ritual or run.vampire) and member(run, player:getId()) then
+	if run and (run.ritual or run.vampire or run.room == rooms.inkwing) and member(run, player:getId()) then
 		if not exitPlayer(player, run.room, run.won) then
 			return false
 		end
@@ -455,7 +451,7 @@ function death.onDeath(creature, corpse)
 		return true
 	end
 	local actor = run.actors[id]
-	if (run.belly or run.vampire) and (not run.started or creature:getHealth() > 0) then
+	if (run.belly or run.vampire or run.room == rooms.inkwing) and (not run.started or creature:getHealth() > 0) then
 		return true
 	end
 	forget(run, id)
@@ -491,13 +487,15 @@ function death.onDeath(creature, corpse)
 	end
 	if run.belly or run.vampire then
 		run.deadline = os.time() + 60
-	else
+	elseif run.room ~= rooms.inkwing then
 		run.deadline = math.min(run.deadline, os.time() + 60)
 	end
 	for playerId in pairs(run.team) do
 		local player = member(run, playerId)
 		if player then
-			if run.room.advance then
+			if run.room == rooms.inkwing and player:getStorageValue(quest.book) == 1 then
+				quest.data(player):set("inkwing-defeated", true)
+			elseif run.room.advance then
 				quest.advance(player, run.room.storage, run.room.advance)
 			end
 			if run.belly then
@@ -596,11 +594,15 @@ end
 pulse:interval(1000)
 pulse:register()
 
-quest.step(Position(32523, 31761, 9), 50339, function(player)
-	quest.start(player, "inkwing")
+quest.step(Position(32523, 31761, 9), 50339, function(player, previous)
+	if player:getPosition() == Position(32523, 31761, 9) and not quest.start(player, "inkwing") then
+		quest.travel(player, previous, CONST_ME_INK_EXPLOSION)
+	end
 end)
 quest.step(Position(32530, 31766, 9), 50339, function(player)
-	quest.leave(player, "inkwing")
+	if player:getPosition() == Position(32530, 31766, 9) then
+		quest.leave(player, "inkwing")
+	end
 end)
 quest.step(Position(32287, 32843, 14), 1949, function(player)
 	quest.leave(player, "tropical")

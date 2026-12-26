@@ -62,7 +62,6 @@ keywordHandler:addKeyword({ "time" }, StdModule.say, { npcHandler = npcHandler, 
 keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, text = "I will provide you with all knowledge I have." })
 keywordHandler:addKeyword({ "monster" }, StdModule.say, { npcHandler = npcHandler, text = "Monsters come in different shape and power. It's said there is a zoo in the dwarfs' town." })
 keywordHandler:addKeyword({ "dungeon" }, StdModule.say, { npcHandler = npcHandler, text = "Dungeons are places of danger and puzzles. In some of them a bright mind will serve you more then a blade." })
-keywordHandler:addKeyword({ "sewer" }, StdModule.say, { npcHandler = npcHandler, text = "An interesting place you should consider to visit." })
 keywordHandler:addKeyword({ "thank you" }, StdModule.say, { npcHandler = npcHandler, text = "You don't have to thank me, it's only my duty." })
 keywordHandler:addKeyword({ "god" }, StdModule.say, { npcHandler = npcHandler, text = "To learn about gods, visit the temples and talk to the priests." })
 keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "The southern king is called Tibianus. He and our queen Eloise are in a constant struggle." })
@@ -84,14 +83,39 @@ npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, kind, m
 		return false
 	end
 	local word = message:lower()
-	if word ~= "book" and word ~= "inkwing" then
+	local id = player:getId()
+	if word == "sewer" then
+		npcHandler:say(player:getSex() == PLAYERSEX_FEMALE and "The sewers of Carlin are a disgusting place. Better never crawl around in these stinking tunnels." or "An interesting place you should consider to visit.", npc, creature)
+		return true
+	end
+	local accept = word == "yes" and npcHandler:getTopic(id) == 1
+	if word == "no" and npcHandler:getTopic(id) == 1 then
+		npcHandler:setTopic(id, 0)
+		return true
+	end
+	if word ~= "book" and word ~= "inkwing" and not accept then
 		return false
 	end
-	npcHandler:say(SummerQuests.phillip(player), npc, creature)
+	local reply = SummerQuests.phillip(player, accept)
+	npcHandler:setTopic(id, type(reply) == "table" and player:getStorageValue(SummerQuests.book) < 1 and 1 or 0)
+	npcHandler:say(reply, npc, creature)
 	return true
 end)
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello, mighty adventurer |PLAYERNAME|. Can I teach you something you don't know?")
+npcHandler:setCallback(CALLBACK_GREET, function(npc, player)
+	local level = player:getLevel()
+	local greeting = "Hello, famous |PLAYERNAME|. It should be you teaching me!"
+	if level < 4 then
+		greeting = "Hello, pupil |PLAYERNAME|. I hope I can help you on your quest for knowledge."
+	elseif level < 15 then
+		greeting = "Hello, seeker of knowledge |PLAYERNAME|. How may I assist you?"
+	elseif level < 25 then
+		greeting = "Hello, mighty adventurer |PLAYERNAME|. Can I teach you something you don't know?"
+	end
+	npcHandler:setTopic(player:getId(), 0)
+	npcHandler:setMessage(MESSAGE_GREET, greeting)
+	return true
+end)
 npcHandler:setMessage(MESSAGE_FAREWELL, "Go and be careful. Remember what you have learned!")
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Did the bell ring?")
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

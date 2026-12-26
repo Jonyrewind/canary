@@ -52,6 +52,11 @@ function quest.advance(player, storage, stage)
 	end
 end
 
+quest.academyDoor = Position(33274, 31835, 9)
+function quest.academyAccess(player, from)
+	return from.x > quest.academyDoor.x or player:getStorageValue(quest.book) >= 4
+end
+
 function quest.at(pos, id)
 	local tile = Tile(pos)
 	if not tile then
@@ -69,9 +74,9 @@ function quest.warn(player, message)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, message)
 end
 
-function quest.travel(player, pos)
+function quest.travel(player, pos, effect)
 	if player:teleportTo(pos) then
-		pos:sendMagicEffect(CONST_ME_TELEPORT)
+		pos:sendMagicEffect(effect or CONST_ME_TELEPORT)
 		return true
 	end
 	quest.warn(player, RETURNVALUE_NOTPOSSIBLE)

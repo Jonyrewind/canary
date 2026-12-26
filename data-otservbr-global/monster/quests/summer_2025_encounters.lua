@@ -8,6 +8,7 @@ local function register(name, spec)
 		outfit = spec.outfit,
 		experience = spec.experience or 0,
 		bosstiary = boss,
+		voices = spec.voices,
 		raceId = spec.raceId,
 		Bestiary = spec.bestiary,
 		summon = spec.summon,
@@ -92,7 +93,7 @@ register("Vicious Ink Splash", {
 	health = 1950,
 	speed = 190,
 	race = "ink",
-	damage = 250,
+	damage = 600,
 	element = COMBAT_EARTHDAMAGE,
 	effect = CONST_ME_GREEN_RINGS,
 	elements = inkSplashElements,
@@ -110,27 +111,46 @@ register("Inkwing", {
 	outfit = { lookType = 1850, lookHead = 19, lookBody = 95, lookLegs = 68, lookFeet = 86, lookAddons = 3 },
 	health = 12000,
 	experience = 17500,
-	damage = 380,
+	damage = 935,
+	armor = 52,
+	mitigation = 2.09,
+	race = "ink",
+	voices = {
+		interval = 5000,
+		chance = 10,
+		{ text = "Cherrp!" },
+		{ text = "Rarrr!" },
+		{ text = "Crawwwk!" },
+	},
+	summon = { maxSummons = 2, summons = { { name = "Vicious Ink Splash", interval = 6000, chance = 50, count = 2 } } },
+	element = COMBAT_DEATHDAMAGE,
+	elements = {
+		{ type = COMBAT_ICEDAMAGE, percent = -10 },
+		{ type = COMBAT_PHYSICALDAMAGE, percent = 5 },
+		{ type = COMBAT_EARTHDAMAGE, percent = -5 },
+		{ type = COMBAT_HOLYDAMAGE, percent = 5 },
+		{ type = COMBAT_FIREDAMAGE, percent = 20 },
+	},
 	corpse = 51374,
 	boss = { bossRaceId = 2679, bossRace = RARITY_BANE },
 	areaElement = COMBAT_ICEDAMAGE,
 	areaEffect = CONST_ME_ICEAREA,
 	loot = {
-		{ id = 51423, chance = 100000 }, -- book with a dragon
-		{ id = 3583, chance = 100000 }, -- dragon ham
-		{ id = 3035, chance = 100000, minCount = 3, maxCount = 3 }, -- platinum coin
-		{ id = 51588, chance = 12000 }, -- proficiency catalyst
-		{ id = 237, chance = 8500 }, -- strong mana potion
-		{ id = 3041, chance = 1000 }, -- blue gem
-		{ id = 3085, chance = 1000 }, -- dragon necklace
-		{ id = 3039, chance = 1000 }, -- red gem
-		{ id = 236, chance = 8500 }, -- strong health potion
-		{ id = 3075, chance = 1000 }, -- wand of dragonbreath
-		{ id = 3037, chance = 1000 }, -- yellow gem
-		{ id = 3416, chance = 1000 }, -- dragon shield
-		{ id = 51442, chance = 730 }, -- blank imbuement scroll
+		{ id = 51423, chance = 51000 }, -- book with a dragon
+		{ id = 3583, chance = 80000, minCount = 0, maxCount = 2 }, -- dragon ham
+		{ id = 3035, chance = 100000, minCount = 0, maxCount = 19 }, -- platinum coin
+		{ id = 51588, chance = 1000 }, -- proficiency catalyst
+		{ id = 237, chance = 6000 }, -- strong mana potion
+		{ id = 3041, chance = 2000 }, -- blue gem
+		{ id = 3085, chance = 5000 }, -- dragon necklace
+		{ id = 3039, chance = 10000 }, -- red gem
+		{ id = 236, chance = 4000 }, -- strong health potion
+		{ id = 3075, chance = 4000 }, -- wand of dragonbreath
+		{ id = 3037, chance = 10000 }, -- yellow gem
+		{ id = 3416, chance = 3000 }, -- dragon shield
+		{ id = 51442, chance = 1000 }, -- blank imbuement scroll
 		{ id = 7402, chance = 1000 }, -- dragon slayer
-		{ id = 8093, chance = 1000 }, -- wand of draconia
+		{ id = 8093, chance = 2000 }, -- wand of draconia
 	},
 })
 

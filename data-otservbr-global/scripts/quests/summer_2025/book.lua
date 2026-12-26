@@ -23,30 +23,117 @@ local releaseTools = {
 	[voc.MONK] = 51377,
 }
 
-function quest.phillip(player)
+local function huntingInkwing(player)
+	return player:getStorageValue(stage) == 1 and not quest.data(player):get("inkwing-defeated")
+end
+
+local traces = {
+	Position(32372, 31774, 7),
+	Position(32378, 31777, 7),
+	Position(32379, 31777, 7),
+	Position(32382, 31783, 7),
+	Position(32382, 31784, 7),
+	Position(32396, 31784, 7),
+	Position(32400, 31781, 7),
+	Position(32401, 31781, 7),
+	Position(32401, 31771, 7),
+	Position(32401, 31759, 7),
+	Position(32413, 31751, 7),
+	Position(32424, 31751, 7),
+	Position(32437, 31750, 7),
+	Position(32447, 31750, 7),
+	Position(32457, 31750, 7),
+	Position(32477, 31753, 7),
+	Position(32488, 31762, 7),
+	Position(32506, 31759, 7),
+	Position(32510, 31756, 7),
+	Position(32510, 31751, 7),
+	Position(32510, 31745, 7),
+}
+local traceId = 51662
+local nearby = {}
+local trail = GlobalEvent("PenAndSwordInkTrail")
+function trail.onThink()
+	local now = systemTime()
+	local present = {}
+	for _, player in ipairs(Game.getPlayers()) do
+		local pos = player:getPosition()
+		if pos.z == 7 and pos.x >= 32369 and pos.x <= 32513 and pos.y >= 31742 and pos.y <= 31787 and huntingInkwing(player) then
+			local id = player:getId()
+			local last = nearby[id] or {}
+			local marks = {}
+			for index, mark in ipairs(traces) do
+				if pos:getDistance(mark) <= 3 then
+					marks[index] = true
+					if not last[index] then
+						local ink = quest.at(mark, traceId) or Game.createItem(traceId, 1, mark)
+						if ink then
+							ink:setCustomAttribute("phillip-ink-until", now + 5000)
+						end
+					end
+				end
+			end
+			present[id] = marks
+		end
+	end
+	nearby = present
+	for _, mark in ipairs(traces) do
+		local ink = quest.at(mark, traceId)
+		local expiry = ink and ink:getCustomAttribute("phillip-ink-until")
+		if expiry and now >= expiry then
+			ink:remove()
+		end
+	end
+	return true
+end
+trail:interval(500)
+trail:register()
+
+function quest.phillip(player, accept)
 	local progress = player:getStorageValue(stage)
 	if progress < 1 then
-		if not player:isPremium() or player:getLevel() < 200 or not player:getFamiliarName() then
+		local familiar = player:getFamiliarName()
+		local spell = familiar and (player:getVocation():getBaseId() == voc.MONK and familiar or "Summon " .. familiar)
+		if not player:isPremium() or player:getLevel() < 200 or not spell or not player:hasLearnedSpell(spell) then
 			return "I need a premium adventurer of level 200 who can summon a familiar."
 		end
+		if not accept then
+			return {
+				"Don't touch this book, please! You won't believe what just happened. A monster came out of the book! Yes, really! I don't understand it myself. Look, this is the book ... a children's book with a fairy tale story. ...",
+				"On many pages, there are beautiful illustrations. But one of them, a dragon, jumped out of the book! Fortunately, school was already over and the children had gone home. ...",
+				"I hid behind my desk and watched as the monster knocked over some chairs and then escaped through the open door. Now it's roaming around out there somewhere. Can you take care of this?",
+			}
+		end
 		quest.advance(player, stage, 1)
-		return "An illustrated book tore open and something escaped. Follow the ink trail to the cellar in northern Carlin. Step into the large ink stain to find Inkwing."
-	elseif progress == 1 then
+		return "Please find the monster before it hurts anyone. It has left traces of ink. If you look around for such traces outside, you might be able to find the monster."
+	elseif progress == 1 and huntingInkwing(player) then
 		return "Follow the ink trail to the cellar and defeat Inkwing."
-	elseif progress == 2 then
+	elseif progress <= 2 then
 		quest.advance(player, stage, 3)
-		return "Tell Wyrdin at the Ivory Towers in Edron about the book. He may know how to close it."
+		quest.data(player):remove("inkwing-defeated")
+		return {
+			"You killed the monster? Well done! But I still wonder why this happened. There has to be more to this - some kind of magic perhaps. Please travel to the Ivory Towers in Edron to investigate. ...",
+			"Talk to Wyrdin, as a mage and a librarian, he might know more about this matter.",
+		}
 	end
 	return "Wyrdin is investigating the book in Edron."
 end
 
-quest.fixed(Position(33274, 31835, 9), 5113, function(player)
-	if player:getPosition().x > 33274 then
-		quest.travel(player, Position(33273, 31835, 9))
-	elseif player:getStorageValue(stage) >= 4 then
-		quest.travel(player, Position(33275, 31835, 9))
-	else
+local academyDoor = quest.academyDoor
+quest.fixed(academyDoor, 5113, function(player)
+	if not quest.academyAccess(player, player:getPosition()) then
 		quest.warn(player, "Speak to Wyrdin about the missing pages before entering.")
+		return
+	end
+	local door = quest.at(academyDoor, 5113)
+	if door and door:transform(5114) then
+		academyDoor:sendSingleSoundEffect(SOUND_EFFECT_TYPE_ACTION_OPEN_DOOR)
+		if not player:teleportTo(academyDoor, true) then
+			if Tile(academyDoor):getCreatureCount() == 0 then
+				door:transform(5113)
+			end
+			quest.warn(player, RETURNVALUE_NOTPOSSIBLE)
+		end
 	end
 end)
 
@@ -60,14 +147,32 @@ for _, source in ipairs(cavePages) do
 		local progress = player:getStorageValue(stage)
 		if progress < 4 then
 			quest.warn(player, "Speak to Wyrdin about the missing pages first.")
-		elseif progress > 5 or quest.data(player):get("placed-page-" .. source.id) then
+		elseif progress > 6 or quest.data(player):get("placed-page-" .. source.id) then
 			quest.warn(player, "You have already returned this page.")
-		elseif player:getItemCount(source.id) > 0 then
+		elseif player:getItemById(source.id, true) then
 			quest.warn(player, "You already carry this page.")
 		elseif not player:addItem(source.id, 1, false) then
 			quest.warn(player, "Make room in your backpack for the page.")
+		else
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found an illuminated book page.")
 		end
 	end)
+end
+
+local function hasPage(player, id)
+	local backpack = player:getSlotItem(CONST_SLOT_BACKPACK)
+	if backpack and backpack:isContainer() then
+		for _, item in ipairs(backpack:getItems(true) or {}) do
+			if item:getId() == id then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+local function restoredCastlePage(player)
+	return player:getStorageValue(stage) >= 7 or quest.data(player):get("placed-page-50981")
 end
 
 function quest.wyrdin(player, word)
@@ -83,18 +188,48 @@ function quest.wyrdin(player, word)
 		return "Ask Phillip in Carlin about the book."
 	elseif progress == 3 then
 		quest.advance(player, stage, 4)
-		return "Search the Crumbling Caverns. Look in a dead tree, a stump and a cluster of mushrooms for the three missing pages."
+		return {
+			"The same happened in Carlin? Unbelievable! Phillip was right to send you here. Here, too, illustrations in books have come to life and left the pages. But not just one, dozens of them. ...",
+			"It happened here in the academy and also in the castle. The monsters from the castle rampaged through the streets to find the others here in the academy. ...",
+			"Then they retreated into the cave system underneath the towers, where they are now up to no good. But of course we investigated and found the cause of the problem: ...",
+			"Some of the book pages act as a kind of portals that give the painted creatures access to our world. We haven't yet figured out who or what might be behind this. ...",
+			"But we do know what can be done about it. The monsters also know about the portals. That's why they tore out the enchanted pages and took them with them. ...",
+			"These pages allow more and more creatures to follow, so they have hidden them. Someone has to find these pages so I can break the spell. And by someone, I mean you! ...",
+			"Please go down to the basement rooms of the academy where the elemental portals are located. There you will find a door that is usually locked, leading to the cave system I mentioned. ...",
+			"But I will grant you access so that you can find the pages. Bring me all three torn out pages so that I can break the portal spell.",
+		}
 	elseif progress == 4 then
 		for _, source in ipairs(cavePages) do
-			if player:getItemCount(source.id) == 0 then
-				return "Find all three pages in the Crumbling Caverns and bring them here."
+			if not hasPage(player, source.id) then
+				return "You don't have all three illuminated book pages in your backpack yet. Bring them all to me."
 			end
 		end
 		quest.advance(player, stage, 5)
-		return "Return page A to the book in the south tower, page B to the book in the central tower, then page C to the book in the Edron castle library."
+		return {
+			"You found the missing pages. Well done. Please give them to me so I can break the spell that's been cast on them. ...",
+			"Even with some experience in magic, it requires very special knowledge to do this. Knowledge that I fortunately possess. ...",
+			"*After you give him the pages, he studies them carefully, spreads them out in front of him, and holds his hands over them while murmuring a complicated spell.* ...",
+			"There. Wonderful! The counter spell for the two pages from the books here in the academy was successful. However, the spell on the page of the book in the castle is a little more challenging. ...",
+			"I'll have to do some research first. Please put the two now harmless pages back in the books here in the academy. ...",
+			"Come back then, and in the meantime, I'm sure I'll have figured out how to break the spell on the third page.",
+		}
 	elseif progress == 5 then
-		return "Return the two Ivory Towers pages before approaching the castle library book."
+		if not data:get("placed-page-50979") or not data:get("placed-page-50980") then
+			return "Please put both pages back in the academy books before you return."
+		end
+		if not hasPage(player, 50981) then
+			return "Bring me the third illuminated book page from the mushrooms."
+		end
+		quest.advance(player, stage, 6)
+		return {
+			"Ah, you're just in time! I've figured out how to neutralise the spell on the third page. It's a somewhat unorthodox method, I admit, but I'm confident there won't be any side effects. ...",
+			"Hand me the page, please. *He studies the page again and then casts a spell, apparently a different one than the first time* Ha! It worked! The portal on this page is closed, too. ...",
+			"Please go to the castle and put this page back in the book there. You can find it in Daniel Steelsoul's library.",
+		}
 	elseif progress == 6 then
+		if not restoredCastlePage(player) then
+			return "Put the third page back in the book in Daniel Steelsoul's library in Edron Castle."
+		end
 		local vocation = player:getVocation():getBaseId()
 		local item = preparation[vocation]
 		if vocation == voc.KNIGHT and player:getItemCount(item) == 0 then
@@ -180,21 +315,21 @@ function page.onUse(player, item, fromPosition, target, toPosition)
 		return false
 	end
 	local data = quest.data(player)
-	if player:getStorageValue(stage) ~= 5 or data:get("placed-page-" .. id) then
+	local required = id == 50981 and 6 or 5
+	if item:getTopParent() ~= player or player:getStorageValue(stage) ~= required or data:get("placed-page-" .. id) then
 		quest.warn(player, "This page cannot be placed now.")
-	elseif id == 50981 and (not data:get("placed-page-50979") or not data:get("placed-page-50980")) then
-		quest.warn(player, "Place both pages in the Ivory Towers first.")
 	elseif item:remove(1) then
 		data:set("placed-page-" .. id, true)
 		toPosition:sendMagicEffect(CONST_ME_MAGIC_BLUE)
-		if id == 50981 then
+		if id ~= 50981 then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You put the page back into the book.")
+		else
 			for _, summon in ipairs(player:getSummons()) do
 				local familiar = player:getFamiliarName()
 				if familiar and summon:getName():lower() == familiar:lower() then
 					summon:remove()
 				end
 			end
-			quest.advance(player, stage, 6)
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Ink spills out of the book and drags your familiar into the page.")
 		end
 	end
@@ -205,7 +340,7 @@ page:register()
 
 function quest.quentin(player)
 	local progress = player:getStorageValue(stage)
-	if player:getVocation():getBaseId() ~= voc.PALADIN or progress < 6 then
+	if player:getVocation():getBaseId() ~= voc.PALADIN or not restoredCastlePage(player) then
 		return "Quentin shares the writings with paladins who are preparing to enter the book."
 	end
 	if player:getItemCount(51441) == 0 and not player:addItem(51441, 1, false) then
@@ -216,7 +351,7 @@ end
 
 local inkwell = Action()
 function inkwell.onUse(player, item, fromPosition, target)
-	if player:getStorageValue(stage) < 6 or player:getVocation():getBaseId() ~= voc.KNIGHT or not target or not target:isItem() or target:getId() ~= 3264 or target:getTopParent() ~= player then
+	if not restoredCastlePage(player) or player:getVocation():getBaseId() ~= voc.KNIGHT or not target or not target:isItem() or target:getId() ~= 3264 or target:getTopParent() ~= player then
 		return false
 	end
 	if item:remove(1) then
@@ -228,7 +363,7 @@ inkwell:id(3509)
 inkwell:register()
 
 quest.fixed(Position(32630, 31884, 11), 7062, function(player)
-	if player:getStorageValue(stage) >= 6 and player:getVocation():getBaseId() == voc.SORCERER and player:getItemCount(51439) == 0 then
+	if restoredCastlePage(player) and player:getVocation():getBaseId() == voc.SORCERER and player:getItemCount(51439) == 0 then
 		if not player:addItem(51439, 1, false) then
 			quest.warn(player, "Make room for the phoenix feather quill.")
 		end

@@ -26,6 +26,9 @@ npcConfig.flags = {
 npcConfig.speechBubble = SPEECHBUBBLE_SAILOR
 
 npcConfig.voices = {
+	{ text = "<mumbles> If the semi-planar matter correlates with the mana enriched hyperflux .." },
+	{ text = "<mumbles> If I were to subtract the divergence of the supraplasmatic coefficient .." },
+	{ text = "<mumbles> The classic theorem of inductive regeneration disproves the assumption of parallel distortion of astral fluctuation .." },
 	interval = 15000,
 	chance = 50,
 	{
@@ -69,6 +72,17 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+local answers = {
+	job = "I'm responsible for compiling new knowledge for our academy. In this position I often assign missions to daring adventurers.",
+	name = "I'm Wyrdin, researcher and librarian.",
+	edron = "There is still much that needs to be done before Edron can be called a peaceful place, and I'm convinced there are still many secrets hidden here that need to be unearthed.",
+	king = "The king is an avid supporter of science.",
+	thais = "Thais is way too loud and distracting for carrying out decent research.",
+	excalibug = "Sorry, this is not my area of expertise. I believe it is better to be quiet if you know nothing of what you are talking about.",
+	academy = "The academy is the foremost facility of research and study in the kingdom. Nothing in the known world rivals the amount of knowledge we've accumulated here. Only the library of the White Raven Monastery comes close.",
+}
+answers.here = answers.job
+
 local TheNewFrontier = Storage.Quest.U8_54.TheNewFrontier
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
@@ -79,6 +93,13 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	local word = message:lower()
+	if word == "time" then
+		npcHandler:say("It's " .. getFormattedWorldTime() .. " right now.", npc, creature)
+		return true
+	elseif answers[word] then
+		npcHandler:say(answers[word], npc, creature)
+		return true
+	end
 	if word == "book" or word == "pages" or word == "bookmark" or word == "paintings" or word == "accessories" then
 		npcHandler:say(SummerQuests.wyrdin(player, word), npc, creature)
 		return true
@@ -162,8 +183,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Hello, what brings you here?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Good luck for your travels, |PLAYERNAME|.")
+npcHandler:setMessage(MESSAGE_GREET, "Hello, what brings you {here}?")
+npcHandler:setMessage(MESSAGE_FAREWELL, "Good luck on your travels, |PLAYERNAME|.")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
