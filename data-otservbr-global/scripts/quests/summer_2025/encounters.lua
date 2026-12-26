@@ -433,7 +433,7 @@ end
 
 function quest.leave(player, key)
 	local run = active[key]
-	if run and run.ritual and member(run, player:getId()) then
+	if run and (run.ritual or run.vampire) and member(run, player:getId()) then
 		if not exitPlayer(player, run.room, run.won) then
 			return false
 		end

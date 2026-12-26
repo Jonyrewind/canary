@@ -83,7 +83,7 @@ function health.onHealthChange(target, attacker, primary, primaryType, secondary
 		end
 		return primary, primaryType, secondary, secondaryType
 	end
-	if not protected(run, id) then
+	if run.actors[id].role == "pool" or not protected(run, id) then
 		return primary, primaryType, secondary, secondaryType
 	end
 	if run.actors[id].role == "bat" and attacker and attacker ~= target then
@@ -287,7 +287,7 @@ function vampire.tick(run, now)
 		if not monster or not monster:getPosition():isInRange(run.room.bounds[1], run.room.bounds[2]) then
 			return false
 		end
-		if (actor.role == "bat" or actor.role == "pool") and monster:getHealth() < monster:getMaxHealth() then
+		if actor.role == "bat" and monster:getHealth() < monster:getMaxHealth() then
 			monster:setHealth(monster:getMaxHealth())
 		end
 	end

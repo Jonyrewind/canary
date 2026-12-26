@@ -368,16 +368,16 @@ register("Vampiric Essence", {
 	},
 })
 register("Blood Pool", {
-	outfit = { lookTypeEx = 50753 },
+	outfit = { lookType = 1624 },
 	health = 10000,
 	speed = 155,
-	attackable = false,
+	attackable = true,
 	attacks = {
 		{ name = "combat", interval = 2000, chance = 100, type = COMBAT_PHYSICALDAMAGE, minDamage = -350, maxDamage = -650, range = 1, target = true, effect = CONST_ME_DRAWBLOOD },
 	},
 })
 register("Vampire Bat", {
-	outfit = { lookType = 122 },
+	outfit = { lookType = 1868 },
 	health = 2100,
 	race = "undead",
 	immunities = { { type = "paralyze", condition = true }, { type = "invisible", condition = false } },
@@ -407,7 +407,8 @@ register("Vladrukh", {
 	attacks = {
 		{ name = "melee", interval = 2000, chance = 100, minDamage = -650, maxDamage = -1900 },
 		{ name = "combat", interval = 2000, chance = 35, type = COMBAT_DEATHDAMAGE, minDamage = -500, maxDamage = -1100, range = 7, target = true, effect = CONST_ME_MORTAREA },
-		{ name = "combat", interval = 3000, chance = 35, type = COMBAT_EARTHDAMAGE, minDamage = -500, maxDamage = -950, radius = 2, target = false, effect = CONST_ME_GREEN_RINGS },
+		{ name = "vladrukh stakes", interval = 3000, chance = 35, minDamage = -500, maxDamage = -950, target = false },
+		{ name = "vladrukh death burst", interval = 4000, chance = 30, minDamage = -900, maxDamage = -1800, target = false },
 	},
 	loot = {
 		{ id = 3043, chance = 100000, maxCount = 3 }, -- crystal coin
