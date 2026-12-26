@@ -51,10 +51,14 @@ local function guardian()
 	for _, creature in ipairs(Game.getSpectators(patrolStart, false, false, 0, 4, 2, 0) or {}) do
 		if creature:isMonster() and creature:getName() == name and not creature:getMaster() then
 			guardianId = creature:getId()
+			creature:setMoveLocked(true)
 			return creature
 		end
 	end
 	monster = Game.createMonster(name, patrolStart)
+	if monster then
+		monster:setMoveLocked(true)
+	end
 	guardianId = monster and monster:getId()
 	heading = 1
 	return monster
@@ -82,7 +86,9 @@ local function patrol(monster, now)
 	if target ~= pos then
 		local tile = Tile(target)
 		if tile and not tile:getTopCreature() then
+			monster:setMoveLocked(false)
 			monster:move(tile)
+			monster:setMoveLocked(true)
 		end
 	end
 end

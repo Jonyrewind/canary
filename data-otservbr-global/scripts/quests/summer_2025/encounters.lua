@@ -263,12 +263,16 @@ local function spawnNext(run)
 	return run.objective ~= nil
 end
 
+local function isGameMaster(player)
+	return player:getGroup():getId() >= GROUP_TYPE_GAMEMASTER or player:getAccountType() >= ACCOUNT_TYPE_GAMEMASTER
+end
+
 local function eligible(player, key, room)
+	if isGameMaster(player) then
+		return true
+	end
 	if player:isPzLocked() then
 		return false
-	end
-	if player:getAccountType() >= ACCOUNT_TYPE_GAMEMASTER then
-		return true
 	end
 	if room.essences and not quest.canEnterLair(player) then
 		return false
@@ -279,7 +283,7 @@ local function eligible(player, key, room)
 	if key == "heart" and player:getStorageValue(room.storage) == 8 and not quest.data(player):get("shaman") then
 		return false
 	end
-	return player:getGroup():getId() >= GROUP_TYPE_GOD or (quest.data(player):get("next-" .. key) or 0) <= os.time()
+	return (quest.data(player):get("next-" .. key) or 0) <= os.time()
 end
 
 local function leverTeam(leader, first, eligible, retry)
@@ -288,17 +292,17 @@ local function leverTeam(leader, first, eligible, retry)
 		local tile = Tile(Position(first.x, y, first.z))
 		local player = tile and tile:getTopCreature()
 		if y == first.y and player ~= leader then
-			leader:sendCancelMessage("Stand immediately south of the lever.")
+			quest.warn(leader, "Stand immediately south of the lever.")
 			return
 		end
 		if player and player:isPlayer() then
 			local wait = retry and (retry:get(tostring(player:getGuid())) or 0) - os.time() or 0
-			if wait > 0 then
-				leader:sendCancelMessage(player:getName() .. " must wait " .. math.ceil(wait / 60) .. " minutes before trying again.")
+			if wait > 0 and not isGameMaster(player) then
+				quest.warn(leader, player:getName() .. " must wait " .. math.ceil(wait / 60) .. " minutes before trying again.")
 				return
 			end
 			if not eligible(player) then
-				leader:sendCancelMessage(player:getName() .. " cannot enter the encounter yet.")
+				quest.warn(leader, player:getName() .. " cannot enter the encounter yet.")
 				return
 			end
 			table.insert(team, player)
@@ -310,7 +314,7 @@ end
 function quest.start(player, key, party)
 	local room = rooms[key]
 	if active[key] or not eligible(player, key, room) then
-		player:sendCancelMessage("The encounter is occupied, on cooldown, or unavailable at your current quest stage.")
+		quest.warn(player, "The encounter is occupied, on cooldown, or unavailable at your current quest stage.")
 		return false
 	end
 	local line
@@ -333,7 +337,7 @@ function quest.start(player, key, party)
 	local low, high = room.bounds[1], room.bounds[2]
 	for _, occupant in ipairs(Game.getSpectators(low, false, true, 0, high.x - low.x, 0, high.y - low.y) or {}) do
 		if inside(room, occupant:getPosition()) then
-			player:sendCancelMessage("Someone is still inside the encounter.")
+			quest.warn(player, "Someone is still inside the encounter.")
 			return false
 		end
 	end
@@ -344,12 +348,12 @@ function quest.start(player, key, party)
 	active[key] = run
 	if key == "defense" and not quest.ritual.prepare(run, owned, member, spawn) then
 		reset(key, run)
-		player:sendCancelMessage("The ritual could not start.")
+		quest.warn(player, "The ritual could not start.")
 		return false
 	end
 	if key == "heart" and not quest.belly.prepare(run, owned, member, spawn) then
 		reset(key, run)
-		player:sendCancelMessage("The chamber could not be prepared.")
+		quest.warn(player, "The chamber could not be prepared.")
 		return false
 	end
 	if room.essences then
@@ -357,14 +361,14 @@ function quest.start(player, key, party)
 	end
 	if not spawnNext(run) then
 		reset(key, run)
-		player:sendCancelMessage("The encounter could not start.")
+		quest.warn(player, "The encounter could not start.")
 		return false
 	end
 	for _, add in ipairs(room.adds or {}) do
 		local id = spawn(run, add[1], add[2], add[3] or "add")
 		if not id then
 			reset(key, run)
-			player:sendCancelMessage("The encounter could not start.")
+			quest.warn(player, "The encounter could not start.")
 			return false
 		end
 	end
@@ -439,7 +443,7 @@ function quest.leave(player, key)
 	if not run or run.won or not member(run, player:getId()) then
 		return exitPlayer(player, rooms[key], run and run.won and member(run, player:getId()))
 	end
-	player:sendCancelMessage("Defeat the objective before leaving through this portal.")
+	quest.warn(player, "Defeat the objective before leaving through this portal.")
 	return false
 end
 

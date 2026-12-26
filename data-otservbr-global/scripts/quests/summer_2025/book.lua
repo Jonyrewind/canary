@@ -46,7 +46,7 @@ quest.fixed(Position(33274, 31835, 9), 5113, function(player)
 	elseif player:getStorageValue(stage) >= 4 then
 		quest.travel(player, Position(33275, 31835, 9))
 	else
-		player:sendCancelMessage("Speak to Wyrdin about the missing pages before entering.")
+		quest.warn(player, "Speak to Wyrdin about the missing pages before entering.")
 	end
 end)
 
@@ -59,13 +59,13 @@ for _, source in ipairs(cavePages) do
 	quest.fixed(source.position, source.container, function(player)
 		local progress = player:getStorageValue(stage)
 		if progress < 4 then
-			player:sendCancelMessage("Speak to Wyrdin about the missing pages first.")
+			quest.warn(player, "Speak to Wyrdin about the missing pages first.")
 		elseif progress > 5 or quest.data(player):get("placed-page-" .. source.id) then
-			player:sendCancelMessage("You have already returned this page.")
+			quest.warn(player, "You have already returned this page.")
 		elseif player:getItemCount(source.id) > 0 then
-			player:sendCancelMessage("You already carry this page.")
+			quest.warn(player, "You already carry this page.")
 		elseif not player:addItem(source.id, 1, false) then
-			player:sendCancelMessage("Make room in your backpack for the page.")
+			quest.warn(player, "Make room in your backpack for the page.")
 		end
 	end)
 end
@@ -168,7 +168,7 @@ quest.fixed(castleBook, 50978, function(player)
 	if player:getStorageValue(stage) >= 7 and player:getItemCount(50975) > 0 then
 		quest.travel(player, bookWorldEntry)
 	else
-		player:sendCancelMessage("The book remains closed. Speak to Wyrdin.")
+		quest.warn(player, "The book remains closed. Speak to Wyrdin.")
 	end
 end)
 
@@ -181,9 +181,9 @@ function page.onUse(player, item, fromPosition, target, toPosition)
 	end
 	local data = quest.data(player)
 	if player:getStorageValue(stage) ~= 5 or data:get("placed-page-" .. id) then
-		player:sendCancelMessage("This page cannot be placed now.")
+		quest.warn(player, "This page cannot be placed now.")
 	elseif id == 50981 and (not data:get("placed-page-50979") or not data:get("placed-page-50980")) then
-		player:sendCancelMessage("Place both pages in the Ivory Towers first.")
+		quest.warn(player, "Place both pages in the Ivory Towers first.")
 	elseif item:remove(1) then
 		data:set("placed-page-" .. id, true)
 		toPosition:sendMagicEffect(CONST_ME_MAGIC_BLUE)
@@ -230,7 +230,7 @@ inkwell:register()
 quest.fixed(Position(32630, 31884, 11), 7062, function(player)
 	if player:getStorageValue(stage) >= 6 and player:getVocation():getBaseId() == voc.SORCERER and player:getItemCount(51439) == 0 then
 		if not player:addItem(51439, 1, false) then
-			player:sendCancelMessage("Make room for the phoenix feather quill.")
+			quest.warn(player, "Make room for the phoenix feather quill.")
 		end
 	end
 end)
@@ -301,7 +301,7 @@ function torch.onUse(player, item, fromPosition, target, toPosition)
 		if toPosition == flower.pos and quest.at(flower.pos, 50611) then
 			local data = quest.data(player)
 			if player:getStorageValue(stage) < 7 or not data:get("met-quill") or (i == 2 and not data:get("flower-1")) then
-				player:sendCancelMessage("Follow Quill's instructions and use the first fire flower before descending again.")
+				quest.warn(player, "Follow Quill's instructions and use the first fire flower before descending again.")
 			elseif quest.travel(player, flower.land) then
 				data:set("flower-" .. i, true)
 			end
@@ -324,7 +324,7 @@ function bow.onUse(player, item, fromPosition, target, toPosition)
 		if toPosition == shot.to and quest.at(shot.to, shot.target) then
 			local data = quest.data(player)
 			if player:getStorageValue(stage) ~= 7 or player:getPosition() ~= shot.from or not quest.at(shot.from, shot.mark) or not data:get("flower-1") then
-				player:sendCancelMessage("Stand on the firing seal for this target.")
+				quest.warn(player, "Stand on the firing seal for this target.")
 			elseif not data:get("target-" .. i) and player:removeItem(51380, 1) then
 				data:set("target-" .. i, true)
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The painted arrow finds its mark.")
@@ -341,7 +341,7 @@ bow:register()
 quest.fixed(Position(32546, 32604, 10), 51567, function(player)
 	local data = quest.data(player)
 	if player:getStorageValue(stage) < 7 or not data:get("flower-2") or player:getItemCount(51568) == 0 then
-		player:sendCancelMessage("Write a ticket with your inked pen near this boat first.")
+		quest.warn(player, "Write a ticket with your inked pen near this boat first.")
 	elseif quest.travel(player, Position(32622, 32586, 11)) then
 		data:set("chapter-four", true)
 	end
@@ -355,7 +355,7 @@ for i, blossom in ipairs({ { 32529, 32563 }, { 32536, 32572 }, { 32529, 32579 } 
 			if player:addItem(51510, 1, false) then
 				data:set("healing-herb-" .. i, os.time() + 30)
 			else
-				player:sendCancelMessage("Make room for the painted healing herb.")
+				quest.warn(player, "Make room for the painted healing herb.")
 			end
 		end
 	end)
@@ -370,7 +370,7 @@ function bandages.onUse(player, item, fromPosition, target, toPosition)
 		if player:removeItem(51510, 3) then
 			target:transform(51512)
 		else
-			player:sendCancelMessage("You need three painted healing herbs to soak the bandages.")
+			quest.warn(player, "You need three painted healing herbs to soak the bandages.")
 		end
 		return true
 	end
@@ -445,7 +445,7 @@ registerPortal(32630, 32560, function(player)
 	elseif progress == 7 and data:get("chapter-four") and bookTrial(player, data) then
 		quest.start(player, "leonard")
 	else
-		player:sendCancelMessage("Complete Quill's trial for your vocation before entering.")
+		quest.warn(player, "Complete Quill's trial for your vocation before entering.")
 	end
 end)
 registerPortal(32667, 32555, function(player)
@@ -464,7 +464,7 @@ quest.fixed(Position(32549, 32625, 11), 51621, function(player)
 			data:set("familiar-seal", true)
 		end
 	else
-		player:sendCancelMessage("The seal responds to the instrument you used in Quill's trial.")
+		quest.warn(player, "The seal responds to the instrument you used in Quill's trial.")
 	end
 end)
 
@@ -514,14 +514,14 @@ end
 local accessories = Action()
 function accessories.onUse(player, item)
 	if player:getStorageValue(stage) < 10 or not player:isPremium() then
-		player:sendCancelMessage("You need premium access and the Illuminator outfit.")
+		quest.warn(player, "You need premium access and the Illuminator outfit.")
 		return true
 	end
 	local data = quest.data(player)
 	local addon = item:getId() == 51656 and 1 or 2
 	local key = "illuminator-addon-" .. addon
 	if data:get(key) then
-		player:sendCancelMessage("Your robes already have this adornment.")
+		quest.warn(player, "Your robes already have this adornment.")
 	elseif item:remove(1) then
 		player:addOutfitAddon(1860, addon)
 		player:addOutfitAddon(1861, addon)

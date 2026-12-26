@@ -15,24 +15,24 @@ local fluid = { [50753] = true, [50754] = true }
 local current
 
 local function scan(room)
-	local pools, vents = {}, {}
+	local pools, centers = {}, {}
 	local low, high = room.bounds[1], room.bounds[2]
 	for x = low.x, high.x do
 		for y = low.y, high.y do
 			local pos = Position(x, y, low.z)
 			local tile = Tile(pos)
+			if tile and tile:isWalkable(true, false, true) then
+				table.insert(centers, pos)
+			end
 			for _, item in ipairs(tile and tile:getItems() or {}) do
 				local id = item:getId()
 				if fluid[id] then
 					table.insert(pools, { pos = pos, id = id })
-				elseif id >= 51141 and id <= 51146 then
-					-- Several vents have two animation layers on the same square.
-					vents[pos.x .. ":" .. pos.y] = { pos = pos, id = id }
 				end
 			end
 		end
 	end
-	return pools, vents
+	return pools, centers
 end
 
 local function damage(player, amount, kind, effect)
@@ -43,7 +43,7 @@ local function damage(player, amount, kind, effect)
 end
 
 local function agony(player)
-	damage(player, 700, COMBAT_AGONYDAMAGE, CONST_ME_AGONY)
+	damage(player, math.random(600, 1200), COMBAT_AGONYDAMAGE, CONST_ME_AGONY)
 end
 
 local function toggle(run, visible)
@@ -75,7 +75,7 @@ function belly.prepare(run, owned, member, spawn)
 	run.spawn = spawn
 	run.pending = {}
 	run.visible = true
-	run.pools, run.vents = scan(run.room)
+	run.pools, run.centers = scan(run.room)
 	for _, column in ipairs(walls) do
 		for y = column[2], column[3] do
 			if not spawn(run, "Vampiric Flesh", Position(column[1], y, 15), "wall") then
@@ -138,7 +138,8 @@ function reflection.onHealthChange(target, attacker, primary, primaryType, secon
 			if secondaryType ~= COMBAT_HEALING then
 				dealt = dealt + math.abs(secondary)
 			end
-			local reflected = math.floor(math.min(dealt, target:getHealth()) / 4)
+			local damageDealt = math.min(dealt, target:getHealth())
+			local reflected = target:getName() == "Vampiric Flesh" and damageDealt or math.floor(damageDealt / 4)
 			if reflected > 0 then
 				damage(player, reflected, COMBAT_UNDEFINEDDAMAGE, CONST_ME_DRAWBLOOD)
 			end
@@ -147,6 +148,39 @@ function reflection.onHealthChange(target, attacker, primary, primaryType, secon
 	return primary, primaryType, secondary, secondaryType
 end
 reflection:register()
+
+local function explosion(run, now)
+	if #run.centers == 0 or run.lastPulse == now then
+		return
+	end
+	run.lastPulse = now
+	if not run.blastUntil or now >= run.blastUntil then
+		local index = math.random(#run.centers)
+		if index == run.blastIndex then
+			index = index % #run.centers + 1
+		end
+		run.blastIndex = index
+		run.blastUntil = now + 4
+	end
+	local center = run.centers[run.blastIndex]
+	local radius = math.floor(#AREA_CIRCLE5X5 / 2)
+	for y, row in ipairs(AREA_CIRCLE5X5) do
+		for x, value in ipairs(row) do
+			if value ~= 0 then
+				local pos = Position(center.x + x - radius - 1, center.y + y - radius - 1, center.z)
+				local tile = Tile(pos)
+				if tile and pos:isInRange(run.room.bounds[1], run.room.bounds[2]) and center:isSightClear(pos, true) then
+					pos:sendMagicEffect(CONST_ME_HITBYPOISON)
+					for _, player in ipairs(tile:getCreatures() or {}) do
+						if player:isPlayer() and player:getPosition() == pos and run.member(run, player:getId()) == player then
+							player:addHealth(-1200, COMBAT_EARTHDAMAGE)
+						end
+					end
+				end
+			end
+		end
+	end
+end
 
 function belly.tick(run, now)
 	local heart = run.owned(run, run.objective)
@@ -170,17 +204,7 @@ function belly.tick(run, now)
 
 	local elapsed = run.room.duration - (run.deadline - now)
 	toggle(run, elapsed % 10 < 6)
-	for _, vent in pairs(run.vents) do
-		if quest.at(vent.pos, vent.id) then
-			vent.pos:sendMagicEffect(CONST_ME_POISONAREA)
-			local tile = Tile(vent.pos)
-			for _, player in ipairs(tile and tile:getCreatures() or {}) do
-				if player:isPlayer() and player:getPosition() == vent.pos and run.member(run, player:getId()) == player then
-					damage(player, 1200, COMBAT_EARTHDAMAGE, CONST_ME_GREEN_RINGS)
-				end
-			end
-		end
-	end
+	explosion(run, now)
 	local center = heart:getPosition()
 	for _, creature in ipairs(Game.getSpectators(center, false, false, 4, 4, 4, 4) or {}) do
 		local pos = creature:getPosition()

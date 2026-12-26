@@ -195,7 +195,7 @@ quest.step(gate, 36973, function(player)
 			quest.advance(player, quest.tusks, 5)
 		end
 	else
-		player:sendCancelMessage("The blood guardian still guards the portal.")
+		quest.warn(player, "The blood guardian still guards the portal.")
 	end
 end)
 

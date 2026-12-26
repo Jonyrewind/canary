@@ -18,7 +18,7 @@ for offset, groundId in ipairs(mistGround) do
 	quest.step(border, groundId, function(player, previous)
 		if player:getPosition() == border and previous.x > border.x and previous.z == border.z then
 			quest.travel(player, previous)
-			player:sendCancelMessage("You cannot pass through the mist.")
+			quest.warn(player, "You cannot pass through the mist.")
 		end
 	end)
 end
@@ -129,7 +129,7 @@ local function chest(y, id)
 		local data = quest.data(player)
 		if data:get(key) or player:getItemById(id, true) or player:getItemById(weapons[id].spent, true) then
 			data:set(key, true)
-			player:sendCancelMessage("You already received this weapon.")
+			quest.warn(player, "You already received this weapon.")
 			return
 		end
 		if quest.give(player, id, key) then
@@ -148,7 +148,7 @@ for i, sign in ipairs(signs) do
 			return
 		end
 		if ref.sign then
-			player:sendCancelMessage("Your sign is already fixed: " .. ref.sign .. ".")
+			quest.warn(player, "Your sign is already fixed: " .. ref.sign .. ".")
 			return
 		end
 		ref.sign = sign
@@ -180,7 +180,7 @@ local function weapon(id, spec)
 			return false
 		end
 		if not ref.sign then
-			player:sendCancelMessage("Step on a magic sign before using the ritual weapons.")
+			quest.warn(player, "Step on a magic sign before using the ritual weapons.")
 			return true
 		end
 		if not target or not target:isCreature() or not target:isMonster() or enemy(current, target:getId()) ~= target then

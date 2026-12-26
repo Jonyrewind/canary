@@ -305,7 +305,7 @@ Game.createMonsterType("Blind Monstrosity"):register({
 	outfit = { lookType = 1869 },
 	health = 24000,
 	maxHealth = 24000,
-	speed = 0,
+	speed = 170,
 	race = "blood",
 	flags = { hostile = false, attackable = false, pushable = false },
 })
@@ -351,13 +351,13 @@ ritualActor("Norcferatu Minion", { lookType = 1852 }, 4800, 210)
 ritualActor("Norcferatu Abomination", { lookType = 1869 }, 9000, 160, 51533)
 ritualActor("Norcferatu Monstrosity", { lookType = 12, lookHead = 77, lookBody = 94, lookLegs = 78, lookFeet = 113 }, 26000, 190)
 register("Digestive Ooze", {
-	outfit = { lookType = 314 },
+	outfit = { lookType = 238 },
 	health = 5500,
-	attacks = { { name = "melee", interval = 2000, chance = 100, minDamage = -250, maxDamage = -500 } },
+	attacks = { { name = "melee", interval = 2000, chance = 100, minDamage = -350, maxDamage = -700 } },
 })
-register("Vampiric Flesh", { outfit = { lookType = 1868 }, health = 16000, attacks = {}, speed = 0, race = "undead" })
+register("Vampiric Flesh", { outfit = { lookTypeEx = 50960 }, health = 16000, attacks = {}, speed = 0, race = "undead" })
 -- The room clock applies the four-square pulse, even without a selected target.
-register("Vampiric Heart", { outfit = { lookType = 1868 }, health = 35000, speed = 0, attacks = {} })
+register("Vampiric Heart", { outfit = { lookTypeEx = 50898 }, health = 35000, speed = 0, attacks = {} })
 register("Vampiric Essence", {
 	outfit = { lookType = 1841 },
 	health = 20000,
@@ -392,6 +392,7 @@ register("Vladrukh", {
 	outfit = { lookType = 1862 },
 	health = 390000,
 	experience = 450000,
+	mitigation = 7.36,
 	damage = 1900,
 	race = "undead",
 	corpse = 51572,
@@ -409,32 +410,32 @@ register("Vladrukh", {
 		{ name = "combat", interval = 3000, chance = 35, type = COMBAT_EARTHDAMAGE, minDamage = -500, maxDamage = -950, radius = 2, target = false, effect = CONST_ME_GREEN_RINGS },
 	},
 	loot = {
-		{ id = 3043, chance = 100000, minCount = 2, maxCount = 3 }, -- crystal coin
-		{ id = 3035, chance = 100000, minCount = 74, maxCount = 171 }, -- platinum coin
-		{ id = 23373, chance = 47000, minCount = 22, maxCount = 39 }, -- ultimate mana potion
-		{ id = 238, chance = 47000, minCount = 3, maxCount = 15 }, -- great mana potion
-		{ id = 237, chance = 42000, minCount = 10, maxCount = 20 }, -- strong mana potion
+		{ id = 3043, chance = 100000, maxCount = 3 }, -- crystal coin
+		{ id = 3035, chance = 100000, maxCount = 199 }, -- platinum coin
+		{ id = 23373, chance = 47000, maxCount = 40 }, -- ultimate mana potion
+		{ id = 238, chance = 47000, maxCount = 6 }, -- great mana potion
+		{ id = 237, chance = 42000, maxCount = 20 }, -- strong mana potion
 		{ id = 3037, chance = 42000, maxCount = 2 }, -- yellow gem
-		{ id = 23374, chance = 37000, maxCount = 15 }, -- ultimate spirit potion
-		{ id = 23375, chance = 32000, minCount = 4, maxCount = 8 }, -- supreme health potion
+		{ id = 23374, chance = 37000, maxCount = 7 }, -- ultimate spirit potion
+		{ id = 23375, chance = 32000, maxCount = 5 }, -- supreme health potion
 		{ id = 7643, chance = 26000, minCount = 10, maxCount = 19 }, -- ultimate health potion
 		{ id = 3041, chance = 26000, maxCount = 2 }, -- blue gem
-		{ id = 3039, chance = 21000, minCount = 2, maxCount = 2 }, -- red gem
+		{ id = 3039, chance = 21000, maxCount = 2 }, -- red gem
 		{ id = 5911, chance = 21000 }, -- red piece of cloth
 		{ id = 11449, chance = 21000 }, -- blood preservation
-		{ id = 7642, chance = 15800, minCount = 11, maxCount = 15 }, -- great spirit potion
-		{ id = 11480, chance = 15800 }, -- skull belt
-		{ id = 9685, chance = 10500 }, -- vampire teeth
-		{ id = 51275, chance = 10500 }, -- greater garlic necklace
-		{ id = 3383, chance = 10500 }, -- dark armor
-		{ id = 51481, chance = 10500 }, -- blood sceptre
-		{ id = 30059, chance = 5300 }, -- giant ruby
-		{ id = 3316, chance = 5300 }, -- orcish axe
-		{ id = 30060, chance = 5300 }, -- giant emerald
-		{ id = 3324, chance = 5300 }, -- skull staff
-		{ id = 51483, chance = 5300 }, -- blood crown
-		{ id = 6299, chance = 5300 }, -- death ring
-		{ id = 3434, chance = 5300 }, -- vampire shield
+		{ id = 7642, chance = 16000, maxCount = 15 }, -- great spirit potion
+		{ id = 11480, chance = 16000 }, -- skull belt
+		{ id = 9685, chance = 11000 }, -- vampire teeth
+		{ id = 51275, chance = 11000 }, -- greater garlic necklace
+		{ id = 3383, chance = 11000 }, -- dark armor
+		{ id = 51481, chance = 11000 }, -- blood sceptre
+		{ id = 30059, chance = 5000 }, -- giant ruby
+		{ id = 3316, chance = 5000 }, -- orcish axe
+		{ id = 30060, chance = 5000 }, -- giant emerald
+		{ id = 3324, chance = 5000 }, -- skull staff
+		{ id = 51483, chance = 5000 }, -- blood crown
+		{ id = 6299, chance = 5000 }, -- death ring
+		{ id = 3434, chance = 5000 }, -- vampire shield
 		{ id = 51589, chance = 1000 }, -- greater proficiency catalyst
 		{ id = 51588, chance = 12000 }, -- proficiency catalyst
 		{ id = 3081, chance = 1000 }, -- stone skin amulet

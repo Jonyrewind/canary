@@ -52,6 +52,11 @@ function quest.canEnterBloodbath(player)
 	return progress >= 4 or (progress == 3 and quest.data(player):get("bloodbath") == true)
 end
 
+local function canEnterBelly(player)
+	local progress = player:getStorageValue(stage)
+	return progress >= 9 or (progress == 8 and quest.data(player):get("shaman"))
+end
+
 function quest.canEnterLair(player)
 	local progress = player:getStorageValue(stage)
 	return progress >= 10 or (progress == 9 and quest.data(player):get("father-of-vampires") == true)
@@ -172,23 +177,13 @@ end
 
 local function machine(player)
 	if player:getStorageValue(stage) < 11 then
-		player:sendCancelMessage("Report your victory over Vladrukh to Anaztassja first.")
+		quest.warn(player, "Report your victory over Vladrukh to Anaztassja first.")
 		return
 	end
 	quest.travel(player, Position(32914, 31439, 6))
 end
 quest.fixed(Position(32921, 31413, 1), 842, machine)
 quest.fixed(Position(32922, 31413, 1), 843, machine)
-
-quest.fixed(Position(32882, 31424, 10), 51285, function(player)
-	if player:getPosition().y > 31424 then
-		quest.travel(player, Position(32882, 31423, 10))
-	elseif (player:getStorageValue(stage) >= 5 or quest.data(player):get("passed-guardian")) and quest.travel(player, Position(32882, 31425, 10)) then
-		quest.advance(player, stage, 6)
-	else
-		player:sendCancelMessage("The sealed door holds.")
-	end
-end)
 
 quest.step(Position(32882, 31439, 10), 36973, function(player, previous)
 	if player:getPosition() ~= Position(32882, 31439, 10) then
@@ -197,7 +192,7 @@ quest.step(Position(32882, 31439, 10), 36973, function(player, previous)
 	if player:getStorageValue(stage) >= 7 then
 		quest.travel(player, Position(32954, 31429, 15))
 	else
-		player:sendCancelMessage("Ask Anaztassja about the next step.")
+		quest.warn(player, "Ask Anaztassja about the next step.")
 		quest.travel(player, previous)
 	end
 end)
@@ -223,13 +218,12 @@ quest.step(Position(32911, 31423, 12), 49426, function(player, previous)
 	if player:getPosition() ~= Position(32911, 31423, 12) then
 		return
 	end
-	local progress = player:getStorageValue(stage)
-	if progress >= 9 or (progress == 8 and quest.data(player):get("shaman")) then
+	if canEnterBelly(player) then
 		if not quest.travel(player, belly) then
 			quest.travel(player, previous)
 		end
 	else
-		player:sendCancelMessage("Ask Anaztassja about the shaman first.")
+		quest.warn(player, "Ask Anaztassja about the shaman first.")
 		quest.travel(player, previous)
 	end
 end)
@@ -250,6 +244,17 @@ quest.step(Position(32956, 31465, 15), 36973, function(player)
 end)
 
 local doors = {
+	{
+		pos = Position(32882, 31424, 10),
+		id = 51285,
+		dx = 0,
+		dy = 1,
+		canEnter = function(player)
+			return player:getStorageValue(stage) >= 5 or quest.data(player):get("passed-guardian")
+		end,
+		advance = 6,
+	},
+	{ pos = Position(32904, 31424, 12), id = 51287, canEnter = canEnterBelly, dx = 1, dy = 0 },
 	{ pos = Position(32894, 31416, 11), id = 51285, minimum = 8, dx = 0, dy = -1 },
 	{ pos = Position(32892, 31424, 12), id = 51287, canEnter = quest.canEnterLair, dx = -1, dy = 0 },
 	{ pos = Position(32913, 31442, 6), id = 51285, minimum = 1, dx = 0, dy = 1 },
@@ -265,14 +270,75 @@ local doors = {
 	},
 }
 for _, door in ipairs(doors) do
-	quest.fixed(door.pos, door.id, function(player)
-		local current = player:getPosition()
-		local inside = (current.x - door.pos.x) * door.dx + (current.y - door.pos.y) * door.dy > 0
-		if inside or (door.minimum and player:getStorageValue(stage) >= door.minimum) or (door.canEnter and door.canEnter(player)) then
-			local direction = inside and -1 or 1
-			quest.travel(player, Position(door.pos.x + direction * door.dx, door.pos.y + direction * door.dy, door.pos.z))
-		else
-			player:sendCancelMessage("The door is sealed.")
+	local openId = door.id + 1
+	local function inside(pos)
+		return (pos.x - door.pos.x) * door.dx + (pos.y - door.pos.y) * door.dy > 0
+	end
+
+	local function allowed(player, from)
+		return inside(from) or (door.minimum and player:getStorageValue(stage) >= door.minimum) or (door.canEnter and door.canEnter(player))
+	end
+
+	local function close()
+		local tile = Tile(door.pos)
+		local opened = quest.at(door.pos, openId)
+		if opened and tile:getCreatureCount() == 0 then
+			opened:transform(door.id)
 		end
-	end)
+	end
+
+	local action = Action()
+	function action.onUse(player, item, from)
+		if from ~= door.pos then
+			return false
+		end
+		local closed = quest.at(door.pos, door.id)
+		if not closed and not quest.at(door.pos, openId) then
+			return false
+		end
+		if not allowed(player, player:getPosition()) then
+			quest.warn(player, "The door is sealed.")
+		elseif closed then
+			if closed:transform(openId) then
+				door.pos:sendSingleSoundEffect(SOUND_EFFECT_TYPE_ACTION_OPEN_DOOR)
+				if not player:teleportTo(door.pos, true) then
+					close()
+					quest.warn(player, RETURNVALUE_NOTPOSSIBLE)
+				end
+			end
+		else
+			close()
+		end
+		return true
+	end
+	action:position(door.pos)
+	action:register()
+
+	local enter = MoveEvent()
+	function enter.onStepIn(creature, item, pos, previous)
+		if not creature:isPlayer() or creature:getPosition() ~= door.pos or not quest.at(door.pos, openId) then
+			return true
+		end
+		if not allowed(creature, previous) then
+			creature:teleportTo(previous, true)
+			quest.warn(creature, "The door is sealed.")
+			return false
+		end
+		if door.advance and not inside(previous) then
+			quest.advance(creature, stage, door.advance)
+		end
+		return true
+	end
+	enter:type("stepin")
+	enter:position(door.pos)
+	enter:register()
+
+	local leave = MoveEvent()
+	function leave.onStepOut()
+		close()
+		return true
+	end
+	leave:type("stepout")
+	leave:position(door.pos)
+	leave:register()
 end

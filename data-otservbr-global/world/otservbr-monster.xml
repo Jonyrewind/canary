@@ -157611,7 +157611,6 @@
 	<monster centerx="32490" centery="32567" centerz="12" radius="3">
 		<monster name="Icecold Book" x="-1" y="-2" z="12" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="32498" centery="32567" centerz="12" radius="1" />
 	<monster centerx="32623" centery="32567" centerz="12" radius="3">
 		<monster name="Icecold Book" x="2" y="-2" z="12" spawntime="60" weight="25" />
 	</monster>
@@ -158771,7 +158770,6 @@
 	<monster centerx="32790" centery="32631" centerz="12" radius="1">
 		<monster name="Centipede" x="1" y="0" z="12" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="32522" centery="32632" centerz="12" radius="3" />
 	<monster centerx="32806" centery="32632" centerz="12" radius="1">
 		<monster name="Centipede" x="1" y="0" z="12" spawntime="90" weight="25" />
 	</monster>
@@ -159097,7 +159095,6 @@
 		<monster name="Knowledge Elemental" x="2" y="0" z="12" spawntime="60" weight="25" />
 		<monster name="Energetic Book" x="-1" y="2" z="12" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="32499" centery="32651" centerz="12" radius="3" />
 	<monster centerx="32588" centery="32651" centerz="12" radius="3">
 		<monster name="Rage Squid" x="-1" y="3" z="12" spawntime="60" weight="25" />
 	</monster>
@@ -160257,6 +160254,9 @@
 		<monster name="Quara Pincher" x="0" y="-1" z="12" spawntime="90" weight="25" />
 		<monster name="Quara Mantassin" x="1" y="2" z="12" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32516" centery="32731" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="31927" centery="32732" centerz="12" radius="2">
 		<monster name="Quara Constrictor" x="1" y="-1" z="12" spawntime="90" weight="25" />
 	</monster>
@@ -160503,6 +160503,12 @@
 	<monster centerx="32483" centery="32749" centerz="12" radius="3">
 		<monster name="Energetic Book" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32494" centery="32749" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32502" centery="32749" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32931" centery="32749" centerz="12" radius="3">
 		<monster name="Death Priest" x="2" y="0" z="12" spawntime="90" weight="25" />
 		<monster name="Death Priest" x="3" y="3" z="12" spawntime="90" weight="25" />
@@ -160571,6 +160577,9 @@
 		<monster name="Quara Constrictor" x="2" y="-1" z="12" spawntime="90" weight="25" />
 		<monster name="Quara Pincher" x="-2" y="1" z="12" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32501" centery="32755" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32596" centery="32755" centerz="12" radius="1">
 		<monster name="Guardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
@@ -160598,6 +160607,9 @@
 	<monster centerx="32441" centery="32756" centerz="12" radius="3">
 		<monster name="Energuardian of Tales" x="1" y="3" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32481" centery="32756" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32525" centery="32756" centerz="12" radius="3">
 		<monster name="Energetic Book" x="1" y="-1" z="12" spawntime="60" weight="25" />
 		<monster name="Energetic Book" x="-3" y="0" z="12" spawntime="60" weight="25" />
@@ -160621,6 +160633,9 @@
 		<monster name="Quara Mantassin" x="1" y="-2" z="12" spawntime="90" weight="25" />
 		<monster name="Quara Pincher" x="-2" y="0" z="12" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32494" centery="32758" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="31973" centery="32759" centerz="12" radius="2">
 		<monster name="Quara Mantassin" x="0" y="0" z="12" spawntime="90" weight="25" />
 	</monster>
@@ -160633,6 +160648,9 @@
 	</monster>
 	<monster centerx="32092" centery="32760" centerz="12" radius="2">
 		<monster name="Quara Pincher" x="-1" y="1" z="12" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32486" centery="32760" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32974" centery="32760" centerz="12" radius="1">
 		<monster name="Grave Guard" x="1" y="0" z="12" spawntime="90" weight="25" />
@@ -160685,6 +160703,7 @@
 	</monster>
 	<monster centerx="32476" centery="32763" centerz="12" radius="3">
 		<monster name="Energetic Book" x="1" y="1" z="12" spawntime="60" weight="25" />
+		<monster name="Energuardian of Tales" x="1" y="3" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32504" centery="32763" centerz="12" radius="3">
 		<monster name="Energetic Book" x="-2" y="-3" z="12" spawntime="60" weight="25" />
@@ -160819,6 +160838,9 @@
 		<monster name="Quara Constrictor" x="3" y="0" z="12" spawntime="90" weight="25" />
 		<monster name="Massive Water Elemental" x="2" y="3" z="12" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32487" centery="32771" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32074" centery="32772" centerz="12" radius="3">
 		<monster name="Massive Water Elemental" x="-3" y="-2" z="12" spawntime="90" weight="25" />
 		<monster name="Quara Constrictor" x="3" y="-2" z="12" spawntime="90" weight="25" />
@@ -160850,6 +160872,9 @@
 	</monster>
 	<monster centerx="32047" centery="32775" centerz="12" radius="2">
 		<monster name="Quara Constrictor" x="0" y="-1" z="12" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="32534" centery="32775" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32041" centery="32776" centerz="12" radius="2">
 		<monster name="Quara Pincher" x="1" y="0" z="12" spawntime="90" weight="25" />
@@ -160980,8 +161005,24 @@
 		<monster name="Quara Mantassin" x="-3" y="0" z="12" spawntime="90" weight="25" />
 		<monster name="Quara Mantassin" x="3" y="1" z="12" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="32469" centery="32783" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32485" centery="32783" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32499" centery="32783" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32519" centery="32783" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32531" centery="32783" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32448" centery="32784" centerz="12" radius="3">
 		<monster name="Brain Squid" x="1" y="-1" z="12" spawntime="60" weight="25" />
+		<monster name="Energuardian of Tales" x="-2" y="3" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32462" centery="32784" centerz="12" radius="3">
 		<monster name="Energetic Book" x="3" y="0" z="12" spawntime="60" weight="25" />
@@ -161069,9 +161110,11 @@
 	</monster>
 	<monster centerx="32434" centery="32791" centerz="12" radius="3">
 		<monster name="Energetic Book" x="2" y="-1" z="12" spawntime="60" weight="25" />
+		<monster name="Energuardian of Tales" x="1" y="2" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32441" centery="32791" centerz="12" radius="3">
 		<monster name="Energuardian of Tales" x="3" y="0" z="12" spawntime="60" weight="25" />
+		<monster name="Energuardian of Tales" x="2" y="3" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32497" centery="32791" centerz="12" radius="3">
 		<monster name="Biting Book" x="0" y="1" z="12" spawntime="60" weight="25" />
@@ -161199,7 +161242,14 @@
 	<monster centerx="32462" centery="32805" centerz="12" radius="3">
 		<monster name="Brain Squid" x="3" y="-1" z="12" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32470" centery="32805" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="32481" centery="32805" centerz="12" radius="1">
+		<monster name="Energuardian of Tales" x="0" y="0" z="12" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32490" centery="32805" centerz="12" radius="3">
+		<monster name="Energuardian of Tales" x="-2" y="-3" z="12" spawntime="60" weight="25" />
 		<monster name="Brain Squid" x="-3" y="1" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33435" centery="32805" centerz="12" radius="3">
@@ -161262,6 +161312,7 @@
 	</monster>
 	<monster centerx="32483" centery="32812" centerz="12" radius="3">
 		<monster name="Brain Squid" x="1" y="-2" z="12" spawntime="60" weight="25" />
+		<monster name="Energuardian of Tales" x="-2" y="-1" z="12" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33237" centery="32812" centerz="12" radius="4">
 		<monster name="Skeleton" x="-1" y="-2" z="12" spawntime="90" weight="25" />

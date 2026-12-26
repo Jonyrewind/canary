@@ -16,7 +16,7 @@ local vectors = {
 }
 
 function vampire.prepare(run, owned, member, spawn, forget)
-	run.vampire = {}
+	run.vampire = { firstPhase = true }
 	run.owned = owned
 	run.member = member
 	run.spawn = spawn
@@ -41,6 +41,14 @@ local function live(run)
 	return run and run == current and run.started and not run.failed and not run.won and os.time() < run.deadline
 end
 
+local function threshold(state, boss)
+	if state.firstPhase then
+		return math.ceil(boss:getMaxHealth() / 2)
+	elseif not state.nextCloud and not state.cloudUntil then
+		return math.ceil(boss:getMaxHealth() / 4)
+	end
+end
+
 local function protected(run, id)
 	local actor = run.actors[id]
 	return actor and (actor.role == "bat" or actor.role == "pool" or (id == run.objective and run.vampire.cloudUntil ~= nil))
@@ -58,7 +66,24 @@ local health = CreatureEvent("VampireProtection")
 function health.onHealthChange(target, attacker, primary, primaryType, secondary, secondaryType)
 	local run = current
 	local id = target:getId()
-	if not live(run) or not protected(run, id) or run.owned(run, id) ~= target then
+	if not live(run) or run.owned(run, id) ~= target then
+		return primary, primaryType, secondary, secondaryType
+	end
+	if id == run.objective and not run.vampire.cloudUntil then
+		local floor = threshold(run.vampire, target)
+		if floor then
+			local available = math.max(0, target:getHealth() - floor)
+			if primaryType ~= COMBAT_HEALING then
+				primary = math.min(math.abs(primary), available)
+				available = available - primary
+			end
+			if secondaryType ~= COMBAT_HEALING then
+				secondary = math.min(math.abs(secondary), available)
+			end
+		end
+		return primary, primaryType, secondary, secondaryType
+	end
+	if not protected(run, id) then
 		return primary, primaryType, secondary, secondaryType
 	end
 	if run.actors[id].role == "bat" and attacker and attacker ~= target then
@@ -82,6 +107,13 @@ local mortality = CreatureEvent("VampireMortality")
 function mortality.onPrepareDeath(creature)
 	local run = current
 	local id = creature:getId()
+	if live(run) and id == run.objective and run.owned(run, id) == creature then
+		local floor = threshold(run.vampire, creature)
+		if floor then
+			creature:setHealth(floor)
+			return false
+		end
+	end
 	if live(run) and protected(run, id) and run.owned(run, id) == creature then
 		creature:setHealth(run.actors[id].role == "objective" and run.vampire.cloudHealth or creature:getMaxHealth())
 		return false
@@ -89,6 +121,12 @@ function mortality.onPrepareDeath(creature)
 	return true
 end
 mortality:register()
+
+local function regenerate(state, now)
+	local elapsed = math.max(0, now - state.healedAt)
+	state.health = math.min(state.maximum, state.health + math.ceil(state.maximum / 200) * elapsed)
+	state.healedAt = now
+end
 
 local function removeBats(run)
 	for id, actor in pairs(run.actors) do
@@ -110,10 +148,11 @@ function vampire.death(run, role, id)
 	if role == "essence" and state.hidden and state.essences[id] then
 		state.essences[id] = nil
 		if not next(state.essences) then
+			regenerate(state, os.time())
 			removeBats(run)
 			state.returning = true
 		end
-	elseif role == "objective" and id == run.objective and not state.hidden and not state.cloudUntil then
+	elseif role == "objective" and id == run.objective and not state.hidden and not state.cloudUntil and not state.firstPhase and state.nextCloud then
 		return true
 	else
 		run.failed = true
@@ -121,15 +160,10 @@ function vampire.death(run, role, id)
 	return false
 end
 
-local function regenerate(state, now)
-	local elapsed = math.max(0, now - state.healedAt)
-	state.health = math.min(state.maximum, state.health + math.ceil(state.maximum / 200) * elapsed)
-	state.healedAt = now
-end
-
 local function disappear(run, boss, now)
 	local state = run.vampire
 	state.hidden = true
+	state.firstPhase = false
 	state.healedAt = now
 	state.health = boss:getHealth()
 	state.maximum = boss:getMaxHealth()
@@ -217,6 +251,7 @@ end
 local function cloud(run, boss, now)
 	local state = run.vampire
 	if now >= state.cloudUntil then
+		boss:setHealth(state.cloudHealth)
 		boss:setOutfit(state.outfit)
 		state.cloudUntil = nil
 		state.nextCloud = now + 15
@@ -269,7 +304,7 @@ function vampire.tick(run, now)
 	end
 	if state.cloudUntil then
 		cloud(run, boss, now)
-	elseif now >= run.phaseAt then
+	elseif now >= run.phaseAt or (state.firstPhase and boss:getHealth() <= threshold(state, boss)) then
 		return disappear(run, boss, now)
 	elseif boss:getHealth() <= boss:getMaxHealth() / 4 and now >= (state.nextCloud or 0) then
 		state.outfit = boss:getOutfit()

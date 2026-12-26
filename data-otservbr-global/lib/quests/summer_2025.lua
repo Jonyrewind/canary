@@ -61,12 +61,20 @@ function quest.at(pos, id)
 	return ground and ground:getId() == id and ground or tile:getItemById(id)
 end
 
+function quest.warn(player, message)
+	if type(message) == "number" then
+		message = Game.getReturnMessage(message)
+	end
+	player:sendCancelMessage(message)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, message)
+end
+
 function quest.travel(player, pos)
 	if player:teleportTo(pos) then
 		pos:sendMagicEffect(CONST_ME_TELEPORT)
 		return true
 	end
-	player:sendCancelMessage(RETURNVALUE_NOTPOSSIBLE)
+	quest.warn(player, RETURNVALUE_NOTPOSSIBLE)
 	return false
 end
 
@@ -76,7 +84,7 @@ function quest.give(player, id, key)
 		return true
 	end
 	if not player:addItem(id, 1, false) then
-		player:sendCancelMessage("Make room in your backpack and try again.")
+		quest.warn(player, "Make room in your backpack and try again.")
 		return false
 	end
 	data:set(key, true)
