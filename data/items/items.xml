@@ -88215,7 +88215,8 @@ Granted by TibiaGoals.com"/>
 	<item fromid="50564" toid="50565" article="a" name="ladder">
 		<attribute key="type" value="ladder"/>
 	</item>
-	<item id="50611" article="a" name="trapdoor">
+	<item id="50611" article="a" name="trapdoor"/>
+	<item id="51366" article="a" name="hole">
 		<attribute key="primarytype" value="dropdowns"/>
 		<attribute key="floorchange" value="down"/>
 	</item>

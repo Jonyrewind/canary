@@ -374,11 +374,8 @@ function quest.quill(player, word)
 	elseif progress < 7 or progress > 8 then
 		return "Ask Wyrdin in Edron if you need help with the book."
 	end
-	if player:getItemCount(51376) == 0 and player:getItemCount(51377) == 0 and not player:addItem(51376, 1, false) then
-		return "Make room for a dip pen."
-	end
 	data:set("met-quill", true)
-	return "Fill your pen at one of the ink stains in the first chapter. Write on the parchment, burn the two fire flowers with a painted torch, then use a paper boat. Your journal follows the story through four chapters."
+	return "Pull a dip pen out of the parchment floor. Dip it in ink and write on blank parchment to create a painted torch. Use the torch on a fire flower, then step into the hole."
 end
 
 local function enterBookWorld(player)
@@ -436,20 +433,95 @@ local function inBook(pos)
 	return pos.z >= 8 and pos.z <= 11 and pos.x >= 32514 and pos.x <= 32688 and pos.y >= 32507 and pos.y <= 32644
 end
 
-local ink = { [50356] = true, [50344] = true, [51489] = true }
+-- Only the map position and a generation are retained across the one-minute reset.
+local resets = {}
+local function scheduleReset(pos, original, changed)
+	local key = pos.x .. ":" .. pos.y .. ":" .. pos.z .. ":" .. (changed or original)
+	local token = systemTime()
+	local attribute = changed and "book-reset" or "book-pen-respawn"
+	resets[key] = token
+	local holder = changed and quest.at(pos, changed) or Tile(pos):getGround()
+	holder:setCustomAttribute(attribute, token)
+	addEvent(function(x, y, z, generation)
+		if resets[key] ~= generation then
+			return
+		end
+		resets[key] = nil
+		local at = Position(x, y, z)
+		local tile = Tile(at)
+		local current = tile and (changed and quest.at(at, changed) or tile:getGround())
+		if not current or current:getCustomAttribute(attribute) ~= generation then
+			return
+		end
+		current:removeCustomAttribute(attribute)
+		if changed then
+			current:transform(original)
+		elseif not quest.at(at, original) then
+			Game.createItem(original, 1, at)
+		end
+	end, 60000, pos.x, pos.y, pos.z, token)
+end
+
+local harvest = Action()
+function harvest.onUse(player, item, pos)
+	if not inBook(pos) or quest.at(pos, 50741) ~= item or player:getStorageValue(stage) < 7 then
+		return false
+	end
+	local reward = player:addItem(51376, 1, false)
+	if not reward then
+		quest.warn(player, "Make room for a dip pen.")
+	elseif not item:remove(1) then
+		reward:remove(1)
+	else
+		scheduleReset(pos, 50741)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Here, dip pens grow like carrots from the parchment floor. And just like a carrot, one of them can be pulled out.")
+	end
+	return true
+end
+harvest:id(50741)
+harvest:register()
+
 local pen = Action()
 function pen.onUse(player, item, fromPosition, target, toPosition)
-	if not inBook(toPosition) or player:getStorageValue(stage) < 7 or not quest.data(player):get("met-quill") then
+	if not inBook(toPosition) or player:getStorageValue(stage) < 7 or not target or not target:isItem() then
+		return false
+	end
+	local id = target:getId()
+	if quest.at(toPosition, id) ~= target then
 		return false
 	end
 	if item:getId() == 51376 then
-		if not target or not target:isItem() or not ink[target:getId()] or not quest.at(toPosition, target:getId()) then
+		if id < 50629 or id > 50632 then
 			return false
 		end
-		item:transform(51377)
+		if item:transform(51377) then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You take a little ink with the dip pen.")
+		end
 		return true
 	end
-	local reward = 51236
+	if id >= 50343 and id <= 50447 then
+		if target:getCustomAttribute("book-reset") then
+			quest.warn(player, "Someone has already drawn here.")
+			return true
+		end
+		local torch = player:addItem(51236, 1, false)
+		if not torch then
+			quest.warn(player, "Make room for the painted torch.")
+			return true
+		end
+		local drawing = math.random(50356, 50360)
+		if drawing == id then
+			drawing = drawing == 50360 and 50356 or drawing + 1
+		end
+		if not target:transform(drawing) then
+			torch:remove(1)
+			return true
+		end
+		scheduleReset(toPosition, id, drawing)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Just as you are writing down how you discover a torch one materialises in your hand.")
+		return true
+	end
+	local reward
 	local vocation = player:getVocation():getBaseId()
 	if toPosition.z == 9 and vocation == voc.PALADIN then
 		if toPosition:getDistance(Position(32538, 32515, 9)) <= 2 then
@@ -462,7 +534,7 @@ function pen.onUse(player, item, fromPosition, target, toPosition)
 	elseif toPosition.z == 10 and toPosition:getDistance(Position(32546, 32603, 10)) <= 3 then
 		reward = 51568
 	end
-	if not target or not target:isItem() or not quest.at(toPosition, target:getId()) then
+	if not reward or not quest.data(player):get("met-quill") then
 		return false
 	end
 	if reward == 51380 then
@@ -477,27 +549,37 @@ end
 pen:id(51376, 51377)
 pen:register()
 
-local flowers = {
-	{ pos = Position(32518, 32516, 8), land = Position(32518, 32515, 9) },
-	{ pos = Position(32544, 32609, 9), land = Position(32544, 32608, 10) },
-}
 local torch = Action()
 function torch.onUse(player, item, fromPosition, target, toPosition)
-	for i, flower in ipairs(flowers) do
-		if toPosition == flower.pos and quest.at(flower.pos, 50611) then
-			local data = quest.data(player)
-			if player:getStorageValue(stage) < 7 or not data:get("met-quill") or (i == 2 and not data:get("flower-1")) then
-				quest.warn(player, "Follow Quill's instructions and use the first fire flower before descending again.")
-			elseif quest.travel(player, flower.land) then
-				data:set("flower-" .. i, true)
-			end
-			return true
-		end
+	if not inBook(toPosition) or player:getStorageValue(stage) < 7 then
+		return false
 	end
-	return false
+	local flower = quest.at(toPosition, 50611)
+	if not flower or not flower:transform(51366) then
+		return false
+	end
+	scheduleReset(toPosition, 50611, 51366)
+	return true
 end
 torch:id(51236)
 torch:register()
+
+-- The floor change moves the player before the step-in callback runs.
+local descent = MoveEvent()
+function descent.onStepIn(creature, item, pos)
+	local landing = creature:getPosition()
+	if creature:isPlayer() and inBook(pos) and landing.x == pos.x and landing.z == pos.z + 1 and math.abs(landing.y - pos.y) <= 1 and quest.at(pos, 51366) then
+		if pos == Position(32518, 32516, 8) then
+			quest.data(creature):set("flower-1", true)
+		elseif pos == Position(32544, 32609, 9) then
+			quest.data(creature):set("flower-2", true)
+		end
+	end
+	return true
+end
+descent:type("stepin")
+descent:id(51366)
+descent:register()
 
 local archery = {
 	{ from = Position(32542, 32527, 9), mark = 50644, to = Position(32542, 32522, 9), target = 51635 },
