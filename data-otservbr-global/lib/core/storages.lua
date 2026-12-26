@@ -2994,6 +2994,7 @@ Storage = {
 			BetweenTheLines = 49153,
 			BloodyTusks = 49154,
 			BloodyTusksJournal = 49155,
+			BetweenTheLinesJournal = 49156,
 		},
 		U15_20 = {
 			OrderOfTheStag = 49151,

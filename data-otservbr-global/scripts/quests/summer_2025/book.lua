@@ -175,6 +175,44 @@ local function restoredCastlePage(player)
 	return player:getStorageValue(stage) >= 7 or quest.data(player):get("placed-page-50981")
 end
 
+local apology = "It seems that my spell had a certain side effect, after all. *cough* I am very embarrassed, of course. I apologise profusely for the inconvenience! ..."
+local rescue = "But fortunately, there is a way to save your familiar. You must follow your friend into the book, but this requires some preparation. ..."
+local report = {
+	[voc.KNIGHT] = {
+		apology,
+		rescue,
+		"I suspect that the book monsters are holding your familiar captive behind a magical seal. You will need a special weapon to break this seal, namely a sword covered in ink. ...",
+		"Bring me an ink-coated sword.",
+	},
+	[voc.SORCERER] = {
+		apology,
+		rescue,
+		"Since you will be entering the world of the written word, you will have to use your magic through writing rather than speaking. Thus, you should carry a magical writing implement with you. ...",
+		"I think a phoenix feather quill would be well suited. Of course, these are difficult to find. Your best bet is to search for it in Kazordoon. ...",
+		"At least, there they know about the blessing of the Spark of the Phoenix. Then come back to me and I will help you get into the book.",
+	},
+	[voc.MONK] = {
+		apology,
+		rescue,
+		"The world in the book will certainly behave differently than ours. Only with the appropriate deeper insight will you be able to free your familiar. ...",
+		"Well, I don't know so much about the path you're following, but I think meditating in the Blue Valley before you set off would be a good idea. ...",
+		"And I guess you should wear something that will help you achieve enlightenment while meditating. Where exactly? Hmm, well ...",
+		"I'm not entirely sure, but somewhere quiet and high up, I would assume. Then come back to me and I will help you get into the book.",
+	},
+	[voc.PALADIN] = {
+		apology,
+		rescue,
+		"Since corrupted magic is probably at work here, you should carry a holy text with you. I think the sacred writings of Getema would be a good choice. Get yourself a copy to take with you. ...",
+		"You should probably look for it in Thais, whose protectress Getema is. Then come back to me and I will help you get into the book.",
+	},
+	[voc.DRUID] = {
+		"There is just one way to save your familiar: You have to enter the book as well. But you have to be properly prepared, druid. ...",
+		"Since you will be entering a world where figures painted on parchment come to life, you may need to cast your magic with colours, too. ...",
+		"You should take a few pigments with you, preferably red and blue, I think. Collect sling herb and star herb to make red and blue paint. ...",
+		"You are welcome to use the alchemical equipment here at the academy to create these colours. Then come back to me and I will help you get into the book.",
+	},
+}
+
 function quest.wyrdin(player, word)
 	local progress = player:getStorageValue(stage)
 	local data = quest.data(player)
@@ -232,16 +270,24 @@ function quest.wyrdin(player, word)
 		end
 		local vocation = player:getVocation():getBaseId()
 		local item = preparation[vocation]
+		if not data:get("wyrdin-preparation") then
+			if word ~= "book" or not report[vocation] then
+				return "Tell me about the {book}."
+			end
+			data:set("wyrdin-preparation", true)
+			quest.syncBookJournal(player)
+			return report[vocation]
+		end
 		if vocation == voc.KNIGHT and player:getItemCount(item) == 0 then
 			return "Coat a sword with an inkwell and bring it back to me."
 		elseif vocation == voc.PALADIN and player:getItemCount(item) == 0 then
 			return "Ask Quentin in the Thais temple about the holy text of Getema."
 		elseif vocation == voc.SORCERER and player:getItemCount(item) == 0 then
 			return "Collect a phoenix feather quill below Pydar's bridge in Kazordoon."
-		elseif vocation == voc.DRUID then
-			if not quest.give(player, item, "book-preparation-" .. vocation) or not quest.give(player, 51078, "book-preparation-red") then
-				return "Make room for both pigments."
-			end
+		elseif vocation == voc.DRUID and (player:getItemCount(item) == 0 or player:getItemCount(51078) == 0) then
+			return "Please prepare both pigments from sling herb and star herb first."
+		elseif vocation == voc.MONK and not data:get("blue-valley-meditation") then
+			return "Meditate somewhere high up in the Blue Valley first."
 		end
 		if not quest.give(player, 50975, "book-bookmark") then
 			return "Make room for the bookmark."
@@ -324,13 +370,12 @@ function page.onUse(player, item, fromPosition, target, toPosition)
 		if id ~= 50981 then
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You put the page back into the book.")
 		else
-			for _, summon in ipairs(player:getSummons()) do
-				local familiar = player:getFamiliarName()
-				if familiar and summon:getName():lower() == familiar:lower() then
-					summon:remove()
-				end
+			quest.syncBookJournal(player)
+			player:kv():remove("familiar-summon-time")
+			if player:getFamiliarName() then
+				player:dispellFamiliar()
 			end
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Ink spills out of the book and drags your familiar into the page.")
+			player:say("You put the page back into the book. But some claws reach out of the book and pull your familiar into the pages.", TALKTYPE_MONSTER_SAY, false, player, toPosition)
 		end
 	end
 	return true

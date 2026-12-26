@@ -536,6 +536,7 @@ protection:register()
 local recovery = CreatureEvent("SummerQuestArenaLogin")
 function recovery.onLogin(player)
 	quest.syncTusksJournal(player)
+	quest.syncBookJournal(player)
 	local data = quest.data(player)
 	if player:getStorageValue(quest.tusks) == 2 then
 		data:remove("dance")

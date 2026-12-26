@@ -43,11 +43,41 @@ function quest.tusksConversation(player, key)
 	quest.syncTusksJournal(player)
 end
 
+function quest.familiarCaptured(player)
+	local stage = player:getStorageValue(quest.book)
+	if stage < 6 or stage >= 9 then
+		return false
+	end
+	local data = quest.data(player)
+	return (stage >= 7 or data:get("placed-page-50981") == true) and not data:get("familiar-freed")
+end
+
+function quest.syncBookJournal(player)
+	local stage = player:getStorageValue(quest.book)
+	local entry = stage
+	if stage >= 7 then
+		entry = 8
+	elseif stage == 6 then
+		local data = quest.data(player)
+		if data:get("wyrdin-preparation") then
+			entry = 8
+		elseif data:get("placed-page-50981") then
+			entry = 7
+		end
+	end
+	local storage = Storage.Quest.U15_10.BetweenTheLinesJournal
+	if player:getStorageValue(storage) < entry then
+		player:setStorageValue(storage, entry)
+	end
+end
+
 function quest.advance(player, storage, stage)
 	if player:getStorageValue(storage) < stage then
 		player:setStorageValue(storage, stage)
 	end
-	if storage == quest.tusks then
+	if storage == quest.book then
+		quest.syncBookJournal(player)
+	elseif storage == quest.tusks then
 		quest.syncTusksJournal(player)
 	end
 end
