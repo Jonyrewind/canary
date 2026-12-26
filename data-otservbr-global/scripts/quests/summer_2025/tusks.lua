@@ -76,7 +76,7 @@ end
 
 function quest.anaztassja(player, pos, word)
 	local progress = player:getStorageValue(stage)
-	if pos == Position(32915, 31445, 6) and word == "business" and progress == 1 then
+	if pos.z == 6 and word == "business" and progress == 1 then
 		quest.tusksConversation(player, "sent-to-spirit")
 		return {
 			"The fortress is protected by several powerful wards, some are even dating back to a time where the Norcferatu were common orcs. ...",
@@ -90,7 +90,7 @@ function quest.anaztassja(player, pos, word)
 	elseif progress == 2 then
 		return "The ancestor can tell you how to appease the spirits."
 	elseif progress == 3 then
-		if pos ~= Position(32915, 31445, 6) or word ~= "business" then
+		if pos.z ~= 6 or word ~= "business" then
 			return "Return to me outside the fortress and ask about {business}."
 		end
 		quest.tusksConversation(player, "bloodbath")
@@ -101,7 +101,7 @@ function quest.anaztassja(player, pos, word)
 			"Be warned though, a blind monstrosity will guard the bath. You will either have to be extremely quick or better trick the monster somehow, to enter the chamber.",
 		}
 	elseif progress == 4 then
-		if pos ~= Position(32915, 31445, 6) or word ~= "business" then
+		if pos.z ~= 6 or word ~= "business" then
 			return "Ask me about {business} outside the fortress."
 		end
 		quest.tusksConversation(player, "breaking-in")
@@ -118,7 +118,7 @@ function quest.anaztassja(player, pos, word)
 	elseif progress == 5 then
 		return "Follow the green portal down from the fortress. The sealed door is on the tenth floor."
 	elseif progress == 6 then
-		if pos == Position(32879, 31436, 10) and word == "step" then
+		if pos.z == 10 and word == "step" then
 			quest.advance(player, stage, 7)
 			return {
 				"I will break the final seals that protect the heads of this despicable, orcish cabal. I need you to protect me while I concentrate on the incantation. ...",
@@ -132,11 +132,11 @@ function quest.anaztassja(player, pos, word)
 	elseif progress == 7 then
 		return "Enter the portal to the south. Line up behind the lever with up to four allies. Protect me until the Monstrosity falls."
 	elseif progress == 8 then
-		if pos == Position(32879, 31436, 10) and word == "passage" then
+		if pos.z == 10 and word == "passage" then
 			quest.travel(player, ritualRoom)
 			return "Meet me at the blood pool and ask for {passage}."
 		end
-		if pos == Position(32897, 31422, 12) and word == "shaman" then
+		if pos.z == 12 and word == "shaman" then
 			quest.tusksConversation(player, "shaman")
 			return {
 				"The shaman is now a monstrosity of mutated flesh. You will have to kill him from the inside! ...",
@@ -145,11 +145,11 @@ function quest.anaztassja(player, pos, word)
 		end
 		return "Ask me about the {shaman} before entering the blood pool to the east."
 	elseif progress == 9 then
-		if pos == Position(32879, 31436, 10) and word == "passage" then
+		if pos.z == 10 and word == "passage" then
 			quest.travel(player, ritualRoom)
 			return "Speak to me by the blood pool about {Vladrukh}."
 		end
-		if pos == Position(32897, 31422, 12) and word == "vladrukh" then
+		if pos.z == 12 and word == "vladrukh" then
 			quest.tusksConversation(player, "father-of-vampires")
 			return {
 				"Now the time has come, to face Vladrukh. You have proven surprisingly effective. I commend you for your efforts. Now it's time to face the usurper vampire and destroy him once and for all! ...",

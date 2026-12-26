@@ -16,8 +16,8 @@ local marks = {
 	Position(32963, 31423, 6),
 	Position(32960, 31421, 6),
 }
-local activeMark = 51655
-local idleMark = 51292
+local activeMark = 51292
+local idleMark = 51655
 local icon = "red-moon-dance"
 local spiritName = "Angry Orc Ancestor Spirit"
 local spawnTiles = { Position(32965, 31419, 6), Position(32969, 31419, 6) }

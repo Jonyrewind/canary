@@ -284,20 +284,21 @@ register("Wrathful Archivist", {
 	},
 })
 
-local function registerGateActor(name, lookType)
+local function registerGateActor(name, outfit, speed)
 	Game.createMonsterType(name):register({
 		description = "a " .. name:lower(),
-		outfit = { lookType = lookType },
+		outfit = outfit,
+		corpse = 0,
 		health = 10000,
 		maxHealth = 10000,
-		speed = 0,
+		speed = speed,
 		race = "blood",
 		flags = { hostile = false, attackable = false, pushable = false, healthHidden = true },
 	})
 end
 
-registerGateActor("Ancestral Behemoth", 55)
-registerGateActor("Blood Guardian", 602)
+registerGateActor("Ancestral Behemoth", { lookType = 55 }, 170)
+registerGateActor("Blood Guardian", { lookType = 12, lookHead = 77, lookBody = 94, lookLegs = 78, lookFeet = 113 }, 0)
 
 Game.createMonsterType("Blind Monstrosity"):register({
 	description = "a blind monstrosity",
@@ -306,7 +307,28 @@ Game.createMonsterType("Blind Monstrosity"):register({
 	maxHealth = 24000,
 	speed = 0,
 	race = "blood",
-	flags = { hostile = false, attackable = false, pushable = false, healthHidden = true },
+	flags = { hostile = false, attackable = false, pushable = false },
+})
+
+Game.createMonsterType("Crate"):register({
+	description = "a crate",
+	outfit = { lookTypeEx = 35128 },
+	health = 1,
+	maxHealth = 1,
+	speed = 0,
+	corpse = 0,
+	experience = 0,
+	flags = { hostile = false, attackable = true, pushable = false },
+	events = { "BloodbathCrateDeath" },
+})
+
+Game.createMonsterType("Blood Totem"):register({
+	description = "a blood totem",
+	outfit = { lookTypeEx = 51192 },
+	health = 10000,
+	maxHealth = 10000,
+	speed = 0,
+	flags = { hostile = false, attackable = false, pushable = false },
 })
 -- The ritual clock directs these actors. Native targeting must not divert them.
 local function ritualActor(name, outfit, health, corpse)

@@ -2283,6 +2283,12 @@
 	<npc centerx="33736" centery="31733" centerz="8" radius="1">
 		<npc name="A Goblin Exile" x="0" y="0" z="8" spawntime="60" />
 	</npc>
+	<npc centerx="33268" centery="31790" centerz="8" radius="1">
+		<npc name="Anaztassja Moroia" x="0" y="0" z="8" spawntime="60" />
+	</npc>
+	<npc centerx="33271" centery="31785" centerz="8" radius="1">
+		<npc name="Ghouliver" x="0" y="0" z="8" spawntime="60" />
+	</npc>
 	<npc centerx="32317" centery="31797" centerz="8" radius="1">
 		<npc name="Karl" x="0" y="0" z="8" spawntime="60" />
 	</npc>

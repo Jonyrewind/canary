@@ -1,8 +1,6 @@
 local quest = SummerQuests
-local portal = Position(32931, 31427, 7)
-local stone = Position(32919, 31427, 7)
-local rubble = Position(32918, 31428, 7)
-local impact = Position(32914, 31427, 7)
+local portal = Position(32932, 31427, 7)
+local stone = Position(32914, 31427, 7)
 local guardPos = Position(32913, 31427, 7)
 local gate = Position(32912, 31431, 7)
 local guardianName = "Blood Guardian"
@@ -40,7 +38,7 @@ end
 
 local function restore()
 	local fallen = quest.at(stone, 1793)
-	local debris = quest.at(rubble, 1792)
+	local debris = quest.at(guardPos, 2696)
 	if fallen and not fallen:transform(1791) then
 		return false
 	end
@@ -58,7 +56,13 @@ local initialized = false
 local function update(now)
 	if not initialized then
 		-- A script reload can leave actors and fallen stones from the previous run.
-		for _, creature in ipairs(Game.getSpectators(stone, false, false, 6, 12, 1, 1) or {}) do
+		local oldStonePos = Position(32919, 31427, 7)
+		local oldStone = quest.at(oldStonePos, 1791) or quest.at(oldStonePos, 1793)
+		local oldDebris = quest.at(Position(32918, 31428, 7), 1792)
+		if (oldStone and not oldStone:remove()) or (oldDebris and not oldDebris:remove()) then
+			return
+		end
+		for _, creature in ipairs(Game.getSpectators(stone, false, false, stone.x - guardPos.x, portal.x - stone.x, 1, 1) or {}) do
 			if creature:isMonster() and not creature:getMaster() and (creature:getName() == guardianName or creature:getName() == beastName) then
 				creature:remove()
 			end
@@ -97,9 +101,12 @@ local function summon(item, now)
 	if not beast then
 		return
 	end
-	-- The upright stone blocks the behemoth's path across this tile.
-	local upright = quest.at(stone, 1791)
-	if not upright or not upright:remove() or not item:remove(1) then
+	if beast:getPosition() ~= portal then
+		beast:remove()
+		return
+	end
+	beast:setMoveLocked(true)
+	if not quest.at(stone, 1791) or not item:remove(1) then
 		beast:remove()
 		restore()
 		return
@@ -108,13 +115,10 @@ local function summon(item, now)
 	portal:sendMagicEffect(CONST_ME_STONE_STORM)
 end
 
-local function topple(item, guardian, now)
-	local upright = Game.createItem(1791, 1, stone)
-	if not upright then
-		return
-	end
-	local debris = Game.createItem(1792, 1, rubble)
-	if not debris or not upright:transform(1793) or not item:remove(1) then
+local function topple(guardian, now)
+	local upright = quest.at(stone, 1791)
+	if not upright or not upright:transform(1793) or not Game.createItem(2696, 1, guardPos) then
+		openUntil = now -- Retry restoration on the next tick if this attempt fails.
 		resetTrail()
 		restore()
 		return
@@ -122,7 +126,7 @@ local function topple(item, guardian, now)
 	openUntil = now + 300
 	Position(32914, 31426, 7):sendMagicEffect(CONST_ME_STONE_STORM)
 	Position(32914, 31429, 7):sendMagicEffect(CONST_ME_STONE_STORM)
-	guardian:say("WHACK!!!", TALKTYPE_MONSTER_SAY, false, nil, impact)
+	guardian:say("WHACK!!!", TALKTYPE_MONSTER_SAY, false, nil, stone)
 	guardian:remove()
 	guardianId = nil
 	resetTrail()
@@ -130,7 +134,7 @@ end
 
 local lure = EventCallback("BloodyTusksTalisman")
 function lure.playerOnItemMoved(player, item, count, from, pos)
-	if pos.z ~= portal.z or pos.y ~= portal.y or pos.x <= impact.x or pos.x > portal.x then
+	if pos.z ~= portal.z or pos.y ~= portal.y or pos.x <= stone.x or pos.x > portal.x then
 		return
 	end
 	-- The engine also calls this hook after a rejected move. Verify the moved item itself.
@@ -151,20 +155,29 @@ function lure.playerOnItemMoved(player, item, count, from, pos)
 	end
 
 	local beast = owned(trail.id, beastName, trail.token)
-	if trail.pos.x == impact.x + 1 then
-		if pos == stone then
-			topple(item, guardian, now)
-		end
-	elseif pos == Position(trail.pos.x - 1, portal.y, portal.z) then
-		local tile = Tile(pos)
-		if tile and beast:move(tile) == RETURNVALUE_NOERROR and beast:getPosition() == pos then
-			if not item:remove(1) then
-				resetTrail()
-				return true
-			end
-			trail.pos = pos
-			pos:sendMagicEffect(CONST_ME_HEARTS)
-		end
+	local current = beast:getPosition()
+	if pos ~= Position(current.x - 1, current.y, current.z) then
+		return true
+	end
+	local tile = Tile(pos)
+	if not tile then
+		return true
+	end
+	beast:setMoveLocked(false)
+	local result = beast:move(tile)
+	beast:setMoveLocked(true)
+	if result ~= RETURNVALUE_NOERROR or beast:getPosition() ~= pos then
+		return true
+	end
+	if not item:remove(1) then
+		resetTrail()
+		restore()
+		return true
+	end
+	trail.pos = pos
+	pos:sendMagicEffect(CONST_ME_HEARTS)
+	if pos.x == stone.x + 1 then
+		topple(guardian, now)
 	end
 	return true
 end

@@ -1,11 +1,11 @@
 local quest = SummerQuests
 
-local function register(name, outfit, greeting, respond, encounters, onGreeting)
+local function register(name, outfit, greeting, respond, encounters, onGreeting, wanders)
 	local function encounterAt(npc)
 		if encounters then
 			local pos = npc:getPosition()
 			for _, encounter in ipairs(encounters) do
-				if pos == encounter.position then
+				if encounter.floor == pos.z or pos == encounter.position then
 					return encounter
 				end
 			end
@@ -33,7 +33,9 @@ local function register(name, outfit, greeting, respond, encounters, onGreeting)
 		handler:onCloseChannel(npc, creature)
 	end
 
-	handler:setMessage(MESSAGE_GREET, greeting)
+	if greeting then
+		handler:setMessage(MESSAGE_GREET, greeting)
+	end
 	if onGreeting then
 		handler:setCallback(CALLBACK_GREET, function(npc, player)
 			onGreeting(player)
@@ -45,7 +47,7 @@ local function register(name, outfit, greeting, respond, encounters, onGreeting)
 			if encounter and encounter.canTalk and not encounter.canTalk(player) then
 				return false
 			end
-			local message = encounter and encounter.greeting or greeting
+			local message = encounter and encounter.greeting or greeting or respond(player, npc:getPosition(), "hi")
 			if encounter and encounter.report and player:getStorageValue(quest.tusks) >= 10 then
 				message = encounter.report(player)
 				if type(message) == "table" then
@@ -84,8 +86,8 @@ local function register(name, outfit, greeting, respond, encounters, onGreeting)
 		description = name,
 		health = 100,
 		maxHealth = 100,
-		walkInterval = 0,
-		walkRadius = 0,
+		walkInterval = wanders and 2000 or 0,
+		walkRadius = wanders and 2 or 0,
 		outfit = outfit,
 		flags = { floorchange = false },
 	})
@@ -144,16 +146,16 @@ local function graveDialogue(handler, npc, player, word)
 	return true
 end
 
-register("Anaztassja Moroia", { lookType = 312 }, "Tell me where you are in your {mission}.", function(player, pos, word)
+register("Anaztassja Moroia", { lookType = 312 }, nil, function(player, pos, word)
 	return quest.anaztassja(player, pos, word)
 end, {
 	{
-		position = Position(33268, 31790, 8),
+		floor = 8,
 		greeting = "Ah, so at last you decided to answer my {call}.",
 		respond = graveDialogue,
 	},
 	{
-		position = Position(32897, 31422, 12),
+		floor = 12,
 		afterHeart = "The shaman is dead, the wards shattered, now you can proceed to kill {Vladrukh}!",
 		report = function(player)
 			return quest.reportVladrukh(player)
@@ -168,7 +170,7 @@ end, {
 		end,
 	},
 	{
-		position = Position(32879, 31436, 10),
+		floor = 10,
 		greeting = "Here we are. Our progress is astonishing. Yet the next {step} will be crucial!",
 		respond = function(handler, npc, player, word)
 			if word ~= "step" and word ~= "mission" and word ~= "passage" then
@@ -179,7 +181,7 @@ end, {
 		end,
 	},
 	{
-		position = Position(32915, 31445, 6),
+		floor = 6,
 		returnGreeting = "There you are. Your obvious choice how to infiltrate the fortress is telling! However, there is {business} at hand.",
 		canTalk = function(player)
 			return player:getStorageValue(quest.tusks) == 3 or quest.intoTheGraveCompleted(player)
@@ -193,7 +195,7 @@ end, {
 			return true
 		end,
 	},
-})
+}, nil, true)
 register("An Orchish Ancestor Spirit", { lookType = 1268, lookHead = 82, lookBody = 82, lookLegs = 82, lookFeet = 82 }, "You will have to {appease} us, to gain our support!", function(player)
 	return quest.ancestor(player)
 end, {
