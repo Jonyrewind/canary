@@ -56,7 +56,7 @@ function quest.syncBookJournal(player)
 	local stage = player:getStorageValue(quest.book)
 	local entry = stage
 	if stage >= 7 then
-		entry = 9
+		entry = 10
 	elseif stage == 6 then
 		local data = quest.data(player)
 		if data:get("book-prepared") then

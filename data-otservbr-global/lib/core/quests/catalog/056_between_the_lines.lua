@@ -36,7 +36,7 @@ return {
 			missionId = 11204,
 			storageId = storage,
 			startValue = 1,
-			endValue = 10,
+			endValue = 11,
 			ignoreendvalue = true,
 			states = {
 				[1] = accepted,
@@ -48,6 +48,7 @@ return {
 				[7] = "Something went wrong. When you put back the third page, large claws suddenly emerged from the pages. They pulled your familiar into the book and apparently kidnapped them. You should tell Wyrdin about it.",
 				[8] = preparation,
 				[9] = prepared,
+				[10] = "You got a magic bookmark from Wyrdin and are now ready to enter the book and save your familiar.",
 			},
 		},
 	},

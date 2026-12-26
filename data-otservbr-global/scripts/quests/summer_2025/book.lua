@@ -8,12 +8,33 @@ local pages = {
 	[50980] = { Position(33265, 31831, 5), 50977 },
 	[50981] = { castleBook, 50978 },
 }
+local bookmark = 50975
 local preparation = {
-	[voc.KNIGHT] = 51440,
-	[voc.PALADIN] = 51441,
-	[voc.SORCERER] = 51439,
-	[voc.DRUID] = 51079,
-	[voc.MONK] = 51376,
+	[voc.KNIGHT] = {
+		items = { 51440 },
+		missing = "Bring me the ink-coated sword in your backpack.",
+		reply = "Well done. With this ink-coated sword you will be able to break magical seals in the world of the written word should the need arise. ...",
+	},
+	[voc.PALADIN] = {
+		items = { 51441 },
+		missing = "Bring me the sacred writings of Getema in your backpack.",
+		reply = "Well done. By reciting this holy text you will be able to break magical barriers in the world of the written word should the need arise. ...",
+	},
+	[voc.SORCERER] = {
+		items = { 51439 },
+		missing = "Bring me the phoenix feather quill in your backpack.",
+		reply = "Well done. With this phoenix feather quill you will be able to write an opening spell on closed magic doors in the world of the written word should the need arise. ...",
+	},
+	[voc.DRUID] = {
+		items = { 51078, 51079 },
+		missing = "Bring me both jars of colour in your backpack.",
+		reply = "Well done. With these colours you will be able to paint a door that you can open in the world of the written word should the need arise. ...",
+	},
+	[voc.MONK] = {
+		items = {},
+		missing = "Meditate somewhere high up in the Blue Valley first.",
+		reply = "Well done. With the insight you gained you will be able to mentally end the existence of magical barriers in the world of the written word should the need arise. ...",
+	},
 }
 local releaseTools = {
 	[voc.KNIGHT] = 51440,
@@ -162,7 +183,7 @@ for _, source in ipairs(cavePages) do
 	end)
 end
 
-local function hasPage(player, id)
+local function inBackpack(player, id)
 	local backpack = player:getSlotItem(CONST_SLOT_BACKPACK)
 	if backpack and backpack:isContainer() then
 		for _, item in ipairs(backpack:getItems(true) or {}) do
@@ -219,11 +240,19 @@ local report = {
 function quest.wyrdin(player, word)
 	local progress = player:getStorageValue(stage)
 	local data = quest.data(player)
-	if progress >= 7 and word == "bookmark" then
-		if player:getItemCount(50975) == 0 and not player:addItem(50975, 1, false) then
+	if word == "lost bookmark" or word == "bookmark" then
+		if progress >= 10 then
+			return "You can enter the Book World without a bookmark now."
+		elseif progress < 7 then
+			return "First we need to discuss the {book}."
+		elseif player:getItemCount(bookmark) > 0 then
+			return "You already have the magic bookmark."
+		elseif word == "bookmark" then
+			return "If you need another one, tell me {lost bookmark}."
+		elseif not player:addItem(bookmark, 1, false) then
 			return "Make room for a new bookmark."
 		end
-		return "Use the bookmark to reopen the book at the castle."
+		return "Here is another magic bookmark. Keep it with you until you have finished your quest."
 	end
 	if progress < 3 then
 		return "Ask Phillip in Carlin about the book."
@@ -241,7 +270,7 @@ function quest.wyrdin(player, word)
 		}
 	elseif progress == 4 then
 		for _, source in ipairs(cavePages) do
-			if not hasPage(player, source.id) then
+			if not inBackpack(player, source.id) then
 				return "You don't have all three illuminated book pages in your backpack yet. Bring them all to me."
 			end
 		end
@@ -258,7 +287,7 @@ function quest.wyrdin(player, word)
 		if not data:get("placed-page-50979") or not data:get("placed-page-50980") then
 			return "Please put both pages back in the academy books before you return."
 		end
-		if not hasPage(player, 50981) then
+		if not inBackpack(player, 50981) then
 			return "Bring me the third illuminated book page from the mushrooms."
 		end
 		quest.advance(player, stage, 6)
@@ -272,7 +301,7 @@ function quest.wyrdin(player, word)
 			return "Put the third page back in the book in Daniel Steelsoul's library in Edron Castle."
 		end
 		local vocation = player:getVocation():getBaseId()
-		local item = preparation[vocation]
+		local task = preparation[vocation]
 		if not data:get("wyrdin-preparation") then
 			if word ~= "book" or not report[vocation] then
 				return "Tell me about the {book}."
@@ -281,25 +310,26 @@ function quest.wyrdin(player, word)
 			quest.syncBookJournal(player)
 			return report[vocation]
 		end
-		if not data:get("book-prepared") then
-			return report[vocation]
+		if word ~= "book" or not task then
+			return "Ask me about the {book} when you are ready."
 		end
-		if vocation == voc.KNIGHT and player:getItemCount(item) == 0 then
-			return "Coat a sword with an inkwell and bring it back to me."
-		elseif vocation == voc.PALADIN and player:getItemCount(item) == 0 then
-			return "Ask Quentin in the Thais temple about the holy text of Getema."
-		elseif vocation == voc.SORCERER and player:getItemCount(item) == 0 then
-			return "Collect a phoenix feather quill below Pydar's bridge in Kazordoon."
-		elseif vocation == voc.DRUID and (player:getItemCount(item) == 0 or player:getItemCount(51078) == 0) then
-			return "Please prepare both pigments from sling herb and star herb first."
-		elseif vocation == voc.MONK and not data:get("blue-valley-meditation") then
-			return "Meditate somewhere high up in the Blue Valley first."
+		if vocation == voc.MONK and not data:get("blue-valley-meditation") then
+			return task.missing
 		end
-		if not quest.give(player, 50975, "book-bookmark") then
+		for _, id in ipairs(task.items) do
+			if not inBackpack(player, id) then
+				return task.missing
+			end
+		end
+		if player:getItemCount(bookmark) == 0 and not player:addItem(bookmark, 1, false) then
 			return "Make room for the bookmark."
 		end
+		data:set("book-prepared", true)
 		quest.advance(player, stage, 7)
-		return "The book has taken your familiar. Use the book in the castle library to enter it. Find Quill inside."
+		return {
+			task.reply,
+			"Now take this magic bookmark, it will allow you to enter the pages of the book in Edron Castle to free your familiar.",
+		}
 	elseif progress == 7 or progress == 8 then
 		return "Find Quill in the Book World. Your familiar is still awaiting rescue."
 	elseif progress == 9 then
@@ -351,13 +381,17 @@ function quest.quill(player, word)
 	return "Fill your pen at one of the ink stains in the first chapter. Write on the parchment, burn the two fire flowers with a painted torch, then use a paper boat. Your journal follows the story through four chapters."
 end
 
-quest.fixed(castleBook, 50978, function(player)
-	if player:getStorageValue(stage) >= 7 and player:getItemCount(50975) > 0 then
+local function enterBookWorld(player)
+	local progress = player:getStorageValue(stage)
+	if progress >= 10 or (progress >= 7 and player:getItemCount(bookmark) > 0) then
 		quest.travel(player, bookWorldEntry)
+	elseif progress >= 7 then
+		quest.warn(player, "You need your magic bookmark. Tell Wyrdin {lost bookmark} for a replacement.")
 	else
 		quest.warn(player, "The book remains closed. Speak to Wyrdin.")
 	end
-end)
+end
+quest.fixed(castleBook, 50978, enterBookWorld)
 
 local page = Action()
 function page.onUse(player, item, fromPosition, target, toPosition)
@@ -395,9 +429,7 @@ local chapterReturns = {
 	Position(32585, 32558, 11),
 }
 for _, pos in ipairs(chapterReturns) do
-	quest.fixed(pos, 51756, function(player)
-		quest.travel(player, bookWorldEntry)
-	end)
+	quest.fixed(pos, 51756, enterBookWorld)
 end
 
 local function inBook(pos)

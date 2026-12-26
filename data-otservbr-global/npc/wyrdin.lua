@@ -100,7 +100,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say(answers[word], npc, creature)
 		return true
 	end
-	if word == "book" or word == "pages" or word == "bookmark" or word == "paintings" or word == "accessories" then
+	if word == "book" or word == "pages" or word == "bookmark" or word == "lost bookmark" or word == "paintings" or word == "accessories" then
 		npcHandler:say(SummerQuests.wyrdin(player, word), npc, creature)
 		return true
 	end
