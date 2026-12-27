@@ -99492,7 +99492,7 @@
 	</monster>
 	<monster centerx="32528" centery="32560" centerz="9" radius="5">
 		<monster name="Bramble Wyrmling" x="0" y="0" z="9" spawntime="60" weight="25" />
-		<monster name="Hawk Hopper" x="-4" y="5" z="9" spawntime="60" weight="25" />
+		<monster name="Hawk Hopper" x="-3" y="4" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32882" centery="32560" centerz="9" radius="3">
 		<monster name="Carniphila" x="1" y="1" z="9" spawntime="90" weight="25" />
@@ -99551,6 +99551,10 @@
 	<monster centerx="33767" centery="32563" centerz="9" radius="1">
 		<monster name="Harpy" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="32524" centery="32564" centerz="9" radius="5">
+		<monster name="Hawk Hopper" x="-2" y="5" z="9" spawntime="60" weight="25" />
+		<monster name="Hawk Hopper" x="1" y="5" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32542" centery="32564" centerz="9" radius="5">
 		<monster name="Hawk Hopper" x="0" y="5" z="9" spawntime="60" weight="25" />
 	</monster>
@@ -99566,10 +99570,6 @@
 	</monster>
 	<monster centerx="33735" centery="32564" centerz="9" radius="1">
 		<monster name="Rhindeer" x="0" y="0" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="32524" centery="32565" centerz="9" radius="5">
-		<monster name="Hawk Hopper" x="-2" y="4" z="9" spawntime="60" weight="25" />
-		<monster name="Hawk Hopper" x="1" y="4" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32804" centery="32566" centerz="9" radius="3">
 		<monster name="Kongra" x="-2" y="-2" z="9" spawntime="90" weight="25" />
@@ -126142,7 +126142,7 @@
 		<monster name="Acolyte of the Cult" x="2" y="0" z="10" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="32538" centery="32583" centerz="10" radius="5">
-		<monster name="Bluebeak" x="1" y="5" z="10" spawntime="60" weight="25" />
+		<monster name="Bluebeak" x="0" y="3" z="10" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33722" centery="32583" centerz="10" radius="1">
 		<monster name="Boar Man" x="0" y="0" z="10" spawntime="60" weight="25" />
@@ -126242,9 +126242,9 @@
 	<monster centerx="32483" centery="32588" centerz="10" radius="3">
 		<monster name="Gargoyle" x="-2" y="3" z="10" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="32539" centery="32588" centerz="10" radius="5">
-		<monster name="Bluebeak" x="-3" y="2" z="10" spawntime="60" weight="25" />
-		<monster name="Bluebeak" x="-1" y="4" z="10" spawntime="60" weight="25" />
+	<monster centerx="32538" centery="32588" centerz="10" radius="5">
+		<monster name="Bluebeak" x="-2" y="2" z="10" spawntime="60" weight="25" />
+		<monster name="Bluebeak" x="0" y="4" z="10" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32910" centery="32588" centerz="10" radius="3">
 		<monster name="Carniphila" x="-1" y="-2" z="10" spawntime="90" weight="25" />

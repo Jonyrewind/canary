@@ -2758,6 +2758,18 @@
 	<npc centerx="32549" centery="32622" centerz="11" radius="1">
 		<npc name="Painted Familiar" x="0" y="0" z="11" spawntime="60" />
 	</npc>
+	<npc centerx="32572" centery="32622" centerz="11" radius="1">
+		<npc name="Painted Familiar" x="0" y="0" z="11" spawntime="60" />
+	</npc>
+	<npc centerx="32597" centery="32622" centerz="11" radius="1">
+		<npc name="Painted Familiar" x="0" y="0" z="11" spawntime="60" />
+	</npc>
+	<npc centerx="32616" centery="32622" centerz="11" radius="1">
+		<npc name="Painted Familiar" x="0" y="0" z="11" spawntime="60" />
+	</npc>
+	<npc centerx="32633" centery="32622" centerz="11" radius="1">
+		<npc name="Painted Familiar" x="0" y="0" z="11" spawntime="60" />
+	</npc>
 	<npc centerx="33449" centery="32805" centerz="11" radius="1">
 		<npc name="..." x="0" y="0" z="11" spawntime="60" />
 	</npc>

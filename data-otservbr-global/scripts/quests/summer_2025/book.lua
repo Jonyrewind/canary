@@ -1,7 +1,7 @@
 local quest = SummerQuests
 local stage = quest.book
 local voc = VOCATION.BASE_ID
-local bookWorldEntry = Position(32541, 32520, 8)
+local bookWorldEntry = Position(32520, 32514, 8)
 local castleBook = Position(33185, 31794, 7)
 local pages = {
 	[50979] = { Position(33269, 31844, 3), 50976 },
@@ -354,11 +354,102 @@ function quest.wyrdin(player, word)
 	return "The paintings are in Liberty Bay, Venore and Yalahar. After defeating their occupants, ask me for the {accessories}."
 end
 
+local lore = {
+	search = {
+		"I observed how some of those wild crusaders - half knight and half lion - kidnapped a creature I have never seen before. Maybe that was your familiar? ...",
+		"I suspect their {leader} is holding your friend captive in the last chapter, at the heart of the story. You must advance that far to free your familiar.",
+	},
+	leader = {
+		"His name is Sir Leonard. A dangerous fellow who has left his mark on many a story. Not only is he responsible for kidnapping your friend, he has also committed other misdeeds in this realm. ...",
+		"Be warned, he is a cunning and powerful enemy. But I have some {advice} that might help you.",
+	},
+	advice = {
+		"You are strangers here, but don't worry. There are ways you can interact with this world and {use} it to your advantage. Look around! ...",
+		"You will notice that dip pens are growing out of the ground here and there, like plants. Just pick them and you can {use} them to write down your thoughts - or needs.",
+	},
+	use = "Dip them in ink! You will find pools or fountains of ink here and there, or large ink blots on the ground. Dip your pens in them and you will be able to {write} on the parchment floor.",
+	write = {
+		"See those blank spaces on the parchment floor? Go there and write down what you need. Let's say you need a torch ... just describe how you are finding one and one will appear. ...",
+		"You can influence the world of the book by writing things into it. But I guess you will only be able to create things that help you on your {journey} to free your friend.",
+	},
+	journey = {
+		"In some places you will spot symbols on the parchment floor. They look like stylized fire flowers. These spots are highly flammable. ...",
+		"If you have a torch, you can light these symbols and burn the parchment. This will allow you to go further down, to the next {chapter}.",
+	},
+	chapter = {
+		"During your journey, you will discover and experience the story of Joran and Yvette which is written down in this book. ...",
+		"To free your familiar and defeat Sir Leonard, you will probably have to relive or reenact parts of this story. You must complete a specific task to be prepared for this {mission}.",
+	},
+}
+
+local missions = {
+	[voc.KNIGHT] = {
+		"I see you have an ink-coated sword with you. Very good, that's a good start. ...",
+		"If you defeat some of the creatures in this book, you should be able to break the magical wax seal that Sir Leonard has surely used to lock your friend's prison cell. ...",
+		"However, they should be worthy opponents. Lion hydras! Yes, that sounds like a strong enough foe. Kill some of them and you will surely be able to free your friend.",
+	},
+	[voc.PALADIN] = {
+		"I see you have the sacred writings of Getema with you. Very good, that's a good start. ...",
+		"Now, if you learn a special archery technique, you should be able to hit the magical symbols that Sir Leonard has surely used to seal your friend's prison. ...",
+		"The amazons are known as excellent archers. There is a passage in the book where Joran and Yvette encounter them. There you should be able to do some target practice. ...",
+		"However, this will only be possible with a bow and arrows, which you create through writing them into existence here in the book.",
+	},
+	[voc.MONK] = {
+		"The door to your friend's prison cell has undoubtedly been magically sealed by Sir Leonard. ...",
+		"There is probably no way to open it without a specific magic word - and he will certainly not reveal it to you. ...",
+		"But your wisdom will surely help you here. It is a matter of existing and ending. ...",
+		"If you gain more insight into these questions, you may be able to ignore the existence of the prison door with pure willpower. ...",
+		"There is a passage in the book where Yvette and Joran encounter Death. Maybe there you can find the wisdom you need.",
+	},
+	[voc.SORCERER] = {
+		"I see you have a phoenix feather quill. Very good, that's a good start. ...",
+		"Now, if you learn a special spell that can open magically locked doors, you should be able to open the door to your friend's prison, which Sir Leonard has certainly sealed with magic. ...",
+		"There is a chapter in the book where Joran and Yvette discover the hidden library of the sorcerer Ferumbras. You will surely find such a spell there. ...",
+		"However, it may be obscured by certain protective mechanisms. Sorcerers, you know ... Oh, I'm sorry, I didn't mean to generalise.",
+	},
+	[voc.DRUID] = {
+		"I see you have red and blue pigment with you. Very good, that's a good start. ...",
+		"If you now have a brush made from deer fur, you should be able to open the door to your friend's prison, which Sir Leonard has certainly sealed with magic. ...",
+		"Just as you can write something with ink, you can also paint something with the colours and the proper brush. There is a chapter in the book where Joran and Yvette encounter a white deer. ...",
+		"There you will surely find the fur you need to make the brush.",
+	},
+}
+
+local function assigned(player, vocation)
+	return player:getStorageValue(stage) == 7 and player:getVocation():getBaseId() == vocation and quest.data(player):get("met-quill") == true
+end
+
+local function finishTrial(player)
+	quest.data(player):set("book-trial-ready", true)
+	quest.syncBookJournal(player)
+end
+
+local function recordTask(player, key, index)
+	local data = quest.data(player)
+	data:set(key .. index, true)
+	if data:get(key .. 1) and data:get(key .. 2) and data:get(key .. 3) then
+		finishTrial(player)
+		return true
+	end
+	return false
+end
+
+local function leaveBook(player)
+	if player:teleportTo(Position(castleBook.x + 1, castleBook.y, castleBook.z)) then
+		player:getPosition():sendMagicEffect(CONST_ME_OPENING_MAGIC_BOOK)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You are leaving the world of the written word.")
+	end
+end
+quest.fixed(Position(32522, 32512, 8), 51528, leaveBook)
+
 function quest.quill(player, word)
 	local progress = player:getStorageValue(stage)
 	local data = quest.data(player)
+	if lore[word] then
+		return lore[word]
+	end
 	if word == "return" and progress >= 7 then
-		quest.travel(player, Position(33186, 31794, 7))
+		leaveBook(player)
 		return "The pages are open when you are ready to return."
 	end
 	if progress == 8 then
@@ -374,14 +465,44 @@ function quest.quill(player, word)
 	elseif progress < 7 or progress > 8 then
 		return "Ask Wyrdin in Edron if you need help with the book."
 	end
-	data:set("met-quill", true)
-	return "Pull a dip pen out of the parchment floor. Dip it in ink and write on blank parchment to create a painted torch. Use the torch on a fire flower, then step into the hole."
+	if word ~= "mission" then
+		return "Ask me about your {mission}."
+	end
+	local vocation = player:getVocation():getBaseId()
+	if not missions[vocation] then
+		return "Tell me about your vocation first."
+	end
+	if data:get("book-trial-ready") then
+		return "You are prepared to free your familiar."
+	end
+	if not data:get("met-quill") then
+		data:set("met-quill", true)
+		quest.syncBookJournal(player)
+		return missions[vocation]
+	end
+	if vocation == voc.KNIGHT then
+		local kills = data:get("lion-hydras") or 0
+		if kills >= 30 then
+			finishTrial(player)
+			return "I see, you have killed enough lion hydras. Now you are prepared to face Sir Leonard and free your familiar. You may also enter Emperor Kruzak's treasury now."
+		end
+		return string.format("You already killed %d of 30 lion hydras. Return to me once you have defeated enough lion hydras.", kills)
+	end
+	return missions[vocation]
 end
 
 local function enterBookWorld(player)
 	local progress = player:getStorageValue(stage)
 	if progress >= 10 or (progress >= 7 and player:getItemCount(bookmark) > 0) then
-		quest.travel(player, bookWorldEntry)
+		if player:teleportTo(bookWorldEntry) then
+			bookWorldEntry:sendMagicEffect(CONST_ME_OPENING_MAGIC_BOOK)
+			local data = quest.data(player)
+			if not data:get("entered-book") then
+				data:set("entered-book", true)
+				quest.syncBookJournal(player)
+			end
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You are drawn into the pages of the book.")
+		end
 	elseif progress >= 7 then
 		quest.warn(player, "You need your magic bookmark. Tell Wyrdin {lost bookmark} for a replacement.")
 	else
@@ -481,13 +602,62 @@ end
 harvest:id(50741)
 harvest:register()
 
+local drawings = {
+	{ pos = Position(32541, 32512, 9), vocation = voc.PALADIN, id = 51381, message = "Just as you are writing down how you discover a bow one materialises in your hand." },
+	{ pos = Position(32531, 32540, 9), vocation = voc.PALADIN, id = 51380, message = "Just as you are writing down how you discover an arrow one materialises in your hand." },
+	{ pos = Position(32546, 32559, 9), vocation = voc.DRUID, id = 51511, message = "Just as you are writing down how Edala gives you the bandages, some materialise in your hand." },
+}
+
+local ticket = 51568
+local function ticketArea(pos)
+	return pos.z == 10 and pos.x >= 32585 and pos.x <= 32600 and pos.y >= 32564 and pos.y <= 32576
+end
+
+local function draw(player, pos, floor, id)
+	local reward = 51236
+	local message = "Just as you are writing down how you discover a torch one materialises in your hand."
+	for _, recipe in ipairs(drawings) do
+		if pos.z == recipe.pos.z and pos:getDistance(recipe.pos) <= 3 and assigned(player, recipe.vocation) then
+			reward, message = recipe.id, recipe.message
+			break
+		end
+	end
+	if ticketArea(pos) then
+		if player:getItemCount(ticket) > 0 then
+			quest.warn(player, "You already have a boat ticket.")
+			return true
+		end
+		reward = ticket
+		message = "Just as you are writing down how you buy a boat ticket, one materialises in your hand."
+	end
+	local result = player:addItem(reward, 1, false)
+	if not result then
+		quest.warn(player, "Make room in your backpack for the drawing.")
+		return true
+	end
+	local drawing = math.random(50356, 50360)
+	if drawing == id then
+		drawing = drawing == 50360 and 50356 or drawing + 1
+	end
+	if not floor:transform(drawing) then
+		result:remove(1)
+		return true
+	end
+	scheduleReset(pos, id, drawing)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, message)
+	return true
+end
+
 local pen = Action()
 function pen.onUse(player, item, fromPosition, target, toPosition)
-	if not inBook(toPosition) or player:getStorageValue(stage) < 7 or not target or not target:isItem() then
+	if not inBook(toPosition) or not target or not target:isItem() then
 		return false
 	end
 	local id = target:getId()
 	if quest.at(toPosition, id) ~= target then
+		return false
+	end
+	if player:getStorageValue(stage) < 7 and not (item:getId() == 51377 and ticketArea(toPosition)) then
 		return false
 	end
 	if item:getId() == 51376 then
@@ -504,55 +674,45 @@ function pen.onUse(player, item, fromPosition, target, toPosition)
 			quest.warn(player, "Someone has already drawn here.")
 			return true
 		end
-		local torch = player:addItem(51236, 1, false)
-		if not torch then
-			quest.warn(player, "Make room for the painted torch.")
-			return true
-		end
-		local drawing = math.random(50356, 50360)
-		if drawing == id then
-			drawing = drawing == 50360 and 50356 or drawing + 1
-		end
-		if not target:transform(drawing) then
-			torch:remove(1)
-			return true
-		end
-		scheduleReset(toPosition, id, drawing)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Just as you are writing down how you discover a torch one materialises in your hand.")
-		return true
+		return draw(player, toPosition, target, id)
 	end
-	local reward
-	local vocation = player:getVocation():getBaseId()
-	if toPosition.z == 9 and vocation == voc.PALADIN then
-		if toPosition:getDistance(Position(32538, 32515, 9)) <= 2 then
-			reward = 51381
-		elseif toPosition:getDistance(Position(32537, 32541, 9)) <= 2 then
-			reward = 51380
-		end
-	elseif toPosition.z == 9 and vocation == voc.DRUID and toPosition:getDistance(Position(32548, 32565, 9)) <= 4 then
-		reward = 51511
-	elseif toPosition.z == 10 and toPosition:getDistance(Position(32546, 32603, 10)) <= 3 then
-		reward = 51568
-	end
-	if not reward or not quest.data(player):get("met-quill") then
-		return false
-	end
-	if reward == 51380 then
-		if player:getItemCount(reward) < 3 then
-			player:addItem(reward, 3 - player:getItemCount(reward), false)
-		end
-	elseif player:getItemCount(reward) == 0 then
-		player:addItem(reward, 1, false)
-	end
-	return true
+	return false
 end
 pen:id(51376, 51377)
 pen:register()
+
+local candles = {
+	{ id = 51633, pos = Position(32586, 32517, 11), message = "When you light the candles of the summoning circle, you are able to read the runes. But this is forbidden knowledge and it hurts." },
+	{ id = 51631, pos = Position(32616, 32557, 11), message = "When you light the candles on the cage, you are able to read the spell in the notebook. But this is forbidden knowledge and it hurts." },
+	{ id = 51629, pos = Position(32645, 32520, 11), message = "When you light the candles on the bookstand, you are able to read the spell in the book. But this is forbidden knowledge and it hurts." },
+}
 
 local torch = Action()
 function torch.onUse(player, item, fromPosition, target, toPosition)
 	if not inBook(toPosition) or player:getStorageValue(stage) < 7 then
 		return false
+	end
+	for index, candle in ipairs(candles) do
+		local object = toPosition == candle.pos and quest.at(candle.pos, candle.id)
+		if object then
+			if not assigned(player, voc.SORCERER) then
+				return false
+			end
+			local data = quest.data(player)
+			if data:get("book-candle-" .. index) then
+				quest.warn(player, "You have already read this part of the spell.")
+				return true
+			end
+			if object:transform(candle.id + 1) then
+				scheduleReset(candle.pos, candle.id, candle.id + 1)
+				if recordTask(player, "book-candle-", index) then
+					data:set("book-seals", true)
+				end
+				player:addHealth(-math.floor(player:getHealth() * 0.49), COMBAT_UNDEFINEDDAMAGE)
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, candle.message)
+			end
+			return true
+		end
 	end
 	local flower = quest.at(toPosition, 50611)
 	if not flower or not flower:transform(51366) then
@@ -590,12 +750,15 @@ local bow = Action()
 function bow.onUse(player, item, fromPosition, target, toPosition)
 	for i, shot in ipairs(archery) do
 		if toPosition == shot.to and quest.at(shot.to, shot.target) then
-			local data = quest.data(player)
-			if player:getStorageValue(stage) ~= 7 or player:getPosition() ~= shot.from or not quest.at(shot.from, shot.mark) or not data:get("flower-1") then
-				quest.warn(player, "Stand on the firing seal for this target.")
-			elseif not data:get("target-" .. i) and player:removeItem(51380, 1) then
-				data:set("target-" .. i, true)
-				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The painted arrow finds its mark.")
+			if not assigned(player, voc.PALADIN) or player:getPosition() ~= shot.from or not quest.at(shot.from, shot.mark) then
+				quest.warn(player, "Stand on the firing mark for this target.")
+			elseif not player:removeItem(51380, 1) then
+				quest.warn(player, "You need a painted arrow.")
+			elseif math.random(100) <= 70 then
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You hit the target")
+				recordTask(player, "target-", i)
+			else
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You miss the target. Try again.")
 			end
 			return true
 		end
@@ -606,47 +769,71 @@ bow:id(51381)
 bow:allowFarUse(true)
 bow:register()
 
+local function hasTicket(player)
+	if player:getItemCount(ticket) > 0 then
+		return true
+	end
+	quest.warn(player, "You need a boat ticket. Write one with your inked pen on blank parchment.")
+	return false
+end
+
+for _, pos in ipairs({ Position(32583, 32557, 11), Position(32584, 32557, 11) }) do
+	quest.step(pos, 50649, function(player, previous)
+		if player:getPosition() == pos and not hasTicket(player) then
+			player:teleportTo(previous, true)
+		end
+	end)
+end
+
 quest.fixed(Position(32546, 32604, 10), 51567, function(player)
-	local data = quest.data(player)
-	if player:getStorageValue(stage) < 7 or not data:get("flower-2") or player:getItemCount(51568) == 0 then
-		quest.warn(player, "Write a ticket with your inked pen near this boat first.")
-	elseif quest.travel(player, Position(32622, 32586, 11)) then
-		data:set("chapter-four", true)
+	if hasTicket(player) then
+		quest.travel(player, Position(32622, 32586, 11))
 	end
 end)
 
 local deer = Position(32548, 32565, 9)
-for i, blossom in ipairs({ { 32529, 32563 }, { 32536, 32572 }, { 32529, 32579 } }) do
-	quest.fixed(Position(blossom[1], blossom[2], 9), 50876, function(player)
-		local data = quest.data(player)
-		if player:getStorageValue(stage) == 7 and player:getVocation():getBaseId() == voc.DRUID and data:get("flower-1") and player:getItemCount(51510) < 3 and player:getItemCount(51512) == 0 and not data:get("deer-fur-brush") and (data:get("healing-herb-" .. i) or 0) <= os.time() then
-			if player:addItem(51510, 1, false) then
-				data:set("healing-herb-" .. i, os.time() + 30)
-			else
-				quest.warn(player, "Make room for the painted healing herb.")
-			end
+for _, pos in ipairs({ Position(32532, 32553, 9), Position(32540, 32582, 9), Position(32517, 32576, 9) }) do
+	quest.fixed(pos, 51417, function(player)
+		if not assigned(player, voc.DRUID) or quest.data(player):get("book-trial-ready") then
+			return
+		end
+		local parchment = quest.at(pos, 51417)
+		local herb = player:addItem(51510, 1, false)
+		if not herb then
+			quest.warn(player, "Make room for the healing herbs.")
+		elseif not parchment:transform(50404) then
+			herb:remove(1)
+		else
+			scheduleReset(pos, 51417, 50404)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You rip open the parchment floor and discover some healing herbs in the grass underneath")
 		end
 	end)
 end
 
 local bandages = Action()
 function bandages.onUse(player, item, fromPosition, target, toPosition)
-	if player:getStorageValue(stage) ~= 7 or player:getVocation():getBaseId() ~= voc.DRUID or not quest.data(player):get("flower-1") then
+	if not assigned(player, voc.DRUID) or item:getTopParent() ~= player or quest.data(player):get("book-trial-ready") then
 		return false
 	end
 	if item:getId() == 51510 and target and target:isItem() and target:getId() == 51511 and target:getTopParent() == player then
-		if player:removeItem(51510, 3) then
-			target:transform(51512)
+		local count = target:getCustomAttribute("book-herbs") or 0
+		if not item:remove(1) then
+			return false
+		end
+		if count < 2 then
+			target:setCustomAttribute("book-herbs", count + 1)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You saturate the bandages with the healing herbs. But you need some more herbs.")
 		else
-			quest.warn(player, "You need three painted healing herbs to soak the bandages.")
+			target:removeCustomAttribute("book-herbs")
+			target:transform(51512)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You saturate the bandages with the healing herbs. Now you can heal Alkestios.")
 		end
 		return true
 	end
-	if item:getId() == 51512 and toPosition == deer and quest.at(deer, 51492) then
-		if not quest.data(player):get("deer-fur-brush") and quest.give(player, 51623, "deer-fur-brush") then
-			item:remove(1)
-			deer:sendMagicEffect(CONST_ME_MAGIC_BLUE)
-		end
+	if item:getId() == 51512 and toPosition == deer and quest.at(deer, 51492) and item:transform(51623) then
+		quest.data(player):set("deer-fur-brush", true)
+		finishTrial(player)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You bandage the hurt white deer Alkestios. In thanks he gives you a tuft of his fur which you use to create a brush.")
 		return true
 	end
 	return false
@@ -654,66 +841,122 @@ end
 bandages:id(51510, 51512)
 bandages:register()
 
+local conversation = {
+	{ keyword = "death", reply = "Indeed. But do not fear me. I am not the enemy you expect. I am a companion, a {guide}, a transition." },
+	{ keyword = "guide", reply = {
+		"I am here to give you perspective. In your journey through Tibia, you have been confronted with darkness and loss. ...",
+		"It is natural to fear death, the end of everything you know. But I am not the end. I am a {transition}.",
+	} },
+	{ keyword = "transition", reply = {
+		"To something new. Life is a dance, and death is the turn that leads us in a new direction. Every ending is a new beginning, a blank slate, a chance for change. ...",
+		"If you ask me the right questions, I can give you the insight you need to successfully complete your journey.",
+	} },
+	{ keyword = "loss", reply = "That is true, I take. But I also give something back: peace. Freedom from suffering and pain. And the memory of shared love will remain in your hearts forever." },
+	{ keyword = "acceptance", reply = {
+		"You can accept me by embracing life. By cherishing every moment, every encounter, every experience. By knowing that everything is fleeting, and that is precisely what makes it so precious. ...",
+		"So hear my {advice}.",
+	} },
+	{
+		keyword = "advice",
+		reply = {
+			"Live! Love! Laugh! Cry! Feel! Experience everything life has to offer with all your heart. And when your time comes, go with dignity and without fear. For I will be there to welcome you. ...",
+			"Now go on. Your journey is not over. And remember: death is not the end of the story. It is only a chapter. *He turns away, but the conversation leaves you with new thoughts and a deeper understanding*",
+		},
+	},
+}
+
 function quest.death(player, word)
-	local data = quest.data(player)
-	if player:getStorageValue(stage) ~= 7 or player:getVocation():getBaseId() ~= voc.MONK or not data:get("flower-2") then
+	if not assigned(player, voc.MONK) then
 		return "The pages are quiet here."
 	end
-	if word == "loss" then
-		data:set("book-loss", true)
-		return "Loss is part of every life. What do you know of {acceptance}?"
-	elseif word == "acceptance" and data:get("book-loss") then
+	local data = quest.data(player)
+	local index = (data:get("death-conversation") or 0) + 1
+	local line = conversation[index]
+	if not line then
+		return "Your journey is not over."
+	end
+	if word ~= line.keyword then
+		return "Ask me about {" .. line.keyword .. "}."
+	end
+	data:set("death-conversation", index)
+	if index == #conversation then
 		data:set("book-meditation", true)
-		return "You can make peace with a loss without forgetting who was lost."
+		finishTrial(player)
 	end
-	return "Tell me what you know of {loss}."
+	return line.reply
 end
-quest.fixed(Position(32586, 32517, 11), 51633, function(player)
-	if player:getStorageValue(stage) == 7 and player:getVocation():getBaseId() == voc.SORCERER and quest.data(player):get("chapter-four") then
-		quest.data(player):set("book-seals", true)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The book teaches you how to unseal painted doors.")
+
+for _, door in ipairs({
+	{ pos = Position(32546, 32588, 10), id = 51433, dx = 0, dy = -1 },
+	{ pos = Position(32550, 32582, 10), id = 51436, dx = -1, dy = 0 },
+}) do
+	local function inside(pos)
+		return (pos.x - door.pos.x) * door.dx + (pos.y - door.pos.y) * door.dy > 0
 	end
-end)
+	local function allowed(player, pos)
+		return inside(pos) or (player:getStorageValue(stage) >= 7 and quest.data(player):get("book-trial-ready"))
+	end
+	quest.fixed(door.pos, door.id, function(player)
+		if not allowed(player, player:getPosition()) then
+			quest.warn(player, "Finish your mission before entering the treasury.")
+			return
+		end
+		local closed = quest.at(door.pos, door.id)
+		if closed and closed:transform(door.id + 1) and not player:teleportTo(door.pos, true) then
+			closed:transform(door.id)
+		end
+	end)
+	local enter = MoveEvent()
+	function enter.onStepIn(creature, item, pos, previous)
+		if creature:isPlayer() and creature:getPosition() == door.pos and quest.at(door.pos, door.id + 1) and not allowed(creature, previous) then
+			creature:teleportTo(previous, true)
+			quest.warn(creature, "Finish your mission before entering the treasury.")
+			return false
+		end
+		return true
+	end
+	enter:type("stepin")
+	enter:position(door.pos)
+	enter:register()
+	local leave = MoveEvent()
+	function leave.onStepOut()
+		local opened = quest.at(door.pos, door.id + 1)
+		if opened and Tile(door.pos):getCreatureCount() == 0 then
+			opened:transform(door.id)
+		end
+		return true
+	end
+	leave:type("stepout")
+	leave:position(door.pos)
+	leave:register()
+end
 
 local function bookTrial(player, data)
-	local vocation = player:getVocation():getBaseId()
-	local tool = releaseTools[vocation]
-	if not tool or player:getItemCount(tool) == 0 then
-		return false
-	end
-	if vocation == voc.KNIGHT then
-		return (data:get("lion-hydras") or 0) >= 30
-	elseif vocation == voc.PALADIN then
-		return data:get("target-1") and data:get("target-2") and data:get("target-3")
-	elseif vocation == voc.SORCERER then
-		return data:get("book-seals")
-	elseif vocation == voc.MONK then
-		return data:get("book-meditation")
-	end
-	return true
+	local tool = releaseTools[player:getVocation():getBaseId()]
+	return data:get("book-trial-ready") and tool and player:getItemCount(tool) > 0
 end
 
 local function registerPortal(x, y, onStep)
 	for _, quadrant in ipairs({ { 0, 0, 50672 }, { 1, 0, 50673 }, { 0, 1, 50670 }, { 1, 1, 50671 } }) do
-		quest.step(Position(x + quadrant[1], y + quadrant[2], 11), quadrant[3], onStep)
+		local tile = Position(x + quadrant[1], y + quadrant[2], 11)
+		quest.step(tile, quadrant[3], function(player, previous)
+			if player:getPosition() == tile then
+				onStep(player, previous)
+			end
+		end)
 	end
 end
 
 quest.fixed(Position(32620, 32588, 11), 51565, function(player)
-	if quest.data(player):get("chapter-four") then
-		quest.travel(player, Position(32546, 32603, 10))
-	end
+	quest.travel(player, Position(32546, 32603, 10))
 end)
 
-registerPortal(32630, 32560, function(player)
-	local data = quest.data(player)
-	local progress = player:getStorageValue(stage)
-	if progress == 8 and not data:get("familiar-freed") then
-		quest.travel(player, Position(32549, 32626, 11))
-	elseif progress == 7 and data:get("chapter-four") and bookTrial(player, data) then
-		quest.start(player, "leonard")
-	else
-		quest.warn(player, "Complete Quill's trial for your vocation before entering.")
+registerPortal(32630, 32560, function(player, previous)
+	if not quest.start(player, "leonard") then
+		if previous.z == 11 and previous.x >= 32630 and previous.x <= 32631 and previous.y >= 32560 and previous.y <= 32561 then
+			previous = Position(32631, 32559, 11)
+		end
+		player:teleportTo(previous, true)
 	end
 end)
 registerPortal(32667, 32555, function(player)
@@ -747,12 +990,13 @@ end
 
 local trialKills = EventCallback("SummerBookTrialKills")
 function trialKills.playerOnKill(player, monster)
-	local progress = player:getStorageValue(stage)
-	local pos = monster:getPosition()
-	local data = quest.data(player)
-	local name = monster:getName()
-	if progress == 7 and name == "Lion Hydra" and pos.z == 10 and inBook(pos) and data:get("flower-2") and player:getVocation():getBaseId() == voc.KNIGHT then
-		data:set("lion-hydras", math.min(30, (data:get("lion-hydras") or 0) + 1))
+	if monster:getName() == "Lion Hydra" and inBook(monster:getPosition()) and assigned(player, voc.KNIGHT) then
+		local data = quest.data(player)
+		local kills = data:get("lion-hydras") or 0
+		if kills < 30 and not data:get("book-trial-ready") then
+			data:set("lion-hydras", kills + 1)
+			quest.syncBookJournal(player)
+		end
 	end
 end
 trialKills:register()

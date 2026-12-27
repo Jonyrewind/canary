@@ -3,6 +3,23 @@ local active = {}
 local actorRuns = {}
 local nextToken = 0
 
+local function familiarExit(player)
+	if quest.data(player):get("familiar-freed") then
+		return nil
+	end
+	local voc = VOCATION.BASE_ID
+	local vocation = player:getVocation():getBaseId()
+	if vocation == voc.KNIGHT or vocation == voc.MONK then
+		return Position(32549, 32631, 11)
+	elseif vocation == voc.DRUID then
+		return Position(32572, 32631, 11)
+	elseif vocation == voc.SORCERER then
+		return Position(32597, 32631, 11)
+	elseif vocation == voc.PALADIN then
+		return Position(32633, 32631, 11)
+	end
+end
+
 local rooms = {
 	inkwing = {
 		bounds = { Position(32524, 31765, 9), Position(32539, 31783, 9) },
@@ -17,10 +34,11 @@ local rooms = {
 	},
 	leonard = {
 		bounds = { Position(32664, 32537, 11), Position(32678, 32558, 11) },
-		entry = Position(32667, 32554, 11),
-		exit = Position(32630, 32558, 11),
-		victoryExit = Position(32549, 32626, 11),
-		objective = { "Sir Leonard", Position(32670, 32544, 11) },
+		entry = Position(32669, 32555, 11),
+		exit = Position(32631, 32559, 11),
+		victoryExit = familiarExit,
+		duration = 600,
+		objective = { "Sir Leonard", Position(32670, 32539, 11) },
 		storage = quest.book,
 		minimum = 7,
 		advance = 8,
@@ -165,12 +183,15 @@ local function forget(run, id)
 	end
 end
 
-local function exitDestination(room, victory)
+local function exitDestination(player, room, victory)
+	if victory and type(room.victoryExit) == "function" then
+		return room.victoryExit(player) or room.exit
+	end
 	return victory and room.victoryExit or room.exit
 end
 
 local function exitPlayer(player, room, victory)
-	if not quest.travel(player, exitDestination(room, victory), room.effect) then
+	if not quest.travel(player, exitDestination(player, room, victory), room.effect) then
 		return false
 	end
 	quest.data(player):remove("arena")
@@ -205,7 +226,7 @@ local function reset(key, run)
 	for id in pairs(run.team) do
 		local player = member(run, id)
 		if player then
-			exitPlayer(player, run.room, run.won)
+			exitPlayer(player, run.room, run.won and not run.failed)
 		end
 	end
 end
@@ -218,7 +239,7 @@ local function spawn(run, name, pos, role)
 	if not monster then
 		return nil
 	end
-	if (run.belly or run.vampire) and monster:getPosition() ~= pos then
+	if (run.belly or run.vampire or run.room == rooms.leonard) and monster:getPosition() ~= pos then
 		monster:remove()
 		return nil
 	end
@@ -266,6 +287,9 @@ local function eligible(player, key, room)
 		return true
 	end
 	if player:isPzLocked() then
+		return false
+	end
+	if room == rooms.leonard and not quest.data(player):get("book-trial-ready") then
 		return false
 	end
 	if room.essences and not quest.canEnterLair(player) then
@@ -371,7 +395,7 @@ function quest.start(player, key, party)
 		if quest.travel(candidate, room.entry, room.effect) then
 			teamSize = teamSize + 1
 			run.team[candidate:getId()] = { guid = candidate:getGuid(), login = candidate:getLastLoginSaved() }
-			if room == rooms.inkwing then
+			if room == rooms.inkwing or room == rooms.leonard then
 				candidate:sendTextMessage(MESSAGE_POTION, "You have ten minutes to kill and loot this boss, else you will lose that chance and will be kicked out.")
 			elseif run.belly then
 				candidate:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Ten minutes to destroy the Vampiric Heart! The Flesh and Heart reflect your damage. Avoid area attacks and stay five squares from the Heart.")
@@ -403,6 +427,7 @@ function quest.start(player, key, party)
 		run.deadline = os.time() + (room.duration or 600)
 	else
 		admit(player)
+		run.started = next(run.team) ~= nil
 	end
 	if not next(run.team) then
 		reset(key, run)
@@ -429,7 +454,7 @@ end
 
 function quest.leave(player, key)
 	local run = active[key]
-	if run and (run.ritual or run.vampire or run.room == rooms.inkwing) and member(run, player:getId()) then
+	if run and (run.ritual or run.vampire or run.room == rooms.inkwing or run.room == rooms.leonard) and member(run, player:getId()) then
 		if not exitPlayer(player, run.room, run.won) then
 			return false
 		end
@@ -451,7 +476,7 @@ function death.onDeath(creature, corpse)
 		return true
 	end
 	local actor = run.actors[id]
-	if (run.belly or run.vampire or run.room == rooms.inkwing) and (not run.started or creature:getHealth() > 0) then
+	if (run.belly or run.vampire or run.room == rooms.inkwing or run.room == rooms.leonard) and (not run.started or creature:getHealth() > 0) then
 		return true
 	end
 	forget(run, id)
@@ -487,7 +512,7 @@ function death.onDeath(creature, corpse)
 	end
 	if run.belly or run.vampire then
 		run.deadline = os.time() + 60
-	elseif run.room ~= rooms.inkwing then
+	elseif run.room ~= rooms.inkwing and run.room ~= rooms.leonard then
 		run.deadline = math.min(run.deadline, os.time() + 60)
 	end
 	for playerId in pairs(run.team) do

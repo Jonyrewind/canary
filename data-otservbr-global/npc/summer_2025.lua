@@ -38,7 +38,7 @@ local function register(name, outfit, greeting, respond, encounters, onGreeting,
 	end
 	if onGreeting then
 		handler:setCallback(CALLBACK_GREET, function(npc, player)
-			onGreeting(player)
+			onGreeting(player, npc, handler)
 			return true
 		end)
 	elseif encounters then
@@ -74,6 +74,14 @@ local function register(name, outfit, greeting, respond, encounters, onGreeting,
 		if encounter then
 			return encounter.respond(handler, npc, player, word)
 		end
+		if name == "Quill" or name == "Death" then
+			local reply = respond(player, npc:getPosition(), word)
+			if not reply then
+				return false
+			end
+			handler:say(reply, npc, creature)
+			return true
+		end
 		if not table.contains({ "mission", "book", "familiar", "return", "ritual", "talismans", "passage", "heart", "vladrukh", "fortress", "dungeon", "loss", "acceptance", "yes" }, word) then
 			return false
 		end
@@ -93,9 +101,22 @@ local function register(name, outfit, greeting, respond, encounters, onGreeting,
 	})
 end
 
-register("Quill", { lookType = 1848, lookHead = 77, lookBody = 97, lookLegs = 107, lookFeet = 0 }, "Ask me about your {familiar} or your {return}.", function(player, _, word)
-	return quest.quill(player, word)
-end)
+register(
+	"Quill",
+	{ lookType = 1848, lookHead = 77, lookBody = 97, lookLegs = 107, lookFeet = 0 },
+	"Welcome to the world of the written word! I am delighted that you have found your way here. The stories of Tibia need avid readers more than ever. Or do you {search} for something specific here?",
+	function(player, _, word)
+		return quest.quill(player, word)
+	end,
+	nil,
+	function(player, npc, handler)
+		local greeting = "Welcome to the world of the written word! I am delighted that you have found your way here. The stories of Tibia need avid readers more than ever."
+		if not quest.data(player):get("met-quill") then
+			greeting = greeting .. " Or do you {search} for something specific here?"
+		end
+		handler:setMessage(MESSAGE_GREET, greeting)
+	end
+)
 Game.createNpcType("Ghouliver"):register({
 	name = "Ghouliver",
 	description = "Ghouliver",
@@ -215,7 +236,7 @@ end, {
 	},
 })
 
-register("Death", { lookType = 300 }, "Do you have a question for me?", function(player, _, word)
+register("Death", { lookType = 300 }, "Greetings, mortal! I am {Death} and I have waited here for you.", function(player, _, word)
 	return quest.death(player, word)
 end)
 register("Painted Familiar", { lookType = 991 }, "You found me. Ask about your {familiar}.", function(player)

@@ -26,7 +26,35 @@ local function prepared(player)
 	return (results[player:getVocation():getBaseId()] or "You are prepared.") .. " You should return to Wyrdin and tell him about it."
 end
 
-return {
+local function mission(player)
+	local voc = VOCATION.BASE_ID
+	local vocation = player:getVocation():getBaseId()
+	if vocation == voc.KNIGHT then
+		local kills = SummerQuests.data(player):get("lion-hydras") or 0
+		return ("Quill gave you some advice on how to save your familiar. Fight some lion hydras to grow strong enough to break the seal that imprisions your friend.\n\nYou already killed %d of 30 lion hydras.\n\nReturn to Quill once you have defeated enough lion hydras."):format(kills)
+	end
+	local tasks = {
+		[voc.PALADIN] = "Quill gave you some advice on how to save your familiar. Find the amazon camp to learn a special distance fighting technique. Write a bow and arrows into existence and hit the targets in the camp.",
+		[voc.MONK] = "Quill gave you some advice on how to save your familiar. Gain more insight on the nature of life and death, of existing and ending. There is a chapter in the book, where Joran and Yvette meet Death itself. Perhaps this is where you have to search.",
+		[voc.SORCERER] = "Quill gave you some advice on how to save your familiar. Find a spell that can open a magically sealed door. There has to be a library somewhee in the book where you should look for it. Search for some kind of spellbooks or runes.",
+		[voc.DRUID] = "Quill gave you some advice on how to save your familiar. To paint with the pigment you created, you need a brush made of deer fur. There has to be a passage in the book, where Yvette and Joran met a white deer. Maybe you can get some fur there.",
+	}
+	return tasks[vocation] or "Speak to Quill."
+end
+
+local function ready(player)
+	local voc = VOCATION.BASE_ID
+	local results = {
+		[voc.KNIGHT] = "You killed enough lion hydras. You are now prepared to free your familiar and may enter Emperor Kruzak's treasury.",
+		[voc.PALADIN] = "You have learned a special distance fighting technique from the amazons. You are now prepared to free your familiar.",
+		[voc.MONK] = "You have learned some of the secrets of life and death and gained insight about existing and ending. You are now prepared to free your familiar.",
+		[voc.SORCERER] = "You discovered the spell for opening a magicaly sealed door. You are now prepared to free your familiar.",
+		[voc.DRUID] = "You have healed Alkestios and he gave you some of his fur from which you crafted a brush. You are now prepared to free your familiar.",
+	}
+	return results[player:getVocation():getBaseId()] or "Speak to Quill."
+end
+
+local catalog = {
 	name = "Between the Lines",
 	startStorageId = storage,
 	startStorageValue = 1,
@@ -36,7 +64,7 @@ return {
 			missionId = 11204,
 			storageId = storage,
 			startValue = 1,
-			endValue = 11,
+			endValue = 44,
 			ignoreendvalue = true,
 			states = {
 				[1] = accepted,
@@ -49,7 +77,15 @@ return {
 				[8] = preparation,
 				[9] = prepared,
 				[10] = "You got a magic bookmark from Wyrdin and are now ready to enter the book and save your familiar.",
+				[11] = "You have entered the world of the written word. Now you have to find your familiar. Perhaps you can also find someone here who might give you some more information about this strange world.",
+				[43] = ready,
 			},
 		},
 	},
 }
+
+-- One storage advance per credited kill refreshes the tracked mission.
+for state = 12, 42 do
+	catalog.missions[1].states[state] = mission
+end
+return catalog
