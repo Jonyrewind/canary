@@ -77,6 +77,10 @@ KeyDoorTable = {
 
 -- These are the common doors, the ones that just open and close without any special requirements.
 CustomDoorTable = {
+	{ closedDoor = 50526, openDoor = 50529 },
+	{ closedDoor = 50524, openDoor = 50528 },
+	{ closedDoor = 50535, openDoor = 50539 },
+	{ closedDoor = 50537, openDoor = 50540 },
 	{ closedDoor = 1638, openDoor = 1639 },
 	{ closedDoor = 1640, openDoor = 1641 },
 	{ closedDoor = 1656, openDoor = 1657 },
