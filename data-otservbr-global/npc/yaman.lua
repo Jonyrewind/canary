@@ -164,6 +164,34 @@ local function onTradeRequest(npc, creature)
 	return true
 end
 
+keywordHandler:addKeyword({ "fa'hradin" }, StdModule.say, { npcHandler = npcHandler, text = { "I feel a strange kind of respect for Fa'hradin even though he is a Marid. He is more level-headed and clear-sighted than most Efreet I know. ...", "I don't know what made him side with Gabel, but he is the only djinn I miss. ...", "In fact he was one of the few djinn I ever liked." } })
+keywordHandler:addKeyword({ "kha'zeel" }, StdModule.say, { npcHandler = npcHandler, text = { "Djinns have lived in these mountains, called Kha'zeel, for as long as anyone can remember. ...", "Humans rarely come up here, and few djinn care to travel down to the Kha'labal. It is probably better this way. For both our races." } })
+keywordHandler:addKeyword({ "gabel" }, StdModule.say, { npcHandler = npcHandler, text = "Even though Malor would never admit it, Gabel is a strong and charismatic leader. We cannot win this war as long as he is alive." })
+keywordHandler:addKeyword({ "ankrahmun" }, StdModule.say, { npcHandler = npcHandler, text = "Ankrahmun is the oldest human settlement in Tibia. I remember how surprised we were when we found that humans were capable of building such fine cities." })
+keywordHandler:addKeyword({ "marid" }, StdModule.say, { npcHandler = npcHandler, text = "I do not hate the Marid - not more than anybody else, anyhow. I joined the Efreet because it seemed the logical thing to do." })
+keywordHandler:addKeyword({ "efreet" }, StdModule.say, { npcHandler = npcHandler, text = "Curious how we have changed physically in the course of time, isn't it? But the fact that we have different skin colours cannot hide the fact that Efreet and Marid are still related by blood." })
+keywordHandler:addKeyword({ "job" }, StdModule.say, { npcHandler = npcHandler, text = { "I am a trader. Not a popular job around here since it involves dealing with humans, but I don't mind. I rather sit here than have my brain bashed out in this childish war. ...", "If you have the permission of Malor to trade with us, I will buy all magical equipment you have to offer." } })
+keywordHandler:addKeyword({ "kha'labal" }, StdModule.say, { npcHandler = npcHandler, text = "The Kha'labal we know today was created at the height of the djinn war. Not exactly a glorious chapter in the war's history." })
+keywordHandler:addKeyword({ "darashia" }, StdModule.say, { npcHandler = npcHandler, text = "The wealth of Darashia is proverbial. I have my own little plans with it." })
+keywordHandler:addKeyword({ "humans" }, StdModule.say, { npcHandler = npcHandler, text = { "Humans are selfish, greedy and unnecessarily cruel. In other words, they resemble us in many ways. ...", "Unlike other Efreet I would not kill a human just for the fun of it. However, I would not hesitate to do it if it seemed profitable. No offence." } })
+keywordHandler:addKeyword({ "malor" }, StdModule.say, { npcHandler = npcHandler, text = { "Malor is our leader. He is driven by greed and by ambition. He is clever, though. Personally, I sided with him because Daraman's creed did not appeal to me. ...", "'Everybody for himself' is my motto. As an Efreet, I can do what I want. No artificial moral restraints. I take what I want." } })
+keywordHandler:addKeyword({ "lamp" }, StdModule.say, { npcHandler = npcHandler, text = "Yes - djinns sleep in lamps. How long did it take you to work that one out?" })
+keywordHandler:addKeyword({ "tibia" }, StdModule.say, { npcHandler = npcHandler, text = "This world is our playground." })
+keywordHandler:addKeyword({ "pharaoh" }, StdModule.say, { npcHandler = npcHandler, text = "They say that pharaoh established his own religion. Amazing. We djinn are notoriously given to pride, but no djinn would ever have the arrogance to proclaim himself god." })
+keywordHandler:addKeyword({ "scarab" }, StdModule.say, { npcHandler = npcHandler, text = "Some people find scarabs fascinating. Exactly why is simply beyond me." })
+keywordHandler:addKeyword({ "melchior" }, StdModule.say, { npcHandler = npcHandler, text = "Melchior tried to double-cross us. That worm! He paid his treachery dearly. No human messes with the Efreet and lives to tell the tale." })
+keywordHandler:addKeyword({ "mal'ouquah" }, StdModule.say, { npcHandler = npcHandler, text = "Mal'ouquah is the name of this place. Malor built it - hence the name. It means 'Malor's rage'." })
+keywordHandler:addKeyword({ "ascension" }, StdModule.say, { npcHandler = npcHandler, text = "Hm. I don't know about this, human." })
+keywordHandler:addKeyword({ "king" }, StdModule.say, { npcHandler = npcHandler, text = "The djinns do not have kings these days. Gabel renounced his right to the title - a clever move. Malor would love to proclaim himself king, but he does not have the authority to do it. Perhaps one day he will." })
+keywordHandler:addKeyword(
+	{ "alesar" },
+	StdModule.say,
+	{ npcHandler = npcHandler, text = { "Ah yes - Alesar... Everybody here is really excited because of him. These fools seem to believe that winning the war will be a trifle now Malor is back and we have Alesar on our side. I am far more cautious. ...", "I don't think Alesar is trying to double-cross us, but I have a bad feeling about him. I still don't understand what made him switch sides." } }
+)
+keywordHandler:addKeyword({ "baa'leal" }, StdModule.say, { npcHandler = npcHandler, text = "Baa'leal is our side's commander-in-chief. No wonder I can't be asked to join the service." })
+keywordHandler:addKeyword({ "ashta'daramai" }, StdModule.say, { npcHandler = npcHandler, text = { "Ashta'daramai is the name of the Marids' fortress. Gabel tore his former fortress down and erected Ashta'daramai in its place. ...", "Personally I preferred the older fortress, but it does not make much difference. If our side wins the war it will be torn down anyway." } })
+keywordHandler:addKeyword({ "palace" }, StdModule.say, { npcHandler = npcHandler, text = "They say that palace has turned into a home for the living dead under the new pharaoh's rule." })
+
 keywordHandler:addCustomGreetKeyword({ "djanni'hah" }, greetCallback, { npcHandler = npcHandler })
 
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, human.")

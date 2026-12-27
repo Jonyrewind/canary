@@ -198,6 +198,8 @@ npcConfig.shop = {
 	{ itemName = "natural soil", clientId = 940, sell = 2000 },
 	{ itemName = "neutral matter", clientId = 954, sell = 5000 },
 	{ itemName = "pure energy", clientId = 948, sell = 5000 },
+	{ itemName = "reality splinter", clientId = 51259, sell = 5000 },
+	{ itemName = "spirited soil", clientId = 51276, sell = 2000 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
