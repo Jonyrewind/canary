@@ -242,11 +242,21 @@ end)
 for _, room in ipairs(quest.familiarRooms) do
 	-- Emberwing already has an NPC type and a spawn outside the book.
 	if room.name ~= "Emberwing" then
-		register(room.name, { lookType = room.look }, "You found me. Ask about your {familiar}.", function(player, _, word)
-			if word == "familiar" then
-				return quest.familiar(player, room.name)
-			end
-			return "Ask about your {familiar}."
-		end)
+		local greeting = "Your tenacity is admirable, my friend. This is what Banor sees in you: strength, courage, and determination. I was sure you would be able to save me. But this was really a terrible {experience}!"
+		if room.name ~= "Skullfrost" then
+			greeting = "Thank you for finding me! I was sure you would be able to save me. But this was really a terrible {experience}!"
+		end
+		register(room.name, { lookType = room.look }, greeting, nil, {
+			{
+				position = Position(room.x, 32622, 11),
+				greeting = greeting,
+				canTalk = function(player)
+					return player:getStorageValue(quest.book) >= 8 and quest.familiarRoom(player) == room and quest.data(player):get("familiar-seal")
+				end,
+				respond = function(...)
+					return quest.rescueDialogue(...)
+				end,
+			},
+		})
 	end
 end

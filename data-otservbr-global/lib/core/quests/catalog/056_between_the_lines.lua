@@ -64,7 +64,7 @@ local catalog = {
 			missionId = 11204,
 			storageId = storage,
 			startValue = 1,
-			endValue = 44,
+			endValue = 45,
 			ignoreendvalue = true,
 			states = {
 				[1] = accepted,
@@ -79,12 +79,17 @@ local catalog = {
 				[10] = "You got a magic bookmark from Wyrdin and are now ready to enter the book and save your familiar.",
 				[11] = "You have entered the world of the written word. Now you have to find your familiar. Perhaps you can also find someone here who might give you some more information about this strange world.",
 				[43] = ready,
+				[44] = function(player)
+					local room = SummerQuests.familiarRoom(player)
+					return "You found and saved your familiar " .. room.name .. " and can now leave the book. You should return to Wyrdin and tell him about your adventures."
+				end,
 			},
 		},
 	},
 }
 
 -- One storage advance per credited kill refreshes the tracked mission.
+catalog.missions[1].states[45] = catalog.missions[1].states[44]
 for state = 12, 42 do
 	catalog.missions[1].states[state] = mission
 end

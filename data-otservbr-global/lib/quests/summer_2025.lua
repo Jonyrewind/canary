@@ -49,7 +49,7 @@ quest.familiarRooms = {
 	{ name = "Grovebeast", vocation = "DRUID", x = 32572, look = 993, seal = 51622 },
 	{ name = "Thundergiant", vocation = "SORCERER", x = 32597, look = 994, seal = 51621 },
 	{ name = "Omniphant", vocation = "MONK", x = 32616, look = 1818, seal = 51622 },
-	{ name = "Emberwing", vocation = "PALADIN", x = 32633, look = 992, seal = 51621 },
+	{ name = "Emberwing", vocation = "PALADIN", x = 32633, look = 992, seal = 51622 },
 }
 
 function quest.familiarRoom(player)
@@ -75,7 +75,11 @@ function quest.syncBookJournal(player)
 	local entry = stage
 	if stage >= 7 then
 		local data = quest.data(player)
-		if stage >= 8 or data:get("book-trial-ready") then
+		if stage >= 10 then
+			entry = 45
+		elseif stage == 9 then
+			entry = 44
+		elseif stage >= 8 or data:get("book-trial-ready") then
 			entry = 43
 		elseif data:get("met-quill") then
 			entry = 12 + math.min(30, data:get("lion-hydras") or 0)

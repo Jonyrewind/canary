@@ -53,17 +53,23 @@ end
 
 local greeting = npcHandler:getMessage(MESSAGE_GREET)
 npcHandler:setCallback(CALLBACK_GREET, function(npc, player)
-	npcHandler:setMessage(MESSAGE_GREET, inBook(npc) and "You found me. Ask about your {familiar}." or greeting)
+	if inBook(npc) then
+		if not SummerQuests.canRescue(player, internalNpcName) then
+			return false
+		end
+		npcHandler:setMessage(MESSAGE_GREET, "Thank you for finding me! I was sure you would be able to save me. But this was really a terrible {experience}!")
+	else
+		npcHandler:setMessage(MESSAGE_GREET, greeting)
+	end
 	return true
 end)
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, kind, message)
 	local player = Player(creature)
-	if not player or not inBook(npc) or not npcHandler:checkInteraction(npc, creature) or message:lower() ~= "familiar" then
+	if not player or not inBook(npc) or not npcHandler:checkInteraction(npc, creature) then
 		return false
 	end
-	npcHandler:say(SummerQuests.familiar(player, internalNpcName), npc, creature)
-	return true
+	return SummerQuests.rescueDialogue(npcHandler, npc, player, message:lower())
 end)
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)

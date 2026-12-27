@@ -332,15 +332,30 @@ function quest.wyrdin(player, word)
 		}
 	elseif progress == 7 or progress == 8 then
 		return "Find Quill in the Book World. Your familiar is still awaiting rescue."
-	elseif progress == 9 then
-		if not quest.give(player, 51749, "book-painting") then
-			return "Make room for this painting before you go."
+	elseif progress == 9 and word == "book" then
+		if not quest.give(player, 51749, "book-painting") or not quest.give(player, 51750, "book-painting-51750") then
+			return "Make room in your backpack and ask me about the {book} again."
 		end
 		player:addOutfit(1860)
 		player:addOutfit(1861)
 		player:addAchievement("Power of Words")
+		player:addAchievement("Illuminator")
 		quest.advance(player, stage, 10)
-		return "You brought your familiar home. Take this painting and the robes of an Illuminator. Ask me about the {paintings} if you want to recover our stolen supplies."
+		return {
+			"I am very relieved to hear that you were able to free your familiar. The story sounds incredible and very adventurous. I really have to write it down. ...",
+			"And I also have something for you to remind you of this adventure: Here, an illuminator's robe - what could be more fitting? ...",
+			"However, two accessories are still missing: a beautiful scallop shell that was used as a colour palette and a horn filled with fine sand to dry ink. ...",
+			"Only with them will the outfit be truly complete, I guess. Unfortunately, these items were stolen a long time ago. ...",
+			"It is said that a wrathful archivist took the horn with him when he left our academy. The shell is said to have been stolen by a malicious mariner. ...",
+			"But others say it was one of the iks who took it. I'm not sure which story is true. But I do know that these thieves were able to cast powerful magic. ...",
+			"They brought paintings to life, so to speak, and created a hideout for themselves, a little world of their own where they now hide. ...",
+			"But since you already have experience with a book that has come to life, it should be no problem for you to enter the paintings and retrieve the two items. ...",
+			"You will find the archivist's painting somewhere in the centre of Yalahar. The painting in which the mariner is hiding is supposed to be hanging somewhere in Venore. ...",
+			"And the one in which the iks took shelter is located in Liberty Bay, in one of the houses near the coast. Good luck finding the lost items....",
+			"And please, take this painting as a small compensation for the inconveniences with your familiar.",
+		}
+	elseif progress == 9 then
+		return "Tell me about the {book}."
 	end
 	if word == "accessories" then
 		for _, reward in ipairs({ 51656, 51657 }) do
@@ -456,10 +471,6 @@ function quest.quill(player, word)
 		if not data:get("familiar-freed") then
 			return "Use your vocation's tool on the seal inside Sir Leonard's chamber."
 		end
-		local reward = ({ [voc.KNIGHT] = 51751, [voc.PALADIN] = 51752, [voc.SORCERER] = 51753, [voc.DRUID] = 51754, [voc.MONK] = 51755 })[player:getVocation():getBaseId()]
-		if not reward or not quest.give(player, reward, "familiar-figurine") then
-			return "Make room for your familiar's figurine."
-		end
 		quest.advance(player, stage, 9)
 		return "Your familiar is safe. Report back to Wyrdin in Edron."
 	elseif progress < 7 or progress > 8 then
@@ -541,13 +552,25 @@ end
 page:id(50979, 50980, 50981)
 page:register()
 
-local chapterReturns = {
-	Position(32526, 32512, 9),
-	Position(32552, 32595, 10),
-	Position(32585, 32558, 11),
+local shortcuts = {
+	{ from = Position(32526, 32512, 8), id = 51624, to = Position(32527, 32513, 9) },
+	{ from = Position(32526, 32512, 9), id = 51756, to = Position(32527, 32513, 8) },
+	{ from = Position(32536, 32512, 8), id = 51625, to = Position(32551, 32596, 10) },
+	{ from = Position(32552, 32595, 10), id = 51756, to = Position(32537, 32513, 8) },
+	{ from = Position(32540, 32512, 8), id = 51626, to = Position(32584, 32559, 11) },
+	{ from = Position(32585, 32558, 11), id = 51756, to = Position(32541, 32513, 8) },
+	{ from = Position(32584, 32587, 11), id = 51528, to = Position(33185, 31795, 7) },
 }
-for _, pos in ipairs(chapterReturns) do
-	quest.fixed(pos, 51756, enterBookWorld)
+for _, route in ipairs(shortcuts) do
+	quest.fixed(route.from, route.id, function(player)
+		if quest.data(player):get("book-shortcuts") then
+			quest.travel(player, route.to, CONST_ME_OPENING_MAGIC_BOOK)
+		elseif route.id == 51756 then
+			enterBookWorld(player)
+		else
+			quest.warn(player, "Save your familiar first.")
+		end
+	end)
 end
 
 local function inBook(pos)
@@ -602,9 +625,11 @@ end
 harvest:id(50741)
 harvest:register()
 
+local emberwingMin, emberwingMax = Position(32630, 32620, 11), Position(32638, 32624, 11)
+local arrowMessage = "Just as you are writing down how you discover an arrow one materialises in your hand."
 local drawings = {
 	{ pos = Position(32541, 32512, 9), vocation = voc.PALADIN, id = 51381, message = "Just as you are writing down how you discover a bow one materialises in your hand." },
-	{ pos = Position(32531, 32540, 9), vocation = voc.PALADIN, id = 51380, message = "Just as you are writing down how you discover an arrow one materialises in your hand." },
+	{ pos = Position(32531, 32540, 9), vocation = voc.PALADIN, id = 51380, message = arrowMessage },
 	{ pos = Position(32546, 32559, 9), vocation = voc.DRUID, id = 51511, message = "Just as you are writing down how Edala gives you the bandages, some materialise in your hand." },
 }
 
@@ -616,6 +641,9 @@ end
 local function draw(player, pos, floor, id)
 	local reward = 51236
 	local message = "Just as you are writing down how you discover a torch one materialises in your hand."
+	if pos:isInRange(emberwingMin, emberwingMax) and player:getPosition():isInRange(emberwingMin, emberwingMax) and player:getVocation():getBaseId() == voc.PALADIN and quest.data(player):get("familiar-seal") then
+		reward, message = 51380, arrowMessage
+	end
 	for _, recipe in ipairs(drawings) do
 		if pos.z == recipe.pos.z and pos:getDistance(recipe.pos) <= 3 and assigned(player, recipe.vocation) then
 			reward, message = recipe.id, recipe.message
@@ -648,8 +676,78 @@ local function draw(player, pos, floor, id)
 	return true
 end
 
+local rescues = {
+	DRUID = {
+		chest = Position(32576, 32621, 11),
+		chestId = 12643,
+		reward = 51754,
+		effect = CONST_ME_OUTBURST_YELLOW,
+		message = "With the colours you created in Edron and the brush you made from Alkestios' hair, you paint a handle on the door",
+	},
+	SORCERER = {
+		chest = Position(32594, 32623, 11),
+		chestId = 4077,
+		reward = 51753,
+		effect = CONST_ME_FIREATTACK,
+		message = "You use the phoenix feather quill to write the opening spell on the door frame. The lock springs open.",
+	},
+	MONK = {
+		chest = Position(32620, 32621, 11),
+		chestId = 2478,
+		reward = 51755,
+		effect = CONST_ME_MELTING_CREAM,
+		message = "You write down the insight you gained in the Blue Valley and from your conversation with Death on the door frame. Now you will be able to pass the door just as if it didn't exist.",
+	},
+	KNIGHT = {
+		chest = Position(32546, 32623, 11),
+		chestId = 30145,
+		reward = 51751,
+		effect = CONST_ME_HITAREA_RED,
+		message = "With your ink-coated sword and the power of a lion-hydra slayer you destroy the wax seal that holds the door closed.",
+	},
+	PALADIN = {
+		chest = Position(32637, 32621, 11),
+		chestId = 23740,
+		reward = 51752,
+		effect = CONST_ME_HOLYAREA,
+		message = "Now your new distance fighting technique pays off: After reading the holy writings of Getema you hit three symbols on the door simultaneously",
+	},
+}
+
+local function ownsRoom(player, room)
+	return player:getStorageValue(stage) >= 8 and quest.familiarRoom(player) == room
+end
+
+local function unlockSeal(player, item, pos)
+	local room = quest.familiarRoom(player)
+	local spec = room and rescues[room.vocation]
+	if not spec or item:getId() ~= releaseTools[player:getVocation():getBaseId()] then
+		return false
+	end
+	local seal = Position(room.x, 32625, 11)
+	if pos ~= seal or not quest.at(seal, room.seal) or item:getTopParent() ~= player then
+		return false
+	end
+	local data = quest.data(player)
+	if not ownsRoom(player, room) or not data:get("book-trial-ready") then
+		quest.warn(player, "Finish Quill's mission first.")
+	elseif data:get("familiar-seal") then
+		quest.warn(player, "You have already broken the seal.")
+	elseif room.vocation == "PALADIN" and player:getItemCount(51380) < 3 then
+		quest.warn(player, "You need at least three painted arrows.")
+	else
+		data:set("familiar-seal", true)
+		seal:sendMagicEffect(spec.effect)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, spec.message)
+	end
+	return true
+end
+
 local pen = Action()
 function pen.onUse(player, item, fromPosition, target, toPosition)
+	if item:getId() == 51377 and toPosition == Position(32616, 32625, 11) then
+		return unlockSeal(player, item, toPosition)
+	end
 	if not inBook(toPosition) or not target or not target:isItem() then
 		return false
 	end
@@ -748,6 +846,9 @@ local archery = {
 }
 local bow = Action()
 function bow.onUse(player, item, fromPosition, target, toPosition)
+	if toPosition == Position(32633, 32625, 11) then
+		return unlockSeal(player, item, toPosition)
+	end
 	for i, shot in ipairs(archery) do
 		if toPosition == shot.to and quest.at(shot.to, shot.target) then
 			if not assigned(player, voc.PALADIN) or player:getPosition() ~= shot.from or not quest.at(shot.from, shot.mark) then
@@ -931,11 +1032,6 @@ for _, door in ipairs({
 	leave:register()
 end
 
-local function bookTrial(player, data)
-	local tool = releaseTools[player:getVocation():getBaseId()]
-	return data:get("book-trial-ready") and tool and player:getItemCount(tool) > 0
-end
-
 local function registerPortal(x, y, onStep)
 	for _, quadrant in ipairs({ { 0, 0, 50672 }, { 1, 0, 50673 }, { 0, 1, 50670 }, { 1, 1, 50671 } }) do
 		local tile = Position(x + quadrant[1], y + quadrant[2], 11)
@@ -962,95 +1058,88 @@ end)
 registerPortal(32667, 32555, function(player)
 	quest.leave(player, "leonard")
 end)
-for _, room in ipairs(quest.familiarRooms) do
-	registerPortal(room.x - 2, 32631, function(player)
-		if player:getStorageValue(stage) >= 8 then
-			quest.travel(player, Position(32540, 32574, 11))
-		end
-	end)
-
-	quest.fixed(Position(room.x, 32625, 11), room.seal, function(player)
-		local data = quest.data(player)
-		local arrows = room.vocation ~= "PALADIN" or player:getItemCount(51380) >= 3
-		if player:getStorageValue(stage) == 8 and quest.familiarRoom(player) == room and bookTrial(player, data) and arrows then
-			if quest.travel(player, Position(room.x, 32624, 11)) then
-				data:set("familiar-seal", true)
-			end
-		else
-			quest.warn(player, "The seal responds to the instrument you used in Quill's trial.")
-		end
-	end)
-end
-
-function quest.familiar(player, name)
+function quest.canRescue(player, name)
 	local room = quest.familiarRoom(player)
-	if not room or room.name ~= name then
-		return "Your familiar is waiting for you in another room."
-	end
-	if player:getStorageValue(stage) == 8 and quest.data(player):get("familiar-seal") then
-		quest.data(player):set("familiar-freed", true)
-		quest.travel(player, Position(32540, 32574, 11))
-		return "You broke the seal. Tell Quill that I am coming home."
-	end
-	return "The seal must be broken first."
+	return room and room.name == name and player:getStorageValue(stage) == 8 and quest.data(player):get("familiar-seal") and not quest.data(player):get("familiar-freed")
 end
 
-local trialKills = EventCallback("SummerBookTrialKills")
-function trialKills.playerOnKill(player, monster)
-	if monster:getName() == "Lion Hydra" and inBook(monster:getPosition()) and assigned(player, voc.KNIGHT) then
-		local data = quest.data(player)
-		local kills = data:get("lion-hydras") or 0
-		if kills < 30 and not data:get("book-trial-ready") then
-			data:set("lion-hydras", kills + 1)
-			quest.syncBookJournal(player)
-		end
-	end
-end
-trialKills:register()
-
-quest.fixed(Position(32314, 32855, 6), 51607, function(player)
-	quest.start(player, "tropical")
-end)
-quest.fixed(Position(32314, 32856, 6), 51608, function(player)
-	quest.start(player, "tropical")
-end)
-local paintings = {
-	{ 32999, 32033, 3, 51601, "mariner" },
-	{ 32999, 32034, 3, 51602, "mariner" },
-	{ 32999, 32033, 4, 51603, "mariner" },
-	{ 32999, 32034, 4, 51604, "mariner" },
-	{ 32821, 31221, 5, 51597, "archivist" },
-	{ 32822, 31221, 5, 51598, "archivist" },
-	{ 32821, 31221, 6, 51599, "archivist" },
-	{ 32822, 31221, 6, 51600, "archivist" },
-}
-for _, painting in ipairs(paintings) do
-	quest.fixed(Position(painting[1], painting[2], painting[3]), painting[4], function(player)
-		quest.start(player, painting[5])
-	end)
-end
-
-local accessories = Action()
-function accessories.onUse(player, item)
-	if player:getStorageValue(stage) < 10 or not player:isPremium() then
-		quest.warn(player, "You need premium access and the Illuminator outfit.")
-		return true
+local function saveFamiliar(player, name)
+	if not quest.canRescue(player, name) then
+		return false
 	end
 	local data = quest.data(player)
-	local addon = item:getId() == 51656 and 1 or 2
-	local key = "illuminator-addon-" .. addon
-	if data:get(key) then
-		quest.warn(player, "Your robes already have this adornment.")
-	elseif item:remove(1) then
-		player:addOutfitAddon(1860, addon)
-		player:addOutfitAddon(1861, addon)
-		data:set(key, true)
-		if data:get("illuminator-addon-1") and data:get("illuminator-addon-2") then
-			player:addAchievement("Illuminator")
-		end
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You adorn your Illuminator robes.")
-	end
+	data:set("familiar-freed", true)
+	data:set("book-shortcuts", true)
+	quest.advance(player, stage, 9)
 	return true
 end
-accessories:id(51656, 51657)
-accessories:register()
+
+local rescueDialogue = {
+	{ keyword = "experience", reply = "Those lion knights ... knight lions? Well, those crusaders ... They just grabbed me and dragged me here. They said I would make a good servant. And they have a sinister {plan}." },
+	{ keyword = "plan", reply = "Well, I heard Sir Leonard talking to someone. Unfortunately I couldn't see the other person. But Sir Leonard said they would change Tibia forever and usher in a new era of {darkness}." },
+	{ keyword = "darkness", reply = "I am sorry, I was not able to learn more about their plans. But I will help you as best I can to thwart them once we find out what they are up to. And thank you again for {saving} me!" },
+	{ keyword = "saving", reply = "I'm more than happy, my friend! Let's get out of here and rid this world of evil. Together. Today we have won a victory, but tomorrow another battle awaits us" },
+}
+
+function quest.rescueDialogue(handler, npc, player, word)
+	local id = player:getId()
+	local index = (handler:getTopic(id) or 0) + 1
+	local line = rescueDialogue[index]
+	if not line or line.keyword ~= word then
+		return false
+	end
+	if index == #rescueDialogue and not saveFamiliar(player, npc:getName()) then
+		return false
+	end
+	handler:setTopic(id, index)
+	local reply = line.reply
+	if index == #rescueDialogue and npc:getName() ~= "Skullfrost" then
+		reply = "I'm more than happy, my friend! Let's get out of here. I will follow you."
+	end
+	handler:say(reply, npc, player)
+	return true
+end
+
+local function registerRescue(room, spec)
+	local seal = Position(room.x, 32625, 11)
+	quest.fixed(seal, room.seal, function(player)
+		local pos = player:getPosition()
+		if not ownsRoom(player, room) or not quest.data(player):get("familiar-seal") then
+			quest.warn(player, "Break the seal with your vocation's tool first.")
+		elseif math.abs(pos.y - seal.y) == 1 then
+			player:teleportTo(Position(seal.x, 2 * seal.y - pos.y, seal.z), true)
+		end
+	end)
+
+	quest.fixed(spec.chest, spec.chestId, function(player)
+		if not ownsRoom(player, room) or not quest.data(player):get("familiar-seal") then
+			quest.warn(player, "Break the seal first.")
+		elseif quest.data(player):get("familiar-figurine") then
+			quest.warn(player, "You already claimed your figurine.")
+		elseif quest.give(player, spec.reward, "familiar-figurine") then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found a " .. room.name:lower() .. " figurine.")
+		end
+	end)
+end
+
+local sealTools = Action()
+function sealTools.onUse(player, item, fromPosition, target, toPosition)
+	return unlockSeal(player, item, toPosition)
+end
+sealTools:id(51440, 51439, 51623)
+sealTools:register()
+
+for _, room in ipairs(quest.familiarRooms) do
+	registerPortal(room.x - 2, 32631, function(player)
+		if ownsRoom(player, room) and quest.data(player):get("familiar-freed") then
+			if quest.travel(player, Position(32617, 32545, 11)) then
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You escape with your familiar.")
+			end
+		else
+			quest.warn(player, "Save " .. room.name .. " before leaving.")
+		end
+	end)
+	registerRescue(room, rescues[room.vocation])
+end
+
+local trialKills
