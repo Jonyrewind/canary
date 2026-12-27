@@ -28,6 +28,7 @@ local rooms = {
 		entry = Position(32669, 32555, 11),
 		exit = Position(32631, 32559, 11),
 		victoryExit = familiarExit,
+		cooldown = 7200,
 		duration = 600,
 		objective = { "Sir Leonard", Position(32670, 32539, 11) },
 		storage = quest.book,

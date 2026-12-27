@@ -103,6 +103,13 @@ register("Crusader Guardian", {
 	outfit = { lookType = 1847, lookHead = 58, lookBody = 58, lookLegs = 58, lookFeet = 58 },
 	health = 3400,
 	damage = 260,
+	voices = {
+		interval = 5000,
+		chance = 10,
+		{ text = "Protect Sir Leonard!" },
+		{ text = "The pen is *not* mightier than the sword!" },
+		{ text = "Surrender or die!" },
+	},
 	element = COMBAT_PHYSICALDAMAGE,
 	effect = CONST_ME_HITAREA,
 })
@@ -159,32 +166,48 @@ register("Sir Leonard", {
 	health = 22000,
 	experience = 26000,
 	damage = 600,
+	mitigation = 2.22,
+	elements = {
+		{ type = COMBAT_PHYSICALDAMAGE, percent = 10 },
+		{ type = COMBAT_EARTHDAMAGE, percent = 5 },
+		{ type = COMBAT_DEATHDAMAGE, percent = 30 },
+		{ type = COMBAT_ENERGYDAMAGE, percent = -5 },
+		{ type = COMBAT_ICEDAMAGE, percent = -10 },
+	},
+	voices = {
+		interval = 5000,
+		chance = 10,
+		{ text = "Joran! Each pen is indeed mightier than *your* sword!" },
+		{ text = "Miserable wretch! You won't save Tibia's colours!" },
+		{ text = "Yvette! Your annoying fiddling will not save you and your would-be lover!" },
+		{ text = "Surrender or die!" },
+	},
 	corpse = 51497,
 	boss = { bossRaceId = 2680, bossRace = RARITY_BANE },
 	summon = { maxSummons = 5, summons = { { name = "Crusader Guardian", interval = 6000, chance = 50, count = 5 } } },
 	element = COMBAT_PHYSICALDAMAGE,
 	effect = CONST_ME_HITAREA,
 	loot = {
-		{ id = 3035, chance = 100000, minCount = 5, maxCount = 20 }, -- platinum coin
+		{ id = 3035, chance = 100000, maxCount = 20 }, -- platinum coin
 		{ id = 3054, chance = 21000 }, -- silver amulet
 		{ id = 3084, chance = 20000 }, -- protection amulet
-		{ id = 3056, chance = 17700 }, -- bronze amulet
-		{ id = 3038, chance = 13100 }, -- green gem
-		{ id = 3369, chance = 11400 }, -- warrior helmet
-		{ id = 3053, chance = 11400 }, -- time ring
-		{ id = 6299, chance = 11200 }, -- death ring
-		{ id = 3371, chance = 9700, maxCount = 2 }, -- knight legs
-		{ id = 3092, chance = 9200 }, -- axe ring
-		{ id = 3370, chance = 6800 }, -- knight armor
-		{ id = 3318, chance = 6100 }, -- knight axe
-		{ id = 51588, chance = 5100 }, -- proficiency catalyst
-		{ id = 51430, chance = 4900 }, -- helmet of sir leonard
-		{ id = 32769, chance = 4600 }, -- white gem
-		{ id = 3432, chance = 4400 }, -- ancient shield
-		{ id = 3081, chance = 2900 }, -- stone skin amulet
-		{ id = 51429, chance = 2700 }, -- axe of sir leonard
-		{ id = 21170, chance = 1900 }, -- gearwheel chain
-		{ id = 51442, chance = 730 }, -- blank imbuement scroll
+		{ id = 3056, chance = 18000 }, -- bronze amulet
+		{ id = 3038, chance = 13000 }, -- green gem
+		{ id = 3369, chance = 11000 }, -- warrior helmet
+		{ id = 3053, chance = 11000 }, -- time ring
+		{ id = 6299, chance = 11000 }, -- death ring
+		{ id = 3371, chance = 10000 }, -- knight legs
+		{ id = 3092, chance = 9000 }, -- axe ring
+		{ id = 3370, chance = 7000 }, -- knight armor
+		{ id = 3318, chance = 6000 }, -- knight axe
+		{ id = 51588, chance = 5000 }, -- proficiency catalyst
+		{ id = 51430, chance = 5000 }, -- helmet of sir leonard
+		{ id = 32769, chance = 5000 }, -- white gem
+		{ id = 3432, chance = 4000 }, -- ancient shield
+		{ id = 3081, chance = 3000 }, -- stone skin amulet
+		{ id = 51429, chance = 3000 }, -- axe of sir leonard
+		{ id = 21170, chance = 2000 }, -- gearwheel chain
+		{ id = 51442, chance = 1000 }, -- blank imbuement scroll
 		{ id = 51273, chance = 490 }, -- ink vine
 		{ id = 51272, chance = 490 }, -- ink claw
 		{ id = 51270, chance = 240 }, -- ink blade
