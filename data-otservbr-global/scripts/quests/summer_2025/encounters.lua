@@ -7,17 +7,8 @@ local function familiarExit(player)
 	if quest.data(player):get("familiar-freed") then
 		return nil
 	end
-	local voc = VOCATION.BASE_ID
-	local vocation = player:getVocation():getBaseId()
-	if vocation == voc.KNIGHT or vocation == voc.MONK then
-		return Position(32549, 32631, 11)
-	elseif vocation == voc.DRUID then
-		return Position(32572, 32631, 11)
-	elseif vocation == voc.SORCERER then
-		return Position(32597, 32631, 11)
-	elseif vocation == voc.PALADIN then
-		return Position(32633, 32631, 11)
-	end
+	local room = quest.familiarRoom(player)
+	return room and Position(room.x, 32631, 11)
 end
 
 local rooms = {

@@ -47,6 +47,25 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+local function inBook(npc)
+	return npc:getPosition() == Position(32633, 32622, 11)
+end
+
+local greeting = npcHandler:getMessage(MESSAGE_GREET)
+npcHandler:setCallback(CALLBACK_GREET, function(npc, player)
+	npcHandler:setMessage(MESSAGE_GREET, inBook(npc) and "You found me. Ask about your {familiar}." or greeting)
+	return true
+end)
+
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, function(npc, creature, kind, message)
+	local player = Player(creature)
+	if not player or not inBook(npc) or not npcHandler:checkInteraction(npc, creature) or message:lower() ~= "familiar" then
+		return false
+	end
+	npcHandler:say(SummerQuests.familiar(player, internalNpcName), npc, creature)
+	return true
+end)
+
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

@@ -239,6 +239,14 @@ end, {
 register("Death", { lookType = 300 }, "Greetings, mortal! I am {Death} and I have waited here for you.", function(player, _, word)
 	return quest.death(player, word)
 end)
-register("Painted Familiar", { lookType = 991 }, "You found me. Ask about your {familiar}.", function(player)
-	return quest.familiar(player)
-end)
+for _, room in ipairs(quest.familiarRooms) do
+	-- Emberwing already has an NPC type and a spawn outside the book.
+	if room.name ~= "Emberwing" then
+		register(room.name, { lookType = room.look }, "You found me. Ask about your {familiar}.", function(player, _, word)
+			if word == "familiar" then
+				return quest.familiar(player, room.name)
+			end
+			return "Ask about your {familiar}."
+		end)
+	end
+end

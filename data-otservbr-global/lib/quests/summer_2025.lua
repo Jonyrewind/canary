@@ -43,6 +43,24 @@ function quest.tusksConversation(player, key)
 	quest.syncTusksJournal(player)
 end
 
+-- Each illustrated prison has its own seal, familiar and return portal.
+quest.familiarRooms = {
+	{ name = "Skullfrost", vocation = "KNIGHT", x = 32549, look = 991, seal = 51621 },
+	{ name = "Grovebeast", vocation = "DRUID", x = 32572, look = 993, seal = 51622 },
+	{ name = "Thundergiant", vocation = "SORCERER", x = 32597, look = 994, seal = 51621 },
+	{ name = "Omniphant", vocation = "MONK", x = 32616, look = 1818, seal = 51622 },
+	{ name = "Emberwing", vocation = "PALADIN", x = 32633, look = 992, seal = 51621 },
+}
+
+function quest.familiarRoom(player)
+	local vocation = player:getVocation():getBaseId()
+	for _, room in ipairs(quest.familiarRooms) do
+		if VOCATION.BASE_ID[room.vocation] == vocation then
+			return room
+		end
+	end
+end
+
 function quest.familiarCaptured(player)
 	local stage = player:getStorageValue(quest.book)
 	if stage < 6 or stage >= 9 then

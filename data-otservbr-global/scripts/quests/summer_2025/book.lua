@@ -962,24 +962,31 @@ end)
 registerPortal(32667, 32555, function(player)
 	quest.leave(player, "leonard")
 end)
-registerPortal(32547, 32631, function(player)
-	if player:getStorageValue(stage) >= 8 then
-		quest.travel(player, Position(32540, 32574, 11))
-	end
-end)
-
-quest.fixed(Position(32549, 32625, 11), 51621, function(player)
-	local data = quest.data(player)
-	if player:getStorageValue(stage) == 8 and bookTrial(player, data) and (player:getVocation():getBaseId() ~= voc.PALADIN or player:getItemCount(51380) >= 3) then
-		if quest.travel(player, Position(32549, 32624, 11)) then
-			data:set("familiar-seal", true)
+for _, room in ipairs(quest.familiarRooms) do
+	registerPortal(room.x - 2, 32631, function(player)
+		if player:getStorageValue(stage) >= 8 then
+			quest.travel(player, Position(32540, 32574, 11))
 		end
-	else
-		quest.warn(player, "The seal responds to the instrument you used in Quill's trial.")
-	end
-end)
+	end)
 
-function quest.familiar(player)
+	quest.fixed(Position(room.x, 32625, 11), room.seal, function(player)
+		local data = quest.data(player)
+		local arrows = room.vocation ~= "PALADIN" or player:getItemCount(51380) >= 3
+		if player:getStorageValue(stage) == 8 and quest.familiarRoom(player) == room and bookTrial(player, data) and arrows then
+			if quest.travel(player, Position(room.x, 32624, 11)) then
+				data:set("familiar-seal", true)
+			end
+		else
+			quest.warn(player, "The seal responds to the instrument you used in Quill's trial.")
+		end
+	end)
+end
+
+function quest.familiar(player, name)
+	local room = quest.familiarRoom(player)
+	if not room or room.name ~= name then
+		return "Your familiar is waiting for you in another room."
+	end
 	if player:getStorageValue(stage) == 8 and quest.data(player):get("familiar-seal") then
 		quest.data(player):set("familiar-freed", true)
 		quest.travel(player, Position(32540, 32574, 11))
