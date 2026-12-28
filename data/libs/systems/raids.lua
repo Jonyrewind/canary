@@ -35,6 +35,7 @@ setmetatable(Raid, {
 		raid.maxChecksPerDay = config.maxChecksPerDay
 		raid.kv = kv.scoped("raids"):scoped(name)
 		raid.spawnedMonsters = {}
+		raid.isRaid = true
 		return raid
 	end,
 })
@@ -91,6 +92,10 @@ function Raid:tryStart(force)
 	if not force and not self:canStart() then
 		return false
 	end
+	if self.currentStage ~= Encounter.unstarted then
+		return false
+	end
+	self.raidMapPosition = nil
 	if not self:start() then
 		return false
 	end

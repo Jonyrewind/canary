@@ -23,6 +23,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - After a map spawn export, check that every active spawn name resolves in the selected datapack and that each group has children. Compare respawn interval outliers with nearby placements and check that the loader can scale them without overflow. Preserve placements for unfinished encounters as inactive references until their scripts own placement.
 - When populating an area, reconcile monster definitions against both world spawn data and encounter registrations. Use world spawns for recurring hunting creatures and trigger scripts for rare or encounter-only creatures. Validate spawn tiles, failed placement, and trigger expiry.
 - Define each Lua raid ID and spawn zone in one loaded script. Resolve calendar entries against their engine's registered IDs and record slots only after a successful start. Validate the catalog, busy-slot retries, and reloads.
+- For user-facing local dates, format a local `std::tm` obtained with `localtime_r` (Linux) or `localtime_s` (Windows), rather than a `system_clock::time_point`. Check the conversion result before formatting. Test whole-second output, non-UTC calendar boundaries, and failed conversions.
 - Send gameplay skill advances through `sendSkillAdvance`. Verify the event-specific IDs against the client decoder and cover the emitted packet bytes when changing the mapping.
 - In Lua bindings that accept both numeric enums and names, check the Lua argument before conversion. Treat zero as a valid enum value where defined. Test zero, a nonzero enum, and a named value.
 - In Lua request parsers, check unread bytes before consuming required fields and leave unused packet suffixes unread. Validate the shortest supported request, a truncated required field, and a request with the suffix present.
@@ -33,6 +34,8 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - For monsters that push creatures and must block each other, set `pushable = false` explicitly. Verify that two of the same type and a mixed pair cannot enter each other's tiles.
 
 - Apply equipped spell augments to the matching combat field. Verify critical chance and extra damage independently in basis points, including a spell with both bonuses.
+- Cyclopedia donation debits, totals and audits must commit together in the existing protobuf `kv_store`. Use `CyclopediaStorage` for `cyclopedia.atomic.*`; never put this transaction-owned keyspace in the global KV write-back cache or recreate the legacy tables at runtime. Preserve source SQL during migration, reject conflicting imports, and validate migration rollback, restart persistence and stale-owner behavior.
+
 - Combat transformations must read and write the matching damage component; never use a primary amount to calculate a secondary result or overwrite an already computed primary result. Validate unequal components, secondary-only effects, and both components together.
 - In Lua health-change callbacks, convert signed hit values to positive damage before comparing against a phase threshold. Return zero damage for invulnerable phases, and validate both damage components and healing through the registered event.
 - Scripted phase immunity must cover originless combat, which skips health-change events. Validate reflected neutral damage during and after the protected phase.
@@ -105,3 +108,5 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 
 - For quickstart changes, read `docs/docker/quickstart-for-beginners.md` and `docker/DOCKER.md`; keep CI/build, development, and user quickstart responsibilities separate.
 - The default client path is `login-server` at `http://localhost:8088/login`, never MyAAC `login.php`. MyAAC remains website/admin-only, uses `slawkens/myaac` `2.x`, and keeps `http://localhost:8080`; public config stays `CANARY_*`, and the quickstart uses the published Canary runtime image.
+
+- Bazaar ownership transfer must await a committed final character save and seal the old session under the same persistence lock. Retain failed logout saves until retry; queued and direct old-session saves must not write after transfer. Queued login and reconnect must revalidate the authenticated account against the loaded character owner. Discovery must opt in only from the owning creature walk task, never from pushes, Lua moves or the teleport animation flag; validate adjacent native/script teleports and door rollback.

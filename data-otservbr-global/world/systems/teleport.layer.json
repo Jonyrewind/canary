@@ -3214,6 +3214,25 @@
         "y": 32723,
         "z": 15
       }
+    },
+    {
+      "id": "laguna.islands.entrance_turtle",
+      "kind": "item",
+      "source": {
+        "mode": "map",
+        "selector": {
+          "itemId": 5756,
+          "part": "ground",
+          "position": {
+            "x": 32340,
+            "y": 32537,
+            "z": 7
+          }
+        }
+      },
+      "attributes": {
+        "uid": 3206
+      }
     }
   ]
 }

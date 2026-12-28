@@ -324,13 +324,7 @@ function BossLever:register()
 
 	local action = Action()
 	action.onUse = function(player)
-		if self.leverItemId then
-			local tile = Tile(self._position)
-			if not tile or not tile:getItemById(self.leverItemId) then
-				return false
-			end
-		end
-		self:onUse(player)
+		return self:onUse(player)
 	end
 	if self._position then
 		action:position(self._position)

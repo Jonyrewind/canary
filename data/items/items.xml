@@ -21771,7 +21771,7 @@
 		<attribute key="ammotype" value="arrow"/>
 		<attribute key="hitchance" value="2"/>
 		<attribute key="range" value="6"/>
-		<attribute key="attack" value="3"/>
+		<attribute key="attack" value="2"/>
 		<attribute key="weight" value="5200"/>
 		<attribute key="imbuementslot" value="3">
 			<attribute key="elemental damage" value="3"/>
@@ -34517,7 +34517,6 @@
 		<attribute key="description" value="It reveals devastating energy arcs"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
-		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="3700"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -34739,7 +34738,6 @@
 		<attribute key="description" value="It contains the everblazing fire"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="fire"/>
-		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="3700"/>
 		<attribute key="script" value="moveevent;weapon">
@@ -46048,7 +46046,6 @@ Awarded by TibiaMisterios.com.br"/>
 		<attribute key="description" value="It is made of platinum and emeralds and topped by a large F made of gold"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
-		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="duration" value="86400"/>
 		<attribute key="decayTo" value="22764"/>
 		<attribute key="range" value="4"/>
@@ -49476,7 +49473,6 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="description" value="It's a gnarly branch with a gleaming blue blossom"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
-		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="3200"/>
 		<attribute key="imbuementslot" value="2">
@@ -52572,7 +52568,6 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	<item id="27457" article="a" name="wand of destruction">
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
-		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="3500"/>
 		<attribute key="imbuementslot" value="2">
@@ -52595,7 +52590,6 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	<item id="27458" article="a" name="rod of destruction">
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallice"/>
-		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="3500"/>
 		<attribute key="imbuementslot" value="2">
@@ -53307,9 +53301,9 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	<item id="27651" article="a" name="gnome sword">
 		<attribute key="primarytype" value="sword weapons"/>
 		<attribute key="weaponType" value="sword"/>
-		<attribute key="elementenergy" value="42"/>
+		<attribute key="elementenergy" value="41"/>
 		<attribute key="absorbpercentenergy" value="6"/>
-		<attribute key="skillsword" value="2"/>
+		<attribute key="skillsword" value="1"/>
 		<attribute key="attack" value="10"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="29"/>
@@ -54926,7 +54920,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="skilldist" value="2"/>
 		<attribute key="hitchance" value="5"/>
 		<attribute key="range" value="6"/>
-		<attribute key="attack" value="7"/>
+		<attribute key="attack" value="6"/>
 		<attribute key="weight" value="3500"/>
 		<attribute key="imbuementslot" value="3">
 			<attribute key="elemental damage" value="3"/>
@@ -55477,7 +55471,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallice"/>
 		<attribute key="absorbpercentpoison" value="5"/>
-		<attribute key="magiclevelpoints" value="2"/>
+		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="range" value="6"/>
 		<attribute key="weight" value="3200"/>
 		<attribute key="imbuementslot" value="2">
@@ -56245,8 +56239,8 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="weaponType" value="club"/>
 		<attribute key="slotType" value="two-handed"/>
-		<attribute key="elementice" value="46"/>
-		<attribute key="skillclub" value="2"/>
+		<attribute key="elementice" value="45"/>
+		<attribute key="skillclub" value="1"/>
 		<attribute key="attack" value="11"/>
 		<attribute key="defense" value="33"/>
 		<attribute key="weight" value="8900"/>
@@ -56288,8 +56282,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	<item id="29421" article="a" name="summerblade">
 		<attribute key="primarytype" value="sword weapons"/>
 		<attribute key="weaponType" value="sword"/>
-		<attribute key="elementfire" value="41"/>
-		<attribute key="skillsword" value="1"/>
+		<attribute key="elementfire" value="40"/>
 		<attribute key="attack" value="10"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="20"/>
@@ -56311,8 +56304,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 	<item id="29422" article="a" name="winterblade">
 		<attribute key="primarytype" value="sword weapons"/>
 		<attribute key="weaponType" value="sword"/>
-		<attribute key="elementice" value="40"/>
-		<attribute key="skillsword" value="1"/>
+		<attribute key="elementice" value="39"/>
 		<attribute key="attack" value="10"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="22"/>
@@ -56371,7 +56363,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="fire"/>
 		<attribute key="absorbpercentenergy" value="10"/>
-		<attribute key="magiclevelpoints" value="2"/>
+		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="2700"/>
 		<attribute key="imbuementslot" value="2">
@@ -58079,7 +58071,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="weaponType" value="distance"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="ammotype" value="bolt"/>
-		<attribute key="skilldist" value="2"/>
+		<attribute key="skilldist" value="1"/>
 		<attribute key="range" value="6"/>
 		<attribute key="hitChance" value="6"/>
 		<attribute key="attack" value="7"/>
@@ -59952,7 +59944,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="ammotype" value="arrow"/>
 		<attribute key="absorbpercentdeath" value="4"/>
-		<attribute key="skilldist" value="2"/>
+		<attribute key="skilldist" value="1"/>
 		<attribute key="hitchance" value="4"/>
 		<attribute key="range" value="6"/>
 		<attribute key="attack" value="6"/>
@@ -62572,7 +62564,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="primarytype" value="axe weapons"/>
 		<attribute key="weaponType" value="axe"/>
 		<attribute key="slotType" value="two-handed"/>
-		<attribute key="elementfire" value="49"/>
+		<attribute key="elementfire" value="48"/>
 		<attribute key="skillaxe" value="2"/>
 		<attribute key="attack" value="5"/>
 		<attribute key="defense" value="32"/>
@@ -64861,11 +64853,11 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="primarytype" value="sword weapons"/>
 		<attribute key="weaponType" value="sword"/>
 		<attribute key="elementdeath" value="45"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
-		<attribute key="lifeleechamount" value="500"/>
+		<attribute key="lifeleechamount" value="200"/>
 		<attribute key="lifeleechchance" value="100"/>
-		<attribute key="skillsword" value="5"/>
+		<attribute key="skillsword" value="4"/>
 		<attribute key="attack" value="7"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="32"/>
@@ -64891,7 +64883,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="elementice" value="47"/>
 		<attribute key="criticalhitdamage" value="1000"/>
 		<attribute key="criticalhitchance" value="1000"/>
-		<attribute key="skillsword" value="5"/>
+		<attribute key="skillsword" value="4"/>
 		<attribute key="attack" value="10"/>
 		<attribute key="defense" value="35"/>
 		<attribute key="weight" value="8100"/>
@@ -64912,11 +64904,11 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="primarytype" value="axe weapons"/>
 		<attribute key="weaponType" value="axe"/>
 		<attribute key="elementdeath" value="45"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
-		<attribute key="lifeleechamount" value="500"/>
+		<attribute key="lifeleechamount" value="200"/>
 		<attribute key="lifeleechchance" value="100"/>
-		<attribute key="skillaxe" value="5"/>
+		<attribute key="skillaxe" value="4"/>
 		<attribute key="attack" value="7"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="32"/>
@@ -64942,7 +64934,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="elementice" value="47"/>
 		<attribute key="criticalhitdamage" value="1000"/>
 		<attribute key="criticalhitchance" value="1000"/>
-		<attribute key="skillaxe" value="5"/>
+		<attribute key="skillaxe" value="4"/>
 		<attribute key="attack" value="10"/>
 		<attribute key="defense" value="34"/>
 		<attribute key="weight" value="7200"/>
@@ -64963,11 +64955,11 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="primarytype" value="club weapons"/>
 		<attribute key="weaponType" value="club"/>
 		<attribute key="elementice" value="46"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
-		<attribute key="lifeleechamount" value="500"/>
+		<attribute key="lifeleechamount" value="200"/>
 		<attribute key="lifeleechchance" value="100"/>
-		<attribute key="skillclub" value="5"/>
+		<attribute key="skillclub" value="4"/>
 		<attribute key="attack" value="6"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="33"/>
@@ -64993,7 +64985,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="elementenergy" value="47"/>
 		<attribute key="criticalhitdamage" value="1000"/>
 		<attribute key="criticalhitchance" value="1000"/>
-		<attribute key="skillclub" value="5"/>
+		<attribute key="skillclub" value="4"/>
 		<attribute key="attack" value="10"/>
 		<attribute key="defense" value="35"/>
 		<attribute key="weight" value="8900"/>
@@ -65018,7 +65010,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="absorbpercentholy" value="7"/>
 		<attribute key="criticalhitdamage" value="1000"/>
 		<attribute key="criticalhitchance" value="1000"/>
-		<attribute key="skilldist" value="4"/>
+		<attribute key="skilldist" value="3"/>
 		<attribute key="hitchance" value="5"/>
 		<attribute key="range" value="6"/>
 		<attribute key="attack" value="8"/>
@@ -65043,7 +65035,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="ammotype" value="bolt"/>
 		<attribute key="absorbpercentdeath" value="7"/>
-		<attribute key="skilldist" value="4"/>
+		<attribute key="skilldist" value="3"/>
 		<attribute key="criticalhitdamage" value="1000"/>
 		<attribute key="criticalhitdamage" value="1000"/>
 		<attribute key="hitchance" value="6"/>
@@ -65069,7 +65061,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="suddendeath"/>
 		<attribute key="absorbpercentdeath" value="12"/>
-		<attribute key="magiclevelpoints" value="5"/>
+		<attribute key="magiclevelpoints" value="4"/>
 		<attribute key="criticalhitdamage" value="1000"/>
 		<attribute key="criticalhitdamage" value="1000"/>
 		<attribute key="range" value="6"/>
@@ -65095,10 +65087,10 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallice"/>
 		<attribute key="absorbpercentice" value="12"/>
-		<attribute key="magiclevelpoints" value="5"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="magiclevelpoints" value="4"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
-		<attribute key="lifeleechamount" value="500"/>
+		<attribute key="lifeleechamount" value="200"/>
 		<attribute key="lifeleechchance" value="100"/>
 		<attribute key="range" value="6"/>
 		<attribute key="weight" value="2500"/>
@@ -65479,7 +65471,7 @@ hands of its owner. Granted by TibiaRoyal.com"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="ammotype" value="arrow"/>
 		<attribute key="absorbpercentice" value="5"/>
-		<attribute key="skilldist" value="2"/>
+		<attribute key="skilldist" value="1"/>
 		<attribute key="hitchance" value="6"/>
 		<attribute key="range" value="6"/>
 		<attribute key="attack" value="6"/>
@@ -66935,7 +66927,6 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallice"/>
 		<attribute key="absorbpercentpoison" value="3"/>
-		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="3700"/>
 		<attribute key="imbuementslot" value="2">
@@ -66959,7 +66950,6 @@ former students at the Noodles Academy. Awarded by TibiaLabs.com"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="smallearth"/>
 		<attribute key="absorbpercentice" value="3"/>
-		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="range" value="4"/>
 		<attribute key="weight" value="3200"/>
 		<attribute key="imbuementslot" value="2">
@@ -72521,7 +72511,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="sword weapons"/>
 		<attribute key="weaponType" value="sword"/>
 		<attribute key="elementice" value="44"/>
-		<attribute key="skillsword" value="3"/>
+		<attribute key="skillsword" value="2"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="31"/>
@@ -72544,7 +72534,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="primarytype" value="axe weapons"/>
 		<attribute key="weaponType" value="axe"/>
 		<attribute key="elementenergy" value="44"/>
-		<attribute key="skillaxe" value="3"/>
+		<attribute key="skillaxe" value="2"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="31"/>
@@ -72566,7 +72556,7 @@ Granted by TibiaGoals.com"/>
 	<item id="39157" article="a" name="naga club">
 		<attribute key="primarytype" value="club weapons"/>
 		<attribute key="weaponType" value="club"/>
-		<attribute key="skillclub" value="3"/>
+		<attribute key="skillclub" value="2"/>
 		<attribute key="attack" value="52"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="31"/>
@@ -72608,7 +72598,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="ammotype" value="bolt"/>
 		<attribute key="absorbpercentpoison" value="4"/>
-		<attribute key="skilldist" value="2"/>
+		<attribute key="skilldist" value="1"/>
 		<attribute key="hitchance" value="6"/>
 		<attribute key="range" value="6"/>
 		<attribute key="attack" value="8"/>
@@ -72663,7 +72653,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="shootType" value="energy"/>
 		<attribute key="absorbpercentice" value="4"/>
 		<attribute key="magiclevelpoints" value="2"/>
-		<attribute key="energymagiclevelpoints" value="2"/>
+		<attribute key="energymagiclevelpoints" value="1"/>
 		<attribute key="range" value="6"/>
 		<attribute key="weight" value="2800"/>
 		<attribute key="imbuementslot" value="2">
@@ -72690,7 +72680,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="shootType" value="smallice"/>
 		<attribute key="absorbpercentfire" value="4"/>
 		<attribute key="magiclevelpoints" value="2"/>
-		<attribute key="icemagiclevelpoints" value="2"/>
+		<attribute key="icemagiclevelpoints" value="1"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="2900"/>
 		<attribute key="imbuementslot" value="2">
@@ -76779,13 +76769,13 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="sword"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="elementfire" value="46"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
-		<attribute key="lifeleechamount" value="600"/>
+		<attribute key="lifeleechamount" value="300"/>
 		<attribute key="lifeleechchance" value="100"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="32"/>
-		<attribute key="skillsword" value="5"/>
+		<attribute key="skillsword" value="4"/>
 		<attribute key="weight" value="6100"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -76811,13 +76801,13 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="sword"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="elementfire" value="46"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
-		<attribute key="lifeleechamount" value="600"/>
+		<attribute key="lifeleechamount" value="300"/>
 		<attribute key="lifeleechchance" value="100"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="32"/>
-		<attribute key="skillsword" value="5"/>
+		<attribute key="skillsword" value="4"/>
 		<attribute key="weight" value="6000"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -76843,13 +76833,13 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="club"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="elementdeath" value="46"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
-		<attribute key="lifeleechamount" value="600"/>
+		<attribute key="lifeleechamount" value="300"/>
 		<attribute key="lifeleechchance" value="100"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="32"/>
-		<attribute key="skillclub" value="5"/>
+		<attribute key="skillclub" value="4"/>
 		<attribute key="weight" value="6900"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -76875,13 +76865,13 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="club"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="elementdeath" value="46"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
-		<attribute key="lifeleechamount" value="600"/>
+		<attribute key="lifeleechamount" value="300"/>
 		<attribute key="lifeleechchance" value="100"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="32"/>
-		<attribute key="skillclub" value="5"/>
+		<attribute key="skillclub" value="4"/>
 		<attribute key="weight" value="6800"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -76907,13 +76897,13 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="axe"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="elementfire" value="46"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
-		<attribute key="lifeleechamount" value="600"/>
+		<attribute key="lifeleechamount" value="300"/>
 		<attribute key="lifeleechchance" value="100"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="32"/>
-		<attribute key="skillaxe" value="5"/>
+		<attribute key="skillaxe" value="4"/>
 		<attribute key="weight" value="7200"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -76939,13 +76929,13 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="axe"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="elementfire" value="46"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
-		<attribute key="lifeleechamount" value="600"/>
+		<attribute key="lifeleechamount" value="300"/>
 		<attribute key="lifeleechchance" value="100"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="defense" value="32"/>
-		<attribute key="skillaxe" value="5"/>
+		<attribute key="skillaxe" value="4"/>
 		<attribute key="weight" value="7200"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -76975,7 +76965,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="criticalhitdamage" value="1000"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="defense" value="35"/>
-		<attribute key="skillsword" value="5"/>
+		<attribute key="skillsword" value="4"/>
 		<attribute key="weight" value="8100"/>
 		<attribute key="imbuementslot" value="3">
 			<attribute key="life leech" value="3"/>
@@ -77004,7 +76994,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="criticalhitchance" value="1000"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="defense" value="35"/>
-		<attribute key="skillsword" value="5"/>
+		<attribute key="skillsword" value="4"/>
 		<attribute key="weight" value="7900"/>
 		<attribute key="imbuementslot" value="3">
 			<attribute key="life leech" value="3"/>
@@ -77033,7 +77023,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="criticalhitchance" value="1000"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="defense" value="35"/>
-		<attribute key="skillclub" value="5"/>
+		<attribute key="skillclub" value="4"/>
 		<attribute key="weight" value="9300"/>
 		<attribute key="imbuementslot" value="3">
 			<attribute key="life leech" value="3"/>
@@ -77062,7 +77052,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="criticalhitchance" value="1000"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="defense" value="35"/>
-		<attribute key="skillclub" value="5"/>
+		<attribute key="skillclub" value="4"/>
 		<attribute key="weight" value="9100"/>
 		<attribute key="imbuementslot" value="3">
 			<attribute key="life leech" value="3"/>
@@ -77091,7 +77081,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="criticalhitchance" value="1000"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="defense" value="35"/>
-		<attribute key="skillaxe" value="5"/>
+		<attribute key="skillaxe" value="4"/>
 		<attribute key="weight" value="8500"/>
 		<attribute key="imbuementslot" value="3">
 			<attribute key="life leech" value="3"/>
@@ -77120,7 +77110,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="criticalhitchance" value="1000"/>
 		<attribute key="attack" value="8"/>
 		<attribute key="defense" value="35"/>
-		<attribute key="skillaxe" value="5"/>
+		<attribute key="skillaxe" value="4"/>
 		<attribute key="weight" value="8300"/>
 		<attribute key="imbuementslot" value="3">
 			<attribute key="life leech" value="3"/>
@@ -77171,7 +77161,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="criticalhitchance" value="1000"/>
 		<attribute key="ammotype" value="arrow"/>
 		<attribute key="absorbpercentearth" value="6"/>
-		<attribute key="skilldist" value="4"/>
+		<attribute key="skilldist" value="3"/>
 		<attribute key="hitchance" value="6"/>
 		<attribute key="range" value="6"/>
 		<attribute key="attack" value="9"/>
@@ -77203,7 +77193,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="criticalhitchance" value="1000"/>
 		<attribute key="ammotype" value="arrow"/>
 		<attribute key="absorbpercentearth" value="6"/>
-		<attribute key="skilldist" value="4"/>
+		<attribute key="skilldist" value="3"/>
 		<attribute key="hitchance" value="6"/>
 		<attribute key="range" value="6"/>
 		<attribute key="attack" value="9"/>
@@ -77235,7 +77225,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="criticalhitchance" value="1000"/>
 		<attribute key="ammotype" value="bolt"/>
 		<attribute key="absorbpercentfire" value="6"/>
-		<attribute key="skilldist" value="4"/>
+		<attribute key="skilldist" value="3"/>
 		<attribute key="hitchance" value="7"/>
 		<attribute key="range" value="6"/>
 		<attribute key="attack" value="10"/>
@@ -77267,7 +77257,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="criticalhitchance" value="1000"/>
 		<attribute key="ammotype" value="bolt"/>
 		<attribute key="absorbpercentfire" value="6"/>
-		<attribute key="skilldist" value="4"/>
+		<attribute key="skilldist" value="3"/>
 		<attribute key="hitchance" value="7"/>
 		<attribute key="range" value="6"/>
 		<attribute key="attack" value="10"/>
@@ -77318,7 +77308,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
 		<attribute key="absorbpercentearth" value="7"/>
-		<attribute key="magiclevelpoints" value="5"/>
+		<attribute key="magiclevelpoints" value="4"/>
 		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
 		<attribute key="lifeleechamount" value="200"/>
@@ -77359,7 +77349,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
 		<attribute key="absorbpercentearth" value="7"/>
-		<attribute key="magiclevelpoints" value="5"/>
+		<attribute key="magiclevelpoints" value="4"/>
 		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
 		<attribute key="lifeleechamount" value="200"/>
@@ -77430,12 +77420,12 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="earth"/>
 		<attribute key="absorbpercentdeath" value="7"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
 		<attribute key="lifeleechamount" value="600"/>
 		<attribute key="lifeleechchance" value="100"/>
 		<attribute key="range" value="6"/>
-		<attribute key="magiclevelpoints" value="5"/>
+		<attribute key="magiclevelpoints" value="4"/>
 		<attribute key="earthmagiclevelpoints" value="1"/>
 		<attribute key="icemagiclevelpoints" value="1"/>
 		<attribute key="criticalhitdamage" value="500"/>
@@ -77471,11 +77461,11 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="earth"/>
 		<attribute key="absorbpercentdeath" value="7"/>
-		<attribute key="manaleechamount" value="300"/>
+		<attribute key="manaleechamount" value="100"/>
 		<attribute key="manaleechchance" value="100"/>
 		<attribute key="lifeleechamount" value="600"/>
 		<attribute key="lifeleechchance" value="100"/>
-		<attribute key="magiclevelpoints" value="5"/>
+		<attribute key="magiclevelpoints" value="4"/>
 		<attribute key="earthmagiclevelpoints" value="1"/>
 		<attribute key="range" value="6"/>
 		<attribute key="icemagiclevelpoints" value="1"/>
@@ -78467,12 +78457,12 @@ Granted by TibiaGoals.com"/>
 		<attribute key="stacksize" value="250"/>
 		<attribute key="weight" value="20"/>
 	</item>
-	<item id="44752" name="crystallized blood">
+	<item id="44752" name="crystallised blood">
 		<attribute key="primarytype" value="valuables"/>
 		<attribute key="stacksize" value="250"/>
 		<attribute key="weight" value="20"/>
 	</item>
-	<item id="44753" name="herald's insignia ">
+	<item id="44753" name="herald's insignia">
 		<attribute key="primarytype" value="valuables"/>
 		<attribute key="stacksize" value="250"/>
 		<attribute key="weight" value="20"/>
@@ -78780,7 +78770,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="elementdeath" value="50"/>
 		<attribute key="defense" value="34"/>
-		<attribute key="skillsword" value="4"/>
+		<attribute key="skillsword" value="3"/>
 		<attribute key="weight" value="7200"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -78809,7 +78799,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="elementearth" value="50"/>
 		<attribute key="defense" value="34"/>
-		<attribute key="skillaxe" value="4"/>
+		<attribute key="skillaxe" value="3"/>
 		<attribute key="weight" value="5900"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -78838,7 +78828,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="elementdeath" value="50"/>
 		<attribute key="defense" value="34"/>
-		<attribute key="skillclub" value="4"/>
+		<attribute key="skillclub" value="3"/>
 		<attribute key="weight" value="7300"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -78896,7 +78886,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="wand"/>
 		<attribute key="shootType" value="energy"/>
 		<attribute key="absorbpercentice" value="6"/>
-		<attribute key="magiclevelpoints" value="3"/>
+		<attribute key="magiclevelpoints" value="2"/>
 		<attribute key="energymagiclevelpoints" value="2"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="2000"/>
@@ -78928,7 +78918,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="shootType" value="ice"/>
 		<attribute key="absorbpercentfire" value="6"/>
 		<attribute key="range" value="5"/>
-		<attribute key="magiclevelpoints" value="3"/>
+		<attribute key="magiclevelpoints" value="2"/>
 		<attribute key="icemagiclevelpoints" value="2"/>
 		<attribute key="weight" value="1800"/>
 		<attribute key="imbuementslot" value="2">
@@ -78959,7 +78949,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="elementenergy" value="46"/>
 		<attribute key="defense" value="32"/>
 		<attribute key="extradef" value="3"/>
-		<attribute key="skillsword" value="4"/>
+		<attribute key="skillsword" value="3"/>
 		<attribute key="weight" value="5000"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -78989,7 +78979,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="elementice" value="46"/>
 		<attribute key="defense" value="32"/>
 		<attribute key="extradef" value="3"/>
-		<attribute key="skillaxe" value="4"/>
+		<attribute key="skillaxe" value="3"/>
 		<attribute key="weight" value="5300"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="life leech" value="3"/>
@@ -82994,7 +82984,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weaponType" value="distance"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="ammotype" value="arrow"/>
-		<attribute key="attack" value="7"/>
+		<attribute key="attack" value="6"/>
 		<attribute key="hitchance" value="5"/>
 		<attribute key="range" value="6"/>
 		<attribute key="weight" value="5600"/>
@@ -83019,7 +83009,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="slotType" value="two-handed"/>
 		<attribute key="ammotype" value="bolt"/>
 		<attribute key="range" value="8"/>
-		<attribute key="attack" value="8"/>
+		<attribute key="attack" value="7"/>
 		<attribute key="hitchance" value="6"/>
 		<attribute key="absorbpercentice" value="4"/>
 		<attribute key="skilldist" value="2"/>
@@ -83423,7 +83413,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="range" value="6"/>
 		<attribute key="absorbpercentearth" value="5"/>
 		<attribute key="skilldist" value="2"/>
-		<attribute key="lifeleechamount" value="2900"/>
 		<attribute key="weight" value="5600"/>
 		<attribute key="imbuementslot" value="3">
 			<attribute key="elemental damage" value="3"/>
@@ -83444,7 +83433,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="attack" value="7"/>
 		<attribute key="hitchance" value="5"/>
 		<attribute key="range" value="6"/>
-		<attribute key="manaleechamount" value="1000"/>
 		<attribute key="absorbpercentearth" value="5"/>
 		<attribute key="skilldist" value="2"/>
 		<attribute key="weight" value="5600"/>
@@ -83494,7 +83482,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="hitchance" value="6"/>
 		<attribute key="absorbpercentice" value="4"/>
 		<attribute key="skilldist" value="2"/>
-		<attribute key="lifeleechamount" value="2900"/>
 		<attribute key="weight" value="5900"/>
 		<attribute key="imbuementslot" value="2">
 			<attribute key="elemental damage" value="3"/>
@@ -83517,7 +83504,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="hitchance" value="6"/>
 		<attribute key="absorbpercentice" value="4"/>
 		<attribute key="skilldist" value="2"/>
-		<attribute key="manaleechamount" value="1000"/>
 		<attribute key="weight" value="5900"/>
 		<attribute key="imbuementslot" value="3">
 			<attribute key="elemental damage" value="3"/>
@@ -83562,7 +83548,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="31"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="skillaxe" value="3"/>
-		<attribute key="lifeleechamount" value="2900"/>
 		<attribute key="weight" value="6700"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83585,7 +83570,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="31"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="skillaxe" value="3"/>
-		<attribute key="manaleechamount" value="1000"/>
 		<attribute key="weight" value="6700"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83634,7 +83618,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="33"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="skillaxe" value="4"/>
-		<attribute key="lifeleechamount" value="2900"/>
 		<attribute key="weight" value="8500"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83658,7 +83641,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="33"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="skillaxe" value="4"/>
-		<attribute key="manaleechamount" value="1000"/>
 		<attribute key="weight" value="8500"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83705,7 +83687,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="31"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="skillclub" value="3"/>
-		<attribute key="lifeleechamount" value="2900"/>
 		<attribute key="weight" value="6500"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83728,7 +83709,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="31"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="skillclub" value="3"/>
-		<attribute key="manaleechamount" value="1000"/>
 		<attribute key="weight" value="6500"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83777,7 +83757,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="33"/>
 		<attribute key="extradef" value="4"/>
 		<attribute key="skillclub" value="4"/>
-		<attribute key="lifeleechamount" value="2900"/>
 		<attribute key="weight" value="8600"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83801,7 +83780,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="33"/>
 		<attribute key="extradef" value="4"/>
 		<attribute key="skillclub" value="4"/>
-		<attribute key="manaleechamount" value="1000"/>
 		<attribute key="weight" value="8600"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83848,7 +83826,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="31"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="skillsword" value="3"/>
-		<attribute key="lifeleechamount" value="2900"/>
 		<attribute key="weight" value="6400"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83871,7 +83848,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="31"/>
 		<attribute key="extradef" value="3"/>
 		<attribute key="skillsword" value="3"/>
-		<attribute key="manaleechamount" value="1000"/>
 		<attribute key="weight" value="6400"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83919,7 +83895,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="33"/>
 		<attribute key="extradef" value="4"/>
 		<attribute key="skillsword" value="4"/>
-		<attribute key="lifeleechamount" value="2900"/>
 		<attribute key="weight" value="8600"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83942,7 +83917,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="defense" value="33"/>
 		<attribute key="extradef" value="4"/>
 		<attribute key="skillsword" value="4"/>
-		<attribute key="manaleechamount" value="1000"/>
 		<attribute key="weight" value="8600"/>
 		<attribute key="imbuementslot" value="1">
 			<attribute key="elemental damage" value="3"/>
@@ -83989,7 +83963,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="shootType" value="death"/>
 		<attribute key="magiclevelpoints" value="3"/>
 		<attribute key="firemagiclevelpoints" value="1"/>
-		<attribute key="lifeleechamount" value="2900"/>
 		<attribute key="absorbpercentearth" value="5"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="2400"/>
@@ -84015,7 +83988,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="shootType" value="death"/>
 		<attribute key="magiclevelpoints" value="3"/>
 		<attribute key="firemagiclevelpoints" value="1"/>
-		<attribute key="manaleechamount" value="1000"/>
 		<attribute key="absorbpercentearth" value="5"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="2400"/>
@@ -84068,7 +84040,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="shootType" value="earth"/>
 		<attribute key="magiclevelpoints" value="3"/>
 		<attribute key="earthmagiclevelpoints" value="1"/>
-		<attribute key="lifeleechamount" value="2900"/>
 		<attribute key="absorbpercentdeath" value="5"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="2200"/>
@@ -84094,7 +84065,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="shootType" value="earth"/>
 		<attribute key="magiclevelpoints" value="3"/>
 		<attribute key="earthmagiclevelpoints" value="1"/>
-		<attribute key="manaleechamount" value="1000"/>
 		<attribute key="absorbpercentdeath" value="5"/>
 		<attribute key="range" value="5"/>
 		<attribute key="weight" value="2200"/>
@@ -84537,7 +84507,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weapontype" value="fist"/>
 		<attribute key="attack" value="47"/>
 		<attribute key="defense" value="21"/>
-		<attribute key="skillfist" value="5"/>
+		<attribute key="skillfist" value="4"/>
 		<attribute key="magiclevelpoints" value="2"/>
 		<attribute key="criticalhitchance" value="1000"/>
 		<attribute key="criticalhitdamage" value="1200"/>
@@ -84569,7 +84539,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weapontype" value="fist"/>
 		<attribute key="attack" value="47"/>
 		<attribute key="defense" value="21"/>
-		<attribute key="skillfist" value="5"/>
+		<attribute key="skillfist" value="4"/>
 		<attribute key="magiclevelpoints" value="2"/>
 		<attribute key="criticalhitchance" value="1000"/>
 		<attribute key="criticalhitdamage" value="1200"/>
@@ -84601,7 +84571,7 @@ Granted by TibiaGoals.com"/>
 		<attribute key="weapontype" value="fist"/>
 		<attribute key="attack" value="46"/>
 		<attribute key="defense" value="21"/>
-		<attribute key="skillfist" value="5"/>
+		<attribute key="skillfist" value="4"/>
 		<attribute key="elementalbond" value="energy"/>
 		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="criticalhitchance" value="1000"/>
@@ -84654,8 +84624,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="attack" value="45"/>
 		<attribute key="defense" value="20"/>
 		<attribute key="skillfist" value="4"/>
-		<attribute key="lifeleechamount" value="1400"/>
-		<attribute key="lifeleechchance" value="10000"/>
 		<attribute key="elementalbond" value="physical"/>
 		<attribute key="slottype" value="dualwielding"/>
 		<attribute key="weight" value="8200"/>
@@ -84909,7 +84877,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="attack" value="42"/>
 		<attribute key="defense" value="18"/>
 		<attribute key="skillfist" value="2"/>
-		<attribute key="magiclevelpoints" value="1"/>
 		<attribute key="elementalbond" value="energy"/>
 		<attribute key="slottype" value="dualwielding"/>
 		<attribute key="weight" value="6400"/>
@@ -85335,8 +85302,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="attack" value="45"/>
 		<attribute key="defense" value="21"/>
 		<attribute key="skillfist" value="4"/>
-		<attribute key="lifeleechchance" value="10000"/>
-		<attribute key="lifeleechamount" value="2900"/>
 		<attribute key="elementalbond" value="energy"/>
 		<attribute key="slottype" value="dualwielding"/>
 		<attribute key="weight" value="8400"/>
@@ -85361,8 +85326,6 @@ Granted by TibiaGoals.com"/>
 		<attribute key="attack" value="45"/>
 		<attribute key="defense" value="21"/>
 		<attribute key="skillfist" value="4"/>
-		<attribute key="manaleechchance" value="100"/>
-		<attribute key="manaleechamount" value="1000"/>
 		<attribute key="elementalbond" value="energy"/>
 		<attribute key="slottype" value="dualwielding"/>
 		<attribute key="weight" value="8400"/>
