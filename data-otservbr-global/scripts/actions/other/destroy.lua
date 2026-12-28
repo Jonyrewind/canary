@@ -20,6 +20,10 @@ end
 local destroy = Action()
 
 function destroy.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if item:getId() == 3264 and target and target:isItem() and target:getId() == 3509 then
+		return SummerQuests.coatSword(player, item, fromPosition, target)
+	end
+
 	-- Tibia tales quest, Aritos task
 	if item:getId() == scimitarItemId then
 		if toPosition == Position(scimitarPos.x, scimitarPos.y, scimitarPos.z) then

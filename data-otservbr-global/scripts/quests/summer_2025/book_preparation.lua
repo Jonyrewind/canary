@@ -25,7 +25,7 @@ function quest.quentin(player)
 end
 
 local coat = Action()
-function coat.onUse(player, item, fromPosition, target)
+function quest.coatSword(player, item, fromPosition, target)
 	if not preparing(player, voc.KNIGHT) or not target or not target:isItem() then
 		return false
 	end
@@ -46,7 +46,8 @@ function coat.onUse(player, item, fromPosition, target)
 	end
 	return true
 end
-coat:id(3509, 3264)
+coat.onUse = quest.coatSword
+coat:id(3509)
 coat:register()
 
 local meditation = Position(33604, 31454, 4)

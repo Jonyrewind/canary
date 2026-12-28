@@ -13,29 +13,15 @@ local function escape_json_str(s)
 	return s
 end
 
-local function ensureDir(dirPath)
-	-- Works without extra Lua modules (lfs). Best-effort only.
-	-- Windows:  package.config path separator is '\'
-	-- *nix/mac: package.config path separator is '/'
-	local sep = package.config:sub(1, 1)
-	if sep == "\\" then
-		-- mkdir dir >nul 2>nul
-		os.execute('mkdir "' .. dirPath .. '" >NUL 2>NUL')
-	else
-		-- mkdir -p dir 2>/dev/null
-		os.execute('mkdir -p "' .. dirPath .. '" 2>/dev/null')
-	end
-end
-
 local function exportCommandsToAACFile()
-	local sep = package.config:sub(1, 1)
 	local outDir = "data/json/commands"
-	if sep == "\\" then
-		outDir = outDir:gsub("/", "\\")
-	end
-	local outPath = outDir .. sep .. "commands.json"
+	local outPath = outDir .. "/commands.json"
 
-	ensureDir(outDir)
+	local ok, err = FS.mkdir_p(outDir)
+	if not ok then
+		logger.error("[AAC commands export] Cannot create {}: {}", outDir, err)
+		return nil
+	end
 
 	local allTalkActions = Game.getTalkActions()
 	local rows = {}

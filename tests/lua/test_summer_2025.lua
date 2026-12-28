@@ -33,7 +33,11 @@ os.mtime = function()
 	return time * 1000
 end
 
+function systemTime()
+	return time * 1000
+end
 local function noop() end
+addEvent = noop
 local function key(pos)
 	return pos.x .. "," .. pos.y .. "," .. pos.z
 end
@@ -48,6 +52,7 @@ function Position(x, y, z)
 		y = y,
 		z = z,
 		sendMagicEffect = noop,
+		sendSingleSoundEffect = noop,
 		getDistance = function(a, b)
 			return math.max(math.abs(a.x - b.x), math.abs(a.y - b.y), math.abs(a.z - b.z))
 		end,
@@ -70,6 +75,12 @@ local function tile(pos, id, ground)
 		end,
 		getItemById = function(_, requested)
 			return requested == id and not ground and {
+				transform = function(_, newId)
+					id = newId
+					return true
+				end,
+				decay = noop,
+				setCustomAttribute = noop,
 				getId = function()
 					return id
 				end,
@@ -160,10 +171,20 @@ Game = {
 		end
 		function m:remove()
 			monsters[self.id] = nil
+			return true
 		end
 		function m:registerEvent(event)
 			self.event = assert(events[event])
 		end
+		function m:getHealth()
+			return self.hp
+		end
+		function m:setHealth(hp)
+			self.hp = hp
+		end
+		m.getPathTo = noop
+		m.setMoveLocked = noop
+		m.setTarget = noop
 		function m:getMaxHealth()
 			return 2000
 		end
@@ -193,7 +214,10 @@ local function getMonster(name)
 end
 local function kill(monster)
 	assert(monster)
-	monster.event.onDeath(monster)
+	function monster:getHealth()
+		return 0
+	end
+	events.SummerQuestObjective.onDeath(monster)
 	monster:remove()
 end
 monsterStorage = {}
@@ -211,8 +235,13 @@ local function player()
 	p.data.remove = function(self, k)
 		rawset(self, k, nil)
 	end
+	p.say = noop
+	p.dispellFamiliar = noop
 	function p:kv()
 		return {
+			remove = function(_, k)
+				self.data:remove(k)
+			end,
 			scoped = function()
 				return self.data
 			end,
@@ -242,6 +271,31 @@ local function player()
 	end
 	function p:getItemCount(id)
 		return self.items[id] or 0
+	end
+	function p:getItemById(id)
+		if self:getItemCount(id) > 0 then
+			return {
+				getId = function()
+					return id
+				end,
+			}
+		end
+	end
+	function p:getSlotItem()
+		return {
+			isContainer = function()
+				return true
+			end,
+			getItems = function()
+				local items = {}
+				for id, count in pairs(p.items) do
+					if count > 0 then
+						table.insert(items, p:getItemById(id))
+					end
+				end
+				return items
+			end,
+		}
 	end
 	function p:addItem(id, count)
 		self.items[id] = self:getItemCount(id) + count
@@ -294,11 +348,16 @@ local function player()
 	end
 	function p:addMount(name)
 		self.mounts[name] = true
+		return true
 	end
 	function p:addOutfit() end
 	function p:addOutfitAddon() end
 	function p:addAchievement(name)
 		self.achievements[name] = true
+		return true
+	end
+	function p:hasAchievement(name)
+		return self.achievements[name] == true
 	end
 	function p:sendCancelMessage() end
 	function p:sendTextMessage() end
@@ -309,13 +368,18 @@ local function player()
 	return p
 end
 local function step(pos, player)
-	assert(moves[key(pos)]).onStepIn(player, nil, pos, player.pos)
+	local previous = player.pos
+	player.pos = pos
+	assert(moves[key(pos)]).onStepIn(player, nil, pos, previous)
 end
 local function use(pos, player)
 	return assert(actions[key(pos)]).onUse(player, nil, pos)
 end
 local function item(player, id)
 	return {
+		getTopParent = function()
+			return player
+		end,
 		getId = function()
 			return id
 		end,
@@ -360,16 +424,14 @@ tile(ink, 50339, true)
 failSpawn = true
 step(ink, p)
 assert(p:getStorageValue(quest.book) == 1 and not p.data:get("next-inkwing"))
-failSpawn = "Vicious Ink Splash"
-step(ink, p)
-assert(not getMonster("Inkwing") and not p.data:get("next-inkwing"))
 failSpawn = false
 step(ink, p)
-assert(countMonsters("Vicious Ink Splash") == 5)
 local boss = assert(getMonster("Inkwing"))
+-- Inkwing summons its adds during combat.
+assert(countMonsters("Vicious Ink Splash") == 0)
 kill(boss)
 boss.event.onDeath(boss)
-assert(p:getStorageValue(quest.book) == 2)
+assert(p.data:get("inkwing-defeated"))
 p.pos = Position(32522, 31761, 9)
 events.SummerQuestEncounters.onThink()
 assert(countMonsters("Vicious Ink Splash") == 0)
@@ -379,8 +441,9 @@ p.pos = Position(33273, 31835, 9)
 tile(cavernDoor, 5113)
 assert(use(cavernDoor, p) and p.pos == Position(33273, 31835, 9))
 quest.wyrdin(p, "book")
-assert(use(cavernDoor, p) and p.pos == Position(33275, 31835, 9))
-assert(use(cavernDoor, p) and p.pos == Position(33273, 31835, 9))
+assert(use(cavernDoor, p) and p.pos == cavernDoor)
+assert(Tile(cavernDoor):getItemById(5114))
+p.pos = Position(33273, 31835, 9)
 assert(p:getStorageValue(quest.book) == 4)
 local deadTree = Position(33364, 31811, 10)
 local stump = Position(33382, 31834, 10)
@@ -399,6 +462,10 @@ local place = actions[50979].onUse
 place(p, item(p, 50981), nil, nil, books[3])
 assert(p:getItemCount(50981) == 1)
 for i, pos in ipairs(books) do
+	if i == 3 then
+		quest.wyrdin(p, "book")
+		assert(p:getStorageValue(quest.book) == 6)
+	end
 	assert(place(p, item(p, 50978 + i), nil, nil, pos))
 end
 assert(p:getStorageValue(quest.book) == 6)
@@ -407,6 +474,7 @@ assert(p:getStorageValue(quest.book) == 6)
 p:addItem(51440, 1)
 quest.wyrdin(p, "book")
 assert(use(books[3], p) and p:getItemCount(50975) == 1 and p:getStorageValue(quest.book) == 7)
+assert(p:getStorageValue(quest.book) >= 7)
 quest.quill(p, "mission")
 local parchment = Position(32541, 32520, 8)
 tile(parchment, 50356, true)
@@ -420,33 +488,71 @@ local function target(id)
 		end,
 	}
 end
+local feather = target(50741)
+feather.remove = function()
+	tiles[key(parchment)] = {
+		getGround = function()
+			return { setCustomAttribute = noop }
+		end,
+	}
+	return true
+end
+tiles[key(parchment)] = {
+	getGround = function()
+		return feather
+	end,
+}
+assert(actions[50741].onUse(p, feather, parchment))
 local pen = item(p, 51376)
 pen.transform = function(_, id)
 	assert(p:removeItem(51376, 1))
 	p:addItem(id, 1)
 end
-assert(actions[51376].onUse(p, pen, nil, target(50356), parchment))
-assert(actions[51377].onUse(p, item(p, 51377), nil, target(50356), parchment))
+local inkpot = Position(32542, 32520, 8)
+local pot = target(50629)
+tiles[key(inkpot)] = {
+	getGround = function()
+		return pot
+	end,
+}
+assert(actions[51376].onUse(p, pen, nil, pot, inkpot))
+local paper = target(50356)
+paper.getCustomAttribute = noop
+paper.setCustomAttribute = noop
+paper.transform = function(_, id)
+	paper.getId = function()
+		return id
+	end
+	return true
+end
+tiles[key(parchment)] = {
+	getGround = function()
+		return paper
+	end,
+}
+assert(actions[51377].onUse(p, item(p, 51377), nil, paper, parchment))
 assert(p:getItemCount(51236) == 1)
 local flowers = { Position(32518, 32516, 8), Position(32544, 32609, 9) }
 for _, pos in ipairs(flowers) do
 	tile(pos, 50611)
 	assert(actions[51236].onUse(p, item(p, 51236), nil, nil, pos))
 end
-local hydra = {
-	getName = function()
-		return "Lion Hydra"
-	end,
-	getPosition = function()
-		return Position(32545, 32607, 10)
+local boatBank = Position(32590, 32570, 10)
+local blank = target(50344)
+blank.getCustomAttribute = noop
+blank.setCustomAttribute = noop
+blank.transform = function(_, id)
+	blank.getId = function()
+		return id
+	end
+	return true
+end
+tiles[key(boatBank)] = {
+	getGround = function()
+		return blank
 	end,
 }
-for _ = 1, 30 do
-	callbacks.SummerBookTrialKills.playerOnKill(p, hydra)
-end
-local boatBank = Position(32546, 32603, 10)
-tile(boatBank, 50344, true)
-assert(actions[51377].onUse(p, item(p, 51377), nil, target(50344), boatBank))
+assert(actions[51377].onUse(p, item(p, 51377), nil, blank, boatBank))
 local boat = Position(32546, 32604, 10)
 tile(boat, 51567)
 assert(use(boat, p) and p.pos == Position(32622, 32586, 11))
@@ -455,19 +561,39 @@ local innerGate = Position(32667, 32555, 11)
 tile(gate, 50672)
 tile(innerGate, 50672)
 step(gate, p)
-assert(p.pos == Position(32667, 32554, 11))
-assert(getMonster("Sir Leonard"):getPosition() == Position(32670, 32544, 11))
-p.pos = innerGate
-step(innerGate, p)
-assert(p.pos == innerGate and p:getStorageValue(quest.book) == 7)
+assert(not getMonster("Sir Leonard"))
+p.data:set("book-trial-ready", true)
+step(gate, p)
+assert(p.pos == Position(32669, 32555, 11))
+assert(getMonster("Sir Leonard"):getPosition() == Position(32670, 32539, 11))
 kill(getMonster("Sir Leonard"))
 assert(p:getStorageValue(quest.book) == 8)
 step(innerGate, p)
-assert(p.pos == Position(32549, 32626, 11))
+assert(p.pos == Position(32549, 32631, 11))
 local seal = Position(32549, 32625, 11)
 tile(seal, 51621)
-assert(use(seal, p) and p.data:get("familiar-seal"))
-quest.familiar(p)
+local sword = item(p, 51440)
+assert(actions[51440].onUse(p, sword, nil, nil, seal) and p.data:get("familiar-seal"))
+local chest = Position(32546, 32623, 11)
+tile(chest, 30145)
+assert(use(chest, p))
+local handler = {
+	getTopic = function(self)
+		return self.topic
+	end,
+	setTopic = function(self, _, topic)
+		self.topic = topic
+	end,
+	say = noop,
+}
+local familiar = {
+	getName = function()
+		return "Skullfrost"
+	end,
+}
+for _, word in ipairs({ "experience", "plan", "darkness", "saving" }) do
+	assert(quest.rescueDialogue(handler, familiar, p, word))
+end
 quest.quill(p, "familiar")
 assert(p:getStorageValue(quest.book) == 9 and p:getItemCount(51751) == 1)
 quest.wyrdin(p, "book")
@@ -489,23 +615,40 @@ tiles[key(machine)].getGround = function()
 	return layeredDecoration
 end
 assert(not actions[key(machine)].onUse(p, layeredDecoration, machineApproach) and p.pos == machineApproach)
-assert(actions[key(machine)].onUse(p, layeredDecoration, machine) and p.pos == Position(32914, 31439, 6))
+assert(actions[key(machine)].onUse(p, layeredDecoration, machine) and p.pos == machineApproach)
+local traveler = player()
+traveler:setStorageValue(quest.tusks, 11)
+assert(actions[key(machine)].onUse(traveler, layeredDecoration, machine) and traveler.pos == Position(32914, 31439, 6))
+players[p.id] = p
 
 local blood = Storage.Quest.U8_4.BloodBrothers.VengothAccess
 quest.bat(p)
 assert(p:getStorageValue(quest.tusks) == -1)
 p:setStorageValue(blood, 1)
 quest.bat(p)
-quest.anaztassja(p, Position(32915, 31445, 6), "mission")
+quest.anaztassja(p, Position(32915, 31445, 6), "business")
 quest.ancestor(p)
 p.pos = Position(32963, 31415, 6)
-quest.onTurn(p)
+Game.getPlayers = function()
+	return { p }
+end
+function p:isMonster()
+	return false
+end
+p.getIcon = noop
+p.setIcon = noop
+p.removeIcon = noop
+dofile(scripts .. "dance.lua")
+local mark = p.pos
+tile(mark, 51655)
+events.RedMoonDance.onThink()
 assert(not p.data:get("dance"))
-tile(p.pos, 51655, true)
-for i = 1, 50 do
+for i = 1, 25 do
+	if not quest.at(mark, 51292) then
+		events.RedMoonDance.onThink()
+	end
 	time = time + 1
-	quest.onTurn(p)
-	quest.onTurn(p)
+	events.RedMoonDance.onThink()
 end
 assert(p:getStorageValue(quest.tusks) == 3 and p.data:get("dance") == 50)
 
@@ -514,21 +657,39 @@ local sealedDoor = Position(32882, 31424, 10)
 tile(guardian, 36973)
 tile(sealedDoor, 51285)
 p:setStorageValue(quest.tusks, 4)
-p:addItem(51487, 34)
-quest.anaztassja(p, Position(32915, 31445, 6), "talismans")
-time = time + 300
-assert(use(sealedDoor, p) and p:getStorageValue(quest.tusks) == 5)
+dofile(scripts .. "breaking_in.lua")
 step(guardian, p)
 assert(not p.data:get("passed-guardian"))
-quest.anaztassja(p, Position(32915, 31445, 6), "talismans")
+p:setStorageValue(quest.tusks, 5)
 step(guardian, p)
-assert(p.data:get("passed-guardian") and p:getItemCount(51487) == 0)
+assert(p.data:get("passed-guardian") and p.pos == Position(32912, 31429, 8))
 time = time + 300
-assert(use(sealedDoor, p) and p:getStorageValue(quest.tusks) == 6)
+p.pos = Position(32882, 31423, 10)
+function p:isPlayer()
+	return true
+end
+assert(use(sealedDoor, p))
+step(sealedDoor, p)
+assert(p:getStorageValue(quest.tusks) == 6)
 
-local lever = Position(32910, 31423, 12)
+kv = {
+	scoped = function()
+		return { get = p.data.get, set = p.data.set, remove = p.data.remove }
+	end,
+}
+dofile(scripts .. "ritual.lua")
+local lever = Position(32951, 31428, 15)
+p.pos = Position(32951, 31429, 15)
 p:setStorageValue(quest.tusks, 7)
-tile(lever, 13052)
+tile(lever, 2342)
+tiles[key(p.pos)] = {
+	getTopCreature = function()
+		return p
+	end,
+}
+function systemTime()
+	return time * 1000
+end
 use(lever, p)
 for _ = 1, 3 do
 	kill(getMonster("Norcferatu Minion"))
@@ -538,52 +699,79 @@ events.SummerQuestEncounters.onThink()
 for _ = 1, 2 do
 	kill(getMonster("Norcferatu Abomination"))
 end
-kill(getMonster("Norcferatu Minion"))
+for _ = 1, 3 do
+	kill(getMonster("Norcferatu Minion"))
+end
+events.SummerQuestEncounters.onThink()
+kill(getMonster("Norcferatu Abomination"))
+for _ = 1, 4 do
+	kill(getMonster("Norcferatu Minion"))
+end
 events.SummerQuestEncounters.onThink()
 kill(getMonster("Norcferatu Monstrosity"))
 assert(p:getStorageValue(quest.tusks) == 8)
 
-local trigger = Position(32951, 31510, 14)
-tile(trigger, 36973)
-p.pos = trigger
-step(trigger, p)
+p.data:set("shaman", true)
+dofile(scripts .. "belly.lua")
+local trigger = Position(32946, 31508, 14)
+tile(trigger, 2342)
+p.pos = Position(32946, 31509, 14)
+tiles[key(p.pos)] = {
+	getTopCreature = function()
+		return p
+	end,
+}
+use(trigger, p)
 local heart = assert(getMonster("Vampiric Heart"))
 assert(countMonsters("Digestive Ooze") == 13)
 time = time + 601
 kill(heart)
 events.SummerQuestEncounters.onThink()
 assert(p:getStorageValue(quest.tusks) == 8)
-step(trigger, p)
+time = time + 3601
+p.pos = Position(32946, 31509, 14)
+use(trigger, p)
 kill(getMonster("Vampiric Heart"))
 assert(p:getStorageValue(quest.tusks) == 9)
 
-p.pos = Position(32950, 31463, 15)
+dofile(scripts .. "vampire.lua")
+p.data:set("father-of-vampires", true)
+p.pos = Position(32951, 31464, 15)
+tiles[key(p.pos)] = {
+	getTopCreature = function()
+		return p
+	end,
+}
 assert(quest.start(p, "vladrukh"))
 boss = assert(getMonster("Vladrukh"))
 local damage = { primary = { type = COMBAT_EARTHDAMAGE, value = -500 }, secondary = { type = COMBAT_PHYSICALDAMAGE, value = -100 } }
 time = time + 141
 events.SummerQuestEncounters.onThink()
-callbacks.SummerQuestCombat.creatureOnCombat(nil, boss, damage)
-assert(damage.primary.value == 0 and damage.secondary.value == 0 and boss.hp == 1000)
+assert(not getMonster("Vladrukh") and countMonsters("Vampiric Essence") == 4)
 for _ = 1, 4 do
 	kill(getMonster("Vampiric Essence"))
 end
+events.SummerQuestEncounters.onThink()
+boss = assert(getMonster("Vladrukh"))
 damage.primary.value = -500
 damage.secondary.value = -100
 callbacks.SummerQuestCombat.creatureOnCombat(nil, boss, damage)
 assert(damage.primary.value == -500 and damage.secondary.value == -100)
+boss.getOutfit = function()
+	return {}
+end
+boss.setOutfit = noop
+doTargetCombatHealth = noop
+boss:setHealth(250)
+events.SummerQuestEncounters.onThink()
+time = time + 20
+events.SummerQuestEncounters.onThink()
 kill(boss)
-quest.anaztassja(p, Position(32948, 31462, 15), "mission")
-quest.anaztassja(p, Position(32948, 31462, 15), "mission")
-assert(p:getStorageValue(quest.tusks) == 11 and p.mounts["Gloom Maw"] and p:getItemCount(51589) == 1)
+quest.reportVladrukh(p)
+quest.reportVladrukh(p)
+assert(p:getStorageValue(quest.tusks) == 11 and p.mounts["Gloom Maw"] and p.achievements["Bat Person"])
 
-local shell, horn = item(p, 51656), item(p, 51657)
-p:addItem(51656, 1)
-p:addItem(51657, 1)
-actions[51656].onUse(p, shell)
-assert(not p.achievements.Illuminator)
-actions[51657].onUse(p, horn)
-assert(p.achievements.Illuminator and p:getItemCount(51656) == 0 and p:getItemCount(51657) == 0)
+assert(p.achievements.Illuminator and p:getItemCount(51749) == 1 and p:getItemCount(51750) == 1)
 
 p.pos = Position(32522, 31761, 9)
 time = time + 7201
