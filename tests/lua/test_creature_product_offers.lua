@@ -9,7 +9,12 @@ function Game.createNpcType(name)
 		end,
 	}
 end
-KeywordHandler = { new = noop }
+StdModule = { say = noop }
+KeywordHandler = {
+	new = function()
+		return { addKeyword = noop }
+	end,
+}
 FocusModule = { new = noop }
 NpcHandler = {
 	new = function()

@@ -37,7 +37,6 @@ void ItemTypeFunctions::init(lua_State* L) {
 	Lua::registerMethod(L, "ItemType", "isQuiver", ItemTypeFunctions::luaItemTypeIsQuiver);
 	Lua::registerMethod(L, "ItemType", "isPodium", ItemTypeFunctions::luaItemTypeIsPodium);
 	Lua::registerMethod(L, "ItemType", "isWeapon", ItemTypeFunctions::luaItemTypeIsWeapon);
-	Lua::registerMethod(L, "ItemType", "getBuyPrice", ItemTypeFunctions::luaItemTypeGetBuyPrice);
 	Lua::registerMethod(L, "ItemType", "getSellPrice", ItemTypeFunctions::luaItemTypeGetSellPrice);
 
 	Lua::registerMethod(L, "ItemType", "getType", ItemTypeFunctions::luaItemTypeGetType);
@@ -197,17 +196,6 @@ int ItemTypeFunctions::luaItemTypeIsMarketable(lua_State* L) {
 	const auto* itemType = Lua::getUserdata<const ItemType>(L, 1);
 	if (itemType) {
 		Lua::pushBoolean(L, itemType->id != 0 && itemType->wareId != 0);
-	} else {
-		lua_pushnil(L);
-	}
-	return 1;
-}
-
-int ItemTypeFunctions::luaItemTypeGetBuyPrice(lua_State* L) {
-	// ItemType:getBuyPrice() returns the highest price an NPC charges players.
-	const auto* itemType = Lua::getUserdata<const ItemType>(L, 1);
-	if (itemType) {
-		lua_pushnumber(L, itemType->buyPrice);
 	} else {
 		lua_pushnil(L);
 	}

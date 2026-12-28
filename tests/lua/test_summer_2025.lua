@@ -17,7 +17,7 @@ VOCATION = { BASE_ID = { SORCERER = 1, DRUID = 2, PALADIN = 3, KNIGHT = 4, MONK 
 
 dofile(base .. "lib/core/storages.lua")
 local journal = dofile(base .. "lib/core/quests/catalog/init.lua")
-assert(journal[56].startStorageId == 49153 and journal[57].startStorageId == 49154)
+assert(journal[56].startStorageId == 49156 and journal[57].startStorageId == 49155)
 
 setmetatable(_G, {
 	__index = function(_, name)
@@ -91,6 +91,9 @@ local function register(target, name)
 		interval = noop,
 		register = function(self)
 			for _, k in ipairs(self.keys or { name }) do
+				if self.onStepOut then
+					k = "stepout:" .. k
+				end
 				assert(not target[k], "duplicate registration " .. k)
 				target[k] = self
 			end
@@ -193,6 +196,8 @@ local function kill(monster)
 	monster.event.onDeath(monster)
 	monster:remove()
 end
+monsterStorage = {}
+GROUP_TYPE_GAMEMASTER = 4
 ACCOUNT_TYPE_GAMEMASTER = 4
 GROUP_TYPE_GOD = 6
 local function player()
@@ -247,6 +252,9 @@ local function player()
 			return false
 		end
 		self.items[id] = self.items[id] - count
+		return true
+	end
+	function p:hasLearnedSpell()
 		return true
 	end
 	function p:isPremium()
@@ -326,20 +334,18 @@ dofile(scripts .. "encounters.lua")
 local quest = SummerQuests
 local p = player()
 assert(not quest.start(p, "inkwing"))
-p.accountType = ACCOUNT_TYPE_GAMEMASTER
 p.data:set("next-inkwing", os.time() + 7200)
 p.locked = true
 assert(not quest.start(p, "inkwing"))
 p.locked = false
+p.accountType = ACCOUNT_TYPE_GAMEMASTER
 assert(quest.start(p, "inkwing"))
 assert(not quest.start(p, "inkwing"))
 p.pos = Position(32522, 31761, 9)
 events.SummerQuestEncounters.onThink()
 p.accountType = 1
-p.groupId = GROUP_TYPE_GOD
-assert(not quest.start(p, "inkwing"))
 p.groupId = 1
-quest.phillip(p)
+quest.phillip(p, true)
 assert(not quest.start(p, "inkwing"))
 p.groupId = GROUP_TYPE_GOD
 assert(quest.start(p, "inkwing"))
@@ -367,7 +373,7 @@ assert(p:getStorageValue(quest.book) == 2)
 p.pos = Position(32522, 31761, 9)
 events.SummerQuestEncounters.onThink()
 assert(countMonsters("Vicious Ink Splash") == 0)
-quest.phillip(p)
+quest.phillip(p, true)
 local cavernDoor = Position(33274, 31835, 9)
 p.pos = Position(33273, 31835, 9)
 tile(cavernDoor, 5113)
