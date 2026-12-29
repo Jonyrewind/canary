@@ -212,7 +212,7 @@ Condition = {}
 ---@return boolean|nil
 function Condition:addDamage(rounds, time, value) end
 
----@return nil|Condition
+---@return Condition|nil
 function Condition:clone() end
 
 ---@return nil
@@ -221,7 +221,7 @@ function Condition.delete() end
 ---@return number|nil
 function Condition:getEndTime() end
 
----@return table|nil
+---@return string[]|nil
 function Condition:getIcons() end
 
 ---@return number|nil
@@ -243,11 +243,27 @@ function Condition:getType() end
 ---@return boolean|nil
 function Condition:setFormula(mina, minb, maxa, maxb) end
 
----@param outfit number
+---@param outfitOrLookTypeEx table|number
+---@param lookType? number
+---@param lookHead? number
+---@param lookBody? number
+---@param lookLegs? number
+---@param lookFeet? number
+---@param lookAddons? number
+---@param lookMount? number
+---@param lookMountHead? number
+---@param lookMountBody? number
+---@param lookMountLegs? number
+---@param lookMountFeet? number
+---@param lookFamiliarsType? number
+---@param lookWing? number
+---@param lookAura? number
+---@param lookEffect? number
+---@param lookShader? number
 ---@return boolean|nil
-function Condition:setOutfit(outfit) end
+function Condition:setOutfit(outfitOrLookTypeEx, lookType, lookHead, lookBody, lookLegs, lookFeet, lookAddons, lookMount, lookMountHead, lookMountBody, lookMountLegs, lookMountFeet, lookFamiliarsType, lookWing, lookAura, lookEffect, lookShader) end
 
----@param key any
+---@param key integer
 ---@param value boolean|number
 ---@return boolean|nil
 function Condition:setParameter(key, value) end
@@ -1626,6 +1642,9 @@ function ItemType:isReadable() end
 
 ---@return boolean|nil
 function ItemType:isRune() end
+
+---@return boolean|nil
+function ItemType:isShield() end
 
 ---@return boolean|nil
 function ItemType:isStackable() end
@@ -3203,9 +3222,10 @@ function Player:addTitle(id) end
 function Player:addTransferableCoins(coins) end
 
 ---@param experience number
----@param itemId number
+---@param itemId? number
+---@param applyMultiplier? boolean
 ---@return boolean
-function Player:addWeaponExperience(experience, itemId) end
+function Player:addWeaponExperience(experience, itemId, applyMultiplier) end
 
 ---@param item Item
 ---@param scrollItem Item
@@ -3683,13 +3703,15 @@ function Player:hasGroupFlag(flag) end
 function Player:hasLearnedSpell(spellName) end
 
 ---@param mountIdOrMountName number|string
+---@param ownedOnly? boolean
 ---@return boolean|nil
-function Player:hasMount(mountIdOrMountName) end
+function Player:hasMount(mountIdOrMountName, ownedOnly) end
 
 ---@param lookType number
 ---@param addon? number
+---@param ownedOnly? boolean
 ---@return boolean|nil
-function Player:hasOutfit(lookType, addon) end
+function Player:hasOutfit(lookType, addon, ownedOnly) end
 
 ---@return boolean|nil
 function Player:hasSecureMode() end
@@ -3736,8 +3758,9 @@ function Player:isVip() end
 function Player:kv() end
 
 ---@param spellName string
+---@param showBanner? boolean
 ---@return boolean|nil
-function Player:learnSpell(spellName) end
+function Player:learnSpell(spellName, showBanner) end
 
 ---@param force? boolean
 ---@return boolean|nil
@@ -3916,6 +3939,10 @@ function Player:sendBosstiaryCooldownTimer() end
 ---@param channelId number
 ---@return boolean|nil
 function Player:sendChannelMessage(author, text, type, channelId) end
+
+---@param spellId number
+---@return boolean|nil
+function Player:sendClientEventSpellUnlocked(spellId) end
 
 ---@param container Container
 ---@return boolean|nil
@@ -4227,6 +4254,11 @@ function Player:unlockAllCharmRunes() end
 function Player:updateConcoction(itemId, timeLeft) end
 
 ---@param itemId number
+---@param expiresAt number
+---@return boolean|nil
+function Player:updateConcoctionCooldown(itemId, expiresAt) end
+
+---@param itemId number
 ---@param timeLeft number
 ---@return boolean|nil
 function Player:updateFood(itemId, timeLeft) end
@@ -4438,6 +4470,10 @@ function Spell:checkFloor(value) end
 ---@return boolean|number|nil
 function Spell:cooldown(cooldown) end
 
+---@param combatType? CombatType
+---@return boolean|CombatType
+function Spell:element(combatType) end
+
 ---@param primaryGroup? string
 ---@param secondaryGroup? string
 ---@return boolean|number|nil
@@ -4537,6 +4573,10 @@ function Spell:needWeapon(value) end
 ---@return boolean
 function Spell:onCastSpell(callback) end
 
+---@param value? boolean
+---@return boolean
+function Spell:optionalTarget(value) end
+
 ---@param range? number
 ---@return boolean|number|nil
 function Spell:range(range) end
@@ -4555,6 +4595,10 @@ function Spell:setPzLocked(value) end
 ---@param soul? number
 ---@return boolean|number|nil
 function Spell:soul(soul) end
+
+---@param slot 'standard'|'elemental'|'crippling'
+---@return boolean
+function Spell:stance(slot) end
 
 ---@param vocation any
 ---@return boolean|table|nil|Spell

@@ -6,8 +6,8 @@ combat:setParameter(COMBAT_PARAM_TARGETCASTERORTOPMOST, 1)
 combat:setParameter(COMBAT_PARAM_DISPEL, CONDITION_PARALYZE)
 
 function onGetFormulaValues(player, level, maglevel)
-	local min = (level / 5) + (maglevel * 7.3) + 42
-	local max = (level / 5) + (maglevel * 12.4) + 90
+	local min = player:calculateFlatDamageHealing() + (maglevel * 7.3) + 42
+	local max = player:calculateFlatDamageHealing() + (maglevel * 12.4) + 90
 	return min, max
 end
 
@@ -28,7 +28,8 @@ function rune.onCastSpell(creature, var, isHotkey)
 		return false
 	end
 
-	local target = Monster(var:getNumber(1073762188))
+	local targetId = var:getNumber()
+	local target = Monster(targetId)
 
 	-- Monster targets: ONLY allow healing for summons owned by a PLAYER.
 	if target and target:isMonster() then
@@ -53,7 +54,12 @@ function rune.onCastSpell(creature, var, isHotkey)
 		return true
 	end
 
-	-- Non-monster targets keep the original behavior
+	if targetId ~= player:getId() then
+		player:sendCancelMessage("You can only heal yourself or a player's summon.")
+		player:getPosition():sendMagicEffect(CONST_ME_POFF)
+		return false
+	end
+
 	return combat:execute(player, var)
 end
 

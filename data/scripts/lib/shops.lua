@@ -139,6 +139,8 @@ SupplyShopConfigTable = {
 		{ itemName = "energy ring", clientId = 3051, buy = 2000 },
 	},
 	["potions"] = {
+		{ itemName = "distilled superior mana potion", clientId = 53163, buy = 381 },
+		{ itemName = "distilled ultimate mana potion", clientId = 53164, buy = 732 },
 		{ itemName = "great health potion", clientId = 239, buy = 225 },
 		{ itemName = "great mana potion", clientId = 238, buy = 158 },
 		{ itemName = "great spirit potion", clientId = 7642, buy = 254 },

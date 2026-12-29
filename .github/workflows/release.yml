@@ -272,6 +272,7 @@ jobs:
     permissions:
       actions: read
       contents: write
+      pull-requests: read
     env:
       GH_TOKEN: ${{ github.token }}
       RELEASE_TAG: ${{ needs.validate.outputs.tag }}
@@ -325,6 +326,24 @@ jobs:
 
           EOF_NOTES
           printf '%s\n' "${generated_notes}" >> release-notes.md
+
+          # GitHub does not list pull requests cherry-picked to a release branch.
+          if [[ -n "${PREVIOUS_TAG}" ]]; then
+            git log --reverse --format=%s "${PREVIOUS_TAG}..${RELEASE_COMMIT_SHA}" \
+              | sed -nE 's/^.*\(#([0-9]+)\)$/\1/p' > pull-requests.txt
+            while read -r number; do
+              if ! grep -qE "/pull/${number}([^0-9]|$)" <<<"${generated_notes}"; then
+                gh pr view "${number}" \
+                  --repo "${GITHUB_REPOSITORY}" \
+                  --json title,author,url \
+                  --jq '"* \(.title) by @\(.author.login) in \(.url)"' </dev/null
+              fi
+            done < pull-requests.txt > cherry-picks.md
+            if [[ -s cherry-picks.md ]]; then
+              printf '\n## Also in this release\n' >> release-notes.md
+              cat cherry-picks.md >> release-notes.md
+            fi
+          fi
 
       - name: Download Action artifact zips
         shell: bash
@@ -442,6 +461,19 @@ jobs:
             echo "Release creation, asset upload, publish, and metadata PR were skipped."
           } >> "$GITHUB_STEP_SUMMARY"
 
+  announce:
+    name: Announce Release
+    needs: [prepare-tag, validate, publish]
+    if: github.event_name != 'workflow_dispatch' || inputs.dry_run == false
+    permissions:
+      contents: read
+    uses: ./.github/workflows/announce-release.yml
+    with:
+      tag: ${{ needs.validate.outputs.tag }}
+      checkout_ref: ${{ needs.prepare-tag.outputs.commit_sha }}
+    secrets:
+      DISCORD_RELEASE_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
+
   open-metadata-pr:
     name: Open Release Metadata PR
     needs: [prepare-tag, validate, publish]
@@ -539,16 +571,9 @@ jobs:
           git add "${tracked_paths[@]}"
           git commit -m "chore: update release metadata to ${RELEASE_VERSION}"
 
-          branch_sha="$(git rev-parse HEAD)"
-          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/${branch}" >/dev/null 2>&1; then
-            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/git/refs/heads/${branch}" \
-              -f "sha=${branch_sha}" \
-              -F force=true >/dev/null
-          else
-            gh api -X POST "repos/${GITHUB_REPOSITORY}/git/refs" \
-              -f "ref=refs/heads/${branch}" \
-              -f "sha=${branch_sha}" >/dev/null
-          fi
+          # The commit exists only here, so the API cannot point a branch to it before a push.
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "HEAD:refs/heads/${branch}"
 
           echo "branch=${branch}" >> "$GITHUB_OUTPUT"
 

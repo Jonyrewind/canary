@@ -256,7 +256,7 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 
 #### `Condition:clone()`
 
-- Returns: `nil|Condition`
+- Returns: `Condition|nil`
 - Source: `src/lua/functions/creatures/combat/condition_functions.cpp`
 
 #### `Condition.delete()`
@@ -271,7 +271,7 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 
 #### `Condition:getIcons()`
 
-- Returns: `table|nil`
+- Returns: `string[]|nil`
 - Source: `src/lua/functions/creatures/combat/condition_functions.cpp`
 
 #### `Condition:getId()`
@@ -299,12 +299,12 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/creatures/combat/condition_functions.cpp`
 
-#### `Condition:setOutfit(outfit: number)`
+#### `Condition:setOutfit(outfitOrLookTypeEx: table|number, lookType?: number, lookHead?: number, lookBody?: number, lookLegs?: number, lookFeet?: number, lookAddons?: number, lookMount?: number, lookMountHead?: number, lookMountBody?: number, lookMountLegs?: number, lookMountFeet?: number, lookFamiliarsType?: number, lookWing?: number, lookAura?: number, lookEffect?: number, lookShader?: number)`
 
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/creatures/combat/condition_functions.cpp`
 
-#### `Condition:setParameter(key: any, value: boolean|number)`
+#### `Condition:setParameter(key: integer, value: boolean|number)`
 
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/creatures/combat/condition_functions.cpp`
@@ -2083,6 +2083,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Source: `src/lua/functions/items/item_type_functions.cpp`
 
 #### `ItemType:isRune()`
+
+- Returns: `boolean|nil`
+- Source: `src/lua/functions/items/item_type_functions.cpp`
+
+#### `ItemType:isShield()`
 
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/items/item_type_functions.cpp`
@@ -4028,7 +4033,7 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/creatures/player/player_functions.cpp`
 
-#### `Player:addWeaponExperience(experience: number, itemId: number)`
+#### `Player:addWeaponExperience(experience: number, itemId?: number, applyMultiplier?: boolean)`
 
 - Returns: `boolean`
 - Source: `src/lua/functions/creatures/player/player_functions.cpp`
@@ -4713,12 +4718,12 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/creatures/player/player_functions.cpp`
 
-#### `Player:hasMount(mountIdOrMountName: number|string)`
+#### `Player:hasMount(mountIdOrMountName: number|string, ownedOnly?: boolean)`
 
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/creatures/player/player_functions.cpp`
 
-#### `Player:hasOutfit(lookType: number, addon?: number)`
+#### `Player:hasOutfit(lookType: number, addon?: number, ownedOnly?: boolean)`
 
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/creatures/player/player_functions.cpp`
@@ -4788,7 +4793,7 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `boolean|KV`
 - Source: `src/lua/functions/creatures/player/player_functions.cpp`
 
-#### `Player:learnSpell(spellName: string)`
+#### `Player:learnSpell(spellName: string, showBanner?: boolean)`
 
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/creatures/player/player_functions.cpp`
@@ -5004,6 +5009,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Source: `src/lua/functions/creatures/player/player_functions.cpp`
 
 #### `Player:sendChannelMessage(author: string, text: string, type: any, channelId: number)`
+
+- Returns: `boolean|nil`
+- Source: `src/lua/functions/creatures/player/player_functions.cpp`
+
+#### `Player:sendClientEventSpellUnlocked(spellId: number)`
 
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/creatures/player/player_functions.cpp`
@@ -5353,6 +5363,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `boolean|nil`
 - Source: `src/lua/functions/creatures/player/player_functions.cpp`
 
+#### `Player:updateConcoctionCooldown(itemId: number, expiresAt: number)`
+
+- Returns: `boolean|nil`
+- Source: `src/lua/functions/creatures/player/player_functions.cpp`
+
 #### `Player:updateFood(itemId: number, timeLeft: number)`
 
 - Returns: `boolean|nil`
@@ -5587,6 +5602,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `boolean|number|nil`
 - Source: `src/lua/functions/creatures/combat/spell_functions.cpp`
 
+#### `Spell:element(combatType?: CombatType)`
+
+- Returns: `boolean|CombatType`
+- Source: `src/lua/functions/creatures/combat/spell_functions.cpp`
+
 #### `Spell:group(primaryGroup?: string, secondaryGroup?: string)`
 
 - Returns: `boolean|number|nil`
@@ -5707,6 +5727,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 - Returns: `boolean`
 - Source: `src/lua/functions/creatures/combat/spell_functions.cpp`
 
+#### `Spell:optionalTarget(value?: boolean)`
+
+- Returns: `boolean`
+- Source: `src/lua/functions/creatures/combat/spell_functions.cpp`
+
 #### `Spell:range(range?: number)`
 
 - Returns: `boolean|number|nil`
@@ -5730,6 +5755,11 @@ C++ Lua binding handlers and registration lines can override inferred signatures
 #### `Spell:soul(soul?: number)`
 
 - Returns: `boolean|number|nil`
+- Source: `src/lua/functions/creatures/combat/spell_functions.cpp`
+
+#### `Spell:stance(slot: 'standard'|'elemental'|'crippling')`
+
+- Returns: `boolean`
 - Source: `src/lua/functions/creatures/combat/spell_functions.cpp`
 
 #### `Spell:vocation(vocation: any)`

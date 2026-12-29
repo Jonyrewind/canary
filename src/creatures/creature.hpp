@@ -9,6 +9,7 @@
 
 #pragma once
 
+#include "creatures/conditions/condition_set.hpp"
 #include "creatures/creatures_definitions.hpp"
 #include "game/game_definitions.hpp"
 #include "game/movement/position.hpp"
@@ -37,7 +38,6 @@ enum CreatureType_t : uint8_t;
 enum ZoneType_t : uint8_t;
 enum CreatureEventType_t : uint8_t;
 
-using ConditionList = std::list<std::shared_ptr<Condition>>;
 using CreatureEventList = std::list<std::shared_ptr<CreatureEvent>>;
 
 static constexpr uint8_t WALK_TARGET_NEARBY_EXTRA_COST = 2;
@@ -454,9 +454,9 @@ public:
 	 * @param damage Reference to the amount of damage inflicted, which will be reduced by the creature's mitigation factor.
 	 */
 	void mitigateDamage(const CombatType_t &combatType, BlockType_t &blockType, int32_t &damage) const;
-	virtual BlockType_t blockHit(const std::shared_ptr<Creature> &attacker, const CombatType_t &combatType, int32_t &damage, bool checkDefense = false, bool checkArmor = false, bool field = false);
+	virtual BlockType_t blockHit(const std::shared_ptr<Creature> &attacker, const CombatType_t &combatType, int32_t &damage, bool checkDefense = false, bool checkArmor = false, bool field = false, bool applyElementalPierce = true);
 
-	void applyAbsorbDamageModifications(const std::shared_ptr<Creature> &attacker, int32_t &damage, CombatType_t combatType) const;
+	void applyAbsorbDamageModifications(const std::shared_ptr<Creature> &attacker, int32_t &damage, CombatType_t combatType, bool applyElementalPierce = true) const;
 
 	bool setMaster(const std::shared_ptr<Creature> &newMaster, bool reloadCreature = false);
 
@@ -512,7 +512,6 @@ public:
 	void removeCombatCondition(ConditionType_t type);
 	std::shared_ptr<Condition> getCondition(ConditionType_t type) const;
 	std::shared_ptr<Condition> getCondition(ConditionType_t type, ConditionId_t conditionId, uint32_t subId = 0) const;
-	std::vector<std::shared_ptr<Condition>> getCleansableConditions() const;
 	std::vector<std::shared_ptr<Condition>> getConditionsByType(ConditionType_t type) const;
 	void executeConditions(uint32_t interval);
 	bool hasCondition(ConditionType_t type, uint32_t subId = 0) const;
@@ -539,7 +538,7 @@ public:
 
 	void gainHealth(const std::shared_ptr<Creature> &attacker, int32_t healthGain);
 	virtual void drainHealth(const std::shared_ptr<Creature> &attacker, int32_t damage);
-	virtual void drainMana(const std::shared_ptr<Creature> &attacker, int32_t manaLoss);
+	virtual void drainMana(const std::shared_ptr<Creature> &attacker, int32_t manaLoss, int32_t creditedDamage = -1);
 
 	virtual bool challengeCreature(const std::shared_ptr<Creature> &, [[maybe_unused]] int targetChangeCooldown) {
 		return false;
@@ -554,7 +553,6 @@ public:
 	virtual void onAddCondition(ConditionType_t type);
 	virtual void onAddCombatCondition(ConditionType_t type);
 	virtual void onEndCondition(ConditionType_t type);
-	void onTickCondition(ConditionType_t type, bool &bRemove);
 	virtual void onCombatRemoveCondition(const std::shared_ptr<Condition> &condition);
 	virtual void onAttackedCreature(const std::shared_ptr<Creature> &) { }
 	virtual void onAttacked();
@@ -644,9 +642,6 @@ public:
 	}
 	void setSkillLoss(bool newSkillLoss) {
 		this->skillLoss = newSkillLoss;
-	}
-	void setUseDefense(bool useDefense) {
-		canUseDefense = useDefense;
 	}
 
 	// creature script events
@@ -816,6 +811,10 @@ public:
 	void setCombatDamage(const CombatDamage &damage);
 	CombatDamage getCombatDamage() const;
 
+	virtual bool isDead() const {
+		return false;
+	}
+
 protected:
 	enum FlagAsyncClass_t : uint8_t {
 		AsyncTaskRunning = 1 << 0,
@@ -827,9 +826,6 @@ protected:
 		CombatIntention = 1 << 6,
 	};
 
-	virtual bool isDead() const {
-		return false;
-	}
 	virtual bool isPlayerVisibleForScheduling() {
 		return true;
 	}
@@ -841,37 +837,7 @@ protected:
 
 	std::vector<std::shared_ptr<Creature>> m_summons;
 	CreatureEventList eventsList;
-	ConditionList conditions;
-	/**
-	 * Derived cache for quick "no condition of this type exists" checks.
-	 *
-	 * The conditions list remains the source of truth. Any direct mutation of
-	 * that list must update this cache in the same scope.
-	 */
-	std::array<uint16_t, ConditionType_t::CONDITION_COUNT> conditionTypeCounts {};
-
-	static constexpr size_t getConditionTypeIndex(ConditionType_t type) noexcept {
-		return static_cast<size_t>(type);
-	}
-
-	bool hasTrackedConditionType(ConditionType_t type) const noexcept {
-		const auto index = getConditionTypeIndex(type);
-		return index < conditionTypeCounts.size() && conditionTypeCounts[index] > 0;
-	}
-
-	void trackAddedCondition(ConditionType_t type) noexcept {
-		const auto index = getConditionTypeIndex(type);
-		if (index < conditionTypeCounts.size()) {
-			++conditionTypeCounts[index];
-		}
-	}
-
-	void trackRemovedCondition(ConditionType_t type) noexcept {
-		const auto index = getConditionTypeIndex(type);
-		if (index < conditionTypeCounts.size() && conditionTypeCounts[index] > 0) {
-			--conditionTypeCounts[index];
-		}
-	}
+	ConditionSet conditions;
 
 	std::vector<Direction> listWalkDir;
 
@@ -936,7 +902,6 @@ protected:
 	bool forceUpdateFollowPath = false;
 	bool hiddenHealth = false;
 	bool floorChange = false;
-	bool canUseDefense = true;
 	bool moveLocked = false;
 	bool directionLocked = false;
 	bool hasFollowPath = false;
