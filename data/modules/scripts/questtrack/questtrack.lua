@@ -32,8 +32,12 @@ function onRecvbyte(player, msg, byte)
 
 	local isInitialSync = player.isQuestTrackerInitialSync and player:isQuestTrackerInitialSync()
 	if isInitialSync then
-		if player.reconcileInitialTrackedMissions then
-			player:reconcileInitialTrackedMissions(trackedMissions)
+		if player.reconcileInitialTrackedMissions and player:reconcileInitialTrackedMissions(trackedMissions) then
+			-- OTClient sends one cache snapshot at login. Later packets are user
+			-- edits, even during the three-second fallback window.
+			if player:isUsingOtClient() and player:getClient().version == 1532 then
+				player:finishQuestTrackerInitialSync()
+			end
 		end
 
 		logger.debug("[QuestTracker] reconciled initial client cache player='{}' missions={} autoTrack={} autoUntrack={}", player:getName(), missionCount, autoTrackNewQuests and "true" or "false", autoUntrackCompletedQuests and "true" or "false")
