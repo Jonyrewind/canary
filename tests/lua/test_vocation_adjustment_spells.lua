@@ -156,7 +156,7 @@ assert(select(3, loadScript("data/scripts/spells/support/sap_strength.lua")).pro
 do
 	local env = loadScript("data/scripts/spells/support/chivalrous_challenge.lua")
 	local targets, range = env.getChainValue(player)
-	assert(targets == 3 and range == 7, "chivalrous challenge chain")
+	assert(targets == 8 and range == 7, "chivalrous challenge chain")
 	local monster = {
 		getMonster = function(self)
 			return self
