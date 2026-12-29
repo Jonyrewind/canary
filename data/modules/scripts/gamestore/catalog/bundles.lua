@@ -42,7 +42,7 @@ local details = {
 		story = "<i>What fades in time may seem lost...\nyet the flame purifies all, forging something mightier from the ashes.\nThe Burning Ash Bundle radiates fiery determination and will captivate anyone who draws power from the heat of the blaze.</i>",
 	},
 }
-local mountLooks = { [216] = 1677, [231] = 1778, [237] = 1813, [238] = 1836, [239] = 1873, [240] = 1919 }
+local mountLooks = { [216] = 1677, [231] = 1778, [242] = 1813, [243] = 1836, [241] = 1873, [244] = 1919 }
 
 for _, entry in ipairs(entries) do
 	local detail = details[entry[1]]

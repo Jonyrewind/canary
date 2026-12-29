@@ -35,6 +35,7 @@ configManager = {
 addPlayerEvent = function(callback, _, ...)
 	callback(...)
 end
+package.path = "data/libs/?.lua;" .. package.path
 package.loaded["gamestore.helpers"] = {}
 package.loaded["gamestore.senders"] = {
 	sendShowStoreOffers = function(_, category, offerId)

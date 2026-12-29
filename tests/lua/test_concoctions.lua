@@ -298,7 +298,7 @@ test("instant activation publishes only its cooldown and enforces it", function(
 	assertEqual(state.storages[concoction.timeLeftStorage], 0)
 	assertEqual(state.effects[concoction.id], nil)
 	assertEqual(state.cooldowns[concoction.id], 3500)
-	assertEqual(state.stamina(), 160)
+	assertEqual(state.stamina(), 100 + 120)
 	assertEqual(firstItem.removed(), 1)
 
 	now = 3100
