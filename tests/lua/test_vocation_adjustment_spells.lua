@@ -151,8 +151,7 @@ end
 assert(select(3, loadScript("data/scripts/spells/support/expose_weakness.lua")).properties.words[1] == "exori moe tempo")
 assert(select(3, loadScript("data/scripts/spells/support/sap_strength.lua")).properties.words[1] == "exori kor tempo")
 
--- Chivalrous Challenge chains up to four creatures (the caster is the first link, so the value is one lower) and the
--- challenge itself lasts six seconds while the creatures stay melee fighters for twelve.
+-- Chivalrous Challenge uses eight chain targets and twelve-second durations before Wheel bonuses.
 do
 	local env = loadScript("data/scripts/spells/support/chivalrous_challenge.lua")
 	local targets, range = env.getChainValue(player)
@@ -161,13 +160,27 @@ do
 		getMonster = function(self)
 			return self
 		end,
-		changeTargetDistance = function() end,
+		immune = false,
+		ignoresChallenge = function(self)
+			return self.immune
+		end,
+		changeTargetDistance = function(self, distance, duration)
+			self.distance = distance
+			self.duration = duration
+		end,
 		isMonster = function()
 			return true
 		end,
 	}
 	env.onChain(player, monster)
-	assert(env.challenged[1] == 6000, "chivalrous challenge duration")
+	assert(env.challenged[1] == 12000, "chivalrous challenge duration")
+	assert(monster.distance == 1 and monster.duration == 12000, "chivalrous challenge melee range")
+
+	monster.immune = true
+	monster.distance = nil
+	assert(not env.canChain(player, monster))
+	env.onChain(player, monster)
+	assert(#env.challenged == 1 and monster.distance == nil, "immune monster ignores challenge")
 end
 
 -- Divine Dazzle keeps its three creatures.

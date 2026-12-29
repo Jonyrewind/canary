@@ -5891,7 +5891,9 @@ void ProtocolGame::sendAddMarker(const Position &pos, uint8_t markType, const st
 }
 
 void ProtocolGame::sendCyclopediaRaidMarker(const Position &position, bool active) {
-	if (!player || !supportsBazaarAndCyclopediaMap()) {
+	// OTClient 15.32 handles ActiveRaid independently from the other Cyclopedia subtypes.
+	const bool otcRaidMarkers = isOTC && !oldProtocol && clientVersion == 1532;
+	if (!player || (!otcRaidMarkers && !supportsBazaarAndCyclopediaMap())) {
 		return;
 	}
 	NetworkMessage msg;
