@@ -44,6 +44,9 @@
 #include "creatures/players/components/weapon_proficiency.hpp"
 #include "creatures/players/vocations/vocation.hpp"
 #include "utils/benchmark.hpp"
+#ifdef FEATURE_GUI
+	#include "gui/server_gui.hpp"
+#endif
 
 #ifdef FEATURE_EXTENSIONS
 	#include "extensions/extensions.hpp"
@@ -183,6 +186,10 @@ int CanaryServer::generateLuaApiDocsOnly() {
 }
 
 int CanaryServer::run() {
+#ifdef FEATURE_GUI
+	const gui::ServerGui serverGui;
+#endif
+
 	g_dispatcher().addEvent(
 		[this] {
 			try {
@@ -340,9 +347,16 @@ int CanaryServer::run() {
 
 	if (loaderStatus == LoaderStatus::FAILED || !serviceManager.is_running()) {
 		logger.error("No services running. The server is NOT online!");
-		logger.error("The program will close after pressing the enter key...");
-		if (isatty(STDIN_FILENO)) {
-			std::cin.get();
+#ifdef FEATURE_GUI
+		const bool closedInWindow = serverGui.waitForClose();
+#else
+		constexpr bool closedInWindow = false;
+#endif
+		if (!closedInWindow) {
+			logger.error("The program will close after pressing the enter key...");
+			if (isatty(STDIN_FILENO)) {
+				std::cin.get();
+			}
 		}
 
 		shutdown();

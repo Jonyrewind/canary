@@ -71,6 +71,7 @@ bool Database::connect(const std::string* host, const std::string* user, const s
 		g_logger().error("MySQL Error Message: {}", mysql_error(handle));
 		return false;
 	}
+	hasConnected = true;
 
 	DBResult_ptr result = storeQuery("SHOW VARIABLES LIKE 'max_allowed_packet'");
 	if (result) {
@@ -248,7 +249,7 @@ bool Database::retryQuery(std::string_view query, int retries) {
 }
 
 bool Database::executeQuery(std::string_view query) {
-	if (!handle) {
+	if (!hasConnected) {
 		g_logger().error("Database not initialized!");
 		return false;
 	}
@@ -273,7 +274,7 @@ DBResult_ptr Database::storeQuery(std::string_view query) {
 
 DBResult_ptr Database::storeQuery(std::string_view query, bool &querySucceeded) {
 	querySucceeded = false;
-	if (!handle) {
+	if (!hasConnected) {
 		g_logger().error("Database not initialized!");
 		return nullptr;
 	}

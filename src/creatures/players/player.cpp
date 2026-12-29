@@ -9245,6 +9245,8 @@ void Player::setGuild(const std::shared_ptr<Guild> &newGuild) {
 
 	const auto oldGuild = guild;
 	if (guild) {
+		// The channel is found through the guild of the player, so it is closed first.
+		sendClosePrivate(CHANNEL_GUILD);
 		guild->removeMember(static_self_cast<Player>());
 		guild = nullptr;
 	}

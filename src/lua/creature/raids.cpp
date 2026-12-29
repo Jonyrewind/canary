@@ -198,6 +198,10 @@ void Raids::clear() {
 	g_dispatcher().stopEvent(checkRaidsEvent);
 	checkRaidsEvent = 0;
 
+	// A raid that does not repeat leaves the list when it starts.
+	if (running) {
+		running->stopEvents();
+	}
 	for (const auto &raid : raidList) {
 		raid->stopEvents();
 	}
@@ -303,7 +307,7 @@ void Raid::executeRaidEvent(const std::shared_ptr<RaidEvent> &raidEvent) {
 	nextEventEvent = 0;
 	const auto generation = eventGeneration;
 	const bool succeeded = raidEvent->executeEvent();
-	if (generation != eventGeneration) {
+	if (generation != eventGeneration || g_game().raids.getRunning().get() != this) {
 		return;
 	}
 	if (succeeded) {

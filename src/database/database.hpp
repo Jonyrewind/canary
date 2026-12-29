@@ -84,6 +84,8 @@ private:
 	static bool isRecoverableError(unsigned int error);
 
 	MYSQL* handle = nullptr;
+	/** The first connection worked. The client only reconnects after that. */
+	bool hasConnected = false;
 	mutable std::recursive_mutex databaseLock;
 	bool strictTransaction = false;
 	uint64_t maxPacketSize = 1048576;
