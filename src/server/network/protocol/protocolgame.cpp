@@ -5988,10 +5988,10 @@ void ProtocolGame::sendCyclopediaMapSetDiscoveryArea(uint16_t areaId) {
 		return;
 	}
 
-	// Hidden points only count in the total, so their positions stay on the server.
+	// OTClient displays all generated targets. Retail reveals them only when approached.
 	std::vector<CyclopediaMapPayload::Viewpoint> viewpoints;
 	for (const auto &point : player->cyclopedia().discoveryPoints(areaId)) {
-		if (point.state != 0) {
+		if (isOTC || point.state != 0) {
 			viewpoints.push_back({ point.position, point.state == 2 });
 		}
 	}
