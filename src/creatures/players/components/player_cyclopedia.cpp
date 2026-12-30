@@ -339,7 +339,7 @@ bool PlayerCyclopedia::activateDiscovery(uint16_t area) {
 
 void PlayerCyclopedia::onDiscoveryMove(bool teleport) {
 	const auto client = m_player.getClient();
-	if (!client || !client->supportsBazaarAndCyclopediaMap() || !loadDiscovery() || m_player.isRemoved()) {
+	if (!client || !client->supportsCyclopediaMap() || !loadDiscovery() || m_player.isRemoved()) {
 		return;
 	}
 	const auto area = currentDiscoveryArea();
@@ -405,7 +405,7 @@ void PlayerCyclopedia::onDiscoveryMove(bool teleport) {
 
 void PlayerCyclopedia::sendDiscoveryEffects() {
 	const auto client = m_player.getClient();
-	if (!client || !client->supportsBazaarAndCyclopediaMap()
+	if (!client || !client->supportsCyclopediaMap()
 	    || m_player.isRemoved() || !discoveryLoaded || discoveryActive == 0) {
 		return;
 	}

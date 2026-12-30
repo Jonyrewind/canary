@@ -838,6 +838,40 @@ local probes = {
 			msg:addU16(0)
 		end,
 	},
+	["1530-kill-tracker"] = {
+		opcode = 0xD1,
+		usage = "/protocol1530 kill-tracker confirm",
+		description = "Replay the 15.32 rat kill tracker with four gold and cheese.",
+		layout = "name, outfit, item count, two items, ping",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg)
+			msg:addString("Rat")
+			msg:addU16(21)
+			for _ = 1, 5 do
+				msg:addByte(0) -- colors and addons
+			end
+			msg:addByte(2)
+			msg:addU16(3031)
+			msg:addByte(4)
+			msg:addU16(3607)
+			msg:addByte(1)
+			msg:addByte(0x1E) -- expose a misaligned next opcode
+		end,
+	},
+	["1530-kill-xp"] = {
+		opcode = 0xAF,
+		usage = "/protocol1530 kill-xp confirm",
+		description = "Replay the rat experience tracker update.",
+		layout = "raw:u64, final:u64, ping",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg)
+			msg:addU64(5)
+			msg:addU64(146)
+			msg:addByte(0x1E)
+		end,
+	},
 	["1530-taskboard-weekly"] = {
 		opcode = 0x5B,
 		usage = "/protocol1530 taskboard-weekly [raceId] [itemId] [nextReset] confirm",
