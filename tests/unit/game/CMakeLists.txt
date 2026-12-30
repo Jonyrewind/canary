@@ -1,3 +1,5 @@
+add_subdirectory(raids)
+
 target_sources(
     canary_ut
     PRIVATE dispatcher_budget_test.cpp
@@ -16,6 +18,7 @@ target_sources(
             navigation_snapshot_test.cpp
             npc_global_prices_test.cpp
             npc_shop_range_test.cpp
+            npcs_reload_test.cpp
             random_mount_test.cpp
             player_stats_test.cpp
             spawn_monster_test.cpp

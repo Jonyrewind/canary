@@ -80,7 +80,10 @@
     <ClInclude Include="..\src\creatures\players\management\waitlist.hpp" />
     <ClInclude Include="..\src\creatures\players\storages\storages.hpp" />
     <ClInclude Include="..\src\creatures\players\player.hpp" />
+    <ClInclude Include="..\src\creatures\players\vocations\level_costs.hpp" />
     <ClInclude Include="..\src\creatures\players\vocations\vocation.hpp" />
+    <ClInclude Include="..\src\creatures\players\vocations\vocation_data.hpp" />
+    <ClInclude Include="..\src\creatures\players\vocations\vocation_reader.hpp" />
     <ClInclude Include="..\src\creatures\players\components\wheel\wheel_gems.hpp" />
     <ClInclude Include="..\src\creatures\players\components\player_achievement.hpp" />
     <ClInclude Include="..\src\creatures\players\components\player_attached_effects.hpp" />
@@ -115,6 +118,11 @@
     <ClInclude Include="..\src\game\game_definitions.hpp" />
     <ClInclude Include="..\src\game\movement\position.hpp" />
     <ClInclude Include="..\src\game\movement\teleport.hpp" />
+    <ClInclude Include="..\src\game\raids\raid.hpp" />
+    <ClInclude Include="..\src\game\raids\raid_markers.hpp" />
+    <ClInclude Include="..\src\game\raids\raid_reader.hpp" />
+    <ClInclude Include="..\src\game\raids\raid_step.hpp" />
+    <ClInclude Include="..\src\game\raids\raids.hpp" />
     <ClInclude Include="..\src\game\scheduling\events_scheduler.hpp" />
     <ClInclude Include="..\src\game\scheduling\dispatcher.hpp" />
     <ClInclude Include="..\src\game\scheduling\dispatcher_budget.hpp" />
@@ -184,9 +192,7 @@
     <ClInclude Include="..\src\lua\callbacks\events_callbacks.hpp" />
     <ClInclude Include="..\src\lua\creature\actions.hpp" />
     <ClInclude Include="..\src\lua\creature\creatureevent.hpp" />
-    <ClInclude Include="..\src\lua\creature\events.hpp" />
     <ClInclude Include="..\src\lua\creature\movement.hpp" />
-    <ClInclude Include="..\src\lua\creature\raids.hpp" />
     <ClInclude Include="..\src\lua\creature\talkaction.hpp" />
     <ClInclude Include="..\src\lua\docgen\lua_api_doc_generator.hpp" />
     <ClInclude Include="..\src\lua\functions\core\core_functions.hpp" />
@@ -290,6 +296,7 @@
     <ClInclude Include="..\src\server\network\protocol\graphical_effects.hpp" />
     <ClInclude Include="..\src\server\network\protocol\highscores_payload.hpp" />
     <ClInclude Include="..\src\server\network\protocol\imbuing_dialog_payload.hpp" />
+    <ClInclude Include="..\src\server\network\protocol\impact_tracker_payload.hpp" />
     <ClInclude Include="..\src\server\network\protocol\login_world_profile_payload.hpp" />
     <ClInclude Include="..\src\server\network\protocol\message_dialog_payload.hpp" />
     <ClInclude Include="..\src\server\network\protocol\object_info_payload.hpp" />
@@ -376,7 +383,9 @@
     <ClCompile Include="..\src\creatures\players\management\waitlist.cpp" />
     <ClCompile Include="..\src\creatures\players\storages\storages.cpp" />
     <ClCompile Include="..\src\creatures\players\player.cpp" />
+    <ClCompile Include="..\src\creatures\players\vocations\level_costs.cpp" />
     <ClCompile Include="..\src\creatures\players\vocations\vocation.cpp" />
+    <ClCompile Include="..\src\creatures\players\vocations\vocation_reader.cpp" />
     <ClCompile Include="..\src\creatures\players\components\wheel\wheel_gems.cpp" />
     <ClCompile Include="..\src\creatures\players\components\player_achievement.cpp" />
     <ClCompile Include="..\src\creatures\players\components\player_attached_effects.cpp" />
@@ -404,6 +413,10 @@
     <ClCompile Include="..\src\game\zones\zone.cpp" />
     <ClCompile Include="..\src\game\movement\position.cpp" />
     <ClCompile Include="..\src\game\movement\teleport.cpp" />
+    <ClCompile Include="..\src\game\raids\raid_markers.cpp" />
+    <ClCompile Include="..\src\game\raids\raid_reader.cpp" />
+    <ClCompile Include="..\src\game\raids\raid_step.cpp" />
+    <ClCompile Include="..\src\game\raids\raids.cpp" />
     <ClCompile Include="..\src\game\scheduling\events_scheduler.cpp" />
     <ClCompile Include="..\src\game\scheduling\dispatcher.cpp" />
     <ClCompile Include="..\src\game\scheduling\dispatcher_budget.cpp" />
@@ -456,9 +469,7 @@
     <ClCompile Include="..\src\lua\callbacks\events_callbacks.cpp" />
     <ClCompile Include="..\src\lua\creature\actions.cpp" />
     <ClCompile Include="..\src\lua\creature\creatureevent.cpp" />
-    <ClCompile Include="..\src\lua\creature\events.cpp" />
     <ClCompile Include="..\src\lua\creature\movement.cpp" />
-    <ClCompile Include="..\src\lua\creature\raids.cpp" />
     <ClCompile Include="..\src\lua\creature\talkaction.cpp" />
     <ClCompile Include="..\src\lua\docgen\lua_api_doc_generator.cpp" />
     <ClCompile Include="..\src\lua\functions\core\game\batch_update_functions.cpp" />

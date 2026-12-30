@@ -65,6 +65,7 @@
 #include "server/network/protocol/graphical_effects.hpp"
 #include "server/network/protocol/highscores_payload.hpp"
 #include "server/network/protocol/imbuing_dialog_payload.hpp"
+#include "server/network/protocol/impact_tracker_payload.hpp"
 #include "server/network/protocol/login_world_profile_payload.hpp"
 #include "server/network/protocol/market_payload.hpp"
 #include "server/network/protocol/message_dialog_payload.hpp"
@@ -6907,7 +6908,7 @@ void ProtocolGame::sendCyclopediaCharacterDefenceStats() {
 												  .total = player->getMitigation() / 100.,
 												  .equipment = 0.0,
 												  .defence = player->getDefenseEquipment() / 10000.,
-												  .skill = player->getSkillLevel(SKILL_SHIELD) * player->getVocation()->mitigationFactor / 10000.,
+												  .skill = player->getSkillLevel(SKILL_SHIELD) * player->getVocation()->getFactors().mitigation / 10000.,
 												  .skillWheel = wheelMultiplier / 100.,
 											  });
 
@@ -11612,32 +11613,47 @@ void ProtocolGame::sendUpdateSupplyTracker(const std::shared_ptr<Item> &item) {
 	writeToOutputBuffer(msg);
 }
 
-void ProtocolGame::sendUpdateImpactTracker(CombatType_t type, int32_t amount) {
+void ProtocolGame::sendUpdateImpactTracker(CombatType_t primaryType, int32_t primaryAmount, CombatType_t secondaryType, int32_t secondaryAmount) {
 	if (!player || oldProtocol) {
 		return;
 	}
 
-	auto clientElement = getCipbiaElement(type);
+	// The official client shows the physical and the elemental part as one hit, so they go together.
+	const auto isDamage = [](CombatType_t type) {
+		return type != COMBAT_HEALING && getCipbiaElement(type) != CIPBIA_ELEMENTAL_UNDEFINED;
+	};
+	const bool primaryIsPhysical = primaryType == COMBAT_PHYSICALDAMAGE;
+	const bool isOneHit = isDamage(primaryType) && isDamage(secondaryType) && primaryIsPhysical != (secondaryType == COMBAT_PHYSICALDAMAGE);
+	if (isOneHit && !ImpactTrackerPayload::readsSingleAmount(isOTC, isOTCR, otclientV8)) {
+		NetworkMessage msg;
+		if (primaryIsPhysical) {
+			ImpactTrackerPayload::writeDamageDealt(msg, primaryAmount, secondaryAmount, getCipbiaElement(secondaryType));
+		} else {
+			ImpactTrackerPayload::writeDamageDealt(msg, secondaryAmount, primaryAmount, getCipbiaElement(primaryType));
+		}
+		writeToOutputBuffer(msg);
+		return;
+	}
+
+	sendImpactTrackerPart(primaryType, primaryAmount);
+	sendImpactTrackerPart(secondaryType, secondaryAmount);
+}
+
+void ProtocolGame::sendImpactTrackerPart(CombatType_t type, int32_t amount) {
+	const auto clientElement = getCipbiaElement(type);
 	if (clientElement == CIPBIA_ELEMENTAL_UNDEFINED) {
 		return;
 	}
 
 	NetworkMessage msg;
-	msg.addByte(0xCC);
 	if (type == COMBAT_HEALING) {
-		msg.addByte(ANALYZER_HEAL);
-		msg.add<uint32_t>(amount);
+		ImpactTrackerPayload::writeHeal(msg, amount);
+	} else if (ImpactTrackerPayload::readsSingleAmount(isOTC, isOTCR, otclientV8)) {
+		ImpactTrackerPayload::writeSingleDamageDealt(msg, amount, clientElement);
+	} else if (type == COMBAT_PHYSICALDAMAGE) {
+		ImpactTrackerPayload::writeDamageDealt(msg, amount, 0, clientElement);
 	} else {
-		msg.addByte(ANALYZER_DAMAGE_DEALT);
-		msg.add<uint32_t>(amount);
-		if (clientVersion == 1532 && !isOTC && !isOTCR && otclientV8 == 0) {
-			// Official 15.32.fc9100 reader at 0x1405FB126 consumes a u32 and then a u8.
-			// Use the values verified by the damage-dealt boundary probe.
-			msg.add<uint32_t>(clientElement);
-			msg.addByte(0);
-		} else {
-			msg.addByte(clientElement);
-		}
+		ImpactTrackerPayload::writeDamageDealt(msg, 0, amount, clientElement);
 	}
 	writeToOutputBuffer(msg);
 }

@@ -14,6 +14,13 @@
 #include "lua/scripts/scripts.hpp"
 #include "lib/di/container.hpp"
 
+namespace {
+	/// A field, a condition or a script can hurt and kill with no creature behind it.
+	std::string nameOrNil(const std::shared_ptr<Creature> &creature) {
+		return creature ? creature->getName() : "nil";
+	}
+}
+
 void CreatureEvents::clear() {
 	for (const auto &[name, event] : creatureEvents) {
 		event->clearEvent();
@@ -63,7 +70,8 @@ CreatureEvents &CreatureEvents::getInstance() {
 bool CreatureEvents::playerLogin(const std::shared_ptr<Player> &player) const {
 	// fire global event if is registered
 	for (const auto &it : creatureEvents) {
-		if (it.second->getEventType() == CREATURE_EVENT_LOGIN) {
+		// A reload that does not register the event again leaves it here unloaded, and it must not refuse the player
+		if (it.second->isLoaded() && it.second->getEventType() == CREATURE_EVENT_LOGIN) {
 			if (!it.second->executeOnLogin(player)) {
 				return false;
 			}
@@ -75,7 +83,7 @@ bool CreatureEvents::playerLogin(const std::shared_ptr<Player> &player) const {
 bool CreatureEvents::playerLogout(const std::shared_ptr<Player> &player) const {
 	// fire global event if is registered
 	for (const auto &it : creatureEvents) {
-		if (it.second->getEventType() == CREATURE_EVENT_LOGOUT) {
+		if (it.second->isLoaded() && it.second->getEventType() == CREATURE_EVENT_LOGOUT) {
 			if (!it.second->executeOnLogout(player)) {
 				return false;
 			}
@@ -91,7 +99,7 @@ bool CreatureEvents::playerAdvance(
 	uint32_t newLevel
 ) const {
 	for ([[maybe_unused]] const auto &[eventName, eventPtr] : creatureEvents) {
-		if (eventPtr->getEventType() == CREATURE_EVENT_ADVANCE) {
+		if (eventPtr->isLoaded() && eventPtr->getEventType() == CREATURE_EVENT_ADVANCE) {
 			if (!eventPtr->executeAdvance(player, skill, oldLevel, newLevel)) {
 				return false;
 			}
@@ -263,7 +271,7 @@ bool CreatureEvent::executeOnPrepareDeath(const std::shared_ptr<Creature> &creat
 	if (!LuaScriptInterface::reserveScriptEnv()) {
 		g_logger().error("[CreatureEvent::executeOnPrepareDeath - Creature {} killer {}"
 		                 " event {}] Call stack overflow. Too many lua script calls being nested.",
-		                 creature->getName(), killer->getName(), getName());
+		                 creature->getName(), nameOrNil(killer), getName());
 		return false;
 	}
 
@@ -294,7 +302,7 @@ bool CreatureEvent::executeOnDeath(const std::shared_ptr<Creature> &creature, co
 	if (!LuaScriptInterface::reserveScriptEnv()) {
 		g_logger().error("[CreatureEvent::executeOnDeath - Creature {} killer {} event {}] "
 		                 "Call stack overflow. Too many lua script calls being nested.",
-		                 creature->getName(), killer->getName(), getName());
+		                 creature->getName(), nameOrNil(killer), getName());
 		return false;
 	}
 
@@ -438,7 +446,7 @@ void CreatureEvent::executeHealthChange(const std::shared_ptr<Creature> &creatur
 		g_logger().error("[CreatureEvent::executeHealthChange - "
 		                 "Creature {} attacker {} event {}] "
 		                 "Call stack overflow. Too many lua script calls being nested.",
-		                 creature->getName(), attacker->getName(), getName());
+		                 creature->getName(), nameOrNil(attacker), getName());
 		return;
 	}
 
@@ -483,7 +491,7 @@ void CreatureEvent::executeManaChange(const std::shared_ptr<Creature> &creature,
 		g_logger().error("[CreatureEvent::executeManaChange - "
 		                 "Creature {} attacker {} event {}] "
 		                 "Call stack overflow. Too many lua script calls being nested.",
-		                 creature->getName(), attacker->getName(), getName());
+		                 creature->getName(), nameOrNil(attacker), getName());
 		return;
 	}
 

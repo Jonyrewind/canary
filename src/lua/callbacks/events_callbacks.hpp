@@ -58,7 +58,7 @@ public:
 	bool isCallbackRegistered(const std::shared_ptr<EventCallback> &callback);
 
 	/**
-	 * @brief Adds a new event callback to the list.
+	 * @brief Adds a new event callback to the list, after the ones with the same or a higher priority.
 	 * @param callback Pointer to the EventCallback object to add.
 	 */
 	void addCallback(const std::shared_ptr<EventCallback> &callback);
@@ -93,7 +93,12 @@ public:
 		}
 
 		for (const auto &entry : it->second) {
-			if (entry.callback && entry.callback->canExecute()) {
+			if (!entry.callback || !entry.callback->canExecute()) {
+				continue;
+			}
+			if constexpr (EventCallback::kNumberReferences<Args...> > 0) {
+				entry.callback->executeForNumbers(args...);
+			} else {
 				(void)entry.callback->execute(std::forward<Args>(args)...);
 			}
 		}
@@ -108,8 +113,8 @@ public:
 
 		for (const auto &entry : it->second) {
 			if (entry.callback && entry.callback->canExecute()) {
-				if (!entry.callback->execute(std::forward<Args>(args)...)) {
-					return RETURNVALUE_NOTPOSSIBLE;
+				if (const auto reason = entry.callback->executeForReason(std::forward<Args>(args)...); reason != RETURNVALUE_NOERROR) {
+					return reason;
 				}
 			}
 		}

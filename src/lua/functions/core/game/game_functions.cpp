@@ -26,7 +26,6 @@
 #include "io/iobestiary.hpp"
 #include "items/item.hpp"
 #include "lua/callbacks/events_callbacks.hpp"
-#include "lua/creature/events.hpp"
 #include "lua/creature/talkaction.hpp"
 #include "lua/functions/creatures/npc/npc_type_functions.hpp"
 #include "lua/functions/events/event_callback_functions.hpp"
@@ -941,21 +940,7 @@ int GameFunctions::luaGameCreateItemClassification(lua_State* L) {
 
 int GameFunctions::luaGameStartRaid(lua_State* L) {
 	// Game.startRaid(raidName)
-	const std::string &raidName = Lua::getString(L, 1);
-
-	const auto &raid = g_game().raids.getRaidByName(raidName);
-	if (!raid || !raid->isLoaded()) {
-		lua_pushnumber(L, RETURNVALUE_NOSUCHRAIDEXISTS);
-		return 1;
-	}
-
-	if (g_game().raids.getRunning()) {
-		lua_pushnumber(L, RETURNVALUE_ANOTHERRAIDISALREADYEXECUTING);
-		return 1;
-	}
-
-	g_game().raids.setRunning(raid);
-	lua_pushnumber(L, raid->startRaid() ? RETURNVALUE_NOERROR : RETURNVALUE_NOTPOSSIBLE);
+	lua_pushnumber(L, g_game().raids.startRaid(Lua::getString(L, 1)));
 	return 1;
 }
 

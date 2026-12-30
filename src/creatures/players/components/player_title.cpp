@@ -13,6 +13,7 @@
 #include "creatures/appearance/mounts/mounts.hpp"
 #include "creatures/monsters/monsters.hpp"
 #include "creatures/players/highscore_category.hpp"
+#include "database/database.hpp"
 #include "enums/account_group_type.hpp"
 #include "game/game.hpp"
 #include "kv/kv.hpp"
