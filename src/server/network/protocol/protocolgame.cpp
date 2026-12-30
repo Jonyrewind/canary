@@ -11630,7 +11630,14 @@ void ProtocolGame::sendUpdateImpactTracker(CombatType_t type, int32_t amount) {
 	} else {
 		msg.addByte(ANALYZER_DAMAGE_DEALT);
 		msg.add<uint32_t>(amount);
-		msg.addByte(clientElement);
+		if (clientVersion == 1532 && !isOTC && !isOTCR && otclientV8 == 0) {
+			// Official 15.32.fc9100 reader at 0x1405FB126 consumes a u32 and then a u8.
+			// Use the values verified by the damage-dealt boundary probe.
+			msg.add<uint32_t>(clientElement);
+			msg.addByte(0);
+		} else {
+			msg.addByte(clientElement);
+		}
 	}
 	writeToOutputBuffer(msg);
 }

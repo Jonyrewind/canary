@@ -838,6 +838,115 @@ local probes = {
 			msg:addU16(0)
 		end,
 	},
+	["1530-hit-effects"] = {
+		opcode = 0xB8,
+		usage = "/protocol1530 hit-effects confirm",
+		description = "Replay combat indicators and effects through the training machine hit.",
+		layout = "PvP counts, timed mark, effects, PvP count, health, effect",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg, args, player)
+			assert(addHexBytes(msg, "00 B800 B800 93"))
+			msg:addU32(player:getId())
+			assert(addHexBytes(msg, "01 00 83"))
+			msg:addPosition(player:getPosition())
+			assert(addHexBytes(msg, "03 0300 03 00 83"))
+			msg:addPosition(player:getPosition())
+			assert(addHexBytes(msg, "06 03 1400 00 B800 8C"))
+			msg:addU32(player:getId())
+			msg:addByte(100)
+			msg:addByte(0x83)
+			msg:addPosition(player:getPosition())
+			assert(addHexBytes(msg, "03 A700 01 00"))
+		end,
+	},
+	["1530-hit-message"] = {
+		opcode = 0xB4,
+		usage = "/protocol1530 hit-message confirm",
+		description = "Display the training machine damage message alone.",
+		layout = "damage dealt text with two colored amounts",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg, args, player)
+			msg:addByte(0x17)
+			msg:addPosition(player:getPosition())
+			assert(addHexBytes(msg, "76000000 6D 00000000 FF"))
+			msg:addString("A training machine loses 118 hitpoints due to your  attack.  (damage reflection)")
+		end,
+	},
+	["1530-hit-sound"] = {
+		opcode = 0x83,
+		usage = "/protocol1530 hit-sound confirm",
+		description = "Play the final training machine sound alone.",
+		layout = "position, sound instruction, source, sound id, end",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg, args, player)
+			msg:addPosition(player:getPosition())
+			assert(addHexBytes(msg, "06 03 6400 00"))
+		end,
+	},
+	["1530-hit-width"] = {
+		opcode = 0xCC,
+		usage = "/protocol1530 hit-width confirm",
+		description = "Test whether the impact reader consumes four additional bytes.",
+		layout = "training machine impact followed by four zero bytes",
+		confidence = "candidate",
+		requiresConfirmation = true,
+		build = function(msg)
+			assert(addHexBytes(msg, "01 76000000 0B 00000000"))
+		end,
+	},
+	["1530-hit-text"] = {
+		opcode = 0xCC,
+		usage = "/protocol1530 hit-text confirm",
+		description = "Replay the training machine impact, damage text and final sound.",
+		layout = "impact tracker, damage dealt text, sound",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg, args, player)
+			assert(addHexBytes(msg, "01 76000000 0B B4 17"))
+			msg:addPosition(player:getPosition())
+			assert(addHexBytes(msg, "76000000 6D 00000000 FF"))
+			msg:addString("A training machine loses 118 hitpoints due to your  attack.  (damage reflection)")
+			msg:addByte(0x83)
+			msg:addPosition(player:getPosition())
+			assert(addHexBytes(msg, "06 03 6400 00"))
+		end,
+	},
+	["1530-hit-impact"] = {
+		opcode = 0xCC,
+		usage = "/protocol1530 hit-impact confirm",
+		description = "Replay the first 30 damage impact tracker entry.",
+		layout = "kind:u8, damage:u32, element:u8",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg)
+			assert(addHexBytes(msg, "01 1E000000 00"))
+		end,
+	},
+	["1530-hit-secondary"] = {
+		opcode = 0xCC,
+		usage = "/protocol1530 hit-secondary confirm",
+		description = "Replay the zero damage second impact tracker entry.",
+		layout = "kind:u8, damage:u32, element:u8",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg)
+			assert(addHexBytes(msg, "01 00000000 04"))
+		end,
+	},
+	["1530-kill-weapon"] = {
+		opcode = 0x5C,
+		usage = "/protocol1530 kill-weapon confirm",
+		description = "Replay the weapon proficiency update following the rat corpse highlight.",
+		layout = "weapon:u16, experience:u32, upgradeAvailable:u8",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg)
+			assert(addHexBytes(msg, "25 85 1A 42 93 00 00"))
+		end,
+	},
 	["1530-kill-weekly"] = {
 		opcode = 0x5B,
 		usage = "/protocol1530 kill-weekly confirm",
