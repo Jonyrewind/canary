@@ -3744,6 +3744,10 @@ std::vector<std::pair<std::string, bool>> ProtocolGame::getCharacterAuctionEligi
 	return conditions;
 }
 
+bool ProtocolGame::supportsCyclopediaMap() const {
+	return supportsBazaarAndCyclopediaMap() || (isOTC && !oldProtocol && clientVersion == 1532);
+}
+
 bool ProtocolGame::supportsBazaarAndCyclopediaMap() const {
 	return !oldProtocol && !isOTC && !isOTCR && CyclopediaMapPayload::isConfirmedClientBuild(clientVersionString);
 }
@@ -4156,7 +4160,7 @@ void ProtocolGame::parseInspectPlayer(NetworkMessage &msg) {
 }
 
 void ProtocolGame::parseCyclopediaMapAction(NetworkMessage &msg) {
-	if (!player || !supportsBazaarAndCyclopediaMap()) {
+	if (!player || !supportsCyclopediaMap()) {
 		return;
 	}
 
@@ -5892,8 +5896,7 @@ void ProtocolGame::sendAddMarker(const Position &pos, uint8_t markType, const st
 
 void ProtocolGame::sendCyclopediaRaidMarker(const Position &position, bool active) {
 	// OTClient 15.32 handles ActiveRaid independently from the other Cyclopedia subtypes.
-	const bool otcRaidMarkers = isOTC && !oldProtocol && clientVersion == 1532;
-	if (!player || (!otcRaidMarkers && !supportsBazaarAndCyclopediaMap())) {
+	if (!player || !supportsCyclopediaMap()) {
 		return;
 	}
 	NetworkMessage msg;
@@ -5933,7 +5936,7 @@ void ProtocolGame::sendCyclopediaMapDiscoveryData(uint16_t currentAreaId) {
 }
 
 void ProtocolGame::sendCyclopediaDiscovery() {
-	if (!player || !supportsBazaarAndCyclopediaMap() || !player->cyclopedia().loadDiscovery()) {
+	if (!player || !supportsCyclopediaMap() || !player->cyclopedia().loadDiscovery()) {
 		return;
 	}
 	sendCyclopediaMapDiscoveryData();
@@ -5958,7 +5961,7 @@ void ProtocolGame::sendCyclopediaMapCurrentArea(uint16_t areaId) {
 }
 
 void ProtocolGame::sendCyclopediaMapDonations() {
-	if (!player || !supportsBazaarAndCyclopediaMap()) {
+	if (!player || !supportsCyclopediaMap()) {
 		return;
 	}
 	auto &donations = g_game().cyclopediaDonations;
@@ -5980,7 +5983,7 @@ void ProtocolGame::sendCyclopediaMapDonations() {
 }
 
 void ProtocolGame::sendCyclopediaMapSetDiscoveryArea(uint16_t areaId) {
-	if (!player || !supportsBazaarAndCyclopediaMap() || !PlayerCyclopedia::isDiscoveryArea(areaId)) {
+	if (!player || !supportsCyclopediaMap() || !PlayerCyclopedia::isDiscoveryArea(areaId)) {
 		return;
 	}
 

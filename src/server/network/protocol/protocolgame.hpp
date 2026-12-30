@@ -182,6 +182,7 @@ public:
 
 	// The packets of the Character Bazaar and the Cyclopedia map go only to a client with confirmed layouts.
 	[[nodiscard]] bool supportsBazaarAndCyclopediaMap() const;
+	[[nodiscard]] bool supportsCyclopediaMap() const;
 
 	[[nodiscard]] const ProtocolProfile* getProtocolProfile() const {
 		return protocolProfile;
