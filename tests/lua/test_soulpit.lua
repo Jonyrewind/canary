@@ -419,6 +419,23 @@ local enragedBoss = {
 	end,
 }
 local healthChange = registered.enrageSoulPit.onHealthChange
+local summon = {
+	isMonster = function()
+		return true
+	end,
+	getMaster = function()
+		return payer
+	end,
+}
+local nonMonster = {
+	isMonster = function()
+		return false
+	end,
+}
+for _, target in ipairs({ nonMonster, summon }) do
+	local first, firstType, second, secondType = healthChange(target, payer, 100, 2, 50, 3)
+	assert(first == 100 and firstType == 2 and second == 50 and secondType == 3)
+end
 local primary, primaryType, secondary, secondaryType = healthChange(enragedBoss, payer, 100, 2, 50, 3)
 assert(primary == 40 and primaryType == 2 and secondary == 20 and secondaryType == 3)
 primary, primaryType, secondary, secondaryType = healthChange(enragedBoss, payer, 30, COMBAT_HEALING, 50, 3)

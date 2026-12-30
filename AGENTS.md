@@ -2,6 +2,10 @@
 
 The global Git, commit, PR, C++ header, exception, and documentation policies apply. This file only records Canary-specific gates.
 
+## Reviewing Changes
+
+- When asked to review or self-review a change, also read `.agents/docs/self-review-rules.md`.
+
 ## Recurring Defect Prevention
 
 - For Lua encounter timestamps in milliseconds, use Canary's registered `systemTime()`. Exercise the encounter entry point without adding nonstandard functions such as `os.mtime` to the test runtime.

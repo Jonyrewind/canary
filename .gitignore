@@ -427,6 +427,9 @@ cmake-build-*
 compile_commands.json
 /plan
 /enc_temp_folder
+
+# Local notes and self-review reports of AI agents
+/.agents/plans/
 canary-debug
 .vscode/sftp.json
 data/items/items.xml.bak

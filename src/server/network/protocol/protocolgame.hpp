@@ -686,11 +686,13 @@ private:
 	void parseAimAtTarget(NetworkMessage &msg);
 
 	friend class Player;
+	friend class PlayerRemovalTest;
 	friend class SkillAdvanceGameEventTest;
 	friend class PlayerWheel;
 	friend class PlayerVIP;
 	friend class PlayerAttachedEffects;
 	friend class LivestreamManager;
+	friend class PingTimeoutTest;
 
 	std::unordered_set<uint32_t> knownCreatureSet;
 	std::shared_ptr<Player> player = nullptr;

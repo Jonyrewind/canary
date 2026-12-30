@@ -2321,8 +2321,11 @@ void Player::sendPing() {
 		setAttackedCreature(nullptr);
 	}
 
-	if (noPongTime >= 60000 && shouldForceLogout) {
-		if (canLogout() && g_creatureEvents().playerLogout(static_self_cast<Player>())) {
+	// Checked again on each call, because a fight or the tile can hold the player now and not later.
+	constexpr int64_t pingTimeout = 60000;
+	if (noPongTime >= pingTimeout && timeNow >= m_nextTimeoutLogout && canLogout()) {
+		std::string refusedBy;
+		if (g_creatureEvents().playerLogout(static_self_cast<Player>(), &refusedBy)) {
 			g_logger().info("Player {} has been kicked due to ping timeout. (has client: {})", getName(), client != nullptr);
 			if (client) {
 				client->logout(true, true);
@@ -2330,7 +2333,9 @@ void Player::sendPing() {
 				g_game().removeCreature(static_self_cast<Player>(), true);
 			}
 		} else {
-			shouldForceLogout = false;
+			// A script refused. Its events can have side effects, so they do not run again on each call.
+			m_nextTimeoutLogout = timeNow + pingTimeout;
+			g_logger().warn("Player {} lost the connection, but the logout event '{}' did not return true, so the player stays online. Next try in {} seconds.", getName(), refusedBy, pingTimeout / 1000);
 		}
 	}
 }
@@ -4229,6 +4234,8 @@ void Player::death(const std::shared_ptr<Creature> &lastHitCreature) {
 
 bool Player::spawn() {
 	setDead(false);
+	// The pongs are not read on the death screen, so that time does not count as a lost connection.
+	receivePing();
 
 	const Position &pos = getLoginPosition();
 
@@ -4471,7 +4478,10 @@ void Player::addList() {
 
 void Player::removePlayer(bool displayEffect, bool forced /*= true*/) {
 	setAttackedCreature(nullptr);
-	g_creatureEvents().playerLogout(static_self_cast<Player>());
+	// The client runs the logout events itself when it can still refuse the removal.
+	if (!client || forced || isRemoved()) {
+		g_creatureEvents().playerLogout(static_self_cast<Player>());
+	}
 	if (client) {
 		client->logout(displayEffect, forced);
 	} else {
@@ -6452,7 +6462,7 @@ bool Player::onKilledPlayerFrag(const std::shared_ptr<Player> &target, bool last
 						break;
 					}
 				}
-			} else if (target->getSkull() == SKULL_NONE && !isInWar(target)) {
+			} else if (target->getSkull() == SKULL_NONE && !isInWar(target) && g_game().getWorldType() != WORLD_TYPE_PVP_ENFORCED) {
 				unjustified = true;
 				addUnjustifiedDead(target, weight);
 			}
@@ -6809,7 +6819,7 @@ void Player::setFamiliarLooktype(uint16_t familiarLooktype) {
 }
 
 bool Player::canLogout() {
-	if (isConnecting) {
+	if (m_pendingConnectTask != 0) {
 		return false;
 	}
 
@@ -8582,6 +8592,10 @@ void Player::onThink(uint32_t interval) {
 	cyclopedia().sendDiscoveryEffects();
 
 	sendPing();
+	if (isRemoved()) {
+		// The ping timeout logged the player out, and the idle check below would run the logout events again.
+		return;
+	}
 
 	MessageBufferTicks += interval;
 	if (MessageBufferTicks >= 1500) {
