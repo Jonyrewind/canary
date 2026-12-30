@@ -10,6 +10,8 @@
 	<module type="recvbyte" byte="253" script="gamestore/gamestore.lua"/>
 	<module type="recvbyte" byte="254" script="gamestore/gamestore.lua"/>
 
+	<module type="recvbyte" byte="129" script="social/friends.lua"/>
+
 	<!-- Quest Tracking -->
 	<module type="recvbyte" byte="208" script="questtrack/questtrack.lua"/>
 

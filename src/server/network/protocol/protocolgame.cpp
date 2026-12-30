@@ -4576,7 +4576,7 @@ void ProtocolGame::sendTeamFinderList() {
 		}
 
 		uint8_t status = 0;
-		uint16_t membersSize = 0;
+		uint16_t membersSize = 1; // The leader occupies a slot.
 		msg.add<uint32_t>(leader->getGUID());
 		msg.addString(leader->getName());
 		msg.add<uint16_t>(teamAssemble->minLevel);
@@ -4584,7 +4584,7 @@ void ProtocolGame::sendTeamFinderList() {
 		msg.addByte(teamAssemble->vocationIDs);
 		msg.add<uint16_t>(teamAssemble->teamSlots);
 		for (auto itt : teamAssemble->membersMap) {
-			std::shared_ptr<Player> member = g_game().getPlayerByGUID(it.first);
+			std::shared_ptr<Player> member = g_game().getPlayerByGUID(itt.first);
 			if (member) {
 				if (itt.first == player->getGUID()) {
 					status = itt.second;
@@ -4596,7 +4596,6 @@ void ProtocolGame::sendTeamFinderList() {
 			}
 		}
 		msg.add<uint16_t>(std::max<uint16_t>((teamAssemble->teamSlots - teamAssemble->freeSlots), membersSize));
-		// The leader does not count on this math, he is included inside the 'freeSlots'.
 		msg.add<uint32_t>(teamAssemble->timestamp);
 		msg.addByte(teamAssemble->teamType);
 
@@ -4630,19 +4629,29 @@ void ProtocolGame::sendLeaderTeamFinder(bool reset) {
 	}
 
 	const auto &teamAssemble = g_game().getTeamFinder(player);
-	if (!teamAssemble) {
-		return;
-	}
-
 	NetworkMessage msg;
 	msg.addByte(0x2C);
-	msg.addByte(reset ? 1 : 0);
-	if (reset) {
+	msg.addByte(reset || !teamAssemble ? 1 : 0);
+	if (reset || !teamAssemble) {
 		g_game().removeTeamFinderListed(player->getGUID());
 		writeToOutputBuffer(msg);
 		return;
 	}
 
+	uint16_t membersSize = 1;
+	uint32_t accepted = 1;
+	for (const auto &[memberGUID, memberStatus] : teamAssemble->membersMap) {
+		if (g_game().getPlayerByGUID(memberGUID)) {
+			++membersSize;
+			if (memberStatus == 3) {
+				++accepted;
+			}
+		}
+	}
+	if (teamAssemble->teamSlots > 0) {
+		const auto required = std::min<uint32_t>(accepted + teamAssemble->freeSlots, std::numeric_limits<uint16_t>::max());
+		teamAssemble->teamSlots = std::max(teamAssemble->teamSlots, static_cast<uint16_t>(required));
+	}
 	msg.add<uint16_t>(teamAssemble->minLevel);
 	msg.add<uint16_t>(teamAssemble->maxLevel);
 	msg.addByte(teamAssemble->vocationIDs);
@@ -4668,14 +4677,6 @@ void ProtocolGame::sendLeaderTeamFinder(bool reset) {
 
 		default:
 			break;
-	}
-
-	uint16_t membersSize = 1;
-	for (const auto &[memberGUID, memberStatus] : teamAssemble->membersMap) {
-		std::shared_ptr<Player> member = g_game().getPlayerByGUID(memberGUID);
-		if (member) {
-			membersSize += 1;
-		}
 	}
 
 	msg.add<uint16_t>(membersSize);
@@ -4715,7 +4716,7 @@ void ProtocolGame::createLeaderTeamFinder(NetworkMessage &msg) {
 	teamAssemble->maxLevel = msg.get<uint16_t>();
 	teamAssemble->vocationIDs = msg.getByte();
 	teamAssemble->teamSlots = msg.get<uint16_t>();
-	teamAssemble->freeSlots = msg.get<uint16_t>();
+	teamAssemble->freeSlots = std::min(msg.get<uint16_t>(), teamAssemble->teamSlots);
 	teamAssemble->partyBool = (msg.getByte() == 1);
 	teamAssemble->timestamp = msg.get<uint32_t>();
 	teamAssemble->teamType = msg.getByte();
@@ -4821,11 +4822,11 @@ void ProtocolGame::parseLeaderFinderWindow(NetworkMessage &msg) {
 			}
 
 			uint8_t memberStatus = msg.getByte();
-			for (auto &[guid, status] : teamAssemble->membersMap) {
-				if (guid == memberID) {
-					status = memberStatus;
-				}
+			auto it = teamAssemble->membersMap.find(memberID);
+			if (it == teamAssemble->membersMap.end() || memberStatus < 2 || memberStatus > 4) {
+				return;
 			}
+			it->second = memberStatus;
 
 			switch (memberStatus) {
 				case 2: {
@@ -4845,6 +4846,7 @@ void ProtocolGame::parseLeaderFinderWindow(NetworkMessage &msg) {
 					break;
 			}
 			player->sendLeaderTeamFinder(false);
+			member->sendTeamFinderList();
 			break;
 		}
 		case 3: {
@@ -4879,15 +4881,11 @@ void ProtocolGame::parseMemberFinderWindow(NetworkMessage &msg) {
 		}
 
 		if (action == 1) {
-			leader->sendTextMessage(MESSAGE_STATUS, "There is a new request to join your team.");
-			[[maybe_unused]] auto [it_request, inserted_request] = teamAssemble->membersMap.insert({ player->getGUID(), 1 });
-		} else {
-			for (auto itt = teamAssemble->membersMap.begin(), end = teamAssemble->membersMap.end(); itt != end; ++itt) {
-				if (itt->first == player->getGUID()) {
-					[[maybe_unused]] auto it = teamAssemble->membersMap.erase(itt);
-					break;
-				}
+			if (teamAssemble->membersMap.emplace(player->getGUID(), 1).second) {
+				leader->sendTextMessage(MESSAGE_STATUS, "There is a new request to join your team.");
 			}
+		} else {
+			teamAssemble->membersMap.erase(player->getGUID());
 		}
 		leader->sendLeaderTeamFinder(false);
 		player->sendTeamFinderList();

@@ -1156,9 +1156,19 @@ void Game::setWorldType(WorldType_t type) {
 	worldType = type;
 }
 
-const std::unique_ptr<TeamFinder> &Game::getTeamFinder(const std::shared_ptr<Player> &player) const {
-	auto it = teamFinderMap.find(player->getGUID());
-	if (it != teamFinderMap.end()) {
+const std::map<uint32_t, std::unique_ptr<TeamFinder>> &Game::getTeamFinderList() {
+	const auto now = getTimeNow();
+	std::erase_if(teamFinderMap, [now](const auto &entry) {
+		const auto start = entry.second->timestamp;
+		return start != 0 && static_cast<int64_t>(start) + 30 * 60 <= now;
+	});
+	return teamFinderMap;
+}
+
+const std::unique_ptr<TeamFinder> &Game::getTeamFinder(const std::shared_ptr<Player> &player) {
+	const auto &teams = getTeamFinderList();
+	const auto it = teams.find(player->getGUID());
+	if (it != teams.end()) {
 		return it->second;
 	}
 
@@ -1166,11 +1176,9 @@ const std::unique_ptr<TeamFinder> &Game::getTeamFinder(const std::shared_ptr<Pla
 }
 
 const std::unique_ptr<TeamFinder> &Game::getOrCreateTeamFinder(const std::shared_ptr<Player> &player) {
-	auto it = teamFinderMap.find(player->getGUID());
-	if (it != teamFinderMap.end()) {
-		return it->second;
+	if (const auto &team = getTeamFinder(player)) {
+		return team;
 	}
-
 	return teamFinderMap[player->getGUID()] = std::make_unique<TeamFinder>();
 }
 

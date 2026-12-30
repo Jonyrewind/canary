@@ -147,11 +147,9 @@ public:
 		return worldType;
 	}
 
-	const std::map<uint32_t, std::unique_ptr<TeamFinder>> &getTeamFinderList() const {
-		return teamFinderMap;
-	}
+	const std::map<uint32_t, std::unique_ptr<TeamFinder>> &getTeamFinderList();
 
-	const std::unique_ptr<TeamFinder> &getTeamFinder(const std::shared_ptr<Player> &player) const;
+	const std::unique_ptr<TeamFinder> &getTeamFinder(const std::shared_ptr<Player> &player);
 
 	const std::unique_ptr<TeamFinder> &getOrCreateTeamFinder(const std::shared_ptr<Player> &player);
 

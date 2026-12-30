@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS `server_config` (
     CONSTRAINT `server_config_pk` PRIMARY KEY (`config`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-INSERT INTO `server_config` (`config`, `value`) VALUES ('db_version', '65'), ('motd_hash', ''), ('motd_num', '0'), ('players_record', '0');
+INSERT INTO `server_config` (`config`, `value`) VALUES ('db_version', '66'), ('motd_hash', ''), ('motd_num', '0'), ('players_record', '0');
 
 -- Table structure `accounts`
 CREATE TABLE IF NOT EXISTS `accounts` (
@@ -30,6 +30,21 @@ CREATE TABLE IF NOT EXISTS `accounts` (
     INDEX `accounts_email` (`email`),
     INDEX `accounts_password` (`password`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE IF NOT EXISTS social_relationships (
+    low_id INT UNSIGNED NOT NULL,
+    high_id INT UNSIGNED NOT NULL,
+    inviter INT UNSIGNED NOT NULL DEFAULT 0,
+    low_group TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    high_group TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    low_block TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    high_block TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    changed INT UNSIGNED NOT NULL,
+    PRIMARY KEY (low_id, high_id),
+    INDEX (high_id),
+    FOREIGN KEY (low_id) REFERENCES accounts(id) ON DELETE CASCADE,
+    FOREIGN KEY (high_id) REFERENCES accounts(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
 
 -- Table structure `coins_transactions`
 CREATE TABLE IF NOT EXISTS `coins_transactions` (
