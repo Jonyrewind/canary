@@ -8,7 +8,7 @@ return {
 	missions = {
 		{
 			name = "A Speck of Land",
-			missionId = 11210,
+			missionId = 11225,
 			storageId = storage.Points,
 			startValue = 0,
 			endValue = 5,
@@ -18,7 +18,7 @@ return {
 		},
 		{
 			name = "The Wide World",
-			missionId = 11211,
+			missionId = 11226,
 			storageId = storage.Areas,
 			startValue = 0,
 			endValue = 20,

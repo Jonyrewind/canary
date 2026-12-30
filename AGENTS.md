@@ -11,6 +11,7 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - For Lua encounter timestamps in milliseconds, use Canary's registered `systemTime()`. Exercise the encounter entry point without adding nonstandard functions such as `os.mtime` to the test runtime.
 
 - Quest catalogs load before vocation constants. Resolve `VOCATION` inside mission callbacks and validate catalog loading with the global unset before checking vocation-specific text.
+- Allocate mission IDs across the loaded quest catalog. Searching literal assignments misses generated missions. Validate uniqueness across quests after loading the catalog.
 
 - For a reusable defect, inspect analogous paths by behavior and ownership, fix confirmed siblings atomically, and keep the audit proportional; do not turn a one-off into a speculative refactor.
 - Decide whether tooling makes recurrence impossible. If not, add a narrow rule to the nearest `AGENTS.md` that states the unsafe pattern, required alternative, and validation rather than incident history.

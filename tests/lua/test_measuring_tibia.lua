@@ -10,6 +10,18 @@ configKeys = { MONK_QUEST_TOTAL_SHRINES = 1 }
 VOCATION = nil
 dofile(DATA_DIRECTORY .. "/lib/core/storages.lua")
 local journal = dofile(DATA_DIRECTORY .. "/lib/core/quests/catalog/init.lua")
+local owners = {}
+for _, entry in ipairs(journal) do
+	for _, mission in pairs(entry.missions or {}) do
+		local id = mission.missionId
+		if id then
+			assert(not owners[id], string.format("Mission %d shared by %s and %s", id, tostring(owners[id]), entry.name))
+			owners[id] = entry.name
+		end
+	end
+end
+assert(owners[11210] == "Bloody Tusks" and owners[11211] == "Bloody Tusks")
+assert(owners[11225] == "Measuring Tibia" and owners[11226] == "Measuring Tibia")
 local quest = assert(journal[59])
 assert(quest.name == "Measuring Tibia")
 assert(quest.startStorageId == Storage.Quest.U11_80.MeasuringTibia.Areas and quest.endStorageValue == 20)
