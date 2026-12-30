@@ -3232,53 +3232,17 @@ void ProtocolGame::sendItemInspection(uint16_t itemId, uint8_t itemCount, const 
 }
 
 void ProtocolGame::parseFriendSystemAction(NetworkMessage &msg) {
-	const auto state = msg.getByte(true);
-	const auto isCurrentPayload = hasProtocolFeature(protocolProfile, ProtocolFeature::CurrentPayload);
-
-	switch (state) {
-		case 0x03:
-		case 0x05:
-		case 0x06:
-		case 0x07:
-		case 0x08:
-		case 0x09:
-			if (isCurrentPayload) {
-				static_cast<void>(msg.get<uint32_t>());
-			}
-			break;
-		case 0x04:
-		case 0x0A:
-			if (isCurrentPayload) {
-				static_cast<void>(msg.get<uint32_t>());
-				msg.getByte(true);
-			}
-			break;
-		case 0x0B:
-			if (isCurrentPayload) {
-				msg.getString();
-			}
-			break;
-		case 0x0D:
-			if (isCurrentPayload) {
-				static_cast<void>(msg.get<uint32_t>());
-				msg.getByte(true);
-			}
-			break;
-		case 0x0E: {
-			const auto titleId = msg.getByte(true);
-			g_game().playerFriendSystemAction(player, state, titleId);
-			break;
+	if (msg.getUnreadBytes() < 1) {
+		return;
+	}
+	const auto action = msg.getByte();
+	if (action == 0x0E) {
+		if (msg.getUnreadBytes() >= 1) {
+			g_game().playerFriendSystemAction(player, action, msg.getByte());
 		}
-		case 0x10:
-			if (isCurrentPayload) {
-				msg.getByte(true);
-				msg.getByte(true);
-				msg.getByte(true);
-				msg.getByte(true);
-			}
-			break;
-		default:
-			break;
+	} else if (hasProtocolFeature(protocolProfile, ProtocolFeature::CurrentPayload)) {
+		msg.skipBytes(-1);
+		(void)g_modules().executeOnRecvbyte(player, msg, 0x81);
 	}
 }
 
@@ -4675,6 +4639,7 @@ void ProtocolGame::sendLeaderTeamFinder(bool reset) {
 	msg.addByte(reset ? 1 : 0);
 	if (reset) {
 		g_game().removeTeamFinderListed(player->getGUID());
+		writeToOutputBuffer(msg);
 		return;
 	}
 
@@ -4725,18 +4690,6 @@ void ProtocolGame::sendLeaderTeamFinder(bool reset) {
 	msg.addByte(leader->getVocation()->getClientId());
 	msg.addByte(3);
 
-	const auto countPos = msg.getBufferPosition();
-	uint8_t count = 0;
-
-	for (const auto &[memberGUID, memberStatus] : teamAssemble->membersMap) {
-		auto member = g_game().getPlayerByGUID(memberGUID);
-		if (!member) {
-			continue;
-		}
-
-		++count;
-	}
-
 	for (const auto &[memberGUID, memberStatus] : teamAssemble->membersMap) {
 		auto member = g_game().getPlayerByGUID(memberGUID);
 		if (!member) {
@@ -4748,9 +4701,6 @@ void ProtocolGame::sendLeaderTeamFinder(bool reset) {
 		msg.addByte(member->getVocation()->getClientId());
 		msg.addByte(memberStatus);
 	}
-
-	msg.setBufferPosition(countPos);
-	msg.addByte(count);
 
 	writeToOutputBuffer(msg);
 }
@@ -4919,11 +4869,11 @@ void ProtocolGame::parseMemberFinderWindow(NetworkMessage &msg) {
 	} else {
 		auto leaderID = msg.get<uint32_t>();
 		std::shared_ptr<Player> leader = g_game().getPlayerByGUID(leaderID);
-		if (!leader) {
+		if (!leader || leader == player || (action != 1 && action != 2)) {
 			return;
 		}
 
-		const auto &teamAssemble = g_game().getTeamFinder(player);
+		const auto &teamAssemble = g_game().getTeamFinder(leader);
 		if (!teamAssemble) {
 			return;
 		}
@@ -4939,6 +4889,7 @@ void ProtocolGame::parseMemberFinderWindow(NetworkMessage &msg) {
 				}
 			}
 		}
+		leader->sendLeaderTeamFinder(false);
 		player->sendTeamFinderList();
 	}
 }

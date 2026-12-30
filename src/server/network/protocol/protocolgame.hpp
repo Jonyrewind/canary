@@ -127,6 +127,7 @@ namespace protocol_game_detail {
 		switch (recvbyte) {
 			case 0xD2: // Request outfit: clear hireling context, then open the regular outfit window.
 				return RecvbyteModuleRouting::SharedWithDispatcher;
+			case 0x81: // Friend actions share this dispatcher with the native character-title action.
 			case 0xD3: // Set outfit: the dispatcher parser invokes the hireling module itself.
 				return RecvbyteModuleRouting::DispatcherManaged;
 			default:
