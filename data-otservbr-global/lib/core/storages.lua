@@ -2653,8 +2653,13 @@ Storage = {
 				Addon1 = 46098,
 				Addon2 = 46099,
 			},
-			DiscovererOutfits = {},
-			MeasuringTibia = {},
+			DiscovererOutfits = {
+				Claimed = 46102,
+			},
+			MeasuringTibia = {
+				Areas = 46100,
+				Points = 46101,
+			},
 		},
 		U12_00 = { -- update 12.00 - Reserved Storages 46301 - 46600
 			TheDreamCourts = {

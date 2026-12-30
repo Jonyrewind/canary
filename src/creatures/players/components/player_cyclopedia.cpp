@@ -36,6 +36,38 @@ PlayerCyclopedia::PlayerCyclopedia(Player &player) :
 	m_player(player) { }
 
 namespace {
+	// Only these subareas count towards the quest. The client also lists event and travel zones.
+	struct MeasuringArea {
+		uint16_t achievement;
+		std::vector<uint16_t> subareas;
+	};
+
+	const std::map<uint16_t, MeasuringArea> &measuringAreas() {
+		static const std::map<uint16_t, MeasuringArea> areas {
+			{ 1, { 447, { 53, 54, 55, 273 } } }, // Ab'Dendriel
+			{ 2, { 455, { 81, 84, 85, 184, 297, 354 } } }, // Southern Darama
+			{ 3, { 448, { 38, 39, 40, 43, 271, 279, 280, 281, 288 } } }, // Carlin
+			{ 4, { 456, { 64, 66, 68, 217, 296 } } }, // Northern Darama
+			{ 7, { 449, { 57, 58, 59, 60, 61, 63, 242, 243, 274, 275, 286, 504 } } }, // Edron
+			{ 8, { 461, { 125, 141, 142, 143, 144, 145, 148, 149, 150, 151, 152, 319 } } }, // Zao
+			{ 9, { 454, { 308, 314, 498 } } }, // Feyrist
+			{ 11, { 462, { 167, 168, 302 } } }, // Quirefang
+			{ 14, { 450, { 45, 46, 47, 49, 50, 106, 192, 272 } } }, // Kazordoon
+			{ 16, { 453, { 254, 256, 303, 313 } } }, // Krailos
+			{ 17, { 459, { 94, 95, 96, 97, 98, 99, 100, 101, 102, 228, 282, 283, 284, 285, 312, 391 } } }, // Vandura
+			{ 19, { 457, { 86, 87, 90, 92, 107, 235, 238, 309, 475 } } }, // Tiquanda
+			{ 20, { 463, { 208, 209, 210, 213, 214, 301 } } }, // Oramond
+			{ 22, { 464, { 195, 198, 200, 445, 516, 518, 519 } } }, // Roshamuul
+			{ 23, { 460, { 109, 110, 111, 112, 113, 114, 116, 287, 289, 290, 298, 458 } } }, // Hrodmir
+			{ 24, { 451, { 28, 33, 34, 35, 295, 454, 526, 528 } } }, // Thais
+			{ 25, { 452, { 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 104, 239, 276 } } }, // Venore
+			{ 27, { 458, { 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 138, 299 } } }, // Yalahar
+			{ 355, { 494, { 356, 357, 360, 361, 362, 365, 394, 397 } } }, // Kilmaresh
+			{ 434, { 537, { 437, 438, 439, 440, 441, 442, 443, 444 } } }, // Marapur
+		};
+		return areas;
+	}
+
 	struct DiscoveryRegion {
 		uint16_t id;
 		std::string name;
@@ -175,7 +207,45 @@ bool PlayerCyclopedia::loadDiscovery() {
 	discoveryActive = active;
 	discoverySnapshot = *stored;
 	discoveryLoaded = true;
+	updateMeasuringTibia(true);
 	return true;
+}
+
+void PlayerCyclopedia::updateMeasuringTibia(bool restoring) {
+	if (discoveryState.empty()) {
+		return;
+	}
+	// Mirror saved discovery into Storage.Quest.U11_80.MeasuringTibia for the quest log and Charos.
+	constexpr uint32_t pointStorage = 46101;
+	const auto reached = std::ranges::count_if(discoveryPoints(discoveryActive), [](const auto &point) { return point.state == 2; });
+	if (m_player.getStorageValue(pointStorage) != reached) {
+		m_player.addStorageValue(pointStorage, static_cast<int32_t>(reached));
+	}
+	if (!restoring && reached != discoveryPointCount && m_player.getStorageValue(discoveredAreasStorage) >= 0) {
+		return;
+	}
+
+	int32_t completed = 0;
+	for (const auto &[id, area] : measuringAreas()) {
+		const bool complete = std::ranges::all_of(area.subareas, [this](uint16_t subarea) {
+			const auto &points = discoveryPoints(subarea);
+			return points.size() == discoveryPointCount && std::ranges::all_of(points, [](const auto &point) { return point.state == 2; });
+		});
+		if (complete) {
+			++completed;
+			if (!m_player.achiev().isUnlocked(area.achievement)) {
+				m_player.achiev().add(area.achievement);
+			}
+		}
+	}
+	const auto previous = m_player.getStorageValue(discoveredAreasStorage);
+	if (previous != completed) {
+		m_player.addStorageValue(discoveredAreasStorage, completed);
+		if (previous < 10 && completed >= 10) {
+			m_player.sendTextMessage(MESSAGE_EVENT_ADVANCE, "Awesome! You have already discovered 10 areas completely! Go and find Charos. He might have a little reward for such an ambitious discoverer like you.");
+		}
+		m_player.title().checkAndUpdateNewTitles();
+	}
 }
 
 bool PlayerCyclopedia::saveDiscovery(uint16_t area, const std::vector<DiscoveryPoint> &points) {
@@ -296,6 +366,7 @@ std::string PlayerCyclopedia::generateDiscovery(uint16_t subarea) {
 	removeDiscoveryEffects();
 	discoveryState[subarea] = std::move(points);
 	discoveryActive = subarea;
+	updateMeasuringTibia();
 	discoveryNextEffects = 0;
 	sendDiscoveryEffects();
 	g_logger().info(fmt::format("[CyclopediaDiscovery] player={} subarea={} points=5", m_player.getGUID(), subarea));
@@ -323,6 +394,7 @@ bool PlayerCyclopedia::activateDiscovery(uint16_t area) {
 		removeDiscoveryEffects();
 		// The next progress in this subarea stores it as the active one.
 		discoveryActive = area;
+		updateMeasuringTibia();
 		discoveryNextEffects = 0;
 		return true;
 	}
@@ -374,6 +446,9 @@ void PlayerCyclopedia::onDiscoveryMove(bool teleport) {
 					}
 				}
 				discoveryState[discoveryActive] = std::move(points);
+				if (reached > previousReached) {
+					updateMeasuringTibia();
+				}
 				changed = true;
 			} else {
 				discoveryNextWrite = discoveryNow() + 3000;
@@ -434,7 +509,11 @@ std::vector<PlayerCyclopedia::DiscoveryProgress> PlayerCyclopedia::discoveryProg
 				reached += static_cast<uint32_t>(std::ranges::count_if(points->second, [](const auto &point) { return point.state == 2; }));
 			}
 		};
-		if (region.children.empty()) {
+		if (const auto area = measuringAreas().find(id); area != measuringAreas().end()) {
+			for (const auto child : area->second.subareas) {
+				add(child);
+			}
+		} else if (region.children.empty()) {
 			add(id);
 		} else {
 			for (const auto child : region.children) {

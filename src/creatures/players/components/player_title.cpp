@@ -146,7 +146,7 @@ void PlayerTitle::checkAndUpdateNewTitles() {
 				manage(checkTask(title.m_amount), title.m_id);
 				break;
 			case CyclopediaTitle_t::MAP:
-				// manage(checkMap(title.m_amount), title.m_id);
+				manage(checkMap(title.m_amount), title.m_id);
 				break;
 			case CyclopediaTitle_t::OTHERS:
 				manage(checkOther(title.m_maleName), title.m_id);
@@ -270,9 +270,9 @@ bool PlayerTitle::checkTask(uint32_t amount) const {
 	return m_player.getTaskHuntingPoints() >= amount;
 }
 
-bool PlayerTitle::checkMap(uint32_t) const {
-	// todo cyclopledia
-	return false;
+bool PlayerTitle::checkMap(uint32_t amount) const {
+	const auto completed = m_player.getStorageValue(PlayerCyclopedia::discoveredAreasStorage);
+	return completed >= 0 && static_cast<uint32_t>(completed) * 100 / PlayerCyclopedia::measuringAreaCount >= amount;
 }
 
 bool PlayerTitle::checkOther(const std::string &name) const {

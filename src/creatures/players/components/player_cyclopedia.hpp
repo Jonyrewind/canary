@@ -41,6 +41,8 @@ public:
 		uint8_t percent;
 	};
 	static constexpr uint8_t discoveryPointCount = 5;
+	static constexpr uint32_t discoveredAreasStorage = 46100;
+	static constexpr int32_t measuringAreaCount = 20;
 	bool loadDiscovery();
 	std::string startDiscovery(uint16_t subarea);
 	void onDiscoveryMove(bool teleport);
@@ -71,6 +73,7 @@ public:
 	void insertValue(uint8_t type, uint16_t amount = 1, const std::string &id = "") const;
 
 private:
+	void updateMeasuringTibia(bool restoring = false);
 	Player &m_player;
 	bool discoveryLoaded = false;
 	std::string discoverySnapshot;

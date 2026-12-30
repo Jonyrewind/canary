@@ -57,6 +57,7 @@ local questModules = {
 	"056_between_the_lines",
 	"057_bloody_tusks",
 	"058_twenty_miles_beneath_the_sea",
+	"059_measuring_tibia",
 }
 
 local catalog = dofile(CORE_DIRECTORY .. "/lib/core/quests/catalog.lua")
