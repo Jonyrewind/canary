@@ -838,6 +838,60 @@ local probes = {
 			msg:addU16(0)
 		end,
 	},
+	["1530-kill-weekly"] = {
+		opcode = 0x5B,
+		usage = "/protocol1530 kill-weekly confirm",
+		description = "Replay Testy's populated weekly update and three balances from 15.32.",
+		layout = "weekly, bounty points, task points, soulseals",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg)
+			assert(addHexBytes(
+				msg,
+				[[
+				01 A00F BC0C 08
+				3C08 5900 5900 2A08 6100 0000 0A06 7F00 0000 9B07 8100 0000
+				E309 8700 0000 2301 B100 0000 2808 B100 0000 2A01 C800 0000
+				09
+				00 90280000 12000000 00000000 00
+				01 A28F0000 1F000000 1F000000 01
+				02 F4C20000 0B000000 0B000000 01
+				03 C58F0000 75010000 75010000 01
+				04 A88F0000 22000000 22000000 01
+				05 FE360000 3B000000 3B000000 01
+				06 EF490000 2A000000 2A000000 01
+				07 15C90000 30000000 30000000 01
+				08 0C8B0000 52000000 52000000 01
+				03 90E8D900 90E8D900 01 08 00 03 50273B6B 01 A60E0000 2D000000
+				EE 56 40010000 EE 32 B8D5000000000000 EE 57 E3000000
+			]]
+			))
+		end,
+	},
+	["1530-kill-prey"] = {
+		opcode = 0xE7,
+		usage = "/protocol1530 kill-prey confirm",
+		description = "Replay the three prey timers from the 15.32 rat attack.",
+		layout = "three prey time updates with slot:u8 and seconds:u16",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg)
+			assert(addHexBytes(msg, "00 BC34 E7 01 BC34 E7 02 BC34"))
+		end,
+	},
+	["1530-kill-loot"] = {
+		opcode = 0xCF,
+		usage = "/protocol1530 kill-loot confirm",
+		description = "Replay the separate automatic loot tracker for four gold coins.",
+		layout = "item:u16, count:u8, name:string",
+		confidence = "15.32.fc9100 capture",
+		requiresConfirmation = true,
+		build = function(msg)
+			msg:addU16(3031)
+			msg:addByte(4)
+			msg:addString("gold coin")
+		end,
+	},
 	["1530-kill-tracker"] = {
 		opcode = 0xD1,
 		usage = "/protocol1530 kill-tracker confirm",
