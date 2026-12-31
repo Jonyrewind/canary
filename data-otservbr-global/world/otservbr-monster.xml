@@ -65463,6 +65463,9 @@
 	<monster centerx="33809" centery="32140" centerz="8" radius="2">
 		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
+	<monster centerx="33794" centery="32141" centerz="8" radius="1">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32356" centery="32142" centerz="8" radius="2">
 		<monster name="Troll" x="-2" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Troll" x="1" y="1" z="8" spawntime="90" weight="25" />
@@ -65476,6 +65479,9 @@
 	<monster centerx="32835" centery="32142" centerz="8" radius="3">
 		<monster name="Dragon" x="3" y="1" z="8" spawntime="90" weight="25" />
 		<monster name="Dragon Hatchling" x="3" y="3" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33790" centery="32142" centerz="8" radius="1">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33078" centery="32143" centerz="8" radius="4">
 		<monster name="Elf" x="-1" y="-3" z="8" spawntime="90" weight="25" />
@@ -65507,6 +65513,12 @@
 	</monster>
 	<monster centerx="33224" centery="32146" centerz="8" radius="1">
 		<monster name="Animated Moohtant" x="0" y="0" z="8" spawntime="30" weight="25" />
+	</monster>
+	<monster centerx="33784" centery="32146" centerz="8" radius="1">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33808" centery="32146" centerz="8" radius="1">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32056" centery="32147" centerz="8" radius="3">
 		<monster name="Bug" x="2" y="1" z="8" spawntime="90" weight="25" />
@@ -65574,6 +65586,9 @@
 		<monster name="Elf" x="-1" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Elf" x="2" y="2" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33854" centery="32150" centerz="8" radius="1">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33081" centery="32151" centerz="8" radius="2">
 		<monster name="Elf" x="0" y="1" z="8" spawntime="90" weight="25" />
 	</monster>
@@ -65585,6 +65600,9 @@
 	</monster>
 	<monster centerx="33225" centery="32152" centerz="8" radius="1">
 		<monster name="Animated Moohtant" x="0" y="0" z="8" spawntime="30" weight="25" />
+	</monster>
+	<monster centerx="33782" centery="32152" centerz="8" radius="1">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33808" centery="32152" centerz="8" radius="2">
 		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
@@ -65659,11 +65677,18 @@
 	<monster centerx="33435" centery="32154" centerz="8" radius="3">
 		<monster name="Candy Floss Elemental" x="-3" y="1" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33788" centery="32154" centerz="8" radius="1">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="60" weight="25" />
+		<monster name="Raubritter Marksman" x="1" y="0" z="8" spawntime="33536" weight="25" />
+	</monster>
 	<monster centerx="33845" centery="32154" centerz="8" radius="2">
 		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
 	<monster centerx="33859" centery="32154" centerz="8" radius="2">
 		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33865" centery="32154" centerz="8" radius="1">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32375" centery="32155" centerz="8" radius="1">
 		<monster name="Troll" x="1" y="-1" z="8" spawntime="90" weight="25" />
@@ -65689,8 +65714,14 @@
 		<monster name="Elf" x="2" y="-2" z="8" spawntime="90" weight="25" />
 		<monster name="Elf" x="-1" y="1" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33779" centery="32159" centerz="8" radius="1">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33798" centery="32159" centerz="8" radius="2">
 		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33806" centery="32160" centerz="8" radius="1">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31972" centery="32161" centerz="8" radius="3">
 		<monster name="Orc" x="0" y="3" z="8" spawntime="90" weight="25" />
@@ -65741,6 +65772,9 @@
 	<monster centerx="32337" centery="32162" centerz="8" radius="2">
 		<monster name="Troll" x="1" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33779" centery="32163" centerz="8" radius="1">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33816" centery="32163" centerz="8" radius="2">
 		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
@@ -65752,6 +65786,9 @@
 	</monster>
 	<monster centerx="33823" centery="32164" centerz="8" radius="2">
 		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33773" centery="32165" centerz="8" radius="1">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33808" centery="32165" centerz="8" radius="2">
 		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
@@ -65816,6 +65853,12 @@
 	</monster>
 	<monster centerx="33596" centery="32168" centerz="8" radius="3">
 		<monster name="Dark Faun" x="-3" y="-1" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33780" centery="32169" centerz="8" radius="1">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33864" centery="32169" centerz="8" radius="1">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33845" centery="32170" centerz="8" radius="2">
 		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
@@ -65912,14 +65955,23 @@
 	<monster centerx="33822" centery="32178" centerz="8" radius="2">
 		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
+	<monster centerx="33791" centery="32179" centerz="8" radius="1">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32056" centery="32180" centerz="8" radius="3">
 		<monster name="Spider" x="-2" y="-1" z="8" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33051" centery="32180" centerz="8" radius="2">
 		<monster name="Elf Scout" x="0" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33866" centery="32180" centerz="8" radius="1">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33058" centery="32181" centerz="8" radius="2">
 		<monster name="Elf Scout" x="-1" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33784" centery="32181" centerz="8" radius="1">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32042" centery="32182" centerz="8" radius="3">
 		<monster name="Rat" x="-3" y="-2" z="8" spawntime="90" weight="25" />
@@ -65985,6 +66037,9 @@
 	</monster>
 	<monster centerx="32367" centery="32185" centerz="8" radius="1">
 		<monster name="Rat" x="1" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33780" centery="32186" centerz="8" radius="1">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32918" centery="32187" centerz="8" radius="2">
 		<monster name="Swamp Troll" x="1" y="1" z="8" spawntime="90" weight="25" />
@@ -66062,8 +66117,14 @@
 	<monster centerx="32935" centery="32190" centerz="8" radius="2">
 		<monster name="Swamp Troll" x="1" y="0" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33777" centery="32190" centerz="8" radius="1">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33796" centery="32190" centerz="8" radius="2">
 		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
+	</monster>
+	<monster centerx="33814" centery="32190" centerz="8" radius="1">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33821" centery="32190" centerz="8" radius="2">
 		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
@@ -66083,6 +66144,9 @@
 	</monster>
 	<monster centerx="33069" centery="32192" centerz="8" radius="2">
 		<monster name="Elf Scout" x="1" y="1" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33790" centery="32192" centerz="8" radius="1">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33854" centery="32193" centerz="8" radius="2">
 		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="120" weight="25" />
@@ -66146,6 +66210,9 @@
 	<monster centerx="33610" centery="32196" centerz="8" radius="3">
 		<monster name="Twisted Pooka" x="0" y="2" z="8" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33773" centery="32196" centerz="8" radius="1">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33825" centery="32197" centerz="8" radius="2">
 		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="120" weight="25" />
 	</monster>
@@ -66180,6 +66247,9 @@
 	</monster>
 	<monster centerx="33064" centery="32200" centerz="8" radius="2">
 		<monster name="Elf Scout" x="-1" y="-1" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33775" centery="32200" centerz="8" radius="1">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32081" centery="32201" centerz="8" radius="1">
 		<monster name="Rat" x="0" y="0" z="8" spawntime="90" weight="25" />
@@ -66264,6 +66334,9 @@
 		<monster name="Spider" x="-1" y="1" z="8" spawntime="90" weight="25" />
 		<monster name="Spider" x="1" y="1" z="8" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33780" centery="32205" centerz="8" radius="1">
+		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32425" centery="32206" centerz="8" radius="1">
 		<monster name="Rat" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
@@ -66283,6 +66356,9 @@
 	</monster>
 	<monster centerx="33057" centery="32209" centerz="8" radius="2">
 		<monster name="Elf" x="1" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33800" centery="32209" centerz="8" radius="1">
+		<monster name="Raubritter Skirmisher" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33838" centery="32209" centerz="8" radius="2">
 		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />
@@ -66357,6 +66433,9 @@
 	</monster>
 	<monster centerx="32082" centery="32213" centerz="8" radius="1">
 		<monster name="Rat" x="0" y="0" z="8" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33787" centery="32213" centerz="8" radius="1">
+		<monster name="Raubritter Marksman" x="0" y="0" z="8" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33796" centery="32213" centerz="8" radius="2">
 		<monster name="Raubritter Chastener" x="0" y="0" z="8" spawntime="120" weight="25" />

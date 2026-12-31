@@ -6,6 +6,7 @@ function bounacEntrance.onUse(player, item, fromPosition, target, toPosition, is
 			toPosition:sendMagicEffect(CONST_ME_POFF)
 		else
 			player:teleportTo({ x = 32423, y = 32448, z = 7 })
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "After a rather rough jorney across the unpredictable sea, you finally rech a small island, softly nested between the waves.")
 			toPosition:sendMagicEffect(CONST_ME_WATERSPLASH)
 			Position({ x = 32423, y = 32448, z = 7 }):sendMagicEffect(CONST_ME_WATERSPLASH)
 		end

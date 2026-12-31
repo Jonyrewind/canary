@@ -10,13 +10,13 @@ end
 
 local function portal(x, y, z, id, destination, consumes)
 	quest.step(Position(x, y, z), id, function(player, previous)
-		local data = quest.data(player)
-		if player:getStorageValue(stage) < 9 or not player:isPremium() then
+		local freeAccess = configManager.getBoolean(configKeys.TOGGLE_FREE_QUEST)
+		if not freeAccess and (player:getStorageValue(stage) < 9 or not player:isPremium()) then
 			player:sendCancelMessage("Finish the four hoards and report to S'Zallar.")
-		elseif consumes and (data:get(consumes) or 0) < 1 then
+		elseif not freeAccess and consumes and (quest.data(player):get(consumes) or 0) < 1 then
 			player:sendCancelMessage(consumes == "Forsaken" and "Use a fetid heart to obtain five entries." or "Use a cryptic fossil to obtain two entries.")
 		elseif quest.travel(player, destination) then
-			if consumes then
+			if not freeAccess and consumes then
 				credit(player, consumes, -1)
 			end
 			return

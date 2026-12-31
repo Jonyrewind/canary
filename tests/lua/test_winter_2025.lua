@@ -437,6 +437,41 @@ end
 local p = adventurer(1)
 local data = q.data(p)
 local stag, roost = q.stag, q.roost
+do
+	local freeAccess = false
+	configKeys.TOGGLE_FREE_QUEST = 3
+	configManager.getBoolean = function(key)
+		assert(key == configKeys.TOGGLE_FREE_QUEST)
+		return freeAccess
+	end
+	local visitor = adventurer(3)
+	visitor.isPremium = function()
+		return false
+	end
+	local before = visitor:getStorageValue(roost)
+	local entries = q.data(visitor)
+	for _, route in ipairs({
+		{ Position(32821, 31533, 10), 11553, Position(32881, 31599, 11), Position(32881, 31598, 11), Position(32821, 31534, 10) },
+		{ Position(32823, 31533, 10), 11553, Position(32936, 31546, 13), Position(32936, 31545, 13), Position(32823, 31534, 10) },
+		{ Position(32881, 31594, 11), 35498, Position(32874, 31629, 11), Position(32874, 31628, 11), Position(32881, 31595, 11) },
+	}) do
+		local previous = visitor.pos
+		freeAccess = false
+		step(visitor, route[1], route[2])
+		assert(visitor.pos == previous)
+		freeAccess = true
+		step(visitor, route[1], route[2])
+		assert(visitor.pos == route[3])
+		step(visitor, route[4], route[2])
+		assert(visitor.pos == route[5])
+	end
+	assert(visitor:getStorageValue(roost) == before)
+	assert(not entries:get("Unhallowed") and not entries:get("Forsaken"))
+	entries:set("Unhallowed", 2)
+	step(visitor, Position(32823, 31533, 10), 11553)
+	assert(entries:get("Unhallowed") == 2)
+	freeAccess = false
+end
 local boat = Position(32397, 32512, 7)
 assert(not actions[key(boat)].onUse(p, item(10830), boat))
 assert(use(p, boat, 10830) and p.pos.x == 0)
