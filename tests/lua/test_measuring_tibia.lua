@@ -150,6 +150,13 @@ assert(handler.callbacks[CALLBACK_GREET]({}, traveler))
 say(traveler, "yes")
 say(traveler, "thais")
 assert(traveler.storage[travel.CharosTrav] == 3 and traveler.storage[travel.Stone] == 1)
-assert(quest.missions[1].description(p):find("3 of 5"))
-assert(quest.missions[2].description(p):find("20 of 20"))
+for _, count in ipairs({ 0, 3, 5 }) do
+	p:setStorageValue(Storage.Quest.U11_80.MeasuringTibia.Points, count)
+	local expected = "Every single spot of Tibia holds hidden places to discover.\n\nYou have discovered " .. count .. "/5 points of interest in the current subarea."
+	assert(quest.missions[1].description(p) == expected)
+end
+for _, count in ipairs({ 0, 7, 20 }) do
+	local expected = "The world of Tibia is vast and wild but step by step you are discovering every corner.\n\nYou have discovered " .. count .. "/20 areas"
+	assert(quest.missions[2].description(player(1, count)) == expected)
+end
 print("Measuring Tibia rewards and quest log passed")

@@ -19,6 +19,7 @@
 #include "game/cyclopedia_storage.hpp"
 #include "items/tile.hpp"
 #include "server/network/protocol/protocolgame.hpp"
+#include "utils/tools.hpp"
 #ifndef USE_PRECOMPILED_HEADERS
 	#include <charconv>
 	#include <nlohmann/json.hpp>
@@ -58,8 +59,8 @@ namespace {
 			{ 19, { 457, { 86, 87, 90, 92, 107, 235, 238, 309, 475 } } }, // Tiquanda
 			{ 20, { 463, { 208, 209, 210, 213, 214, 301 } } }, // Oramond
 			{ 22, { 464, { 195, 198, 200, 445, 516, 518, 519 } } }, // Roshamuul
-			{ 23, { 460, { 109, 110, 111, 112, 113, 114, 116, 287, 289, 290, 298, 458 } } }, // Hrodmir
-			{ 24, { 451, { 28, 33, 34, 35, 295, 454, 526, 528 } } }, // Thais
+			{ 23, { 460, { 109, 110, 111, 112, 113, 114, 116, 117, 287, 289, 290, 298 } } }, // Hrodmir
+			{ 24, { 451, { 28, 29, 33, 34, 35, 295, 526, 528 } } }, // Thais
 			{ 25, { 452, { 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 104, 239, 276 } } }, // Venore
 			{ 27, { 458, { 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 138, 299 } } }, // Yalahar
 			{ 355, { 494, { 356, 357, 360, 361, 362, 365, 394, 397 } } }, // Kilmaresh
@@ -316,7 +317,8 @@ std::string PlayerCyclopedia::generateDiscovery(uint16_t subarea) {
 		while (!queue.empty() && remainingVisits != 0) {
 			const auto position = queue.front();
 			queue.pop_front();
-			if (discoveryDistance(position, floorOrigin) > 7) {
+			// A new point must be outside the one-tile collection radius.
+			if (discoveryDistance(position, floorOrigin) > 1) {
 				candidates.push_back(position);
 			}
 			for (const auto &[dx, dy] : { std::pair { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }) {
@@ -343,13 +345,16 @@ std::string PlayerCyclopedia::generateDiscovery(uint16_t subarea) {
 			}
 		}
 		std::vector<DiscoveryPoint> points;
-		for (size_t attempts = 0; !candidates.empty() && points.size() < discoveryPointCount && attempts < 2048; ++attempts) {
-			const auto index = static_cast<size_t>(uniform_random(0, static_cast<int32_t>(candidates.size() - 1)));
-			const auto position = candidates[index];
-			candidates[index] = candidates.back();
-			candidates.pop_back();
-			if (std::ranges::all_of(points, [&](const auto &point) { return discoveryDistance(point.position, position) >= 8; })) {
-				points.push_back({ position, 0 });
+		std::ranges::shuffle(candidates, getRandomGenerator());
+		// Prefer eight tiles of separation. Small subareas such as Moonfall still need five distinct points.
+		for (const uint32_t spacing : { 8, 4, 2, 1 }) {
+			for (const auto &position : candidates) {
+				if (discoveryDistance(position, floorOrigin) >= spacing && std::ranges::all_of(points, [&](const auto &point) { return discoveryDistance(point.position, position) >= spacing; })) {
+					points.push_back({ position, 0 });
+					if (points.size() == discoveryPointCount) {
+						return points;
+					}
+				}
 			}
 		}
 		return points;

@@ -13,7 +13,7 @@ return {
 			startValue = 0,
 			endValue = 5,
 			description = function(player)
-				return string.format("You have discovered %d of 5 points of interest in your active subarea.", player:getStorageValue(storage.Points))
+				return string.format("Every single spot of Tibia holds hidden places to discover.\n\nYou have discovered %d/5 points of interest in the current subarea.", player:getStorageValue(storage.Points))
 			end,
 		},
 		{
@@ -23,7 +23,7 @@ return {
 			startValue = 0,
 			endValue = 20,
 			description = function(player)
-				return string.format("You have fully discovered %d of 20 areas. Visit Charos in the Adventurers' Guild at 10, 15 and 20 areas to claim your Discoverer rewards.", player:getStorageValue(storage.Areas))
+				return string.format("The world of Tibia is vast and wild but step by step you are discovering every corner.\n\nYou have discovered %d/20 areas", player:getStorageValue(storage.Areas))
 			end,
 		},
 	},
