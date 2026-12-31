@@ -10,6 +10,7 @@
 #include "game/game.hpp"
 #include "world/world_runtime.hpp"
 
+#include "account/account.hpp"
 #include "config/configmanager.hpp"
 #include "creatures/appearance/mounts/mounts.hpp"
 #include "creatures/appearance/attached_effects/attached_effects.hpp"
@@ -23,6 +24,7 @@
 #include "creatures/monsters/monsters.hpp"
 #include "creatures/npcs/npc.hpp"
 #include "creatures/npcs/npcs.hpp"
+#include "creatures/players/flat_damage_healing.hpp"
 #include "creatures/players/grouping/party.hpp"
 #include "creatures/players/grouping/team_finder.hpp"
 #include "creatures/players/highscore_category.hpp"
@@ -315,6 +317,20 @@ namespace {
 		if (isHealthDamage(damage.secondary.type)) {
 			applyReduction(damage.secondary.value);
 		}
+	}
+
+	// Like a player from Game.getOfflinePlayer. It is in no list, and a removal by name would reach the same character when it
+	// is online.
+	bool wasNeverPlaced(const Creature &creature) {
+		return creature.getID() == 0 && !creature.getTile();
+	}
+
+	// Game::combatBlockHit is the only place that calls this, once for each part of a hit.
+	void applyDamageBuffs(int32_t &value, const std::shared_ptr<Creature> &attacker, const std::shared_ptr<Creature> &target) {
+		if (attacker) {
+			value *= attacker->getBuff(BUFF_DAMAGEDEALT) / 100.;
+		}
+		value *= target->getBuff(BUFF_DAMAGERECEIVED) / 100.;
 	}
 
 	MonsterPostThinkQueue &getMonsterPostThinkQueue(bool playerVisible) {
@@ -1817,7 +1833,7 @@ bool Game::placeCreature(const std::shared_ptr<Creature> &creature, const Positi
 
 bool Game::removeCreature(const std::shared_ptr<Creature> &creature, bool isLogout /* = true*/) {
 	metrics::method_latency measure(__METRICS_METHOD_NAME__);
-	if (!creature || creature->isRemoved()) {
+	if (!creature || creature->isRemoved() || wasNeverPlaced(*creature)) {
 		return false;
 	}
 
@@ -1863,7 +1879,9 @@ bool Game::removeCreature(const std::shared_ptr<Creature> &creature, bool isLogo
 		creature->setMaster(nullptr);
 	}
 
-	creature->getParent()->postRemoveNotification(creature, nullptr, 0);
+	if (const auto &parent = creature->getParent()) {
+		parent->postRemoveNotification(creature, nullptr, 0);
+	}
 	afterCreatureZoneChange(creature, fromZones, {});
 
 	raids.removeMapMarker(creature->getID());
@@ -1878,10 +1896,7 @@ bool Game::removeCreature(const std::shared_ptr<Creature> &creature, bool isLogo
 	}
 
 	if (creature->getPlayer() && isLogout) {
-		auto it = teamFinderMap.find(creature->getPlayer()->getGUID());
-		if (it != teamFinderMap.end()) {
-			teamFinderMap.erase(it);
-		}
+		teamFinderMap.erase(creature->getPlayer()->getGUID());
 	}
 
 	return true;
@@ -8185,7 +8200,13 @@ bool Game::combatBlockHit(CombatDamage &damage, const std::shared_ptr<Creature> 
 		return true;
 	}
 
-	if (damage.primary.value > 0 || damage.primary.type == COMBAT_AGONYDAMAGE) {
+	if (damage.primary.value > 0) {
+		return false;
+	}
+	if (damage.primary.type == COMBAT_AGONYDAMAGE) {
+		// Agony ignores every defense, but not the damage buffs.
+		applyDamageBuffs(damage.primary.value, attacker, target);
+		applyDamageBuffs(damage.secondary.value, attacker, target);
 		return false;
 	}
 	// Skill dodge (ruse)
@@ -8230,9 +8251,8 @@ bool Game::combatBlockHit(CombatDamage &damage, const std::shared_ptr<Creature> 
 			if (attacker->getPlayer() && attacker->getIncreasePercent(damage.primary.type) != 0) {
 				damageIncreaseMessage = true;
 			}
-			damage.primary.value *= attacker->getBuff(BUFF_DAMAGEDEALT) / 100.;
 		}
-		damage.primary.value *= target->getBuff(BUFF_DAMAGERECEIVED) / 100.;
+		applyDamageBuffs(damage.primary.value, attacker, target);
 
 		const bool derivedExtension = damage.extension && damage.origin == ORIGIN_NONE;
 		const bool applyElementalPierce = !derivedExtension && damage.origin != ORIGIN_CONDITION;
@@ -8290,9 +8310,8 @@ bool Game::combatBlockHit(CombatDamage &damage, const std::shared_ptr<Creature> 
 			if (attacker->getPlayer() && attacker->getIncreasePercent(damage.secondary.type) != 0) {
 				damageIncreaseMessage = true;
 			}
-			damage.secondary.value *= attacker->getBuff(BUFF_DAMAGEDEALT) / 100.;
 		}
-		damage.secondary.value *= target->getBuff(BUFF_DAMAGERECEIVED) / 100.;
+		applyDamageBuffs(damage.secondary.value, attacker, target);
 
 		const bool derivedExtension = damage.extension && damage.origin == ORIGIN_NONE;
 		const bool applyElementalPierce = !derivedExtension && damage.origin != ORIGIN_CONDITION;
@@ -8553,7 +8572,7 @@ float Game::pvpLevelDifferenceDamageMultiplier(const std::shared_ptr<Player> &at
 
 // Wheel of destiny combat helpers
 void Game::applyWheelOfDestinyHealing(CombatDamage &damage, const std::shared_ptr<Player> &attackerPlayer, std::shared_ptr<Creature> target) {
-	damage.primary.value += (damage.primary.value * damage.healingMultiplier) / 100.;
+	damage.primary.value += FlatDamageHealing::wholePart(damage.primary.value * damage.getHealingBonusPercent() / 100.);
 
 	if (attackerPlayer) {
 		damage.primary.value += attackerPlayer->wheel().getStat(WheelStat_t::HEALING);
@@ -8603,9 +8622,9 @@ void Game::applyWheelOfDestinyEffectsToDamage(CombatDamage &damage, const std::s
 		return;
 	}
 
-	if (damage.damageMultiplier > 0) {
-		damage.primary.value += (damage.primary.value * (damage.damageMultiplier)) / 100.;
-		damage.secondary.value += (damage.secondary.value * (damage.damageMultiplier)) / 100.;
+	if (const double damageBonusPercent = damage.getDamageBonusPercent(); damageBonusPercent > 0) {
+		damage.primary.value += FlatDamageHealing::wholePart(damage.primary.value * damageBonusPercent / 100.);
+		damage.secondary.value += FlatDamageHealing::wholePart(damage.secondary.value * damageBonusPercent / 100.);
 	}
 
 	if (attackerPlayer) {
@@ -8901,14 +8920,6 @@ bool Game::combatChangeHealth(const std::shared_ptr<Creature> &attacker, const s
 					"Game::consumeShieldAttackDebuff"
 				);
 			}
-		}
-		if (damage.origin != ORIGIN_NONE && attacker && damage.primary.type != COMBAT_HEALING) {
-			damage.primary.value *= attacker->getBuff(BUFF_DAMAGEDEALT) / 100.;
-			damage.secondary.value *= attacker->getBuff(BUFF_DAMAGEDEALT) / 100.;
-		}
-		if (damage.origin != ORIGIN_NONE && target && damage.primary.type != COMBAT_HEALING) {
-			damage.primary.value *= target->getBuff(BUFF_DAMAGERECEIVED) / 100.;
-			damage.secondary.value *= target->getBuff(BUFF_DAMAGERECEIVED) / 100.;
 		}
 		auto healthChange = static_cast<int64_t>(damage.primary.value) + damage.secondary.value;
 		if (healthChange == 0) {
@@ -11252,7 +11263,11 @@ void Game::playerCreateMarketOffer(uint32_t playerId, uint8_t type, uint16_t ite
 			}
 
 			// Do not register a transaction for coins creating an offer
-			player->getAccount()->removeCoins(CoinType::Transferable, static_cast<uint32_t>(amount), "");
+			if (player->getAccount()->removeCoins(CoinType::Transferable, static_cast<uint32_t>(amount), "") != AccountErrors_t::Ok) {
+				player->sendTextMessage(MESSAGE_MARKET, "There was an error processing your offer, please contact the administrator.");
+				g_logger().error("{} - Failed to remove {} coins from player {}", __FUNCTION__, amount, player->getName());
+				return;
+			}
 		} else {
 			const std::shared_ptr<DepotLocker> &depotLocker = player->getActiveDepotLocker();
 			if (!depotLocker) {
@@ -11343,7 +11358,11 @@ void Game::playerCancelMarketOffer(uint32_t playerId, uint32_t timestamp, uint16
 
 		if (it.id == ITEM_STORE_COIN) {
 			// Do not register a transaction for coins upon cancellation
-			player->getAccount()->addCoins(CoinType::Transferable, offer.amount, "");
+			if (player->getAccount()->addCoins(CoinType::Transferable, offer.amount, "") != AccountErrors_t::Ok) {
+				player->sendTextMessage(MESSAGE_MARKET, "There was an error returning your items, please contact the administrator.");
+				g_logger().error("{} - Failed to return {} coins to player {}", __FUNCTION__, offer.amount, player->getName());
+				return;
+			}
 		} else {
 			ReturnValue inboxCheckResult = queryItemInsertion(player, it.id, offer.amount, offerTier);
 			if (handleInboxPrecheckFailure(player, inboxCheckResult, __FUNCTION__)) {
@@ -11478,11 +11497,9 @@ void Game::playerAcceptMarketOffer(uint32_t playerId, uint32_t timestamp, uint16
 				return;
 			}
 
-			playerAccount->removeCoins(
-				CoinType::Transferable,
-				amount,
-				"Sold on Market"
-			);
+			if (playerAccount->removeCoins(CoinType::Transferable, amount, "Sold on Market") != AccountErrors_t::Ok) {
+				offerStatus << "Failed to remove " << amount << " coins from player " << player->getName();
+			}
 		} else {
 			if (!removeOfferItems(player, depotLocker, it, amount, offerTier, offerStatus)) {
 				ReturnValue rollbackResult = rollbackInboxInsertion(buyerPlayer, it.id, amount, offerTier) ? RETURNVALUE_NOERROR : RETURNVALUE_NOTPOSSIBLE;
@@ -11508,8 +11525,11 @@ void Game::playerAcceptMarketOffer(uint32_t playerId, uint32_t timestamp, uint16
 			return;
 		}
 
-		if (it.id == ITEM_STORE_COIN) {
-			buyerPlayer->getAccount()->addCoins(CoinType::Transferable, amount, "Purchased on Market");
+		if (it.id == ITEM_STORE_COIN && buyerPlayer->getAccount()->addCoins(CoinType::Transferable, amount, "Purchased on Market") != AccountErrors_t::Ok) {
+			offerStatus << "Failed to add " << amount << " coins to player " << buyerPlayer->getName();
+			if (playerAccount->addCoins(CoinType::Transferable, amount, "Returned from Market") != AccountErrors_t::Ok) {
+				offerStatus << " and to return them";
+			}
 		}
 
 		if (offerStatus.str().empty()) {
@@ -11558,7 +11578,10 @@ void Game::playerAcceptMarketOffer(uint32_t playerId, uint32_t timestamp, uint16
 		}
 
 		if (it.id == ITEM_STORE_COIN) {
-			player->getAccount()->addCoins(CoinType::Transferable, amount, "Purchased on Market");
+			if (player->getAccount()->addCoins(CoinType::Transferable, amount, "Purchased on Market") != AccountErrors_t::Ok) {
+				refundMarketFunds(player, buyerWithdrawnFunds);
+				offerStatus << "Failed to add " << amount << " coins to player " << player->getName();
+			}
 		} else {
 			ReturnValue inboxInsertResult = processItemInsertion(player, it.id, amount, offer.tier);
 			if (inboxInsertResult != RETURNVALUE_NOERROR) {

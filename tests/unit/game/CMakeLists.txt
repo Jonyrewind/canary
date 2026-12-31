@@ -2,7 +2,8 @@ add_subdirectory(raids)
 
 target_sources(
     canary_ut
-    PRIVATE dispatcher_budget_test.cpp
+    PRIVATE damage_buffs_test.cpp
+            dispatcher_budget_test.cpp
             dispatcher_policy_test.cpp
             dispatcher_wake_test.cpp
             dispatcher_wdrr_test.cpp
@@ -23,6 +24,7 @@ target_sources(
             random_mount_test.cpp
             player_stats_test.cpp
             spawn_monster_test.cpp
+            teleport_test.cpp
             zone_weak_cache_test.cpp
             world_layers_test.cpp
             world_runtime_test.cpp

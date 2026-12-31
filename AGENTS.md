@@ -70,6 +70,11 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 - For automatic eviction, commit changed inboxes, remaining tile data, and the vacancy together. Keep the owner while any delivery is blocked. Enable normal map saves only after startup eviction succeeds. Validate full inboxes, partial delivery followed by retry, and rollback on a failed database write.
 - Use rollback-on-failure transactions for grouped house writes. A failed statement must end the transaction instead of reconnecting and retrying the statement in autocommit mode.
 
+## Server self tests
+
+- A change in the behavior of a system that has a suite in `data/selftest/suites` updates that suite. Read `docs/development/self-tests.md`.
+- A new feature or a bug fix also adds a self test when only a running server shows its effect and no other automated test covers it. Cover the real case that a player or a script meets, and see the test fail without the change. When a self test cannot cover it, say why in the pull request.
+
 ## Deferred Callback Lifetime Safety
 
 - Assume scheduled, deferred, timer, and worker callbacks can outlive their source object or state.

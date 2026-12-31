@@ -25,7 +25,7 @@ on:
       - "vcproj/**"
       - "vcpkg.json"
       - ".mise.toml"
-      - ".github/requirements-cmake-format.txt"
+      - ".github/requirements-*.txt"
       - "vcpkg-configuration.json"
       - "vcpkg-registry/**"
       - "CMakeLists.txt"
@@ -50,7 +50,7 @@ on:
       - "vcproj/**"
       - "vcpkg.json"
       - ".mise.toml"
-      - ".github/requirements-cmake-format.txt"
+      - ".github/requirements-*.txt"
       - "vcpkg-configuration.json"
       - "vcpkg-registry/**"
       - "CMakeLists.txt"
@@ -58,9 +58,10 @@ on:
       - ".github/scripts/**"
       - ".github/workflows/**"
 
+# Keep each pushed commit independent and separate manual builds from checks.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name == 'workflow_dispatch' && !inputs.checks_only && 'build' || 'checks' }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.sha) || github.ref }}-${{ github.event_name == 'workflow_dispatch' && !inputs.checks_only && 'build' || 'checks' }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 jobs:
   changes:
@@ -88,7 +89,7 @@ jobs:
               - "vcproj/**"
               - "vcpkg.json"
               - ".mise.toml"
-              - ".github/requirements-cmake-format.txt"
+              - ".github/requirements-*.txt"
               - ".github/workflows/update_vcpkg_baseline.yml"
               - "vcpkg-configuration.json"
               - "vcpkg-registry/**"
@@ -120,6 +121,11 @@ jobs:
               - ".github/workflows/reusable-build-docker.yml"
               - ".github/workflows/reusable-docker-quickstart-smoke.yml"
               - ".github/scripts/**"
+            # Datapacks copied into the published image. They need a new image on main, but not a build in each pull request.
+            docker_content:
+              - "data/**"
+              - "data-canary/**"
+              - "data-otservbr-global/**"
             docker_quickstart:
               - "docker/docker-compose.yml"
               - "docker/.env.dist"
@@ -164,7 +170,7 @@ jobs:
   build-linux-extensions:
     name: Build - Linux (extensions)
     needs: [changes, checks, tests-lua]
-    if: needs.changes.outputs.full_matrix == 'true' && needs.checks.result == 'success' && needs.tests-lua.result == 'success' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false)
+    if: github.event_name == 'workflow_dispatch' && !inputs.checks_only
     permissions:
       contents: write
       packages: write

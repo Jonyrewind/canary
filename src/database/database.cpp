@@ -177,6 +177,7 @@ void Database::createDatabaseBackup(bool compress) const {
 }
 
 bool Database::beginTransaction(bool rollbackOnFailure) {
+	// Lock before BEGIN so another thread's query cannot enter this transaction.
 	metrics::lock_latency measureLock("database");
 	std::unique_lock lock { databaseLock };
 	measureLock.stop();
@@ -184,6 +185,7 @@ bool Database::beginTransaction(bool rollbackOnFailure) {
 		return false;
 	}
 	strictTransaction = rollbackOnFailure;
+	// Commit or rollback releases the connection lock.
 	(void)lock.release();
 
 	return true;

@@ -567,7 +567,9 @@ enum NpcsEvent_t : uint8_t {
 	NPCS_EVENT_PLAYER_BUY = 6,
 	NPCS_EVENT_PLAYER_SELL = 7,
 	NPCS_EVENT_PLAYER_CHECK_ITEM = 8,
-	NPCS_EVENT_PLAYER_CLOSE_CHANNEL = 9
+	NPCS_EVENT_PLAYER_CLOSE_CHANNEL = 9,
+
+	NPCS_EVENT_LAST = NPCS_EVENT_PLAYER_CLOSE_CHANNEL
 };
 
 enum DailyRewardBonus : uint8_t {
@@ -1615,17 +1617,6 @@ struct VIPEntry {
 	bool notify = false;
 };
 
-struct VIPGroupEntry {
-	VIPGroupEntry(uint8_t initId, std::string initName, bool initCustomizable) :
-		id(initId),
-		name(std::move(initName)),
-		customizable(initCustomizable) { }
-
-	uint8_t id = 0;
-	std::string name;
-	bool customizable = false;
-};
-
 struct Skill {
 	uint64_t tries = 0;
 	uint16_t level = 10;
@@ -1770,6 +1761,11 @@ struct CombatDamage {
 	int32_t damageMultiplier = 0;
 	int32_t damageReductionMultiplier = 0;
 	int32_t healingMultiplier = 0;
+	// Percent of the "base damage" and "base healing" augments of the spell. They raise only augmentableShare of the
+	// value, because the flat part that comes from the level is not base damage.
+	int32_t baseDamageAugment = 0;
+	int32_t baseHealingAugment = 0;
+	double augmentableShare = 1.0;
 	int32_t manaLeech = 0;
 	int32_t manaLeechChance = 0;
 	int32_t lifeLeech = 0;
@@ -1782,8 +1778,16 @@ struct CombatDamage {
 
 	CombatDamage() = default;
 
+	[[nodiscard]] double getDamageBonusPercent() const {
+		return damageMultiplier + baseDamageAugment * augmentableShare;
+	}
+
+	[[nodiscard]] double getHealingBonusPercent() const {
+		return healingMultiplier + baseHealingAugment * augmentableShare;
+	}
+
 	bool isEmpty() const {
-		return primary.type == COMBAT_NONE && primary.value == 0 && secondary.type == COMBAT_NONE && secondary.value == 0 && origin == ORIGIN_NONE && originalOrigin == ORIGIN_NONE && critical == false && affected == 1 && extension == false && exString.empty() && fatal == false && sharedConservationSecondary == false && suppressCharms == false && criticalDamage == 0 && criticalChance == 0 && damageMultiplier == 0 && damageReductionMultiplier == 0 && healingMultiplier == 0 && beamMasterySideDamagePercent == 0 && manaLeech == 0 && manaLeechChance == 0 && lifeLeech == 0 && lifeLeechChance == 0 && healingLink == 0 && instantSpellName.empty() && runeSpellName.empty();
+		return primary.type == COMBAT_NONE && primary.value == 0 && secondary.type == COMBAT_NONE && secondary.value == 0 && origin == ORIGIN_NONE && originalOrigin == ORIGIN_NONE && critical == false && affected == 1 && extension == false && exString.empty() && fatal == false && sharedConservationSecondary == false && suppressCharms == false && criticalDamage == 0 && criticalChance == 0 && damageMultiplier == 0 && damageReductionMultiplier == 0 && healingMultiplier == 0 && baseDamageAugment == 0 && baseHealingAugment == 0 && beamMasterySideDamagePercent == 0 && manaLeech == 0 && manaLeechChance == 0 && lifeLeech == 0 && lifeLeechChance == 0 && healingLink == 0 && instantSpellName.empty() && runeSpellName.empty();
 	}
 };
 

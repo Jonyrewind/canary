@@ -10,6 +10,7 @@
 #include "condition_test_helpers.hpp"
 
 #include "config/configmanager.hpp"
+#include "creatures/combat/spells.hpp"
 #include "creatures/conditions/player_conditions.hpp"
 #include "creatures/monsters/monster.hpp"
 #include "creatures/monsters/monsters.hpp"
@@ -23,36 +24,37 @@
 #include "lua/callbacks/event_callback.hpp"
 #include "lua/callbacks/events_callbacks.hpp"
 #include "lua/functions/lua_functions_loader.hpp"
-#include "lua/scripts/luascript.hpp"
+#include "lua/scripts/scripts.hpp"
 
 using namespace condition_test;
 
 namespace {
 	// Stands in for a script of the outfit event: runs an action once, before the outfit changes.
-	struct OnceScriptInterface final : LuaScriptInterface {
-		std::unique_ptr<lua_State, decltype(&lua_close)> state { luaL_newstate(), &lua_close };
-		mutable std::function<void()> action;
+	class OnceScript {
+	public:
+		std::function<void()> action;
 
-		OnceScriptInterface() :
-			LuaScriptInterface("condition-effects-test") { }
+		// Gives its function to the callback. It must live longer than the callback.
+		void bind(EventCallback &callback) {
+			auto &scripts = g_scripts().getScriptInterface();
+			ASSERT_TRUE(scripts.initState());
+			lua_pushlightuserdata(scripts.getLuaState(), this);
+			lua_pushcclosure(scripts.getLuaState(), run, 1);
+			ASSERT_TRUE(callback.loadFunction());
+		}
 
-		lua_State* getLuaState() override {
-			return state.get();
-		}
-		bool pushFunction(int32_t) const override {
-			return true;
-		}
-		bool callFunction(int) const override {
-			// This state has no metatables, so the reference to the creature is released here.
-			if (auto* creature = static_cast<std::shared_ptr<Creature>*>(lua_touserdata(state.get(), 1))) {
+	private:
+		static int run(lua_State* L) {
+			auto* script = static_cast<OnceScript*>(lua_touserdata(L, lua_upvalueindex(1)));
+			// The reference to the creature is released here, because no garbage is collected before the end of the test.
+			if (auto* creature = static_cast<std::shared_ptr<Creature>*>(lua_touserdata(L, 1))) {
 				creature->reset();
 			}
-			lua_settop(state.get(), 0);
-			if (const auto once = std::exchange(action, nullptr)) {
+			if (const auto once = std::exchange(script->action, nullptr)) {
 				once();
 			}
-			Lua::resetScriptEnv();
-			return true;
+			lua_pushboolean(L, 1);
+			return 1;
 		}
 	};
 } // namespace
@@ -92,6 +94,32 @@ protected:
 		return monster;
 	}
 
+	// A monster with speed 220 and 50 of its 100 health.
+	std::shared_ptr<Monster> createHurtMonster() const {
+		const auto monster = createMonster();
+		monster->setBaseSpeed(220);
+		monster->setSpeed(0);
+		monster->changeHealth(-50);
+		return monster;
+	}
+
+	static std::shared_ptr<Condition> createRuneParalysis() {
+		const auto condition = create(CONDITION_PARALYZE, 6000);
+		condition->setSpeedFormula(-1.0f, 0.0f, -1.0f, 0.0f);
+		return condition;
+	}
+
+	// The heal of 20 that a monster file declares with the name "combat".
+	static std::shared_ptr<BaseSpell> createMonsterHeal() {
+		const auto spell = std::make_shared<MonsterSpell>();
+		spell->name = "combat";
+		spell->combatType = COMBAT_HEALING;
+		spell->minCombatValue = 20;
+		spell->maxCombatValue = 20;
+		spellBlock_t spellBlock;
+		return g_monsters().deserializeSpell(spell, spellBlock, "condition target") ? spellBlock.spell : nullptr;
+	}
+
 	std::vector<std::shared_ptr<Condition>> cleansable() const {
 		return PlayerConditions(*player).cleansable();
 	}
@@ -109,11 +137,11 @@ protected:
 	}
 
 	// Adds the condition while the script listens to the outfit event.
-	static bool addWithOutfitEvent(const std::shared_ptr<Creature> &creature, const std::shared_ptr<Condition> &condition, OnceScriptInterface &script) {
-		const auto callback = std::make_shared<EventCallback>("condition-effects-test", false, &script);
+	static bool addWithOutfitEvent(const std::shared_ptr<Creature> &creature, const std::shared_ptr<Condition> &condition, OnceScript &script) {
+		const auto callback = std::make_shared<EventCallback>("condition-effects-test", false);
 		callback->setType(EventCallback_t::creatureOnChangeOutfit);
-		callback->setScriptId(1);
-		g_callbacks().addCallback(callback);
+		script.bind(*callback);
+		EXPECT_TRUE(g_callbacks().addCallback(callback));
 		const bool added = creature->addCondition(condition);
 		g_callbacks().clear();
 		return added;
@@ -295,6 +323,72 @@ TEST_F(ConditionEffectsTest, HasteAndParalysisRemoveEachOther) {
 	ASSERT_TRUE(player->addCondition(create(CONDITION_HASTE, 5000, 40)));
 	EXPECT_FALSE(player->getCondition(CONDITION_PARALYZE));
 	EXPECT_EQ(base + 40, player->getSpeed());
+}
+
+TEST_F(ConditionEffectsTest, HealOfAMonsterRemovesItsParalysis) {
+	const auto monster = createHurtMonster();
+	const auto heal = createMonsterHeal();
+	ASSERT_TRUE(heal);
+	ASSERT_EQ(50, monster->getHealth());
+	ASSERT_TRUE(monster->addCondition(createRuneParalysis()));
+	ASSERT_EQ(40, monster->getSpeed());
+
+	ASSERT_TRUE(heal->castSpell(monster, monster));
+	EXPECT_EQ(70, monster->getHealth());
+	EXPECT_FALSE(monster->getCondition(CONDITION_PARALYZE));
+	EXPECT_EQ(220, monster->getSpeed());
+}
+
+TEST_F(ConditionEffectsTest, HealOfAMonsterKeepsItsOtherConditions) {
+	const auto monster = createHurtMonster();
+	const auto heal = createMonsterHeal();
+	ASSERT_TRUE(heal);
+	ASSERT_TRUE(monster->addCondition(create(CONDITION_HASTE, 5000, 40)));
+	ASSERT_TRUE(monster->addCondition(create(CONDITION_DRUNK, 5000)));
+	ASSERT_TRUE(monster->addCondition(createRuneParalysis()));
+	ASSERT_EQ(80, monster->getSpeed());
+
+	ASSERT_TRUE(heal->castSpell(monster, monster));
+	EXPECT_FALSE(monster->getCondition(CONDITION_PARALYZE));
+	EXPECT_TRUE(monster->getCondition(CONDITION_HASTE));
+	EXPECT_TRUE(monster->getCondition(CONDITION_DRUNK));
+	EXPECT_EQ(260, monster->getSpeed());
+}
+
+TEST_F(ConditionEffectsTest, HealThatIsRefusedKeepsTheParalysis) {
+	const auto heal = createMonsterHeal();
+	ASSERT_TRUE(heal);
+	const auto health = player->getHealth();
+	ASSERT_TRUE(player->addCondition(create(CONDITION_PARALYZE, 5000, -20)));
+	const auto speed = player->getSpeed();
+
+	// A monster does not heal a player that it targets.
+	ASSERT_TRUE(heal->castSpell(createMonster(), player));
+	EXPECT_EQ(health, player->getHealth());
+	EXPECT_TRUE(player->getCondition(CONDITION_PARALYZE));
+	EXPECT_EQ(speed, player->getSpeed());
+}
+
+TEST_F(ConditionEffectsTest, HealthWithoutAHealingSpellKeepsTheParalysis) {
+	const auto monster = createHurtMonster();
+	ASSERT_TRUE(monster->addCondition(createRuneParalysis()));
+
+	const auto regeneration = create(CONDITION_REGENERATION, 60000);
+	regeneration->setParameter(CONDITION_PARAM_HEALTHGAIN, 10);
+	regeneration->setParameter(CONDITION_PARAM_HEALTHTICKS, 1000);
+	ASSERT_TRUE(monster->addCondition(regeneration));
+	monster->executeConditions(1000);
+	EXPECT_EQ(60, monster->getHealth());
+
+	// Life leech and Creature:addHealth change the health this way.
+	CombatDamage damage;
+	damage.primary.type = COMBAT_HEALING;
+	damage.primary.value = 10;
+	ASSERT_TRUE(g_game().combatChangeHealth(nullptr, monster, damage));
+	EXPECT_EQ(70, monster->getHealth());
+
+	EXPECT_TRUE(monster->getCondition(CONDITION_PARALYZE));
+	EXPECT_EQ(40, monster->getSpeed());
 }
 
 TEST_F(ConditionEffectsTest, EachConditionIsFoundByTypeSourceAndSubId) {
@@ -645,7 +739,7 @@ TEST_F(ConditionEffectsTest, NewerOutfitStaysWhenTheStartAddsAnEqualOne) {
 	const auto original = monster->getCurrentOutfit().lookType;
 	const auto newer = createOutfit(3035);
 
-	OnceScriptInterface script;
+	OnceScript script;
 	bool ran = false;
 	script.action = [&] { ran = monster->addCondition(newer); };
 	const bool added = addWithOutfitEvent(monster, createOutfit(3031), script);
@@ -665,7 +759,7 @@ TEST_F(ConditionEffectsTest, NewerOutfitStaysWhenTheStartIsCancelled) {
 	const auto monster = createMonster();
 	const auto newer = createOutfit(3035);
 
-	OnceScriptInterface script;
+	OnceScript script;
 	bool ran = false;
 	script.action = [&] {
 		monster->removeCondition(CONDITION_OUTFIT);
@@ -683,7 +777,7 @@ TEST_F(ConditionEffectsTest, OutfitRemovedWhileItIsRestoredDoesNotStay) {
 	const auto monster = createMonster();
 	const auto original = monster->getCurrentOutfit().lookType;
 
-	OnceScriptInterface script;
+	OnceScript script;
 	bool removed = false;
 	const auto removeNewer = [&] {
 		monster->removeCondition(CONDITION_OUTFIT);
@@ -707,7 +801,7 @@ TEST_F(ConditionEffectsTest, OutfitRemovedWhileItIsRefreshedDoesNotStay) {
 	const auto original = monster->getCurrentOutfit().lookType;
 	ASSERT_TRUE(monster->addCondition(createOutfit(3031)));
 
-	OnceScriptInterface script;
+	OnceScript script;
 	script.action = [&] { monster->removeCondition(CONDITION_OUTFIT); };
 	addWithOutfitEvent(monster, createOutfit(3035), script);
 
@@ -719,7 +813,7 @@ TEST_F(ConditionEffectsTest, OutfitRemovedWhileItIsRefreshedDoesNotStay) {
 TEST_F(ConditionEffectsTest, NewestOutfitReturnsWhenTheStartIsCancelled) {
 	const auto monster = createMonster();
 
-	OnceScriptInterface script;
+	OnceScript script;
 	script.action = [&] {
 		monster->removeCondition(CONDITION_OUTFIT);
 		EXPECT_TRUE(monster->addCondition(createOutfit(3035, 1)));
@@ -735,7 +829,7 @@ TEST_F(ConditionEffectsTest, OutfitAddedWhileTheDefaultReturnsStays) {
 	const auto monster = createMonster();
 	ASSERT_TRUE(monster->addCondition(createOutfit(3031)));
 
-	OnceScriptInterface script;
+	OnceScript script;
 	const auto addAnother = [&] { EXPECT_TRUE(monster->addCondition(createOutfit(3043, 1))); };
 	script.action = [&] {
 		// The next event is the end of the removed condition. The one after it brings the default look.

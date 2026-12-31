@@ -652,6 +652,10 @@ uint16_t Player::calculateFlatDamageHealing() const {
 	return FlatDamageHealing::calculateBase(level);
 }
 
+double Player::getAugmentableShare(const CombatDamage &damage) const {
+	return FlatDamageHealing::augmentableShare(static_cast<int64_t>(damage.primary.value) + damage.secondary.value, calculateFlatDamageHealing());
+}
+
 FlatDamageHealing::Stats Player::getFlatDamageHealingStats() const {
 	return FlatDamageHealing::calculate(level, m_wheelPlayer.getStat(WheelStat_t::DAMAGE));
 }
@@ -4479,7 +4483,8 @@ void Player::addList() {
 void Player::removePlayer(bool displayEffect, bool forced /*= true*/) {
 	setAttackedCreature(nullptr);
 	// The client runs the logout events itself when it can still refuse the removal.
-	if (!client || forced || isRemoved()) {
+	// No id means that the player was never placed, so it never logged in.
+	if (getID() != 0 && (!client || forced || isRemoved())) {
 		g_creatureEvents().playerLogout(static_self_cast<Player>());
 	}
 	if (client) {
