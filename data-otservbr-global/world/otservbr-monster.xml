@@ -85552,6 +85552,9 @@
 		<monster name="Undead Gladiator" x="0" y="0" z="9" spawntime="90" weight="25" />
 		<monster name="Nightmare Scion" x="0" y="2" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33922" centery="31590" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32516" centery="31591" centerz="9" radius="4">
 		<monster name="Rotworm" x="0" y="-4" z="9" spawntime="90" weight="25" />
 		<monster name="Rotworm" x="2" y="-2" z="9" spawntime="90" weight="25" />
@@ -85560,6 +85563,9 @@
 	</monster>
 	<monster centerx="33139" centery="31591" centerz="9" radius="1">
 		<monster name="Demon Skeleton" x="1" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33898" centery="31591" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33829" centery="31592" centerz="9" radius="1">
 		<monster name="Ogre Ruffian" x="0" y="0" z="9" spawntime="60" weight="25" />
@@ -85571,6 +85577,12 @@
 	</monster>
 	<monster centerx="33270" centery="31593" centerz="9" radius="1">
 		<monster name="Blood Priest" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33893" centery="31593" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33906" centery="31593" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32056" centery="31594" centerz="9" radius="3">
 		<monster name="Slime" x="-2" y="0" z="9" spawntime="90" weight="25" />
@@ -85651,6 +85663,9 @@
 	<monster centerx="33841" centery="31594" centerz="9" radius="1">
 		<monster name="Black Sphinx Acolyte" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33912" centery="31594" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33134" centery="31595" centerz="9" radius="1">
 		<monster name="Demon Skeleton" x="-1" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -85694,6 +85709,12 @@
 	<monster centerx="33851" centery="31598" centerz="9" radius="1">
 		<monster name="Ogre Sage" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33890" centery="31598" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33920" centery="31598" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32821" centery="31599" centerz="9" radius="3">
 		<monster name="Dragon" x="1" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -85711,8 +85732,20 @@
 	<monster centerx="33847" centery="31599" centerz="9" radius="1">
 		<monster name="Ogre Rowdy" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33903" centery="31599" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33925" centery="31599" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33842" centery="31600" centerz="9" radius="1">
 		<monster name="Ogre Ruffian" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33896" centery="31600" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33912" centery="31600" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32210" centery="31601" centerz="9" radius="3">
 		<monster name="Rotworm" x="2" y="0" z="9" spawntime="90" weight="25" />
@@ -85793,11 +85826,29 @@
 	<monster centerx="33799" centery="31605" centerz="9" radius="1">
 		<monster name="Burning Gladiator" x="-1" y="-1" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33928" centery="31605" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33140" centery="31606" centerz="9" radius="2">
 		<monster name="Priestess" x="0" y="-1" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33147" centery="31606" centerz="9" radius="1">
 		<monster name="Wild Warrior" x="1" y="1" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33893" centery="31606" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33913" centery="31606" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33921" centery="31606" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33905" centery="31607" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33933" centery="31607" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32070" centery="31608" centerz="9" radius="3">
 		<monster name="Slime" x="-3" y="3" z="9" spawntime="90" weight="25" />
@@ -85860,17 +85911,26 @@
 	<monster centerx="33797" centery="31608" centerz="9" radius="1">
 		<monster name="Priestess of the Wild Sun" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33882" centery="31608" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33387" centery="31609" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33814" centery="31609" centerz="9" radius="1">
 		<monster name="Priestess of the Wild Sun" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33887" centery="31609" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33371" centery="31610" centerz="9" radius="1">
 		<monster name="Werebadger" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33391" centery="31610" centerz="9" radius="1">
 		<monster name="Werebadger" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33900" centery="31610" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32508" centery="31611" centerz="9" radius="3">
 		<monster name="Rotworm" x="0" y="-2" z="9" spawntime="90" weight="25" />
@@ -85882,6 +85942,12 @@
 	<monster centerx="33843" centery="31612" centerz="9" radius="1">
 		<monster name="Priestess of the Wild Sun" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33892" centery="31612" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33930" centery="31612" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32477" centery="31613" centerz="9" radius="3">
 		<monster name="Troll" x="-1" y="-2" z="9" spawntime="90" weight="25" />
 		<monster name="Troll" x="1" y="2" z="9" spawntime="90" weight="25" />
@@ -85891,6 +85957,15 @@
 	</monster>
 	<monster centerx="33396" centery="31613" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33914" centery="31613" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33923" centery="31613" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33882" centery="31614" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32000" centery="31615" centerz="9" radius="3">
 		<monster name="Orc Warrior" x="-2" y="-2" z="9" spawntime="90" weight="25" />
@@ -85931,8 +86006,17 @@
 	<monster centerx="33547" centery="31615" centerz="9" radius="3">
 		<monster name="Water Elemental" x="-1" y="3" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33937" centery="31615" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33359" centery="31616" centerz="9" radius="1">
 		<monster name="Werebadger" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33900" centery="31616" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33906" centery="31616" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33145" centery="31617" centerz="9" radius="1">
 		<monster name="Dark Magician" x="1" y="1" z="9" spawntime="90" weight="25" />
@@ -85958,8 +86042,17 @@
 		<monster name="Son of Verminor" x="-4" y="7" z="9" spawntime="90" weight="25" />
 		<monster name="Son of Verminor" x="5" y="7" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33930" centery="31617" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33139" centery="31619" centerz="9" radius="1">
 		<monster name="Wild Warrior" x="1" y="-1" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33874" centery="31619" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33914" centery="31619" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33357" centery="31620" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
@@ -86013,11 +86106,20 @@
 		<monster name="Water Elemental" x="0" y="-1" z="9" spawntime="90" weight="25" />
 		<monster name="Water Elemental" x="-2" y="1" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33881" centery="31622" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33934" centery="31622" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33149" centery="31623" centerz="9" radius="1">
 		<monster name="Demon Skeleton" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33849" centery="31623" centerz="9" radius="1">
 		<monster name="Burning Gladiator" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33898" centery="31623" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32424" centery="31624" centerz="9" radius="3">
 		<monster name="Wolf" x="-2" y="-2" z="9" spawntime="90" weight="25" />
@@ -86037,6 +86139,9 @@
 	<monster centerx="33834" centery="31624" centerz="9" radius="1">
 		<monster name="Mummy" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33941" centery="31624" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32497" centery="31625" centerz="9" radius="3">
 		<monster name="Rotworm" x="-1" y="-2" z="9" spawntime="90" weight="25" />
 		<monster name="Rotworm" x="1" y="2" z="9" spawntime="90" weight="25" />
@@ -86053,10 +86158,17 @@
 	<monster centerx="33330" centery="31627" centerz="9" radius="1">
 		<monster name="Werebadger" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33924" centery="31627" centerz="9" radius="5">
-		<monster name="Earworm" x="-3" y="-1" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-2" y="1" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="0" y="3" z="9" spawntime="60" weight="25" />
+	<monster centerx="33875" centery="31627" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33919" centery="31627" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33931" centery="31627" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33936" centery="31627" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33348" centery="31628" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
@@ -86067,10 +86179,14 @@
 	<monster centerx="33394" centery="31628" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33910" centery="31628" centerz="9" radius="5">
-		<monster name="Earworm" x="1" y="-2" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="3" y="-2" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-3" y="3" z="9" spawntime="60" weight="25" />
+	<monster centerx="33870" centery="31628" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33888" centery="31628" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33912" centery="31628" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31923" centery="31629" centerz="9" radius="3">
 		<monster name="Orc Spearman" x="2" y="1" z="9" spawntime="90" weight="25" />
@@ -86111,6 +86227,9 @@
 	<monster centerx="33547" centery="31629" centerz="9" radius="3">
 		<monster name="Water Elemental" x="-2" y="-2" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33896" centery="31629" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33074" centery="31630" centerz="9" radius="1">
 		<monster name="Dragon" x="1" y="1" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -86134,9 +86253,18 @@
 		<monster name="Troll" x="-2" y="0" z="9" spawntime="90" weight="25" />
 		<monster name="Troll" x="1" y="1" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33935" centery="31632" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33943" centery="31632" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32479" centery="31633" centerz="9" radius="3">
 		<monster name="Troll" x="0" y="-2" z="9" spawntime="90" weight="25" />
 		<monster name="Troll" x="0" y="3" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33928" centery="31633" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32467" centery="31634" centerz="9" radius="3">
 		<monster name="Troll" x="0" y="-2" z="9" spawntime="90" weight="25" />
@@ -86156,6 +86284,9 @@
 	<monster centerx="33391" centery="31634" centerz="9" radius="1">
 		<monster name="Werebadger" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33921" centery="31634" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33075" centery="31635" centerz="9" radius="1">
 		<monster name="Dragon" x="1" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -86172,6 +86303,12 @@
 	</monster>
 	<monster centerx="33794" centery="31635" centerz="9" radius="1">
 		<monster name="Burning Gladiator" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33886" centery="31635" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33899" centery="31635" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32063" centery="31636" centerz="9" radius="3">
 		<monster name="Bug" x="1" y="-3" z="9" spawntime="90" weight="25" />
@@ -86229,6 +86366,12 @@
 	<monster centerx="33318" centery="31636" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33870" centery="31636" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33904" centery="31636" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32436" centery="31637" centerz="9" radius="3">
 		<monster name="Troll" x="-1" y="-2" z="9" spawntime="90" weight="25" />
 		<monster name="Troll" x="2" y="0" z="9" spawntime="90" weight="25" />
@@ -86236,6 +86379,9 @@
 	</monster>
 	<monster centerx="33358" centery="31637" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33912" centery="31637" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32396" centery="31638" centerz="9" radius="3">
 		<monster name="Wolf" x="0" y="-3" z="9" spawntime="90" weight="25" />
@@ -86246,6 +86392,9 @@
 	</monster>
 	<monster centerx="33792" centery="31638" centerz="9" radius="1">
 		<monster name="Black Sphinx Acolyte" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33894" centery="31638" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33075" centery="31639" centerz="9" radius="1">
 		<monster name="Dragon Hatchling" x="1" y="-1" z="9" spawntime="90" weight="25" />
@@ -86259,17 +86408,6 @@
 	<monster centerx="33365" centery="31639" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33912" centery="31639" centerz="9" radius="5">
-		<monster name="Earworm" x="-1" y="-3" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-2" y="0" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-4" y="3" z="9" spawntime="60" weight="25" />
-	</monster>
-	<monster centerx="33933" centery="31639" centerz="9" radius="5">
-		<monster name="Earworm" x="-5" y="-3" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-2" y="-2" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="0" y="-2" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="2" y="5" z="9" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="32597" centery="31640" centerz="9" radius="2">
 		<monster name="Orc" x="-2" y="1" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -86282,10 +86420,8 @@
 	<monster centerx="33849" centery="31640" centerz="9" radius="1">
 		<monster name="Burning Gladiator" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33922" centery="31640" centerz="9" radius="5">
-		<monster name="Earworm" x="-1" y="-4" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-1" y="1" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="1" y="2" z="9" spawntime="60" weight="25" />
+	<monster centerx="33886" centery="31640" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32591" centery="31641" centerz="9" radius="2">
 		<monster name="Orc" x="0" y="-1" z="9" spawntime="90" weight="25" />
@@ -86293,17 +86429,23 @@
 	<monster centerx="33388" centery="31641" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33898" centery="31641" centerz="9" radius="5">
-		<monster name="Earworm" x="3" y="-5" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="2" y="0" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-3" y="2" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="3" y="3" z="9" spawntime="60" weight="25" />
+	<monster centerx="33929" centery="31641" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33372" centery="31642" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33791" centery="31642" centerz="9" radius="1">
 		<monster name="Burning Gladiator" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33873" centery="31642" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33881" centery="31642" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33920" centery="31642" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32091" centery="31643" centerz="9" radius="3">
 		<monster name="Rat" x="1" y="1" z="9" spawntime="90" weight="25" />
@@ -86376,6 +86518,12 @@
 	<monster centerx="33804" centery="31644" centerz="9" radius="1">
 		<monster name="Burning Gladiator" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33903" centery="31644" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33943" centery="31644" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32465" centery="31645" centerz="9" radius="3">
 		<monster name="Troll" x="2" y="0" z="9" spawntime="90" weight="25" />
 		<monster name="Troll" x="-2" y="1" z="9" spawntime="90" weight="25" />
@@ -86391,6 +86539,9 @@
 	<monster centerx="33831" centery="31645" centerz="9" radius="1">
 		<monster name="Priestess of the Wild Sun" x="-1" y="-1" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33896" centery="31645" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33247" centery="31646" centerz="9" radius="1">
 		<monster name="Cyclops Drone" x="0" y="1" z="9" spawntime="90" weight="25" />
 	</monster>
@@ -86400,8 +86551,20 @@
 	<monster centerx="33827" centery="31647" centerz="9" radius="1">
 		<monster name="Burning Gladiator" x="0" y="-1" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33872" centery="31647" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33887" centery="31647" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33919" centery="31647" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="33108" centery="31648" centerz="9" radius="1">
 		<monster name="Dragon" x="1" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33878" centery="31648" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33053" centery="31649" centerz="9" radius="1">
 		<monster name="Dragon" x="1" y="0" z="9" spawntime="90" weight="25" />
@@ -86414,6 +86577,12 @@
 	</monster>
 	<monster centerx="33844" centery="31649" centerz="9" radius="1">
 		<monster name="Priestess of the Wild Sun" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33926" centery="31649" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33935" centery="31649" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32000" centery="31650" centerz="9" radius="3">
 		<monster name="Rotworm" x="2" y="0" z="9" spawntime="90" weight="25" />
@@ -86460,11 +86629,11 @@
 		<monster name="Dwarf Soldier" x="-1" y="1" z="9" spawntime="90" weight="25" />
 		<monster name="Cyclops" x="-3" y="2" z="9" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33935" centery="31650" centerz="9" radius="5">
-		<monster name="Earworm" x="-2" y="-5" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="0" y="-1" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="4" y="0" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-2" y="4" z="9" spawntime="60" weight="25" />
+	<monster centerx="33906" centery="31650" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33944" centery="31650" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33084" centery="31651" centerz="9" radius="3">
 		<monster name="Dragon Lord" x="-1" y="-1" z="9" spawntime="90" weight="25" />
@@ -86475,11 +86644,8 @@
 	<monster centerx="33803" centery="31651" centerz="9" radius="1">
 		<monster name="Burning Gladiator" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33911" centery="31651" centerz="9" radius="5">
-		<monster name="Earworm" x="-2" y="-2" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="1" y="2" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="0" y="3" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="3" y="4" z="9" spawntime="60" weight="25" />
+	<monster centerx="33912" centery="31651" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32352" centery="31652" centerz="9" radius="5">
 		<monster name="Vile Grandmaster" x="-1" y="1" z="9" spawntime="60" weight="25" />
@@ -86504,11 +86670,14 @@
 		<monster name="Vile Grandmaster" x="-1" y="3" z="9" spawntime="60" weight="25" />
 		<monster name="Cult Believer" x="5" y="3" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33922" centery="31653" centerz="9" radius="5">
-		<monster name="Earworm" x="-2" y="-3" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="2" y="2" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-1" y="4" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-2" y="5" z="9" spawntime="60" weight="25" />
+	<monster centerx="33886" centery="31653" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33894" centery="31653" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33919" centery="31653" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32327" centery="31654" centerz="9" radius="5">
 		<monster name="Cult Enforcer" x="0" y="2" z="9" spawntime="60" weight="25" />
@@ -86537,6 +86706,9 @@
 	<monster centerx="33799" centery="31654" centerz="9" radius="1">
 		<monster name="Black Sphinx Acolyte" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33876" centery="31654" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32780" centery="31655" centerz="9" radius="1">
 		<monster name="Necromancer" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
@@ -86548,6 +86720,12 @@
 	</monster>
 	<monster centerx="33304" centery="31656" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33871" centery="31656" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33934" centery="31656" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31930" centery="31657" centerz="9" radius="3">
 		<monster name="Orc Warrior" x="1" y="1" z="9" spawntime="90" weight="25" />
@@ -86588,6 +86766,12 @@
 	<monster centerx="33232" centery="31657" centerz="9" radius="3">
 		<monster name="Dwarf Soldier" x="-3" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33899" centery="31657" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33912" centery="31657" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32795" centery="31658" centerz="9" radius="1">
 		<monster name="Renegade Knight" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
@@ -86606,10 +86790,8 @@
 	<monster centerx="33813" centery="31658" centerz="9" radius="1">
 		<monster name="Priestess of the Wild Sun" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33899" centery="31658" centerz="9" radius="5">
-		<monster name="Earworm" x="0" y="-5" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-4" y="-1" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-2" y="2" z="9" spawntime="60" weight="25" />
+	<monster centerx="33928" centery="31658" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32823" centery="31659" centerz="9" radius="1">
 		<monster name="Necromancer" x="-1" y="0" z="9" spawntime="60" weight="25" />
@@ -86623,6 +86805,12 @@
 	<monster centerx="33797" centery="31659" centerz="9" radius="1">
 		<monster name="Black Sphinx Acolyte" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33904" centery="31659" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33939" centery="31659" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32797" centery="31660" centerz="9" radius="1">
 		<monster name="Twisted Shaper" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
@@ -86635,6 +86823,21 @@
 	<monster centerx="33385" centery="31660" centerz="9" radius="1">
 		<monster name="Werebadger" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33879" centery="31660" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33888" centery="31660" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33894" centery="31660" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33919" centery="31660" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33872" centery="31661" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32371" centery="31662" centerz="9" radius="5">
 		<monster name="Cult Enforcer" x="-2" y="2" z="9" spawntime="60" weight="25" />
 		<monster name="Vile Grandmaster" x="2" y="2" z="9" spawntime="60" weight="25" />
@@ -86643,10 +86846,8 @@
 	<monster centerx="33817" centery="31662" centerz="9" radius="1">
 		<monster name="Priestess of the Wild Sun" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33934" centery="31662" centerz="9" radius="5">
-		<monster name="Earworm" x="0" y="-1" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="3" y="-1" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="0" y="4" z="9" spawntime="60" weight="25" />
+	<monster centerx="33934" centery="31662" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32365" centery="31663" centerz="9" radius="5">
 		<monster name="Vile Grandmaster" x="-5" y="1" z="9" spawntime="60" weight="25" />
@@ -86716,12 +86917,6 @@
 	<monster centerx="33383" centery="31665" centerz="9" radius="1">
 		<monster name="Werebadger" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33909" centery="31665" centerz="9" radius="5">
-		<monster name="Earworm" x="2" y="-5" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-1" y="-4" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="3" y="0" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="-4" y="1" z="9" spawntime="60" weight="25" />
-	</monster>
 	<monster centerx="32796" centery="31666" centerz="9" radius="1">
 		<monster name="Necromancer" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
@@ -86731,21 +86926,35 @@
 	<monster centerx="33377" centery="31666" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
 	</monster>
+	<monster centerx="33884" centery="31666" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33906" centery="31666" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32837" centery="31667" centerz="9" radius="1">
 		<monster name="Necromancer" x="0" y="-1" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33825" centery="31667" centerz="9" radius="1">
 		<monster name="Priestess of the Wild Sun" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
-	<monster centerx="33923" centery="31667" centerz="9" radius="5">
-		<monster name="Earworm" x="0" y="-1" z="9" spawntime="60" weight="25" />
-		<monster name="Earworm" x="4" y="1" z="9" spawntime="60" weight="25" />
+	<monster centerx="33929" centery="31667" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32813" centery="31668" centerz="9" radius="1">
 		<monster name="Necromancer" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32827" centery="31668" centerz="9" radius="1">
 		<monster name="Spider" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33877" centery="31668" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33915" centery="31668" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33938" centery="31668" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32782" centery="31669" centerz="9" radius="1">
 		<monster name="Renegade Knight" x="0" y="0" z="9" spawntime="60" weight="25" />
@@ -86758,6 +86967,9 @@
 	</monster>
 	<monster centerx="33849" centery="31669" centerz="9" radius="1">
 		<monster name="Priestess of the Wild Sun" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33921" centery="31669" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32780" centery="31670" centerz="9" radius="1">
 		<monster name="Twisted Shaper" x="0" y="0" z="9" spawntime="60" weight="25" />
@@ -86772,6 +86984,12 @@
 	</monster>
 	<monster centerx="33302" centery="31670" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33891" centery="31670" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33898" centery="31670" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31958" centery="31671" centerz="9" radius="3">
 		<monster name="Slime" x="2" y="0" z="9" spawntime="90" weight="25" />
@@ -86840,6 +87058,12 @@
 	<monster centerx="33798" centery="31672" centerz="9" radius="1">
 		<monster name="Burning Gladiator" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33885" centery="31672" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33931" centery="31672" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32333" centery="31673" centerz="9" radius="5">
 		<monster name="Vile Grandmaster" x="2" y="-1" z="9" spawntime="60" weight="25" />
 	</monster>
@@ -86851,8 +87075,20 @@
 	<monster centerx="33845" centery="31673" centerz="9" radius="1">
 		<monster name="Burning Gladiator" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33906" centery="31673" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32821" centery="31674" centerz="9" radius="1">
 		<monster name="Necromancer" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33880" centery="31674" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33912" centery="31674" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33918" centery="31674" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32626" centery="31675" centerz="9" radius="2">
 		<monster name="Wasp" x="-2" y="-2" z="9" spawntime="90" weight="25" />
@@ -86865,6 +87101,9 @@
 	</monster>
 	<monster centerx="33305" centery="31675" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33926" centery="31675" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="34072" centery="31675" centerz="9" radius="3">
 		<monster name="Mitmah Scout" x="-2" y="1" z="9" spawntime="60" weight="25" />
@@ -86882,6 +87121,12 @@
 	</monster>
 	<monster centerx="32836" centery="31677" centerz="9" radius="1">
 		<monster name="Vile Grandmaster" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33885" centery="31677" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33932" centery="31677" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="31958" centery="31678" centerz="9" radius="3">
 		<monster name="Slime" x="2" y="-3" z="9" spawntime="90" weight="25" />
@@ -86954,14 +87199,26 @@
 	<monster centerx="33351" centery="31678" centerz="9" radius="3">
 		<monster name="Ghoul" x="0" y="-3" z="9" spawntime="60" weight="25" />
 	</monster>
+	<monster centerx="33894" centery="31678" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
 	<monster centerx="32846" centery="31679" centerz="9" radius="1">
 		<monster name="Vile Grandmaster" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33903" centery="31679" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32798" centery="31680" centerz="9" radius="1">
 		<monster name="Necromancer" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="33216" centery="31680" centerz="9" radius="1">
 		<monster name="Cyclops Smith" x="0" y="-1" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33915" centery="31680" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
+	</monster>
+	<monster centerx="33927" centery="31680" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32326" centery="31681" centerz="9" radius="5">
 		<monster name="Vile Grandmaster" x="1" y="-2" z="9" spawntime="60" weight="25" />
@@ -86979,6 +87236,9 @@
 	</monster>
 	<monster centerx="33308" centery="31681" centerz="9" radius="1">
 		<monster name="Wereboar" x="0" y="0" z="9" spawntime="90" weight="25" />
+	</monster>
+	<monster centerx="33922" centery="31681" centerz="9" radius="3">
+		<monster name="Earworm" x="0" y="0" z="9" spawntime="60" weight="25" />
 	</monster>
 	<monster centerx="32342" centery="31682" centerz="9" radius="5">
 		<monster name="Vicious Squire" x="2" y="-1" z="9" spawntime="60" weight="25" />
@@ -190256,55 +190516,55 @@
 		<monster name="Shredderthrower" x="-2" y="5" z="14" spawntime="90" weight="25" />
 		<monster name="Shredderthrower" x="2" y="5" z="14" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33056" centery="31081" centerz="15" radius="1">
+	<monster centerx="33057" centery="31085" centerz="15" radius="1">
 		<monster name="Draken Abomination" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33090" centery="31083" centerz="15" radius="1">
+	<monster centerx="33091" centery="31087" centerz="15" radius="1">
 		<monster name="Draken Abomination" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33040" centery="31085" centerz="15" radius="1">
+	<monster centerx="33041" centery="31089" centerz="15" radius="1">
 		<monster name="Ghastly Dragon" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33103" centery="31087" centerz="15" radius="1">
+	<monster centerx="33104" centery="31091" centerz="15" radius="1">
 		<monster name="Undead Dragon" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33083" centery="31090" centerz="15" radius="1">
+	<monster centerx="33084" centery="31094" centerz="15" radius="1">
 		<monster name="Undead Dragon" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33049" centery="31092" centerz="15" radius="1">
+	<monster centerx="33050" centery="31096" centerz="15" radius="1">
 		<monster name="Draken Abomination" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33060" centery="31092" centerz="15" radius="1">
+	<monster centerx="33061" centery="31096" centerz="15" radius="1">
 		<monster name="Undead Dragon" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33097" centery="31094" centerz="15" radius="1">
+	<monster centerx="33098" centery="31098" centerz="15" radius="1">
 		<monster name="Draken Abomination" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33098" centery="31105" centerz="15" radius="1">
+	<monster centerx="33099" centery="31109" centerz="15" radius="1">
 		<monster name="Undead Dragon" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33047" centery="31107" centerz="15" radius="1">
+	<monster centerx="33048" centery="31111" centerz="15" radius="1">
 		<monster name="Ghastly Dragon" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33086" centery="31109" centerz="15" radius="1">
+	<monster centerx="33087" centery="31113" centerz="15" radius="1">
 		<monster name="Draken Abomination" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33061" centery="31110" centerz="15" radius="1">
+	<monster centerx="33062" centery="31114" centerz="15" radius="1">
 		<monster name="Ghastly Dragon" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33095" centery="31111" centerz="15" radius="5">
+	<monster centerx="33096" centery="31115" centerz="15" radius="5">
 		<monster name="Undead Dragon" x="0" y="3" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33106" centery="31113" centerz="15" radius="1">
+	<monster centerx="33107" centery="31117" centerz="15" radius="1">
 		<monster name="Draken Abomination" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33082" centery="31116" centerz="15" radius="1">
+	<monster centerx="33083" centery="31120" centerz="15" radius="1">
 		<monster name="Undead Dragon" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33054" centery="31117" centerz="15" radius="1">
+	<monster centerx="33055" centery="31121" centerz="15" radius="1">
 		<monster name="Draken Abomination" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
-	<monster centerx="33041" centery="31118" centerz="15" radius="1">
+	<monster centerx="33042" centery="31122" centerz="15" radius="1">
 		<monster name="Undead Dragon" x="0" y="0" z="15" spawntime="90" weight="25" />
 	</monster>
 	<monster centerx="33541" centery="31141" centerz="15" radius="1">
