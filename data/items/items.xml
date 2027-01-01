@@ -87950,25 +87950,115 @@ Granted by TibiaGoals.com"/>
 			<attribute key="slot" value="backpack" />
 		</attribute>
 	</item>
+	<item id="53075" article="a" name="dead lizard henchman">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
+	</item>
+	<item id="53076" article="a" name="dead lizard henchman">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53075" />
+	</item>
+	<item id="53077" article="a" name="dead lizard henchman">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53076" />
+	</item>
 	<item id="53078" article="a" name="dead lizard henchman">
 		<attribute key="fluidsource" value="blood" />
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53077" />
+	</item>
+	<item id="53079" article="a" name="dead lizard magician">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
+	</item>
+	<item id="53080" article="a" name="dead lizard magician">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53079" />
+	</item>
+	<item id="53081" article="a" name="dead lizard magician">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53080" />
 	</item>
 	<item id="53082" article="a" name="dead lizard magician">
 		<attribute key="fluidsource" value="blood" />
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53081" />
+	</item>
+	<item id="53083" article="a" name="dead lizard swordmaster">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
+	</item>
+	<item id="53084" article="a" name="dead lizard swordmaster">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53083" />
+	</item>
+	<item id="53085" article="a" name="dead lizard swordmaster">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53084" />
 	</item>
 	<item id="53086" article="a" name="dead lizard swordmaster">
 		<attribute key="fluidsource" value="blood" />
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53085" />
+	</item>
+	<item id="53087" article="a" name="dead lizard commander">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
+	</item>
+	<item id="53088" article="a" name="dead lizard commander">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53087" />
+	</item>
+	<item id="53089" article="a" name="dead lizard commander">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53088" />
 	</item>
 	<item id="53090" article="a" name="dead lizard commander">
 		<attribute key="fluidsource" value="blood" />
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53089" />
+	</item>
+	<item id="53091" article="a" name="dead lizard executioner">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53092" />
+	</item>
+	<item id="53092" article="a" name="dead lizard executioner">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53093" />
+	</item>
+	<item id="53093" article="a" name="dead lizard executioner">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="53094" article="a" name="dead lizard executioner">
 		<attribute key="fluidsource" value="blood" />
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53091" />
 	</item>
 	<item id="53098" article="a" name="dead pirate navigator">
 		<attribute key="fluidsource" value="blood" />
@@ -87994,9 +88084,17 @@ Granted by TibiaGoals.com"/>
 		<attribute key="duration" value="10" />
 		<attribute key="decayTo" value="53113" />
 	</item>
+	<item id="53102" article="a" name="dead sea captain">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53119" />
+	</item>
 	<item id="53103" article="a" name="dead pirate quartermaster">
 		<attribute key="fluidsource" value="blood" />
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53116" />
 	</item>
 	<item id="53104" article="a" name="dead pirate navigator">
 		<attribute key="fluidsource" value="blood" />
@@ -88004,8 +88102,25 @@ Granted by TibiaGoals.com"/>
 		<attribute key="duration" value="30" />
 		<attribute key="decayTo" value="53109" />
 	</item>
+	<item id="53105" article="a" name="dead infernoid hound">
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53122" />
+	</item>
+	<item id="53106" article="a" name="dead infernoid soul">
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53125" />
+	</item>
+	<item id="53107" article="a" name="dead infernoid spiritual">
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53128" />
+	</item>
 	<item id="53108" article="a" name="dead herald of fire">
 		<attribute key="containersize" value="30" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53131" />
 	</item>
 	<item id="53109" article="a" name="dead pirate navigator">
 		<attribute key="duration" value="60" />
@@ -88043,18 +88158,84 @@ Granted by TibiaGoals.com"/>
 		<attribute key="duration" value="60" />
 		<attribute key="decayTo" value="0" />
 	</item>
+	<item id="53116" article="a" name="dead pirate quartermaster">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53117" />
+	</item>
+	<item id="53117" article="a" name="dead pirate quartermaster">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53118" />
+	</item>
+	<item id="53118" article="a" name="dead pirate quartermaster">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
+	</item>
 	<item id="53119" article="a" name="dead sea captain">
 		<attribute key="fluidsource" value="blood" />
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53120" />
+	</item>
+	<item id="53120" article="a" name="dead sea captain">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53121" />
+	</item>
+	<item id="53121" article="a" name="dead sea captain">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="53122" article="a" name="dead infernoid hound">
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53123" />
+	</item>
+	<item id="53123" article="a" name="dead infernoid hound">
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53124" />
+	</item>
+	<item id="53124" article="a" name="dead infernoid hound">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="53125" article="a" name="dead infernoid soul">
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53126" />
+	</item>
+	<item id="53126" article="a" name="dead infernoid soul">
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53127" />
+	</item>
+	<item id="53127" article="a" name="dead infernoid soul">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="53128" article="a" name="dead infernoid spiritual">
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53129" />
+	</item>
+	<item id="53129" article="a" name="dead infernoid spiritual">
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53130" />
+	</item>
+	<item id="53130" article="a" name="dead infernoid spiritual">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
+	</item>
+	<item id="53131" article="a" name="dead herald of fire">
+		<attribute key="containersize" value="30" />
+		<attribute key="duration" value="120" />
+		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="53132" article="a" name="dead infernoid blob">
 		<attribute key="containersize" value="20" />

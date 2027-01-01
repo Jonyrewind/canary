@@ -52,7 +52,7 @@ local function addPassage(source, destination)
 	passage:register()
 end
 
-local energyPortal = Position(31962, 31898, 5)
+local energyPortal = Position(31962, 31897, 5)
 addPassage(energyPortal, Position(32414, 32690, 12))
 addPassage(Position(32414, 32691, 12), energyPortal)
 

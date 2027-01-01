@@ -103,6 +103,24 @@ SelfTest.suite("scripts", { description = "bosses, encounters, familiars and mon
 		return
 	end
 
+	suite:test("the Herald of Fire lever and exit serve the Crimson Court arena", function(t)
+		local lever = BossLever["herald of fire"]
+		t:truthy(lever, "registered lever")
+		t:truthy(Tile(lever._position):getItemById(8911), "lever on the counter")
+		t:equal(lever.timeToFightAgain, 3600)
+		t:equal(#lever.playerPositions, 5)
+		local zone = lever:getZone()
+		t:truthy(zone:isInZone(lever.bossPosition))
+		for _, place in ipairs(lever.playerPositions) do
+			t:equal(Tile(place.pos):getGround():getId(), 18013, "staging tile")
+			t:truthy(zone:isInZone(place.teleport), "arrival in the arena")
+			t:falsy(Tile(place.teleport):hasFlag(TILESTATE_BLOCKSOLID), "walkable arrival")
+		end
+		local exit = Tile(Position(32489, 32656, 15)):getItemById(1949)
+		t:truthy(exit, "exit portal")
+		t:equal(exit:getDestination(), lever.exit, "return to staging")
+	end)
+
 	suite:test("a monster that is invulnerable loses no health until it stops", function(t)
 		local monster = t:monster()
 		monster:setInvulnerable()

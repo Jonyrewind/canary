@@ -19,14 +19,42 @@ Game = {
 for _, script in ipairs({ "book_world_hunters", "summer_hunters", "summer_2025_encounters", "winter_2025" }) do
 	dofile("data-otservbr-global/monster/quests/" .. script .. ".lua")
 end
-for _, script in ipairs({ "pirate_navigator", "pirate_gunner", "pirate_cook" }) do
-	dofile("data-otservbr-global/monster/humans/" .. script .. ".lua")
+for _, script in ipairs({
+	"reptiles/lizard_henchman",
+	"reptiles/lizard_magician",
+	"reptiles/lizard_swordmaster",
+	"reptiles/lizard_executioner",
+	"reptiles/lizard_commander",
+	"humans/pirate_navigator",
+	"humans/pirate_gunner",
+	"humans/pirate_cook",
+	"humans/pirate_quartermaster",
+	"humans/sea_captain",
+	"elementals/infernoid_blob",
+	"mammals/infernoid_hound",
+	"elementals/infernoid_soul",
+	"elementals/infernoid_spiritual",
+	"bosses/herald_of_fire",
+}) do
+	dofile("data-otservbr-global/monster/" .. script .. ".lua")
 end
 
 local expected = {
+	["Pirate Quartermaster"] = { 53103, 53116, 53117, 53118 },
+	["Lizard Commander"] = { 53090, 53089, 53088, 53087 },
+	["Lizard Executioner"] = { 53094, 53091, 53092, 53093 },
+	["Lizard Swordmaster"] = { 53086, 53085, 53084, 53083 },
+	["Lizard Magician"] = { 53082, 53081, 53080, 53079 },
+	["Lizard Henchman"] = { 53078, 53077, 53076, 53075 },
 	["Pirate Navigator"] = { 53099, 53098, 53104, 53109 },
 	["Pirate Gunner"] = { 53100, 53110, 53111, 53112 },
 	["Pirate Cook"] = { 53101, 53113, 53114, 53115 },
+	["Sea Captain"] = { 53102, 53119, 53120, 53121 },
+	["Infernoid Blob"] = { 8136, 8141 },
+	["Infernoid Hound"] = { 53105, 53122, 53123, 53124 },
+	["Infernoid Soul"] = { 53106, 53125, 53126, 53127 },
+	["Infernoid Spiritual"] = { 53107, 53128, 53129, 53130 },
+	["Herald of Fire"] = { 53108, 53131 },
 	["Tropical Desolator"] = { 42061, 42060, 42059, 42058 },
 	["Blight Mariner"] = { 31599, 31598, 31597, 31596 },
 	["Wrathful Archivist"] = { 18041, 18038, 18039, 18040 },
