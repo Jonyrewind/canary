@@ -9,6 +9,8 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 ## Recurring Defect Prevention
 
 - For Lua encounter timestamps in milliseconds, use Canary's registered `systemTime()`. Exercise the encounter entry point without adding nonstandard functions such as `os.mtime` to the test runtime.
+- For persistent reward cooldowns, store a Unix expiry in seconds in player KV and check it again on delivery. Test two open claim windows and the exact expiry boundary.
+- Return `true` from Lua talk actions after handling input, including usage errors. Exercise the registered `onSay` on both success and refusal to verify the command is consumed.
 
 - Quest catalogs load before vocation constants. Resolve `VOCATION` inside mission callbacks and validate catalog loading with the global unset before checking vocation-specific text.
 - Allocate mission IDs across the loaded quest catalog. Searching literal assignments misses generated missions. Validate uniqueness across quests after loading the catalog.

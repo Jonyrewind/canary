@@ -64,6 +64,27 @@ SelfTest.suite("talkactions", { description = "the talkactions of the scripts an
 		t:equal(Game.getTalkActions()["!selftest"], nil)
 	end)
 
+	suite:test("KV commands consume invalid arguments after sending feedback", function(t)
+		local actions = loadScript("god/manage_kv.lua")
+		local feedback
+		local player = {
+			sendTextMessage = function(_, _, message)
+				feedback = message
+			end,
+		}
+		for _, case in ipairs({
+			{ "/getkv", "", "Usage: /getkv" },
+			{ "/getkv", "global:", "Usage: /getkv" },
+			{ "/setkv", "key", "Usage: /setkv" },
+			{ "/setkv", "global:,1", "Usage: /setkv" },
+			{ "/setkv", "global:key,(", "Invalid value format." },
+		}) do
+			feedback = nil
+			t:equal(actions[case[1]](player, case[1], case[2]), true, case[1])
+			t:contains(feedback, case[3])
+		end
+	end)
+
 	suite:test("!commands shows what the group of the player can use", function(t)
 		local commands = loadScript("player/commands.lua")["!commands"]
 		local function show(groupId)

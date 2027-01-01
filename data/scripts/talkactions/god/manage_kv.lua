@@ -4,7 +4,7 @@ function get.onSay(player, words, param)
 	local key, playerName = string.splitFirst(param, ",")
 	if not key or key == "" then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Usage: /getkv <key>[,<playerName>] or /getkv global:<key>")
-		return false
+		return true
 	end
 
 	local isGlobalKey = key:sub(1, 7) == "global:" or key:sub(1, 7) == "global."
@@ -12,7 +12,7 @@ function get.onSay(player, words, param)
 		local globalKey = key:sub(8)
 		if globalKey == "" then
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Usage: /getkv global:<key>")
-			return false
+			return true
 		end
 
 		local value = KV.get(globalKey)
@@ -102,7 +102,7 @@ function set.onSay(player, words, param)
 	local key, rest = string.splitFirst(param, ",")
 	if not key or key == "" or not rest then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Usage: /setkv <key>,<value>[,<playerName>] or /setkv global:<key>,<value>")
-		return false
+		return true
 	end
 
 	local isGlobalKey = key:sub(1, 7) == "global:" or key:sub(1, 7) == "global."
@@ -110,13 +110,13 @@ function set.onSay(player, words, param)
 		local globalKey = key:sub(8)
 		if globalKey == "" then
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Usage: /setkv global:<key>,<value>")
-			return false
+			return true
 		end
 
 		local success, parsedValue = pcall(load("return " .. rest))
 		if not success then
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Invalid value format.")
-			return false
+			return true
 		end
 
 		KV.set(globalKey, parsedValue)
@@ -187,7 +187,7 @@ function clearBossCooldowns.onSay(player, words, param)
 	local targetPlayer = Player(targetName)
 	if not targetPlayer then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Player '" .. targetName .. "' not found.")
-		return false
+		return true
 	end
 
 	local kv = targetPlayer:kv()
@@ -220,7 +220,7 @@ function clearBossCooldowns.onSay(player, words, param)
 		print(string.format("[ClearBossCD] %s cleared %d boss cooldown(s) for %s", player:getName(), count, targetPlayer:getName()))
 	end
 
-	return false
+	return true
 end
 
 clearBossCooldowns:separator(" ")

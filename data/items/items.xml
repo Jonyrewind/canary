@@ -87973,21 +87973,75 @@ Granted by TibiaGoals.com"/>
 	<item id="53098" article="a" name="dead pirate navigator">
 		<attribute key="fluidsource" value="blood" />
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53104" />
+	</item>
+	<item id="53099" article="a" name="dead pirate navigator">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53098" />
+	</item>
+	<item id="53100" article="a" name="dead pirate gunner">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53110" />
+	</item>
+	<item id="53101" article="a" name="dead pirate cook">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="10" />
+		<attribute key="decayTo" value="53113" />
 	</item>
 	<item id="53103" article="a" name="dead pirate quartermaster">
 		<attribute key="fluidsource" value="blood" />
 		<attribute key="containersize" value="20" />
 	</item>
+	<item id="53104" article="a" name="dead pirate navigator">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53109" />
+	</item>
 	<item id="53108" article="a" name="dead herald of fire">
 		<attribute key="containersize" value="30" />
+	</item>
+	<item id="53109" article="a" name="dead pirate navigator">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="53110" article="a" name="dead pirate gunner">
 		<attribute key="fluidsource" value="blood" />
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53111" />
+	</item>
+	<item id="53111" article="a" name="dead pirate gunner">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53112" />
+	</item>
+	<item id="53112" article="a" name="dead pirate gunner">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="53113" article="a" name="dead pirate cook">
 		<attribute key="fluidsource" value="blood" />
 		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53114" />
+	</item>
+	<item id="53114" article="a" name="dead pirate cook">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="containersize" value="20" />
+		<attribute key="duration" value="30" />
+		<attribute key="decayTo" value="53115" />
+	</item>
+	<item id="53115" article="a" name="dead pirate cook">
+		<attribute key="duration" value="60" />
+		<attribute key="decayTo" value="0" />
 	</item>
 	<item id="53119" article="a" name="dead sea captain">
 		<attribute key="fluidsource" value="blood" />

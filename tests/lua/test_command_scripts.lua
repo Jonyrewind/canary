@@ -184,6 +184,107 @@ end
 
 local talkactions = "data/scripts/talkactions/"
 
+test("exercise reward starts a 24-hour cooldown only after delivery", function()
+	local now = 1800000000
+	local windows, stored, delivered = {}, {}, 0
+	local kv = {
+		get = function(_, key)
+			return stored[key]
+		end,
+		set = function(_, key, value)
+			stored[key] = value
+		end,
+	}
+	local player = fakePlayer("Tester", {
+		getTown = function()
+			return {
+				getId = function()
+					return 1
+				end,
+			}
+		end,
+		getFreeCapacity = function()
+			return 100
+		end,
+	})
+	player.kv = function()
+		return kv
+	end
+	local loginEvent = inert()
+	local globals = {
+		os = {
+			time = function()
+				return now
+			end,
+		},
+		systemTime = function()
+			return now * 1000
+		end,
+		TOWNS_LIST = { AB_DENDRIEL = 1 },
+		CreatureEvent = function()
+			return loginEvent
+		end,
+		ItemType = function()
+			return {
+				getName = function()
+					return "exercise weapon"
+				end,
+				getWeight = function()
+					return 10
+				end,
+			}
+		end,
+		ModalWindow = function()
+			local choices = {}
+			table.insert(windows, choices)
+			return inert({
+				addChoice = function(_, _, callback)
+					table.insert(choices, callback)
+				end,
+			})
+		end,
+	}
+	local actions = loadScript(talkactions .. "player/reward.lua", globals)
+	loadScript("data-otservbr-global/scripts/creaturescripts/customs/reward_exercise.lua", globals)
+	local function open()
+		say(actions, "!reward", "", player)
+	end
+	local function selectWeapon(window)
+		windows[window][1](player, { name = "Select" })
+	end
+	open()
+	open()
+	selectWeapon(1)
+	assert(sent("empty slots") and next(stored) == nil)
+	player.getStoreInbox = function()
+		return {
+			getSize = function()
+				return 0
+			end,
+			getMaxCapacity = function()
+				return 20
+			end,
+			addItem = function()
+				delivered = delivered + 1
+				return inert()
+			end,
+		}
+	end
+	selectWeapon(1)
+	selectWeapon(2)
+	assert(delivered == 1 and sent("24 hours"))
+	now = now + 24 * 3600 - 1
+	open()
+	assert(#windows == 2 and sent("1 hour."))
+	assert(loginEvent.onLogin(player) and not sent("using command !reward"))
+	now = now + 1
+	assert(loginEvent.onLogin(player) and sent("using command !reward"))
+	open()
+	assert(#windows == 3)
+	selectWeapon(3)
+	assert(delivered == 2)
+end)
+
 test("livestream below the minimum level keeps the text private", function()
 	local actions = loadScript(talkactions .. "player/livestream_system.lua", {
 		db = inert(),
@@ -597,6 +698,7 @@ local engine = {
 		end,
 	}),
 	Bank = library({ balance = zero }),
+	ModalWindow = inert,
 	Raid = library({ registry = {} }),
 	ItemType = function()
 		return inert({ getId = zero })

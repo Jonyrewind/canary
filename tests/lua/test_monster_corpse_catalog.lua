@@ -19,8 +19,14 @@ Game = {
 for _, script in ipairs({ "book_world_hunters", "summer_hunters", "summer_2025_encounters", "winter_2025" }) do
 	dofile("data-otservbr-global/monster/quests/" .. script .. ".lua")
 end
+for _, script in ipairs({ "pirate_navigator", "pirate_gunner", "pirate_cook" }) do
+	dofile("data-otservbr-global/monster/humans/" .. script .. ".lua")
+end
 
 local expected = {
+	["Pirate Navigator"] = { 53099, 53098, 53104, 53109 },
+	["Pirate Gunner"] = { 53100, 53110, 53111, 53112 },
+	["Pirate Cook"] = { 53101, 53113, 53114, 53115 },
 	["Tropical Desolator"] = { 42061, 42060, 42059, 42058 },
 	["Blight Mariner"] = { 31599, 31598, 31597, 31596 },
 	["Wrathful Archivist"] = { 18041, 18038, 18039, 18040 },

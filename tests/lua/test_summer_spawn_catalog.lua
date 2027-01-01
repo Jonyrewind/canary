@@ -136,6 +136,12 @@ end
 local npcs = activeXml("otservbr-npc.xml")
 assert(not spawns:find("<monster center[^>]+/>"))
 assert(not npcs:find("<npc center[^>]+/>"))
+for entry in npcs:gmatch("<npc%s+[^>]*>") do
+	if not entry:match("%scenterx%s*=") then
+		local name = entry:match('%sname%s*=%s*"([^"]*)"')
+		assert(name and name:find("%S"), "Missing NPC name: " .. entry)
+	end
+end
 local _, zallarSpawns = npcs:gsub("name=\"S'Zallar M'Andar\"", "")
 assert(zallarSpawns == 1)
 print("Summer spawn catalog passed")

@@ -9,8 +9,19 @@ local config = {
 		{ id = 44066, charges = 64400 },
 		{ id = 50294, charges = 64400 },
 	},
-	storage = tonumber(Storage.PlayerWeaponReward), -- storage key, player can claim once per 24h
+	cooldownSeconds = 24 * 60 * 60,
 }
+
+local function rewardReady(player)
+	local readyAt = player:kv():get("exercise-weapon-reward-ready-at") or 0
+	local remaining = readyAt - os.time()
+	if remaining > 0 then
+		local hours = math.ceil(remaining / 3600)
+		player:sendTextMessage(MESSAGE_LOOK, string.format("You already received your exercise weapon reward. Come back in %d %s.", hours, hours == 1 and "hour" or "hours"))
+		return false
+	end
+	return true
+end
 
 local function sendExerciseRewardModal(player)
 	local window = ModalWindow({
@@ -21,13 +32,12 @@ local function sendExerciseRewardModal(player)
 		local iType = ItemType(it.id)
 		if iType then
 			window:addChoice(iType:getName(), function(player, button, choice)
-				if button.name ~= "Select" then
+				if button.name ~= "Select" or not rewardReady(player) then
 					return true
 				end
 
 				local inbox = player:getStoreInbox()
-				local inboxItems = inbox:getItems()
-				if inbox and #inboxItems < inbox:getMaxCapacity() and player:getFreeCapacity() >= iType:getWeight() then
+				if inbox and inbox:getSize() < inbox:getMaxCapacity() and player:getFreeCapacity() >= iType:getWeight() then
 					local item = inbox:addItem(it.id, it.charges)
 					if item then
 						item:setActionId(IMMOVABLE_ACTION_ID)
@@ -38,7 +48,7 @@ local function sendExerciseRewardModal(player)
 						return
 					end
 					player:sendTextMessage(MESSAGE_LOOK, string.format("Congratulations, you received a %s with %i charges in your store inbox.", iType:getName(), it.charges))
-					player:setStorageValue(config.storage, systemTime())
+					player:kv():set("exercise-weapon-reward-ready-at", os.time() + config.cooldownSeconds)
 				else
 					player:sendTextMessage(MESSAGE_LOOK, "You need to have capacity and empty slots to receive.")
 				end
@@ -57,16 +67,9 @@ function exerciseRewardModal.onSay(player, words, param)
 	if not configManager.getBoolean(configKeys.TOGGLE_RECEIVE_REWARD) or player:getTown():getId() < TOWNS_LIST.AB_DENDRIEL then
 		return true
 	end
-	local lastRewardTime = player:getStorageValue(config.storage)
-	local now = systemTime()
-	local rewardCooldown = 24 * 60 * 60
-
-	if lastRewardTime > 0 and (now - lastRewardTime) < rewardCooldown then
-		player:sendTextMessage(MESSAGE_LOOK, string.format("You already received your exercise weapon reward. Come back in %i hours.", math.ceil((rewardCooldown - (now - lastRewardTime)) / 3600)))
-		return true
+	if rewardReady(player) then
+		sendExerciseRewardModal(player)
 	end
-
-	sendExerciseRewardModal(player)
 	return true
 end
 
