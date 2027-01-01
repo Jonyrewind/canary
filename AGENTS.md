@@ -6,6 +6,10 @@ The global Git, commit, PR, C++ header, exception, and documentation policies ap
 
 - When asked to review or self-review a change, also read `.agents/docs/self-review-rules.md`.
 
+## World map
+
+- Before you read, edit or review `data-otservbr-global/world/map`, read `.agents/skills/world-map/SKILL.md`.
+
 ## Recurring Defect Prevention
 
 - For Lua encounter timestamps in milliseconds, use Canary's registered `systemTime()`. Exercise the encounter entry point without adding nonstandard functions such as `os.mtime` to the test runtime.

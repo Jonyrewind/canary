@@ -106,6 +106,7 @@ jobs:
               - "data-canary/**"
             global_datapack:
               - "data-otservbr-global/**"
+              - "tools/worldmap/**"
             docker:
               - "docker/**"
               - "src/**"
