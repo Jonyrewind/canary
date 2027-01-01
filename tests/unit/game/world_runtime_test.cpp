@@ -4,8 +4,12 @@
 #include "items/containers/container.hpp"
 #include "items/tile.hpp"
 #include "lib/logging/in_memory_logger.hpp"
+#include "io/fileloader.hpp"
 #include "io/filestream.hpp"
 #include "io/iomap.hpp"
+#include "io/iomapserialize.hpp"
+#include "items/items.hpp"
+#include "items/items_definitions.hpp"
 #include "map/mapcache.hpp"
 
 #ifndef USE_PRECOMPILED_HEADERS
@@ -16,6 +20,7 @@ class WorldRuntimeItemsTest : public ::testing::Test {
 protected:
 	static constexpr uint16_t itemId = 65010;
 	static constexpr uint16_t containerId = 65011;
+	static constexpr uint16_t bedId = 65012;
 	static void SetUpTestSuite() {
 		previous = DI::getTestContainer();
 		InMemoryLogger::install(injector);
@@ -28,9 +33,15 @@ protected:
 		if (items.size() > containerId) {
 			originalContainer.emplace(std::move(items[containerId]));
 		}
-		if (items.size() <= containerId) {
-			items.resize(containerId + 1);
+		if (items.size() > bedId) {
+			originalBed.emplace(std::move(items[bedId]));
+		} else {
+			items.resize(bedId + 1);
 		}
+		items[bedId] = ItemType {};
+		items[bedId].id = bedId;
+		items[bedId].type = ITEM_TYPE_BED;
+		items[bedId].movable = false;
 		items[itemId] = ItemType {};
 		items[itemId].id = itemId;
 		items[itemId].movable = true;
@@ -50,18 +61,59 @@ protected:
 		if (originalContainer) {
 			items[containerId] = std::move(*originalContainer);
 		}
+		if (originalBed) {
+			items[bedId] = std::move(*originalBed);
+		}
 		items.resize(originalSize);
 		DI::setTestContainer(previous);
 	}
 	static std::shared_ptr<Item> makeItem() {
 		return std::make_shared<Item>(itemId, 1);
 	}
+	static bool readHouseItem(PropStream &input, const std::shared_ptr<Tile> &tile) {
+		return IOMapSerialize::loadItem(input, tile, true);
+	}
 	inline static di::extension::injector<> injector;
 	inline static di::extension::injector<>* previous = nullptr;
 	inline static size_t originalSize = 0;
 	inline static std::optional<ItemType> originalItem;
 	inline static std::optional<ItemType> originalContainer;
+	inline static std::optional<ItemType> originalBed;
 };
+
+TEST_F(WorldRuntimeItemsTest, SkippingAnEmptyFixedBedPreservesTheFollowingHouseItem) {
+	const auto tile = std::make_shared<DynamicTile>(100, 100, 7);
+	PropWriteStream output;
+	output.write<uint16_t>(bedId);
+	output.write<uint8_t>(0);
+	output.write<uint16_t>(itemId);
+	output.write<uint8_t>(0);
+	size_t size;
+	const auto data = output.getStream(size);
+	PropStream input;
+	input.init(data, size);
+	ASSERT_TRUE(readHouseItem(input, tile));
+	EXPECT_EQ(0U, tile->getItemCount());
+	ASSERT_TRUE(readHouseItem(input, tile));
+	EXPECT_EQ(1U, tile->getItemCount());
+	EXPECT_EQ(0U, input.size());
+}
+
+TEST_F(WorldRuntimeItemsTest, ATruncatedFixedBedStillFailsHouseLoading) {
+	const auto tile = std::make_shared<DynamicTile>(100, 100, 7);
+	PropWriteStream output;
+	output.write<uint16_t>(bedId);
+	output.write<uint8_t>(ATTR_SLEEPSTART);
+	output.write<uint32_t>(0);
+	size_t size;
+	const auto data = output.getStream(size);
+	PropStream input;
+	input.init(data, size - 1); // Incomplete sleep timestamp.
+	EXPECT_FALSE(readHouseItem(input, tile));
+	input.init(data, size); // Complete timestamp but missing the attribute terminator.
+	EXPECT_FALSE(readHouseItem(input, tile));
+	EXPECT_EQ(0U, tile->getItemCount());
+}
 
 TEST_F(WorldRuntimeItemsTest, LoadsOtbmV6AttributesBeforeFollowingPropertiesAndChildren) {
 	// attr 128 uses a 16-bit name length and a 32-bit length for string values.

@@ -17,10 +17,14 @@
 #include "io/iologindata.hpp"
 #include "items/bed.hpp"
 
+#ifndef USE_PRECOMPILED_HEADERS
+	#include <string>
+#endif
+
 void IOMapSerialize::loadHouseItems(Map* map) {
 	Benchmark bm_context;
 
-	DBResult_ptr result = Database::getInstance().storeQuery("SELECT `data` FROM `tile_store`");
+	DBResult_ptr result = Database::getInstance().storeQuery("SELECT `house_id`, `data` FROM `tile_store`");
 	if (!result) {
 		return;
 	}
@@ -59,7 +63,11 @@ void IOMapSerialize::loadHouseItems(Map* map) {
 				}
 			}
 
+			auto itemStart = propStream;
 			if (!loadItem(propStream, tile, true) && g_game().worldLayers().declarations()) {
+				uint16_t itemId = 0;
+				const bool hasId = itemStart.read<uint16_t>(itemId);
+				g_logger().error("Failed to restore house {} at ({}, {}, {}), top-level item {}, {} bytes remaining", result->getNumber<uint32_t>("house_id"), x, y, z, hasId ? std::to_string(itemId) : "missing ID", propStream.size());
 				g_game().worldLayers().persistenceError();
 				return;
 			}
@@ -194,9 +202,15 @@ bool IOMapSerialize::loadItem(PropStream &propStream, const std::shared_ptr<Cyli
 	}
 
 	const ItemType &iType = Item::items[id];
-	if (g_game().worldLayers().declarations()) {
+	const bool fixedHouseBed = isHouseItem && iType.isBed() && !iType.movable;
+	if (fixedHouseBed || g_game().worldLayers().declarations()) {
 		const auto preview = Item::CreateItem(id);
-		if (preview && preview->inspectAttributes(propStream)) {
+		const bool inspected = preview && preview->inspectAttributes(propStream);
+		// unserializeAttr also accepts end-of-stream. A skipped bed needs its actual record terminator.
+		if (fixedHouseBed && !inspected) {
+			return false;
+		}
+		if (inspected) {
 			const auto ownership = g_game().worldLayers().persistence(preview);
 			if (ownership == WorldPersistence::Conflict) {
 				return false;
@@ -226,10 +240,9 @@ bool IOMapSerialize::loadItem(PropStream &propStream, const std::shared_ptr<Cyli
 		auto item = Item::CreateItem(id);
 		if (item) {
 			if (item->unserializeAttr(propStream)) {
-				// Remove only not movable and not sleeper bed
-				auto bed = item->getBed();
-				if (isHouseItem && iType.isBed() && bed && bed->getSleeper() == 0 && !iType.movable) {
-					return false;
+				// Skipping an empty fixed bed is a successful read. The next item still follows it.
+				if (const auto bed = item->getBed(); fixedHouseBed && bed && bed->getSleeper() == 0) {
+					return true;
 				}
 				std::shared_ptr<Container> container = item->getContainer();
 				if (container && !loadContainer(propStream, container)) {

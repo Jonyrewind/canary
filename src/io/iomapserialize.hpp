@@ -23,6 +23,8 @@ public:
 	static bool saveHouseEviction(const House &house, const std::vector<std::shared_ptr<Player>> &recipients, bool emptied);
 
 private:
+	friend class WorldRuntimeItemsTest;
+
 	static bool SaveHouseInfoGuard();
 	static bool SaveHouseItemsGuard();
 	static bool addHouseItems(DBInsert &stmt, const House &house);
