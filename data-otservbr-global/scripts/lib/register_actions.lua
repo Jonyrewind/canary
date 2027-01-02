@@ -353,6 +353,13 @@ function onUseRope(player, item, fromPosition, target, toPosition, isHotkey)
 end
 
 function onUseShovel(player, item, fromPosition, target, toPosition, isHotkey)
+	if toPosition == Position(31948, 31924, 7) and player:getQuestProgress("targuna.treasure") >= 4 then
+		local tile = Tile(toPosition)
+		if tile and tile:getItemById(53631) then
+			return player:teleportTo(Position(31948, 31924, 8))
+		end
+	end
+
 	addFerumbrasAscendantReward(player, target, toPosition)
 	--Dawnport quest (Morris amulet task)
 	local sandPosition = Position(32099, 31933, 7)

@@ -27,11 +27,16 @@ if Game.getGameState() == GAME_STATE_NORMAL then
 end
 
 local inPassage = {}
-local function addPassage(source, destination)
+local function addPassage(source, destination, turtle)
 	local passage = MoveEvent()
 	function passage.onStepIn(creature, _, position)
 		local player = creature:getPlayer()
 		if not player or player:getPosition() ~= position then
+			return true
+		end
+
+		local key = "targuna.treasure"
+		if turtle and source.z == 7 and player:getQuestProgress(key) < 1 then
 			return true
 		end
 
@@ -44,6 +49,10 @@ local function addPassage(source, destination)
 		local moved = player:teleportTo(destination)
 		inPassage[id] = nil
 		if moved then
+			if turtle and player:getQuestProgress(key) == 1 and player:getPosition() == destination then
+				player:kv():set(key, 2)
+				player:updateStorage(key, 2, 1, systemTime())
+			end
 			destination:sendMagicEffect(CONST_ME_TELEPORT)
 		end
 		return moved
@@ -56,5 +65,5 @@ local energyPortal = Position(31962, 31897, 5)
 addPassage(energyPortal, Position(32414, 32690, 12))
 addPassage(Position(32414, 32691, 12), energyPortal)
 
-addPassage(Position(31924, 31904, 7), Position(33479, 32734, 7))
+addPassage(Position(31924, 31904, 7), Position(33479, 32734, 7), true)
 addPassage(Position(33478, 32729, 7), Position(31925, 31907, 7))

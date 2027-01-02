@@ -83,4 +83,6 @@ monster.elements = {
 	{ type = COMBAT_ICEDAMAGE, percent = 5 },
 }
 
+monster.events = { "TargunaPirateDeath" }
+
 mType:register(monster)

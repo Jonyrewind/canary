@@ -95,4 +95,6 @@ monster.immunities = {
 	{ type = "invisible", condition = true },
 }
 
+monster.events = { "TargunaCommanderDeath" }
+
 mType:register(monster)

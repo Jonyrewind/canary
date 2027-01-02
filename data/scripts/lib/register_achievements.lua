@@ -576,6 +576,7 @@ ACHIEVEMENTS = {
 	[578] = { name = "Razor's Edge", grade = 2, points = 4, secret = true, description = "You survived the last moments of a perilous dig." },
 	[579] = { name = "Lost Letters", grade = 1, points = 3, secret = true, description = "You pieced together the letters of three knights." },
 	[580] = { name = "Stagmeister", grade = 1, points = 1, secret = true, description = "You have quite a taste for the fortified lager of Ada." },
+	[582] = { name = "Castle Crasher", grade = 1, points = 1, secret = true, description = "Somebody will be terribly sad about your actions! Imagine how much time it took to build all those castles ...." },
 	[581] = { name = "Feral Trapper", grade = 1, points = 2, description = "You acquired the full Feral Trapper outfit." },
 }
 

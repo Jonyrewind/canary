@@ -561,19 +561,19 @@ function Player.addCurrentQuestMissionToTracker(self, questId, sendUpdate)
 end
 
 local function questUsesStorageKey(quest, key)
-	key = tonumber(key)
+	key = tonumber(key) or key
 	if not quest or not key then
 		return false
 	end
 
-	if tonumber(quest.startStorageId) == key or tonumber(quest.endStorageId) == key then
+	if quest.startStorageId == key or quest.endStorageId == key then
 		return true
 	end
 
 	if quest.missions then
 		for missionIndex = 1, #quest.missions do
 			local mission = quest.missions[missionIndex]
-			if mission and tonumber(mission.storageId) == key then
+			if mission and mission.storageId == key then
 				return true
 			end
 		end
@@ -1002,13 +1002,29 @@ end
 
 -- Player functions
 
+function Player.getQuestProgress(self, key)
+	if type(key) == "string" then
+		return self:kv():get(key) or -1
+	end
+	return self:getStorageValue(key)
+end
+
 function Player.questIsStarted(self, questId)
 	local quest = Game.getQuest(questId)
 	if not quest then
 		return false
 	end
 
-	local value = self:getStorageValue(quest.startStorageId)
+	if quest.startOnAnyMission then
+		for index in ipairs(quest.missions) do
+			if self:missionIsStarted(questId, index) then
+				return true
+			end
+		end
+		return false
+	end
+
+	local value = self:getQuestProgress(quest.startStorageId)
 	return value ~= -1 and value >= quest.startStorageValue
 end
 
@@ -1031,7 +1047,7 @@ end
 function Player.missionIsStarted(self, questId, missionId)
 	local mission = Game.getMission(questId, missionId)
 	if mission then
-		local value = self:getStorageValue(mission.storageId)
+		local value = self:getQuestProgress(mission.storageId)
 		if value == -1 or value < mission.startValue or (not mission.ignoreendvalue and value > mission.endValue) then
 			return false
 		end
@@ -1052,7 +1068,7 @@ function Player.questIsCompleted(self, questId)
 	end
 
 	if quest.endStorageId and quest.endStorageValue then
-		local value = self:getStorageValue(quest.endStorageId)
+		local value = self:getQuestProgress(quest.endStorageId)
 		return value ~= -1 and value >= quest.endStorageValue
 	end
 
@@ -1109,7 +1125,7 @@ end
 function Player.missionIsCompleted(self, questId, missionId)
 	local mission = Game.getMission(questId, missionId)
 	if mission then
-		local value = self:getStorageValue(mission.storageId)
+		local value = self:getQuestProgress(mission.storageId)
 		if value == -1 then
 			return false
 		end
@@ -1145,7 +1161,7 @@ function Player.getMissionDescription(self, questId, missionId)
 			return evaluateText(mission.description, self)
 		end
 
-		local value = self:getStorageValue(mission.storageId)
+		local value = self:getQuestProgress(mission.storageId)
 		local state = value
 		if mission.ignoreendvalue and value > table.maxn(mission.states) then
 			state = table.maxn(mission.states)
