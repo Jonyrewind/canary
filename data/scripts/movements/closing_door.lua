@@ -25,7 +25,13 @@ function closingDoor.onStepIn(creature, item, position, fromPosition)
 
 	for index, value in ipairs(QuestDoorTable) do
 		if value.openDoor == item.itemid then
-			if SummerQuests and position == SummerQuests.academyDoor then
+			if item.itemid == 7722 and position == Position(31961, 31898, 5) then
+				if player:getPosition() ~= position or player:getQuestProgress("targuna.burning-heat") >= 1 then
+					return true
+				end
+				player:teleportTo(fromPosition, true)
+				return false
+			elseif SummerQuests and position == SummerQuests.academyDoor then
 				if player:getPosition() ~= position or SummerQuests.academyAccess(player, fromPosition) then
 					return true
 				end

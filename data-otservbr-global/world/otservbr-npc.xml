@@ -1,11 +1,5 @@
 <?xml version="1.0"?>
 <npcs>
-	<npc centerx="31923" centery="31906" centerz="7" radius="1">
-		<npc name="Sterling" x="0" y="0" z="7" spawntime="60" />
-	</npc>
-	<npc centerx="33514" centery="32747" centerz="8" radius="1">
-		<npc name="Morla" x="0" y="0" z="8" spawntime="60" />
-	</npc>
 	<npc centerx="33957" centery="31513" centerz="0" radius="1">
 		<npc name="Tanyt" x="0" y="0" z="0" spawntime="60" />
 	</npc>
@@ -641,6 +635,12 @@
 	</npc>
 	<npc centerx="33593" centery="31899" centerz="6" radius="1">
 		<npc name="Azalea" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="31960" centery="31901" centerz="6" radius="1">
+		<npc name="Emiliana" x="0" y="0" z="6" spawntime="60" />
+	</npc>
+	<npc centerx="31942" centery="31902" centerz="6" radius="1">
+		<npc name="Camilla" x="0" y="0" z="6" spawntime="60" />
 	</npc>
 	<npc centerx="33286" centery="31955" centerz="6" radius="1">
 		<npc name="Pemaret" x="0" y="0" z="6" spawntime="60" />
@@ -1587,6 +1587,12 @@
 	<npc centerx="33327" centery="31882" centerz="7" radius="1">
 		<npc name="Eremo" x="0" y="0" z="7" spawntime="60" />
 	</npc>
+	<npc centerx="31928" centery="31903" centerz="7" radius="1">
+		<npc name="Sterling" x="0" y="0" z="7" spawntime="60" />
+	</npc>
+	<npc centerx="31941" centery="31920" centerz="7" radius="1">
+		<npc name="Lizzie" x="0" y="0" z="7" spawntime="60" />
+	</npc>
 	<npc centerx="33570" centery="31926" centerz="7" radius="1">
 		<npc name="Fillias" x="0" y="0" z="7" spawntime="60" />
 	</npc>
@@ -2436,6 +2442,9 @@
 	<npc centerx="32248" centery="32604" centerz="8" radius="1">
 		<npc name="Gnommander" x="0" y="0" z="8" spawntime="60" />
 	</npc>
+	<npc centerx="33514" centery="32748" centerz="8" radius="1">
+		<npc name="Morla" x="0" y="0" z="8" spawntime="60" />
+	</npc>
 	<npc centerx="32579" centery="32755" centerz="8" radius="1">
 		<npc name="Uso" x="0" y="0" z="8" spawntime="60" />
 	</npc>
@@ -2907,6 +2916,9 @@
 	</npc>
 	<npc centerx="32732" centery="32564" centerz="12" radius="1">
 		<npc name="Ghost Of A Priest" x="0" y="0" z="12" spawntime="60" />
+	</npc>
+	<npc centerx="32412" centery="32687" centerz="12" radius="1">
+		<npc name="Emiliana" x="0" y="0" z="12" spawntime="60" />
 	</npc>
 	<npc centerx="32303" centery="31015" centerz="13" radius="1">
 		<npc name="A Dragon Mother" x="0" y="0" z="13" spawntime="60" />

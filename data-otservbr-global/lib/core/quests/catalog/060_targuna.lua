@@ -48,5 +48,19 @@ return {
 				return "You found the marked spot on Targuna and dug into the sand. Beneath it, a hidden entrance to a previously unknown cave was revealed. At the end of the cave you find the long forgotten treasure chest ready to be opened. Take what is hidden inside as your reward for your hard work and service to Sterling, Morla and targuna as a whole."
 			end,
 		},
+		{
+			name = "Burning Heat",
+			missionId = 11229,
+			storageId = "targuna.burning-heat",
+			startValue = 1,
+			endValue = 5,
+			states = {
+				[1] = "Emiliana asked you to help her fight the danger lingering within the portal. Use the teleporter in her upstairs room to travel into the Crimson Court and speak to Emiliana again to discuss your further plans.",
+				[2] = "You've reached the Crimson Court and talked to Emiliana about your next actions. She tasked you to make your way deeper into the crater. Find out where the uprising demonic force called Herald of Fire resides and destroy his growling kingdom in order to save Targuna and its residents.",
+				[3] = "At last his kingdom comes to an end as you feel the power bursting from the remains of the Herald of Fire. Take what's now rightfully yours and travel back to Emiliana on Targuna to discuss further actions.",
+				[4] = "As a sign of gratitude for your service, Emiliana gifted you a bunch of turnips, hinting at the wild ram living behind the bakery on Targuna. Emiliana seems to know how much these creatures enjoy the taste of fresh roots.",
+				[5] = "You used the bunch of turnips on the ram in Targuna. It enjoyed your gift so much that it will now follow you as a partner in crime after helping Emiliana and the citizens of the island by taking care of the Herald of Fire. Where will you and your new wandering partner head next?",
+			},
+		},
 	},
 }

@@ -13,7 +13,13 @@ local questDoor = Action()
 function questDoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	for index, value in ipairs(QuestDoorTable) do
 		if value.closedDoor == item.itemid then
-			if item.actionid > 0 and player:getStorageValue(item.actionid) ~= -1 then
+			local allowed
+			if fromPosition == Position(31961, 31898, 5) and item.itemid == 7721 then
+				allowed = player:getQuestProgress("targuna.burning-heat") >= 1
+			else
+				allowed = item.actionid > 0 and player:getStorageValue(item.actionid) ~= -1
+			end
+			if allowed then
 				item:transform(value.openDoor)
 				item:getPosition():sendSingleSoundEffect(SOUND_EFFECT_TYPE_ACTION_OPEN_DOOR)
 				player:teleportTo(toPosition, true)

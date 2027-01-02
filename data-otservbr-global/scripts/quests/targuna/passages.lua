@@ -27,6 +27,7 @@ if Game.getGameState() == GAME_STATE_NORMAL then
 end
 
 local inPassage = {}
+local energyPortal = Position(31962, 31897, 5)
 local function addPassage(source, destination, turtle)
 	local passage = MoveEvent()
 	function passage.onStepIn(creature, _, position)
@@ -35,6 +36,9 @@ local function addPassage(source, destination, turtle)
 			return true
 		end
 
+		if source == energyPortal and player:getQuestProgress("targuna.burning-heat") < 1 then
+			return true
+		end
 		local key = "targuna.treasure"
 		if turtle and source.z == 7 and player:getQuestProgress(key) < 1 then
 			return true
@@ -61,7 +65,6 @@ local function addPassage(source, destination, turtle)
 	passage:register()
 end
 
-local energyPortal = Position(31962, 31897, 5)
 addPassage(energyPortal, Position(32414, 32690, 12))
 addPassage(Position(32414, 32691, 12), energyPortal)
 

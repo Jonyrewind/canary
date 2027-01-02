@@ -929,7 +929,7 @@ function Game.isQuestStorage(key, value, oldValue)
 					local mission = Game.getMission(questId, missionId)
 					if mission then
 						if mission.storageId == key and value >= mission.startValue and value <= mission.endValue then
-							return mission.description or oldValue < mission.storageId or oldValue > mission.endValue
+							return mission.description or type(key) == "string" or oldValue < mission.startValue or oldValue > mission.endValue
 						end
 					end
 				end

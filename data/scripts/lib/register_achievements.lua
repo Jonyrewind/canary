@@ -577,6 +577,7 @@ ACHIEVEMENTS = {
 	[579] = { name = "Lost Letters", grade = 1, points = 3, secret = true, description = "You pieced together the letters of three knights." },
 	[580] = { name = "Stagmeister", grade = 1, points = 1, secret = true, description = "You have quite a taste for the fortified lager of Ada." },
 	[582] = { name = "Castle Crasher", grade = 1, points = 1, secret = true, description = "Somebody will be terribly sad about your actions! Imagine how much time it took to build all those castles ...." },
+	[585] = { name = "A reliable Friend", grade = 1, points = 1, description = "The hungry ram devoured the whole bunch of turnips in a single bite, then looked at you as if it was ready for more. Make sure to keep it well fed along the way." },
 	[581] = { name = "Feral Trapper", grade = 1, points = 2, description = "You acquired the full Feral Trapper outfit." },
 }
 

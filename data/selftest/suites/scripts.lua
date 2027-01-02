@@ -103,9 +103,27 @@ SelfTest.suite("scripts", { description = "bosses, encounters, familiars and mon
 		return
 	end
 
+	suite:test("Burning Heat links the quest log to the Crimson Court", function(t)
+		local questId = Game.getQuestIdByName("Targuna")
+		local mission = Game.getMission(questId, 3)
+		t:equal(mission.name, "Burning Heat")
+		for stage = mission.startValue, mission.endValue do
+			t:truthy(Game.isQuestStorage(mission.storageId, stage, stage - 1), "quest log update at stage " .. stage)
+			t:truthy(mission.states[stage], "description at stage " .. stage)
+		end
+		t:truthy(Tile(Position(31961, 31898, 5)):getItemById(7721), "upstairs door")
+		t:truthy(Tile(Position(31926, 31896, 7)):getItemById(53439), "ram behind the bakery")
+		for x = 32427, 32429 do
+			for y = 32651, 32653 do
+				t:truthy(Tile(Position(x, y, 14)):getItemById(2123), "burning crossing")
+			end
+		end
+	end)
+
 	suite:test("the Herald of Fire lever and exit serve the Crimson Court arena", function(t)
 		local lever = BossLever["herald of fire"]
 		t:truthy(lever, "registered lever")
+		t:truthy(lever.createBoss, "quest boss spawn handler")
 		t:truthy(Tile(lever._position):getItemById(8911), "lever on the counter")
 		t:equal(lever.timeToFightAgain, 3600)
 		t:equal(#lever.playerPositions, 5)

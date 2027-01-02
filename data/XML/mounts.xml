@@ -244,4 +244,5 @@
 	<mount id="242" clientid="1813" name="Pallbearer" speed="10" premium="no" type="store" />
 	<mount id="243" clientid="1836" name="Satin Moth" speed="10" premium="no" type="store" />
 	<mount id="244" clientid="1919" name="Flame Bear" speed="10" premium="no" type="store" />
+	<mount id="245" clientid="1934" name="Reliable Ram" speed="10" premium="yes" type="quest" />
 </mounts>
